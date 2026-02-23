@@ -29,13 +29,23 @@ Além disso, a escolha de focar em um histórico médico colaborativo justifica-
 
 ## Público-Alvo
 
-Descreva quem serão as pessoas que usarão a sua aplicação indicando os diferentes perfis. O objetivo aqui não é definir quem serão os clientes ou quais serão os papéis dos usuários na aplicação. A ideia é, dentro do possível, conhecer um pouco mais sobre o perfil dos usuários: conhecimentos prévios, relação com a tecnologia, relações
-hierárquicas, etc.
+O ecossistema do aplicativo foi desenhado para atender a dois perfis fundamentais que interagem de forma complementar na gestão da saúde animal: o tutor (que vive a rotina diária) e o médico veterinário (a autoridade clínica). A relação de cada um com a tecnologia varia de acordo com seu nível de responsabilidade sobre os dados. 
 
-Adicione informações sobre o público-alvo por meio de uma descrição textual, diagramas de personas e mapa de stakeholders.
+1.O Tutor (Guardião da Rotina e Proprietário dos Dados) É o usuário administrador do "Prontuário Vivo" e quem detém o controle de compartilhamento da ferramenta. Sua relação com a tecnologia baseia-se na necessidade de organização, praticidade e automação para o dia a dia.  
 
-> **Links Úteis**:
-> - [Público-alvo](https://blog.hotmart.com/pt-br/publico-alvo/)
-> - [Como definir o público alvo](https://exame.com/pme/5-dicas-essenciais-para-definir-o-publico-alvo-do-seu-negocio/)
-> - [Público-alvo: o que é, tipos, como definir seu público e exemplos](https://klickpages.com.br/blog/publico-alvo-o-que-e/)
-> - [Qual a diferença entre público-alvo e persona?](https://rockcontent.com/blog/diferenca-publico-alvo-e-persona/)
+Dentro deste grupo, a aplicação atende a três perfis comportamentais distintos: 
+ 
+• O Tutor de Cuidado Crônico: Lida com animais idosos ou com doenças preexistentes. Sua relação com o app é intensiva e rigorosa, pois precisa gerenciar múltiplas medicações diárias e manter um histórico complexo de cirurgias. Utilizará ativamente o "Diário do Pet" para registrar sintomas e fará o acompanhamento contínuo dos tratamentos. 
+
+• O Tutor Multitarefa: Possui uma vida profissional e pessoal corrida. Sua principal dor é o esquecimento. Portanto, depende ativamente das automações e alertas do sistema para não perder prazos de vacinas e aplicações de antipulgas em meio à correria do dia a dia. 
+
+• A Família Viajante: Tutores dinâmicos que se deslocam com frequência. O foco desse perfil é a mobilidade. Precisam da carteira de vacinação digital e dos documentos essenciais do pet sempre à mão no smartphone para apresentar rapidamente em transportes, aeroportos ou hospedagens. 
+ 
+
+2. O Médico Veterinário (Autoridade Clínica) Atua como o profissional técnico e o consumidor dos dados consolidados, sendo descrito como o "veterinário exigente". Sua relação com a tecnologia exige precisão, segurança e rapidez. Neste sistema, ele possui uma posição hierárquica superior na manipulação de dados clínicos sensíveis: 
+
+• Governança e Prescrição: Para garantir um controle rigoroso e mitigar erros de tratamento, o veterinário é o único perfil com permissão para criar e editar posologias de medicamentos (doses e frequências) e registrar aplicações no histórico de vacinas. 
+
+• Uso Consultivo: O veterinário recebe o perfil compartilhado pelo tutor para ter acesso instantâneo à "Memória Clínica" (exames, cirurgias e receitas passadas). 
+
+• Apoio a Diagnósticos e Emergências: O uso da plataforma por este profissional visa agilizar diagnósticos futuros e evitar que ele tome decisões "no escuro". A ferramenta garante ao médico a certeza de que, especialmente em uma emergência, ele terá tudo o que precisa acessível em segundos para salvar a vida do animal. 
