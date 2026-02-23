@@ -2,7 +2,7 @@
 
 Análise e Desenvolvimento de Sistemas - PUC Minas
 
-Desenvolvimento de aplicação mobile
+Desenvolvimento de aplicações móveis
 
 1º semestre/2026
 
