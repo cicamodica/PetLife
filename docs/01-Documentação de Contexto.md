@@ -3,16 +3,11 @@
 O cuidado com a saúde de animais de estimação tornou-se uma prioridade para muitas famílias, exigindo um acompanhamento tão rigoroso quanto o de seres humanos. No entanto, o contexto atual do cuidado animal é marcado pela fragmentação de informações veterinárias e pela falta de governança sobre quem manipula esses dados médicos. O problema central reside na desorganização e perda de dados críticos, além do risco inerente de tutores gerenciarem posologias e prescrições sem o rigor necessário, o que gera consequências diretas na saúde do animal. Este projeto tem como objetivo geral desenvolver o "Prontuário Pet Inteligente", um ecossistema digital colaborativo que centraliza toda a saúde do animal, com permissões de acesso estritas que separam a observação cotidiana da prescrição médica. A justificativa para este desenvolvimento apoia-se na necessidade de eliminar as falhas na imunização, evitar erros de tratamento e fornecer dados precisos para diagnósticos. O público-alvo engloba tutores modernos com diferentes necessidades e médicos veterinários que necessitam de informações consolidadas e controle sobre a conduta clínica para salvar vidas.
 
 ## Problema
-Nesse momento você deve apresentar o problema que a sua aplicação deve  resolver. No entanto, não é a hora de comentar sobre a aplicação.
+No cenário atual da rotina de cuidados animais, a gestão da saúde do pet sofre com a falta de continuidade da informação e ausência de centralização. O tutor frequentemente perde ou não encontra informações essenciais, como carteiras de vacinação, registros de alergias ou resultados de exames passados em momentos críticos, o que compromete e atrasa os atendimentos de urgência. 
 
-Descreva também o contexto em que essa aplicação será usada, se  houver: empresa, tecnologias, etc. Novamente, descreva apenas o que de  fato existir, pois ainda não é a hora de apresentar requisitos  detalhados ou projetos.
+Olhando de ponta a ponta, essa desorganização não é apenas um problema de papelada, mas um grave gerador de risco clínico. Sem uma gestão delimitada, ocorrem falhas na imunização por esquecimento, necessidade de repetir exames invasivos desnecessariamente (redundância financeira e física) e, principalmente, uma alta probabilidade de erros de tratamento, onde o tutor pode errar doses ou horários de medicamentos prescritos. 
 
-Nesse momento, o grupo pode optar por fazer uso  de ferramentas como Design Thinking, que permite um olhar de ponta a ponta para o problema.
-
-> **Links Úteis**:
-> - [Objetivos, Problema de pesquisa e Justificativa](https://medium.com/@versioparole/objetivos-problema-de-pesquisa-e-justificativa-c98c8233b9c3)
-> - [Matriz Certezas, Suposições e Dúvidas](https://medium.com/educa%C3%A7%C3%A3o-fora-da-caixa/matriz-certezas-suposi%C3%A7%C3%B5es-e-d%C3%BAvidas-fa2263633655)
-> - [Brainstorming](https://www.euax.com.br/2018/09/brainstorming/)
+Além disso, no contexto diário da casa do tutor, ocorre o problema da "invisibilidade dos padrões". O dono do animal vivencia eventos isolados (uma alteração alimentar, um vômito horas depois), mas não consegue estruturar essas observações. Consequentemente, o tutor toma decisões "no escuro" e o veterinário não recebe os dados necessários para transformar esses gatilhos em uma medicina preventiva e em diagnósticos precisos. 
 
 ## Objetivos
 
