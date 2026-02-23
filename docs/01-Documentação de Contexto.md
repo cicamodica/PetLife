@@ -1,6 +1,6 @@
 # Introdução
 
-Texto descritivo com a visão geral do projeto abordado. Inclui o contexto, o problema, os objetivos, a justificativa e o público-alvo do projeto.
+O cuidado com a saúde de animais de estimação tornou-se uma prioridade para muitas famílias, exigindo um acompanhamento tão rigoroso quanto o de seres humanos. No entanto, o contexto atual do cuidado animal é marcado pela fragmentação de informações veterinárias e pela falta de governança sobre quem manipula esses dados médicos. O problema central reside na desorganização e perda de dados críticos, além do risco inerente de tutores gerenciarem posologias e prescrições sem o rigor necessário, o que gera consequências diretas na saúde do animal. Este projeto tem como objetivo geral desenvolver o "Prontuário Pet Inteligente", um ecossistema digital colaborativo que centraliza toda a saúde do animal, com permissões de acesso estritas que separam a observação cotidiana da prescrição médica. A justificativa para este desenvolvimento apoia-se na necessidade de eliminar as falhas na imunização, evitar erros de tratamento e fornecer dados precisos para diagnósticos. O público-alvo engloba tutores modernos com diferentes necessidades e médicos veterinários que necessitam de informações consolidadas e controle sobre a conduta clínica para salvar vidas.
 
 ## Problema
 Nesse momento você deve apresentar o problema que a sua aplicação deve  resolver. No entanto, não é a hora de comentar sobre a aplicação.
