@@ -1,4 +1,4 @@
-# TÍTULO DO PROJETO
+# PET LIFE
 
 Análise e Desenvolvimento de Sistemas - PUC Minas
 
