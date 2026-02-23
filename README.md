@@ -6,7 +6,7 @@ Desenvolvimento de uma Aplicação Móvel em um Ambiente de Negócio
 
 1º semestre/2026
 
-Descrever resumidamente, em um ou dois parágrafos, o projeto que está sendo desenvolvido.
+O grupo tem como objetivo desenvolver um software em formato mobile que atue como o dossiê de saúde definitivo do animal, solucionando o problema da fragmentação de registros por meio da centralização de dados dispersos em informação acionável e acessível em segundos, garantindo, implementando um diário de rotina e estabelecendo uma memória clínica completa. 
 
 ## Integrantes
 
