@@ -101,20 +101,27 @@ Médico Veterinário especializado em clínica médica e cirurgia. Atende em um 
 
 Com base na análise das personas forma identificadas as seguintes histórias de usuários:
 
-|EU COMO... `PERSONA`| QUERO/PRECISO ... `FUNCIONALIDADE` |PARA ... `MOTIVO/VALOR`                 |
+|EU COMO...          | QUERO/PRECISO ...                  |PARA ...                                |
 |--------------------|------------------------------------|----------------------------------------|
-|Usuário do sistema  | Registrar minhas tarefas           | Não esquecer de fazê-las               |
-|Administrador       | Alterar permissões                 | Permitir que possam administrar contas |
+|        Tutor       | criar, visualizar, editar e excluir uma conta no perfil de tutor| administrar os dados do meu pet |
+|        Tutor       | criar, visualizar, editar e excluir o cadastro do meu pet (nome, foto, peso, microchip, idade, espécie e raça)| ter um prontuário central que conecte todos os outros módulos do app |
+|        Tutor       | visualizar o histórico de vacinação e inserir os dados apenas no primeiro cadastro (ex.: vacinas já tomadas antes do uso do app)| começar o sistema com um histórico completo e evitar falhas de imunização |
+|        Tutor       | marcar como administrada cada dose do medicamento prescrito| manter o acompanhamento diário do tratamento sem alterar a prescrição |
+|        Tutor       | enviar, visualizar, atualizar e excluir documentos clínicos (exames, imagens, receitas)| centralizar tudo digitalmente e não perder informações importantes |
+|        Tutor       | registrar e manter eventos médicos (consulta, cirurgia, internação) na linha do tempo| manter o histórico do pet completo e disponível em atendimentos futuros |
+|        Tutor       | criar, visualizar, editar e excluir registros diários (vômitos, coceiras, alterações alimentares)| conseguir identificar padrões e levar observações estruturadas ao veterinário |
+|        Tutor       | criar, visualizar, editar e excluir eventos de rotina (banho e tosa, cuidados recorrentes) com agendamento e recorrência automática| manter o bem-estar do pet organizado e não esquecer compromissos |
+|        Tutor       | cadastrar, editar e remover contatos de referência (veterinário/clínica) e compartilhar/revogar o acesso ao perfil do pet| garantir acesso rápido em emergências mantendo o controle de privacidade |
+|     Veterinário    | criar, visualizar, editar e excluir uma conta no perfil de veterinário| iniciar os acompanhamentos pelo aplicativo |
+|     Veterinário    | visualizar os dados cadastrais do pet (nome, raça, idade, peso e microchip)| ter contexto clínico rápido durante consultas e emergências, sem alterar o cadastro |
+|     Veterinário    | registrar, editar e remover vacinas aplicadas, informando tipo e data, com cálculo automático da próxima dose, alertas de reforço e upload de comprovantes| ter um histórico confiável e para que o tutor seja lembrado no momento certo |
+|     Veterinário    | criar, editar e encerrar tratamentos definindo dose, frequência e duração, incluindo medicamentos recorrentes (antipulgas/ vermífugos) com controle automático de reaplicação| seguir o tratamento com precisão e com menos risco de erro |
+|     Veterinário    | adicionar, consultar, editar e remover exames e arquivos do pet| ter uma base documental completa e evitar repetição de exames desnecessários |
+|     Veterinário    | registrar diagnósticos e eventos clínicos na linha do tempo (consultas, cirurgias, internações)| consolidar a memória clínica e melhorar a tomada de decisão em retornos e emergências |
+|     Veterinário    | visualizar as anotações do diário do pet| conseguir detectar padrões e gatilhos que apoiem diagnósticos e condutas preventivas, sem alterar registros do tutor |
+|     Veterinário    | visualizar a agenda de rotina do pet| ter contexto sobre hábitos e cuidados, ajudando na orientação. clínica sem modificar a agenda do tutor |
+|     Veterinário    | visualizar perfis de pets que foram compartilhados comigo| acessar rapidamente histórico, exames e tratamentos quando necessário, sem alterar permissões de compartilhamento |
 
-Apresente aqui as histórias de usuário que são relevantes para o projeto de sua solução. As Histórias de Usuário consistem em uma ferramenta poderosa para a compreensão e elicitação dos requisitos funcionais e não funcionais da sua aplicação. Se possível, agrupe as histórias de usuário por contexto, para facilitar consultas recorrentes à essa parte do documento.
-
-> **Links Úteis**:
->
-> - [Histórias de usuários com exemplos e template](https://www.atlassian.com/br/agile/project-management/user-stories)
-> - [Como escrever boas histórias de usuário (User Stories)](https://medium.com/vertice/como-escrever-boas-users-stories-hist%C3%B3rias-de-usu%C3%A1rios-b29c75043fac)
-> - [User Stories: requisitos que humanos entendem](https://www.luiztools.com.br/post/user-stories-descricao-de-requisitos-que-humanos-entendem/)
-> - [Histórias de Usuários: mais exemplos](https://www.reqview.com/doc/user-stories-example.html)
-> - [9 Common User Story Mistakes](https://airfocus.com/blog/user-story-mistakes/)
 
 ## Modelagem do Processo de Negócio
 
