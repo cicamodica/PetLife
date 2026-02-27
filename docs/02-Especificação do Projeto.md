@@ -8,20 +8,94 @@ Apresente uma visão geral do que será abordado nesta parte do documento, enume
 
 ## Personas
 
-Pedro Paulo tem 26 anos, é arquiteto recém-formado e autônomo. Pensa em se desenvolver profissionalmente através de um mestrado fora do país, pois adora viajar, é solteiro e sempre quis fazer um intercâmbio. Está buscando uma agência que o ajude a encontrar universidades na Europa que aceitem alunos estrangeiros.
+### 1. Tutor aposentado
 
-Enumere e detalhe as personas da sua solução. Para tanto, baseie-se tanto nos documentos disponibilizados na disciplina e/ou nos seguintes links:
+**Nome:** Ricardo Menezes | **Idade:** 52 anos
 
-> **Links Úteis**:
->
-> - [Rock Content](https://rockcontent.com/blog/personas/)
-> - [Hotmart](https://blog.hotmart.com/pt-br/como-criar-persona-negocio/)
-> - [O que é persona?](https://resultadosdigitais.com.br/blog/persona-o-que-e/)
-> - [Persona x Público-alvo](https://flammo.com.br/blog/persona-e-publico-alvo-qual-a-diferenca/)
-> - [Mapa de Empatia](https://resultadosdigitais.com.br/blog/mapa-da-empatia/)
-> - [Mapa de Stalkeholders](https://www.racecomunicacao.com.br/blog/como-fazer-o-mapeamento-de-stakeholders/)
->
-Lembre-se que você deve ser enumerar e descrever precisamente e personalizada todos os clientes ideais que sua solução almeja.
+#### Perfil
+Ricardo é tutor do "Baleia", um labrador de 13 anos com displasia coxofemoral e problemas cardíacos. Seu tutor, que é  aposentado, dedica grande parte do seu dia aos cuidados do pet, pois o considera seu melhor amigo e companheiro de vida.
+
+#### Motivações
+-   Monitorar rigorosamente a evolução dos sintomas cardíacos e a mobilidade do animal.
+
+-   Garantir que todas as medicações sejam administradas exatamente como o veterinário prescreveu, sem margem para erro.
+
+-   Ter um histórico documentado de todas as intercorrências para apresentar nas consultas quinzenais.
+
+#### Desafios
+-   Dificuldade em gerenciar a complexidade de múltiplos remédios com horários variados.
+    
+-   Ansiedade ao tentar identificar se uma alteração comportamental é um efeito colateral ou agravamento da doença.
+    
+-   Medo de que, em uma emergência noturna, o veterinário de plantão não saiba todo o histórico complexo do Baleia.
+
+
+### 2. Tutora multitarefa 
+
+**Nome:** Camila Rocha | **Idade:** 34 anos
+
+#### Perfil
+Gerente de Marketing em uma agência de publicidade, a  Camila é a tutora da "Luna", uma gatinha SRD muito ativa. A tutora é uma pessoa multitarefa, já que possui uma rotina profissional exaustiva, viaja a trabalho e precisa conciliar os cuidados da casa com uma agenda lotada de reuniões.
+
+#### Motivações
+-   Automatizar lembretes de vacinas, vermífugos e antipulgas para não sobrecarregar sua memória.
+    
+-   Ter um local centralizado onde possa confirmar rapidamente se a dose do dia já foi dada.
+    
+-   Praticidade para agendar e organizar a saúde da Luna em poucos cliques.
+  
+#### Desafios
+-   Esquecimento constante de prazos de imunização devido ao excesso de tarefas.
+
+-   Perda recorrente da carteira de vacinação física e de recibos antigos de clínicas veterinárias.
+
+-   Dificuldade em manter a continuidade do tratamento quando precisa delegar o cuidado da gata a terceiros ou pet sitters.
+
+
+### 3. Família viajante
+
+**Nomes:** Fernanda e João Castro **Idade:** 29 e 31 anos
+
+#### Perfil
+Casal de nômades digitais,  tutores do "Zeus", um Border Collie que os acompanha em todas as trilhas e viagens, estão sempre cruzando fronteiras estaduais e frequentando novos ambientes com o pet.
+
+#### Motivações
+-   Ter acesso imediato à carteira de vacinação digital em aeroportos, hotéis e postos de fiscalização.
+    
+-   Garantir que a "Memória Clínica" do Zeus esteja disponível em qualquer cidade caso ele precise de atendimento urgente.
+
+-   Centralizar resultados de exames de sangue e laudos para evitar repetições desnecessárias de procedimentos em novas clínicas.
+
+#### Desafios
+-   Insegurança ao frequentar novos veterinários que não conhecem o histórico de alergias do Zeus.
+
+-   Dificuldade em carregar pastas físicas de documentos durante as viagens.
+
+-   Risco de atrasar diagnósticos por falta de comunicação entre diferentes clínicas de diferentes regiões.
+
+
+### 4. Médico veterinário rigoroso
+
+**Nome:** Dr. Henrique Farias **Idade:** 42 anos
+
+#### Perfil
+Médico Veterinário especializado em clínica médica e cirurgia. Atende em um hospital de alta complexidade e preza pelo rigor técnico e pela medicina baseada em dados. É crítico em relação à automedicação feita por tutores.
+
+#### Motivações
+-   Ter governança total sobre a prescrição médica, garantindo que o tutor não altere a dose ou frequência recomendada.
+
+-   Visualizar padrões de sintomas através do "Diário do Pet" preenchido pelo tutor para refinar diagnósticos preventivos.
+    
+-   Acessar prontuários completos em segundos durante situações de emergência crítica.
+
+#### Desafios
+
+-   Frustração com tutores que administram medicamentos de forma errada ou "de cabeça".
+
+-   Perda de tempo clínico tentando reconstruir o histórico do animal através de relatos vagos ou incompletos dos donos.
+
+-   Dificuldade em monitorar se o tratamento está sendo seguido corretamente fora do ambiente da clínica.
+  
 
 ## Histórias de Usuários
 
