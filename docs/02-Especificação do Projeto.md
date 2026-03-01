@@ -169,8 +169,24 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 
 |ID     | Descrição do Requisito  |Prioridade |
 |-------|-------------------------|----|
-|RNF-001| O sistema deve ser responsivo para rodar em um dispositivos móvel | MÉDIA |
-|RNF-002| Deve processar requisições do usuário em no máximo 3s |  BAIXA |
+|RNF-01| O sistema deve permitir que o Tutor cadastre múltiplos pets, informando nome, espécie, raça, data de nascimento (ou idade aproximada), peso e número do microchip.  | ALTA |
+|RNF-02| O sistema deve permitir o upload e a edição de uma foto de perfil para cada pet.  |  BAIXA |
+|RNF-03| O sistema deve permitir que o Veterinário visualize os dados do pet.  |  BAIXA |
+|RNF-04| O sistema deve permitir que o Veterinário registre aplicações de vacinas, incluindo tipo, data de aplicação e lote/comprovante (upload de imagem).  | MÉDIA |
+|RNF-05| O sistema deve calcular automaticamente a data da próxima dose de reforço com base no tipo de vacina e data de aplicação.  |  MÉDIA |
+|RNF-06| O sistema deve permitir que o Veterinário prescreva medicamentos, definindo obrigatoriamente: dosagem, unidade (mg, ml, gotas), frequência (intervalo de horas) e duração do tratamento.  |  ALTA |
+|RNF-07| O sistema deve impedir que o Tutor altere a posologia ou a duração de um medicamento cadastrado pelo Veterinário.  |  ALTA |
+|RNF-08| O sistema deve permitir que o Tutor registre o "check" (confirmação) de administração de cada dose de medicamento.  |  MÉDIA |
+|RNF-09| O sistema deve permitir que o Tutor gere um convite ou link de acesso temporário/permanente para um Veterinário específico.  | ALTA |
+|RNF-10| O sistema deve permitir que o Tutor revogue o acesso de um Veterinário a qualquer momento.  |  BAIXA |
+|RNF-11| O sistema deve garantir que o Veterinário só visualize os dados dos pets que foram explicitamente compartilhados com seu perfil profissional.  |  ALTA |
+|RNF-12| O sistema deve consolidar em uma "Linha do Tempo" cronológica todos os eventos (Consultas, Cirurgias, Vacinas e Internações).  |  MÉDIA |
+|RNF-13| O sistema deve permitir o upload de arquivos de exames (PDF, JPG, PNG) tanto pelo Tutor quanto pelo Veterinário.   |  MÉDIA |
+|RNF-14| O sistema deve permitir a categorização de exames (Laboratorial, Imagem, Laudo) para facilitar a busca filtrada.   |  BAIXA |
+|RNF-15| O sistema deve permitir que o Tutor registre ocorrências diárias (vômitos, coceiras, apetite) com campo de observação e marcação de horário.   |  MÉDIA |
+|RNF-16| O sistema deve permitir que o Tutor agende eventos de rotina (Banho, Tosa) com opção de recorrência semanal ou mensal.   |  BAIXA |
+|RNF-17| O sistema deve disparar notificações Push no smartphone do Tutor para lembretes de medicamentos, vacinas próximas e eventos de rotina. .  | ALTA |
+|RNF-18|O sistema deve permitir que o Tutor e o Veterinário façam cadastro na aplicação e realizem login.   | ALTA |
 
 Com base nas Histórias de Usuário, enumere os requisitos da sua solução. Classifique esses requisitos em dois grupos:
 
