@@ -235,7 +235,6 @@ HU- 10 a HU-18: Histórias do perfil Veterinário (ex: visualizar dados, tratame
 
 Esta tabela rastreia cada requisito funcional até a história do usuário que o originou e indica quais restrições e requisitos não funcionais se aplicam a ele.
 
-## Requisitos Funcionais
 
 | ID    | Descrição Curta do Requisito | Origem (HU) | RNFs e Restrições Relacionadas |
 |-------|------------------------------|-------------|--------------------------------|
