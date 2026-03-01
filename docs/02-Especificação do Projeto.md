@@ -221,17 +221,42 @@ O projeto está restrito pelos itens apresentados na tabela a seguir.
 
 # Matriz de Rastreabilidade
 
-A matriz de rastreabilidade é uma ferramenta usada para facilitar a visualização dos relacionamento entre requisitos e outros artefatos ou objetos, permitindo a rastreabilidade entre os requisitos e os objetivos de negócio.
+A matriz de rastreabilidade é uma ferramenta usada para facilitar a visualização dos relacionamentos entre requisitos e outros artefatos ou objetos, permitindo a rastreabilidade entre os requisitos e os objetivos de negócio. A matriz a seguir contempla todos os elementos relevantes que fazem parte do sistema, cruzando os Requisitos Funcionais (RF), os Requisitos Não Funcionais (RNF) e as Histórias de Usuários.
 
-A matriz deve contemplar todos os elementos relevantes que fazem parte do sistema, conforme a figura meramente ilustrativa apresentada a seguir.
+## 1. Codificação das Histórias de Usuário
 
-![Exemplo de matriz de rastreabilidade](img/02-matriz-rastreabilidade.png)
+Para fins de rastreabilidade, as Histórias de Usuários foram codificadas conforme os perfis:
 
-> **Links Úteis**:
->
-> - [Artigo Engenharia de Software 13 - Rastreabilidade](https://www.devmedia.com.br/artigo-engenharia-de-software-13-rastreabilidade/12822/)
-> - [Verificação da rastreabilidade de requisitos usando a integração do IBM Rational RequisitePro e do IBM ClearQuest Test Manager](https://developer.ibm.com/br/tutorials/requirementstraceabilityverificationusingrrpandcctm/)
-> - [IBM Engineering Lifecycle Optimization – Publishing](https://www.ibm.com/br-pt/products/engineering-lifecycle-optimization/publishing/)
+HU-01 a HU-09: Histórias do perfil Tutor (ex: criar cadastro, visualizar, compartilhar perfil).
+
+HU- 10 a HU-18: Histórias do perfil Veterinário (ex: visualizar dados, tratamentos particulares, registrar na linha do tempo).
+
+## 2. Tabela de Rastreabilidade (Relacionamentos)
+
+Esta tabela rastreia cada requisito funcional até a história do usuário que o originou e indica quais restrições e requisitos não funcionais se aplicam a ele.
+
+## Requisitos Funcionais
+
+| ID    | Descrição Curta do Requisito | Origem (HU) | RNFs e Restrições Relacionadas |
+|-------|------------------------------|-------------|--------------------------------|
+| RF-01 | Cadastro de múltiplos animais de estimação | HU-02 (Tutor) | RNF-01, RNF-03, Restrições 04 e 05 |
+| RF-02 | Upload e edição de foto do pet | HU-02 (Tutor) | RNF-02, Restrições 04 e 05 |
+| RF-03 | Visualização de dados pelo Vet (sem edição) | HU-11 (Veterinário) | RNF-03, Restrição 04 |
+| RF-04 | Registro de vacinas | HU-03 (Tutor), HU-12 (Veterinário) | RNF-01, Restrições 04 e 05 |
+| RF-05 | Cálculo automático da próxima dose | HU-03 (Tutor), HU-12 (Veterinário) | RNF-02, Restrição 04 |
+| RF-06 | Prescrição de medicamentos (dose/frequência) | HU-13 (Veterinário) | RNF-01, Restrições 04 e 05 |
+| RF-07 | Bloqueio de alteração de posologia pelo Tutor | HU-13 (Veterinário) | RNF-03, Restrição 04 |
+| RF-08 | "Check" (confirmação) de medicação | HU-04 (Tutor) | RNF-02, Restrições 04 e 05 |
+| RF-09 | Gerar convite/link de compartilhamento | HU-09 (Tutor) | RNF-03, Restrição 04 |
+| RF-10 | Revogar acesso do Veterinário | HU-09 (Tutor) | RNF-03, Restrição 04 |
+| RF-11 | Vet só visualiza perfis compartilhados | HU-18 (Veterinário) | RNF-03, Restrição 04 |
+| RF-12 | Linha do Tempo cronológica de eventos | HU-06 (Tutor), HU-15 (Veterinário) | RNF-02, Restrições 04 e 05 |
+| RF-13 | Upload de arquivos de exames | HU-05 (Tutor), HU-14 (Veterinário) | RNF-03, Restrições 04 e 05 |
+| RF-14 | Categorização de exames (filtros) | HU-05 (Tutor), HU-14 (Veterinário) | RNF-02, Restrição 04 |
+| RF-15 | Registro no Diário (vômitos, coceiras) | HU-07 (Tutor) | RNF-01, Restrições 04 e 05 |
+| RF-16 | Agenda de rotina (Banho, Tosa) com recorrência | HU-08 (Tutor), HU-17 (Veterinário) | RNF-01, Restrições 04 e 05 |
+| RF-17 | Notificações Push para alertas (vacinas/agenda) | HU-03, HU-04, HU-08 (Tutor) | RNF-01, Restrição 04 |
+| RF-18 | Cadastro e login na aplicação por Tutores e Vets | HU-01 (Tutor), HU-10 (Veterinário) | RNF-01, RNF-03, Restrições 04 e 05 |
 
 # Gerenciamento de Projeto
 
