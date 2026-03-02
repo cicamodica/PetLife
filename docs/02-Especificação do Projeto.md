@@ -13,90 +13,97 @@ Apresente uma visão geral do que será abordado nesta parte do documento, enume
 **Nome:** Ricardo Menezes | **Idade:** 52 anos
 
 #### Perfil
+
 Ricardo é tutor do "Baleia", um labrador de 13 anos com displasia coxofemoral e problemas cardíacos. Seu tutor, que é  aposentado, dedica grande parte do seu dia aos cuidados do pet, pois o considera seu melhor amigo e companheiro de vida.
 
 #### Motivações
--   Monitorar rigorosamente a evolução dos sintomas cardíacos e a mobilidade do animal.
 
--   Garantir que todas as medicações sejam administradas exatamente como o veterinário prescreveu, sem margem para erro.
+- Monitorar rigorosamente a evolução dos sintomas cardíacos e a mobilidade do animal.
 
--   Ter um histórico documentado de todas as intercorrências para apresentar nas consultas quinzenais.
+- Garantir que todas as medicações sejam administradas exatamente como o veterinário prescreveu, sem margem para erro.
+
+- Ter um histórico documentado de todas as intercorrências para apresentar nas consultas quinzenais.
 
 #### Desafios
--   Dificuldade em gerenciar a complexidade de múltiplos remédios com horários variados.
-    
--   Ansiedade ao tentar identificar se uma alteração comportamental é um efeito colateral ou agravamento da doença.
-    
--   Medo de que, em uma emergência noturna, o veterinário de plantão não saiba todo o histórico complexo do Baleia.
 
+- Dificuldade em gerenciar a complexidade de múltiplos remédios com horários variados.
 
-### 2. Tutora multitarefa 
+- Ansiedade ao tentar identificar se uma alteração comportamental é um efeito colateral ou agravamento da doença.
+
+- Medo de que, em uma emergência noturna, o veterinário de plantão não saiba todo o histórico complexo do Baleia.
+
+### 2. Tutora multitarefa
 
 **Nome:** Camila Rocha | **Idade:** 34 anos
 
 #### Perfil
+
 Gerente de Marketing em uma agência de publicidade, a  Camila é a tutora da "Luna", uma gatinha SRD muito ativa. A tutora é uma pessoa multitarefa, já que possui uma rotina profissional exaustiva, viaja a trabalho e precisa conciliar os cuidados da casa com uma agenda lotada de reuniões.
 
 #### Motivações
--   Automatizar lembretes de vacinas, vermífugos e antipulgas para não sobrecarregar sua memória.
-    
--   Ter um local centralizado onde possa confirmar rapidamente se a dose do dia já foi dada.
-    
--   Praticidade para agendar e organizar a saúde da Luna em poucos cliques.
+
+- Automatizar lembretes de vacinas, vermífugos e antipulgas para não sobrecarregar sua memória.
+
+- Ter um local centralizado onde possa confirmar rapidamente se a dose do dia já foi dada.
+
+- Praticidade para agendar e organizar a saúde da Luna em poucos cliques.
   
 #### Desafios
--   Esquecimento constante de prazos de imunização devido ao excesso de tarefas.
 
--   Perda recorrente da carteira de vacinação física e de recibos antigos de clínicas veterinárias.
+- Esquecimento constante de prazos de imunização devido ao excesso de tarefas.
 
--   Dificuldade em manter a continuidade do tratamento quando precisa delegar o cuidado da gata a terceiros ou pet sitters.
+- Perda recorrente da carteira de vacinação física e de recibos antigos de clínicas veterinárias.
 
+- Dificuldade em manter a continuidade do tratamento quando precisa delegar o cuidado da gata a terceiros ou pet sitters.
 
 ### 3. Família viajante
 
 **Nomes:** Fernanda e João Castro **Idade:** 29 e 31 anos
 
 #### Perfil
+
 Casal de nômades digitais,  tutores do "Zeus", um Border Collie que os acompanha em todas as trilhas e viagens, estão sempre cruzando fronteiras estaduais e frequentando novos ambientes com o pet.
 
 #### Motivações
--   Ter acesso imediato à carteira de vacinação digital em aeroportos, hotéis e postos de fiscalização.
-    
--   Garantir que a "Memória Clínica" do Zeus esteja disponível em qualquer cidade caso ele precise de atendimento urgente.
 
--   Centralizar resultados de exames de sangue e laudos para evitar repetições desnecessárias de procedimentos em novas clínicas.
+- Ter acesso imediato à carteira de vacinação digital em aeroportos, hotéis e postos de fiscalização.
+
+- Garantir que a "Memória Clínica" do Zeus esteja disponível em qualquer cidade caso ele precise de atendimento urgente.
+
+- Centralizar resultados de exames de sangue e laudos para evitar repetições desnecessárias de procedimentos em novas clínicas.
 
 #### Desafios
--   Insegurança ao frequentar novos veterinários que não conhecem o histórico de alergias do Zeus.
 
--   Dificuldade em carregar pastas físicas de documentos durante as viagens.
+- Insegurança ao frequentar novos veterinários que não conhecem o histórico de alergias do Zeus.
 
--   Risco de atrasar diagnósticos por falta de comunicação entre diferentes clínicas de diferentes regiões.
+- Dificuldade em carregar pastas físicas de documentos durante as viagens.
 
+- Risco de atrasar diagnósticos por falta de comunicação entre diferentes clínicas de diferentes regiões.
 
 ### 4. Médico veterinário rigoroso
 
 **Nome:** Dr. Henrique Farias **Idade:** 42 anos
 
 #### Perfil
+
 Médico Veterinário especializado em clínica médica e cirurgia. Atende em um hospital de alta complexidade e preza pelo rigor técnico e pela medicina baseada em dados. É crítico em relação à automedicação feita por tutores.
 
 #### Motivações
--   Ter governança total sobre a prescrição médica, garantindo que o tutor não altere a dose ou frequência recomendada.
 
--   Visualizar padrões de sintomas através do "Diário do Pet" preenchido pelo tutor para refinar diagnósticos preventivos.
-    
--   Acessar prontuários completos em segundos durante situações de emergência crítica.
+- Ter governança total sobre a prescrição médica, garantindo que o tutor não altere a dose ou frequência recomendada.
+
+- Visualizar padrões de sintomas através do "Diário do Pet" preenchido pelo tutor para refinar diagnósticos preventivos.
+
+- Acessar prontuários completos em segundos durante situações de emergência crítica.
 
 #### Desafios
 
--   Frustração com tutores que administram medicamentos de forma errada ou "de cabeça".
+- Frustração com tutores que administram medicamentos de forma errada ou "de cabeça".
 
--   Perda de tempo clínico tentando reconstruir o histórico do animal através de relatos vagos ou incompletos dos donos.
+- Perda de tempo clínico tentando reconstruir o histórico do animal através de relatos vagos ou incompletos dos donos.
 
--   Dificuldade em monitorar se o tratamento está sendo seguido corretamente fora do ambiente da clínica.
+- Dificuldade em monitorar se o tratamento está sendo seguido corretamente fora do ambiente da clínica.
   
-
 ## Histórias de Usuários
 
 Com base na análise das personas forma identificadas as seguintes histórias de usuários:
@@ -121,7 +128,6 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 |     Veterinário    | visualizar as anotações do diário do pet| conseguir detectar padrões e gatilhos que apoiem diagnósticos e condutas preventivas, sem alterar registros do tutor |
 |     Veterinário    | visualizar a agenda de rotina do pet| ter contexto sobre hábitos e cuidados, ajudando na orientação. clínica sem modificar a agenda do tutor |
 |     Veterinário    | visualizar perfis de pets que foram compartilhados comigo| acessar rapidamente histórico, exames e tratamentos quando necessário, sem alterar permissões de compartilhamento |
-
 
 ## Modelagem do Processo de Negócio
 
@@ -235,7 +241,6 @@ HU- 10 a HU-18: Histórias do perfil Veterinário (ex: visualizar dados, tratame
 
 Esta tabela rastreia cada requisito funcional até a história do usuário que o originou e indica quais restrições e requisitos não funcionais se aplicam a ele.
 
-
 | ID    | Descrição Curta do Requisito | Origem (HU) | RNFs e Restrições Relacionadas |
 |-------|------------------------------|-------------|--------------------------------|
 | RF-01 | Cadastro de múltiplos animais de estimação | HU-02 (Tutor) | RNF-01, RNF-03, Restrições 04 e 05 |
@@ -277,10 +282,8 @@ O gerenciamento adequado de tarefas contribuirá para que o projeto alcance alto
 
 <img width="1788" height="408" alt="image" src="https://github.com/user-attachments/assets/82bd7cd6-6573-4983-9fb0-2583ed5b427a" />
 
-
-
 ## Gestão de Orçamento
 
-O processo de determinar o orçamento do projeto é uma tarefa que depende, além dos produtos (saídas) dos processos anteriores do gerenciamento de custos, também de produtos oferecidos por outros processos de gerenciamento, como o escopo e o tempo.
+Para um projeto com esse nível de governança de dados e perfis distintos, estimamos um cronograma de 20 semanas (aprox. 5 meses), considerando uma squad
 
-![Orçamento](img/02-orcamento.png)
+![Orçamento](img/orcamento.png)
