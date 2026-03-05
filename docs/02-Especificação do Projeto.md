@@ -1,10 +1,5 @@
 # Especificações do Projeto
 
-<span style="color:red">Pré-requisitos: <a href="1-Documentação de Contexto.md"> Documentação de Contexto</a></span>
-
-Definição do problema e ideia de solução a partir da perspectiva do usuário. É composta pela definição do  diagrama de personas, histórias de usuários, requisitos funcionais e não funcionais além das restrições do projeto.
-
-Apresente uma visão geral do que será abordado nesta parte do documento, enumerando as técnicas e/ou ferramentas utilizadas para realizar a especificações do projeto
 
 ## Personas
 
@@ -133,23 +128,66 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 
 ### Análise da Situação Atual
 
-Apresente aqui os problemas existentes que viabilizam sua proposta. Apresente o modelo do sistema como ele funciona hoje. Caso sua proposta seja inovadora e não existam processos claramente definidos, apresente como as tarefas que o seu sistema pretende implementar são executadas atualmente, mesmo que não se utilize tecnologia computacional.
+Atualmente, o controle da saúde dos pets é realizado, na maioria das vezes, de maneira manual e descentralizada. Muitos tutores utilizam carteiras físicas de vacinação, receitas impressas, anotações em papéis ou até aplicativos genéricos de lembrete que não possuem integração com médicos veterinários. 
+
+Esse modelo acaba gerando diversos problemas no dia a dia. É comum ocorrer a perda de carteiras de vacinação e exames, além da dificuldade em controlar corretamente horários e duração de múltiplos medicamentos, principalmente em tratamentos mais complexos. Também há uma ausência de histórico estruturado, o que dificulta consultas futuras e pode comprometer a continuidade do cuidado. 
+
+Outro ponto crítico é o risco de erro na administração de medicamentos, seja por esquecimento, confusão de horários ou até alteração inadequada da dose. Além disso, o compartilhamento de informações com veterinários nem sempre é simples ou rápido, o que pode atrasar diagnósticos e decisões clínicas. Como consequência, muitas vezes ocorre retrabalho por falta de um histórico consolidado e acessível. 
+
+Do ponto de vista dos veterinários, o cenário também apresenta desafios significativos. Há perda de tempo na tentativa de reconstruir o histórico do animal durante a consulta, especialmente quando os relatos dos tutores são imprecisos ou incompletos. Também existe dificuldade em acompanhar se o tratamento está sendo seguido corretamente fora da clínica e em acessar rapidamente exames anteriores. 
+
+Dessa forma, o processo atual pode ser considerado fragmentado, majoritariamente manual e sujeito a falhas humanas. 
 
 ### Descrição Geral da Proposta
 
-Apresente aqui uma descrição da sua proposta abordando seus limites e suas ligações com as estratégias e objetivos do negócio. Apresente aqui as oportunidades de melhorias.
+Diante desse cenário, a proposta do Prontuário Pet Inteligente é desenvolver um aplicativo mobile , com o objetivo de centralizar todas as informações clínicas do pet em um único ambiente digital seguro e organizado. 
 
-### Processo 1 – NOME DO PROCESSO
+A ideia é oferecer uma solução prática tanto para tutores quanto para veterinários, permitindo o gerenciamento completo da saúde do animal por meio de funcionalidades como: 
 
-Apresente aqui o nome e as oportunidades de melhorias para o processo 1. Em seguida, apresente o modelo do processo 1, descrito no padrão BPMN.
+Cadastro de múltiplos pets 
 
-![Processo 1](img/02-bpmn-proc1.png)
+Registro de vacinas com cálculo automático das próximas doses de reforço 
 
-### Processo 2 – NOME DO PROCESSO
+Prescrição digital de medicamentos realizada pelo veterinário; 
 
-Apresente aqui o nome e as oportunidades de melhorias para o processo 2. Em seguida, apresente o modelo do processo 2, descrito no padrão BPMN.
+Confirmação de administração das doses pelo tutor; 
 
-![Processo 2](img/02-bpmn-proc2.png)
+Diário clínico organizado em linha do tempo; 
+
+Upload e armazenamento digital de exames e documentos; 
+
+Compartilhamento controlado do perfil do pet com veterinários; 
+
+Envio de notificações automáticas para lembretes importantes; 
+
+
+O sistema busca integrar informações que hoje estão dispersas, tornando o acompanhamento mais eficiente, seguro e acessível. 
+
+
+A solução proposta contribui diretamente para a melhoria do cuidado animal, trazendo benefícios como: 
+
+Redução de erros na administração de medicamentos; 
+
+Melhoria na comunicação entre tutor e veterinário; 
+
+Aumento da segurança clínica por meio de dados organizados e rastreáveis; 
+
+Organização da memória clínica do pet em uma linha do tempo estruturada;
+
+Prevenção de doenças, graças a alertas automáticos de vacinas e tratamentos; 
+
+Com isso, o Prontuário Pet Inteligente se posiciona como uma ferramenta de apoio à saúde preventiva e ao acompanhamento contínuo dos pets, promovendo mais segurança, organização e eficiência no cuidado animal. 
+
+### Processo 1 – Atendimento Pet Inteligente
+
+<img width="2068" height="1020" alt="image" src="https://github.com/user-attachments/assets/2780df0c-e740-442e-822d-a5e188eb0238" />
+
+
+### Processo 2 – Registro de Atendimento e Precrição
+
+
+<img width="2156" height="978" alt="image" src="https://github.com/user-attachments/assets/a322974d-4f45-4aba-9f55-f0c1e2e6df17" />
+
 
 ## Indicadores de Desempenho
 
@@ -234,26 +272,26 @@ HU- 10 a HU-18: Histórias do perfil Veterinário (ex: visualizar dados, tratame
 
 Esta tabela rastreia cada requisito funcional até a história do usuário que o originou e indica quais restrições e requisitos não funcionais se aplicam a ele.
 
-| ID    | Descrição Curta do Requisito | Origem (HU) | RNFs e Restrições Relacionadas |
+| ID    | Descrição Curta do Requisito | Origem (HU) | RNFs  |
 |-------|------------------------------|-------------|--------------------------------|
-| RF-01 | Cadastro de múltiplos animais de estimação | HU-02 (Tutor) | RNF-01, RNF-03, Restrições 04 e 05 |
-| RF-02 | Upload e edição de foto do pet | HU-02 (Tutor) | RNF-02, Restrições 04 e 05 |
-| RF-03 | Visualização de dados pelo Vet (sem edição) | HU-11 (Veterinário) | RNF-03, Restrição 04 |
-| RF-04 | Registro de vacinas | HU-03 (Tutor), HU-12 (Veterinário) | RNF-01, Restrições 04 e 05 |
-| RF-05 | Cálculo automático da próxima dose | HU-03 (Tutor), HU-12 (Veterinário) | RNF-02, Restrição 04 |
-| RF-06 | Prescrição de medicamentos (dose/frequência) | HU-13 (Veterinário) | RNF-01, Restrições 04 e 05 |
-| RF-07 | Bloqueio de alteração de posologia pelo Tutor | HU-13 (Veterinário) | RNF-03, Restrição 04 |
-| RF-08 | "Check" (confirmação) de medicação | HU-04 (Tutor) | RNF-02, Restrições 04 e 05 |
-| RF-09 | Gerar convite/link de compartilhamento | HU-09 (Tutor) | RNF-03, Restrição 04 |
-| RF-10 | Revogar acesso do Veterinário | HU-09 (Tutor) | RNF-03, Restrição 04 |
-| RF-11 | Vet só visualiza perfis compartilhados | HU-18 (Veterinário) | RNF-03, Restrição 04 |
-| RF-12 | Linha do Tempo cronológica de eventos | HU-06 (Tutor), HU-15 (Veterinário) | RNF-02, Restrições 04 e 05 |
-| RF-13 | Upload de arquivos de exames | HU-05 (Tutor), HU-14 (Veterinário) | RNF-03, Restrições 04 e 05 |
-| RF-14 | Categorização de exames (filtros) | HU-05 (Tutor), HU-14 (Veterinário) | RNF-02, Restrição 04 |
-| RF-15 | Registro no Diário (vômitos, coceiras) | HU-07 (Tutor) | RNF-01, Restrições 04 e 05 |
-| RF-16 | Agenda de rotina (Banho, Tosa) com recorrência | HU-08 (Tutor), HU-17 (Veterinário) | RNF-01, Restrições 04 e 05 |
-| RF-17 | Notificações Push para alertas (vacinas/agenda) | HU-03, HU-04, HU-08 (Tutor) | RNF-01, Restrição 04 |
-| RF-18 | Cadastro e login na aplicação por Tutores e Vets | HU-01 (Tutor), HU-10 (Veterinário) | RNF-01, RNF-03, Restrições 04 e 05 |
+| RF-01 | Cadastro de múltiplos animais de estimação | HU-02 (Tutor) | RNF-01, RNF-03  |
+| RF-02 | Upload e edição de foto do pet | HU-02 (Tutor) | RNF-02 |
+| RF-03 | Visualização de dados pelo Vet (sem edição) | HU-11 (Veterinário) | RNF-03 |
+| RF-04 | Registro de vacinas | HU-03 (Tutor), HU-12 (Veterinário) | RNF-01 |
+| RF-05 | Cálculo automático da próxima dose | HU-03 (Tutor), HU-12 (Veterinário) | RNF-02|
+| RF-06 | Prescrição de medicamentos (dose/frequência) | HU-13 (Veterinário) | RNF-01|
+| RF-07 | Bloqueio de alteração de posologia pelo Tutor | HU-13 (Veterinário) | RNF-03 |
+| RF-08 | "Check" (confirmação) de medicação | HU-04 (Tutor) | RNF-02 |
+| RF-09 | Gerar convite/link de compartilhamento | HU-09 (Tutor) | RNF-03 |
+| RF-10 | Revogar acesso do Veterinário | HU-09 (Tutor) | RNF-03|
+| RF-11 | Vet só visualiza perfis compartilhados | HU-18 (Veterinário) | RNF-03 |
+| RF-12 | Linha do Tempo cronológica de eventos | HU-06 (Tutor), HU-15 (Veterinário) | RNF-02|
+| RF-13 | Upload de arquivos de exames | HU-05 (Tutor), HU-14 (Veterinário) | RNF-03|
+| RF-14 | Categorização de exames (filtros) | HU-05 (Tutor), HU-14 (Veterinário) | RNF-02|
+| RF-15 | Registro no Diário (vômitos, coceiras) | HU-07 (Tutor) | RNF-01 |
+| RF-16 | Agenda de rotina (Banho, Tosa) com recorrência | HU-08 (Tutor), HU-17 (Veterinário) | RNF-01 |
+| RF-17 | Notificações Push para alertas (vacinas/agenda) | HU-03, HU-04, HU-08 (Tutor) | RNF-01 |
+| RF-18 | Cadastro e login na aplicação por Tutores e Vets | HU-01 (Tutor), HU-10 (Veterinário) | RNF-01, RNF-03 |
 
 # Gerenciamento de Projeto
 
