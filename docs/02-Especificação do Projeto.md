@@ -299,12 +299,12 @@ De acordo com o PMBoK v6 as dez áreas que constituem os pilares para gerenciar 
 
 ## Gerenciamento de Tempo
 
-Com diagramas bem organizados que permitem gerenciar o tempo nos projetos, o gerente de projetos agenda e coordena tarefas dentro de um projeto para estimar o tempo necessário de conclusão.
+Desenvolvemos um gráfico de Gantt no Excel para gerenciar o tempo do projeto. A ferramenta permite acompanhar o progresso das etapas por meio de um código de cores que indica o status das atividades, facilitando o monitoramento do cronograma e garantindo o cumprimento dos prazos ao longo dos 5 meses do projeto.
 
-![Diagrama de rede simplificado notação francesa (método francês)](img/02-diagrama-rede-simplificado.png)
+Para melhor visualização, acesse o arquivo no Google Drive:
+https://drive.google.com/file/d/1O5zS_F5lt8hF-45OsiySoVGb_3zT4uTD/view?usp=sharing
 
-O gráfico de Gantt ou diagrama de Gantt também é uma ferramenta visual utilizada para controlar e gerenciar o cronograma de atividades de um projeto. Com ele, é possível listar tudo que precisa ser feito para colocar o projeto em prática, dividir em atividades e estimar o tempo necessário para executá-las.
-
+### Visualização do Diagrama de Gantt
 ![Gráfico de Gantt](img/02-grafico-gantt.png)
 
 ## Gerenciamento de Equipe
