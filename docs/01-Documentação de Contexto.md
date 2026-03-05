@@ -29,23 +29,11 @@ Além disso, a escolha de focar em um histórico médico colaborativo justifica-
 
 ## Público-Alvo
 
-O ecossistema do aplicativo foi desenhado para atender a dois perfis fundamentais que interagem de forma complementar na gestão da saúde animal: o tutor (que vive a rotina diária) e o médico veterinário (a autoridade clínica). A relação de cada um com a tecnologia varia de acordo com seu nível de responsabilidade sobre os dados. 
+O aplicativo tem como público-alvo dois grupos principais que atuam de forma complementar na gestão da saúde animal: tutores de pets e médicos veterinários
 
-1.O Tutor (Guardião da Rotina e Proprietário dos Dados) É o usuário administrador do "Prontuário Vivo" e quem detém o controle de compartilhamento da ferramenta. Sua relação com a tecnologia baseia-se na necessidade de organização, praticidade e automação para o dia a dia.  
+Os tutores de pets constituem o público administrador da plataforma, sendo responsáveis pelo gerenciamento cotidiano das informações do animal.
+O sistema é direcionado a tutores que necessitam de organização, centralização de dados clínicos, controle de vacinas e medicamentos, registro de sintomas e acesso rápido a documentos essenciais.
+A solução atende desde tutores que realizam acompanhamentos frequentes de saúde até aqueles que buscam maior praticidade e automação por meio de 
+alertas e lembretes, garantindo continuidade no cuidado e redução de falhas por esquecimento. 
 
-Dentro deste grupo, a aplicação atende a três perfis comportamentais distintos: 
- 
-• O Tutor de Cuidado Crônico: Lida com animais idosos ou com doenças preexistentes. Sua relação com o app é intensiva e rigorosa, pois precisa gerenciar múltiplas medicações diárias e manter um histórico complexo de cirurgias. Utilizará ativamente o "Diário do Pet" para registrar sintomas e fará o acompanhamento contínuo dos tratamentos. 
-
-• O Tutor Multitarefa: Possui uma vida profissional e pessoal corrida. Sua principal dor é o esquecimento. Portanto, depende ativamente das automações e alertas do sistema para não perder prazos de vacinas e aplicações de antipulgas em meio à correria do dia a dia. 
-
-• A Família Viajante: Tutores dinâmicos que se deslocam com frequência. O foco desse perfil é a mobilidade. Precisam da carteira de vacinação digital e dos documentos essenciais do pet sempre à mão no smartphone para apresentar rapidamente em transportes, aeroportos ou hospedagens. 
- 
-
-2. O Médico Veterinário (Autoridade Clínica) Atua como o profissional técnico e o consumidor dos dados consolidados, sendo descrito como o "veterinário exigente". Sua relação com a tecnologia exige precisão, segurança e rapidez. Neste sistema, ele possui uma posição hierárquica superior na manipulação de dados clínicos sensíveis: 
-
-• Governança e Prescrição: Para garantir um controle rigoroso e mitigar erros de tratamento, o veterinário é o único perfil com permissão para criar e editar posologias de medicamentos (doses e frequências) e registrar aplicações no histórico de vacinas. 
-
-• Uso Consultivo: O veterinário recebe o perfil compartilhado pelo tutor para ter acesso instantâneo à "Memória Clínica" (exames, cirurgias e receitas passadas). 
-
-• Apoio a Diagnósticos e Emergências: O uso da plataforma por este profissional visa agilizar diagnósticos futuros e evitar que ele tome decisões "no escuro". A ferramenta garante ao médico a certeza de que, especialmente em uma emergência, ele terá tudo o que precisa acessível em segundos para salvar a vida do animal. 
+Os médicos veterinários representam o público técnico da aplicação, utilizando a plataforma como ferramenta de apoio clínico.O sistema é direcionado a profissionais que necessitam de acesso rápido, estruturado e seguro ao histórico completo do animal, incluindo exames, cirurgias, prescrições e registros anteriores.Além disso, a aplicação oferece controle exclusivo sobre a criação e edição de posologias e registros clínicos sensíveis, garantindo maior segurança no tratamento e apoio na tomada de decisões, especialmente em situações de emergência. 
