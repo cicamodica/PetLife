@@ -213,8 +213,6 @@ O projeto está restrito pelos itens apresentados na tabela a seguir.
 |01| O projeto deverá ser entregue até o final do semestre letivo  |
 |02| O sistema deve ser desenvolvido exclusivamente pelos integrantes do grupo         |
 |03| O projeto deve ser desenvolvido com ferramentas e tecnologias gratuitas         |
-|04| O projeto deve ser desenvolvido em React Native         |
-|05| O projeto deve utilizar armazenamento local        |
 
 ## Diagrama de Casos de Uso
 
