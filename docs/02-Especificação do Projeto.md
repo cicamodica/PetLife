@@ -180,13 +180,13 @@ Com isso, o Prontuário Pet Inteligente se posiciona como uma ferramenta de apoi
 
 ### Processo 1 – Atendimento Pet Inteligente
 
-<img width="2068" height="1020" alt="image" src="https://github.com/user-attachments/assets/2780df0c-e740-442e-822d-a5e188eb0238" />
+<img width="1564" height="966" alt="image" src="https://github.com/user-attachments/assets/cc23f3d1-05e8-4336-bfcb-840959e6df37" />
 
 
 ### Processo 2 – Registro de Atendimento e Precrição
 
 
-<img width="2156" height="978" alt="image" src="https://github.com/user-attachments/assets/a322974d-4f45-4aba-9f55-f0c1e2e6df17" />
+<img width="2146" height="964" alt="image" src="https://github.com/user-attachments/assets/da5b70cd-e42e-48b5-b8d7-cfb282f23963" />
 
 
 ## Indicadores de Desempenho
