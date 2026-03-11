@@ -199,26 +199,16 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 
 ### Requisitos Funcionais
 
-|ID     | Descrição do Requisito  |Prioridade |
-|-------|-------------------------|----|
-|RF-01| O sistema deve permitir que o Tutor cadastre múltiplos pets, informando nome, espécie, raça, data de nascimento (ou idade aproximada), peso e número do microchip.  | ALTA |
-|RF-02| O sistema deve permitir o upload e a edição de uma foto de perfil para cada pet.  |  BAIXA |
-|RF-03| O sistema deve permitir que o Veterinário visualize os dados do pet.  |  BAIXA |
-|RF-04| O sistema deve permitir que o Veterinário registre aplicações de vacinas, incluindo tipo, data de aplicação e lote/comprovante (upload de imagem).  | MÉDIA |
-|RF-05| O sistema deve calcular automaticamente a data da próxima dose de reforço com base no tipo de vacina e data de aplicação.  |  MÉDIA |
-|RF-06| O sistema deve permitir que o Veterinário prescreva medicamentos, definindo obrigatoriamente: dosagem, unidade (mg, ml, gotas), frequência (intervalo de horas) e duração do tratamento.  |  ALTA |
-|RF-07| O sistema deve impedir que o Tutor altere a posologia ou a duração de um medicamento cadastrado pelo Veterinário.  |  ALTA |
-|RF-08| O sistema deve permitir que o Tutor registre o "check" (confirmação) de administração de cada dose de medicamento.  |  MÉDIA |
-|RF-09| O sistema deve permitir que o Tutor gere um convite ou link de acesso temporário/permanente para um Veterinário específico.  | ALTA |
-|RF-10| O sistema deve permitir que o Tutor revogue o acesso de um Veterinário a qualquer momento.  |  BAIXA |
-|RF-11| O sistema deve garantir que o Veterinário só visualize os dados dos pets que foram explicitamente compartilhados com seu perfil profissional.  |  ALTA |
-|RF-12| O sistema deve consolidar em uma "Linha do Tempo" cronológica todos os eventos (Consultas, Cirurgias, Vacinas e Internações).  |  MÉDIA |
-|RF-13| O sistema deve permitir o upload de arquivos de exames (PDF, JPG, PNG) tanto pelo Tutor quanto pelo Veterinário.   |  MÉDIA |
-|RF-14| O sistema deve permitir a categorização de exames (Laboratorial, Imagem, Laudo) para facilitar a busca filtrada.   |  BAIXA |
-|RF-15| O sistema deve permitir que o Tutor registre ocorrências diárias (vômitos, coceiras, apetite) com campo de observação e marcação de horário.   |  MÉDIA |
-|RF-16| O sistema deve permitir que o Tutor agende eventos de rotina (Banho, Tosa) com opção de recorrência semanal ou mensal.   |  BAIXA |
-|RF-17| O sistema deve disparar notificações Push no smartphone do Tutor para lembretes de medicamentos, vacinas próximas e eventos de rotina. .  | ALTA |
-|RF-18|O sistema deve permitir que o Tutor e o Veterinário façam cadastro na aplicação e realizem login.   | ALTA |
+| ID | Descrição | Prioridade |
+| :--- | :--- | :---: |
+| **RF-01** | O sistema deve permitir que os tutores cadastrem seus pets, incluindo informações como nome, espécie, raça, idade e histórico médico simplificado. | ALTA |
+| **RF-02** | O sistema deve permitir o registro de vacinas aplicadas e agendadas, enviando notificações automáticas para os tutores sobre datas de reforço. | BAIXA |
+| **RF-03** | O sistema deve permitir o registro de prescrições de tratamentos contínuos, permitindo que o tutor marque quando cada dose foi administrada. | BAIXA |
+| **RF-04** | O sistema deve oferecer uma linha do tempo de saúde do pet, onde os tutores podem fazer upload de resultados de exames e fotos de laudos médicos. | MÉDIA |
+| **RF-05** | O sistema deve permitir que os tutores registrem sintomas diários ou ocorrências anormais, criando um diário de saúde exportável para consultas. | MÉDIA |
+| **RF-06** | O sistema deve permitir que os tutores registrem sintomas diários ou ocorrências anormais, criando um diário de saúde exportável para consultas veterinárias. | ALTA |
+| **RF-07** | O sistema deve gerenciar autenticação de usuários e permissões de acesso aos dados dos pets. | ALTA |
+
 
 ### Requisitos não Funcionais
 
