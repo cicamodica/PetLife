@@ -251,26 +251,24 @@ HU- 10 a HU-18: Histórias do perfil Veterinário (ex: visualizar dados, tratame
 Esta tabela rastreia cada requisito funcional até a história do usuário que o originou e indica quais restrições e requisitos não funcionais se aplicam a ele.
 
 
-| Requisito | RNF-01 (Compatibilidade) | RNF-02 (Disponibilidade) | RNF-03 (Desempenho) | RNF-04 (Customização) | RNF-05 (Segurança/LGPD) |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **RF-01** | X | X | X | | |
-| **RF-02** | X | | X | | |
-| **RF-03** | X | X | X | | X |
-| **RF-04** | X | X | | | |
-| **RF-05** | X | | X | | |
-| **RF-06** | X | X | | | X |
-| **RF-07** | X | | | | X |
-| **RF-08** | X | X | X | | |
-| **RF-09** | X | X | | | X |
-| **RF-10** | X | X | | | X |
-| **RF-11** | X | | | | X |
-| **RF-12** | X | X | X | | |
-| **RF-13** | X | | X | | X |
-| **RF-14** | X | | X | | |
-| **RF-15** | X | X | | | |
-| **RF-16** | X | X | | | |
-| **RF-17** | X | X | X | | |
-| **RF-18** | X | X | X | | X |
+| | RF-01 | RF-02 | RF-03 | RF-04 | RF-05 | RF-06 | RF-07 | RNF-01 | RNF-02 | RNF-03 | RNF-04 | RNF-05 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **HS-01** | X | | | | | | X | X | | | | X |
+| **HS-02** | X | | | | | | | X | | | | |
+| **HS-03** | | X | | | | | | | X | X | | |
+| **HS-04** | | | X | | | | | | X | | | X |
+| **HS-05** | | | | X | | | | | | X | | X |
+| **HS-06** | | | | X | | | | | | X | | |
+| **HS-07** | | | | | X | X | | X | | | X | |
+| **HS-08** | | | | | | | | | X | | X | |
+| **HS-09** | | | | | | | X | | | | | X |
+| **HS-10** | | | | | | | X | X | | | | X |
+| **HS-11** | X | | | | | | | | | X | | |
+| **HS-12** | | X | | | | | | | X | X | | |
+| **HS-13** | | | X | | | | | | X | | | X |
+| **HS-14** | | | | X | | | | | | X | | X |
+| **HS-15** | | | | X | | | | | | X | | |
+| **HS-16** | | | | | X | X | | X | | | X | |
 
 
 
