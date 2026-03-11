@@ -260,26 +260,29 @@ HU- 10 a HU-18: Histórias do perfil Veterinário (ex: visualizar dados, tratame
 
 Esta tabela rastreia cada requisito funcional até a história do usuário que o originou e indica quais restrições e requisitos não funcionais se aplicam a ele.
 
-| ID    | Descrição Curta do Requisito | Origem (HU) | RNFs  |
-|-------|------------------------------|-------------|--------------------------------|
-| RF-01 | Cadastro de múltiplos animais de estimação | HU-02 (Tutor) | RNF-01, RNF-03  |
-| RF-02 | Upload e edição de foto do pet | HU-02 (Tutor) | RNF-02 |
-| RF-03 | Visualização de dados pelo Vet (sem edição) | HU-11 (Veterinário) | RNF-03 |
-| RF-04 | Registro de vacinas | HU-03 (Tutor), HU-12 (Veterinário) | RNF-01 |
-| RF-05 | Cálculo automático da próxima dose | HU-03 (Tutor), HU-12 (Veterinário) | RNF-02|
-| RF-06 | Prescrição de medicamentos (dose/frequência) | HU-13 (Veterinário) | RNF-01|
-| RF-07 | Bloqueio de alteração de posologia pelo Tutor | HU-13 (Veterinário) | RNF-03 |
-| RF-08 | "Check" (confirmação) de medicação | HU-04 (Tutor) | RNF-02 |
-| RF-09 | Gerar convite/link de compartilhamento | HU-09 (Tutor) | RNF-03 |
-| RF-10 | Revogar acesso do Veterinário | HU-09 (Tutor) | RNF-03|
-| RF-11 | Vet só visualiza perfis compartilhados | HU-18 (Veterinário) | RNF-03 |
-| RF-12 | Linha do Tempo cronológica de eventos | HU-06 (Tutor), HU-15 (Veterinário) | RNF-02|
-| RF-13 | Upload de arquivos de exames | HU-05 (Tutor), HU-14 (Veterinário) | RNF-03|
-| RF-14 | Categorização de exames (filtros) | HU-05 (Tutor), HU-14 (Veterinário) | RNF-02|
-| RF-15 | Registro no Diário (vômitos, coceiras) | HU-07 (Tutor) | RNF-01 |
-| RF-16 | Agenda de rotina (Banho, Tosa) com recorrência | HU-08 (Tutor), HU-17 (Veterinário) | RNF-01 |
-| RF-17 | Notificações Push para alertas (vacinas/agenda) | HU-03, HU-04, HU-08 (Tutor) | RNF-01 |
-| RF-18 | Cadastro e login na aplicação por Tutores e Vets | HU-01 (Tutor), HU-10 (Veterinário) | RNF-01, RNF-03 |
+
+| Requisito | RNF-01 (Compatibilidade) | RNF-02 (Disponibilidade) | RNF-03 (Desempenho) | RNF-04 (Customização) | RNF-05 (Segurança/LGPD) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **RF-01** | X | X | X | | |
+| **RF-02** | X | | X | | |
+| **RF-03** | X | X | X | | X |
+| **RF-04** | X | X | | | |
+| **RF-05** | X | | X | | |
+| **RF-06** | X | X | | | X |
+| **RF-07** | X | | | | X |
+| **RF-08** | X | X | X | | |
+| **RF-09** | X | X | | | X |
+| **RF-10** | X | X | | | X |
+| **RF-11** | X | | | | X |
+| **RF-12** | X | X | X | | |
+| **RF-13** | X | | X | | X |
+| **RF-14** | X | | X | | |
+| **RF-15** | X | X | | | |
+| **RF-16** | X | X | | | |
+| **RF-17** | X | X | X | | |
+| **RF-18** | X | X | X | | X |
+
+
 
 # Gerenciamento de Projeto
 
