@@ -9,7 +9,6 @@ Visão geral da interação do usuário pelas telas do sistema e protótipo inte
 
 ## Diagrama de Fluxo
 
-
 ## Wireframes
 
 ![Exemplo de Wireframe](img/wireframe-example.png)
