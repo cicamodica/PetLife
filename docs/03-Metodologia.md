@@ -45,42 +45,53 @@ Discuta como a configuração do projeto foi feita na ferramenta de versionament
 
 ### Divisão de Papéis
 
-Apresente a divisão de papéis entre os membros do grupo.
+A equipe utiliza Scrum como base metodológica, com a seguinte organização: 
 
-Exemplificação: A equipe utiliza metodologias ágeis, tendo escolhido o Scrum como base para definição do processo de desenvolvimento. A equipe está organizada da seguinte maneira:
-- Scrum Master: Felipe Domingos;
-- Product Owner: Rommel Carneiro;
-- Equipe de Desenvolvimento: Pedro Penna, Pedro Ivo, Rodrigo Richard;
-- Equipe de Design: Simone Nogueira.
+ 
 
-> **Links Úteis**:
-> - [11 Passos Essenciais para Implantar Scrum no seu Projeto](https://mindmaster.com.br/scrum-11-passos/)
-> - [Scrum em 9 minutos](https://www.youtube.com/watch?v=XfvQWnRgxG0)
-> - [Os papéis do Scrum e a verdade sobre cargos nessa técnica](https://www.atlassian.com/br/agile/scrum/roles)
+Scrum Master: Matheus — responsável por garantir as cerimônias do Scrum e remover impedimentos.  
+
+Product Owner: Maria Cecília — responsável por priorizar o backlog do produto, assegurando que as funcionalidades desenvolvidas atendam às necessidades e aos problemas reais de tutores e veterinários. 
+
+Equipe de Desenvolvimento: Lara, Lucas, Mariana — responsáveis por programarem o aplicativo PetLife atendendo à restrição de uso exclusivo do framework React Native e a implementação da arquitetura de armazenamento local, seguindo os requisitos funcionais e técnicos definidos.   
+
+Equipe de Design (UI/UX): Márcia e Erison — responsáveis por desenvolverem wireframes, protótipos e o fluxo visual do apicativo no Figma, garantindo usabilidade e experiência consistente aos usuários. 
+
+Observação 
+
+Os papéis acima seguem o modelo de referência de Scrum (SM, PO e Time de Desenvolvimento), conforme boas práticas amplamente difundidas.
 
 ### Processo
 
-Coloque  informações sobre detalhes da implementação do Scrum seguido pelo grupo. O grupo deverá fazer uso do recurso de gerenciamento de projeto oferecido pelo GitHub, que permite acompanhar o andamento do projeto, a execução das tarefas e o status de desenvolvimento da solução.
- 
-> **Links Úteis**:
-> - [Planejamento e Gestáo Ágil de Projetos](https://pucminas.instructure.com/courses/87878/pages/unidade-2-tema-2-utilizacao-de-ferramentas-para-controle-de-versoes-de-software)
-> - [Sobre quadros de projeto](https://docs.github.com/pt/issues/organizing-your-work-with-project-boards/managing-project-boards/about-project-boards)
-> - [Project management, made simple](https://github.com/features/project-management/)
-> - [Sobre quadros de projeto](https://docs.github.com/pt/github/managing-your-work-on-github/about-project-boards)
-> - [Como criar Backlogs no Github](https://www.youtube.com/watch?v=RXEy6CFu9Hk)
-> - [Tutorial Slack](https://slack.com/intl/en-br/)
+O trabalho é organizado em Sprints. A priorização é guiada por Histórias de Usuário (perfis Tutor e Veterinário) e Requisitos Funcionais que compõem o Product Backlog. 
+
+O grupo acompanha a execução das tarefas e status de desenvolvimento pelo GitHub Projects, em um Kanban com as seguintes colunas: 
+
+Product Backlog: recebe ideias, requisitos e histórias ainda não iniciadas. 
+
+To Do (Sprint Backlog): tarefas planejadas para a Sprint atual. 
+
+In Progress: tarefas em desenvolvimento. 
+
+Done: funcionalidades do PetLife finalizadas, aprovadas e integradas à versão principal da aplicação. 
+
+Esse processo assegura visibilidade, colaboração e rastreabilidade entre requisitos, issues, PRs e entregas — exatamente o uso recomendado pela documentação do GitHub Projects.
 
 ### Ferramentas
 
-As ferramentas empregadas no projeto são:
+As ferramentas adotadas no desenvolvimento do PetLife foram selecionadas por oferecerem integração fluida, colaboração contínua, acesso gratuito e compatibilidade direta com práticas ágeis. Cada uma desempenha um papel estratégico dentro do fluxo de trabalho: 
 
-- Editor de código.
-- Ferramentas de comunicação
-- Ferramentas de desenho de tela (_wireframing_)
+GitHub — versionamento do código-fonte, Projects (Kanban) / quadro de gestão de tarefas e Pull Requests para revisão, garantindo total   rastreabilidade entre o desenvolvimento e os requisitos. 
 
-O editor de código foi escolhido porque ele possui uma integração com o sistema de versão. As ferramentas de comunicação utilizadas possuem integração semelhante e por isso foram selecionadas. Por fim, para criar diagramas utilizamos essa ferramenta por melhor captar as necessidades da nossa solução.
+Visual Studio Code (VS Code) — esse editor de código foi selecionado por possuir uma integração nativa e fluida com o sistema de versionamento (Git/GitHub), além de ser altamente otimizado para a linguagem do React Native. 
 
-Liste quais ferramentas foram empregadas no desenvolvimento do projeto, justificando a escolha delas, sempre que possível.
+Figma — prototipação colaborativa de telas e fluxos (UI/UX). Escolhemos essa ferramenta por melhor captar as necessidades da nossa solução e permitir a colaboração visual de toda a equipe simultaneamente. 
+
+draw.io (diagrams.net) / dbdiagram.io /Lucidchart — modelagem de fluxos/arquitetura e diagramas diversos. Utilizamos essas ferramentas para criar diagramas do aplicativo móvel e por permitir a colaboração visual de toda a equipe. 
+
+WhatsApp e Microsoft Teams — comunicação síncrona/assíncrona para alinhamentos rápidos e reuniões.  
+
+React Native — framework mobile que permite a criação de aplicativos nativos para iOS e Android com uma única base de código, otimizando tempo e recursos da equipe..
  
 > **Possíveis Ferramentas que auxiliarão no gerenciamento**: 
 > - [Slack](https://slack.com/)
