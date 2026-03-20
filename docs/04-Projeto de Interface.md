@@ -9,6 +9,8 @@ Visão geral da interação do usuário pelas telas do sistema e protótipo inte
 
 ## Diagrama de Fluxo
 
+![alt text](<Diagrama em branco - Página 2 (2).png>)
+
 ## Wireframes
 
 ![Exemplo de Wireframe](img/wireframe-example.png)
