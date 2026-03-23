@@ -7,7 +7,7 @@ No projeto de interface do sistema, estamos dando prioridade a aspectos como vel
 
 O diagrama apresenta o estudo do fluxo de interação do usuário com o sistema.
 
-![alt text](<Diagrama em branco - Página 2 (2).png>)
+![docs\img\Diagrama em branco - Página 2 (2).png](<img/Diagrama em branco - Página 2 (2).png>)
 Figura 01 - Diagrama de fluxo
 
 ## Wireframes
@@ -18,7 +18,7 @@ Conforme o diagrama de fluxo do projeto, apresentado no item anterior, as telas 
 
 Tela inicial para o usuário iniciar sua experiência no aplicativo
 
-![alt text](<Página inicial.png>)
+![docs/img/Página inicial.png](<img/Página inicial.png>)
 
 Figura 02 - Tela inicial
 
@@ -28,7 +28,7 @@ Tela onde o usuário poderá realizar seu login no aplicativo caso já possua um
 
 Requisitos associados: RF-07: O sistema deve autenticar os usuários (login/cadastro) e permitir que o Tutor conceda ou revogue o acesso do prontuário para Veterinários específicos.
 
-![alt text](<Página de login.png>)
+![alt text](<img/Página de login.png>)
 
 Figura 03 - Tela do Login
 
@@ -38,7 +38,7 @@ Tela onde o usuário poderá realizar seu cadastro. O fluxo completo do cadastro
 
 Requisitos associados: RF-07: O sistema deve autenticar os usuários (login/cadastro) e permitir que o Tutor conceda ou revogue o acesso do prontuário para Veterinários específicos.
 
-![alt text](<Telas de cadastro.jpeg>)
+![alt text](<img/Telas de cadastro.jpeg>)
 Figura 04 - Tela de cadastro
 
 ### Tela Cadastro de Pets
@@ -47,7 +47,7 @@ Tela onde o usuário tutor pode realizar os cadastros de todos os seus pets no a
 
 Requisitos associados: RF-01: O sistema deve permitir ao Tutor cadastrar e editar os dados completos e fotos de múltiplos pets, liberando o acesso apenas para leitura ao Veterinário.
 
-![alt text](<Cadastro de pets.jpeg>)
+![alt text](<img/Cadastro de pets.jpeg>)
 Figura 05 - Tela de cadastro de pets
 
 ### Tela de Compartilhamento de Prontuário
@@ -56,7 +56,7 @@ Tela onde o usuário tutor pode conceder ou revogar o acesso de veterinários á
 
 Requisitos associados: RF-07: O sistema deve autenticar os usuários (login/cadastro) e permitir que o Tutor conceda ou revogue o acesso do prontuário para Veterinários específicos.
 
-![alt text](<Tela de compartilhamento de prontuário.jpeg>)
+![alt text](<img/Tela de compartilhamento de prontuário.jpeg>)
 Figura 06 - Tela de compartilhamento de prontuário
 
 ### Tela de Cadastro de Vacinas 
@@ -65,7 +65,7 @@ Tela onde o usuário veterinário pode realizar o cadastro de vacinas para o pac
 
 Requisitos associados: RF-02: O sistema deve permitir ao Veterinário registrar vacinas e comprovantes. O sistema calculará automaticamente as datas de reforço e enviará notificações ao Tutor.
 
-![alt text](<Tela de cadastro de vacinas.jpeg>)
+![alt text](<img/Tela de cadastro de vacinas.jpeg>)
 Figura 07 - Tela de cadastro de vacinas
 
 ### Tela de Cadastro de Medicamentos
@@ -74,7 +74,7 @@ Tela onde o usuário veterinário pode realizar o cadastro de medicamentos para 
 
 Requisitos associados: RF-03: O sistema deve permitir ao Veterinário prescrever tratamentos (inalteráveis pelo Tutor) e permitir ao Tutor apenas marcar o "check" das doses, enviando notificações de lembrete. 
 
-![alt text](<Cadastro de medicamentos vet.jpeg>)
+![alt text](<img/Cadastro de medicamentos vet.jpeg>)
 Figura 08 - Tela de cadastro de medicamentos
 
 ### Tela de Acompanhamento de Posologia
@@ -83,7 +83,7 @@ Tela onde o usuário tutor pode acompanhar a prescrição de medicamentos receit
 
 Requisitos associados: RF-03: O sistema deve permitir ao Veterinário prescrever tratamentos (inalteráveis pelo Tutor) e permitir ao Tutor apenas marcar o "check" das doses, enviando notificações de lembrete. 
 
-![alt text](<Acompanhamento posologia.jpeg>)
+![alt text](<img/Acompanhamento posologia.jpeg>)
 Figura 09 - Tela de acompanhamento de posologia
 
 ### Tela de Histórico Clínico Tutor
@@ -92,7 +92,7 @@ Tela onde o usuário tutor pode adicionar informações anteriores sobre o hist�
 
 Requisitos associados: RF-04: O sistema deve gerar uma linha do tempo cronológica de eventos médicos e permitir a ambos (Tutor e Veterinário) o upload e a categorização de exames. 
 
-![alt text](<Histórico clínico tutor-1.jpeg>)
+![alt text](<img/Histórico clínico tutor-1.jpeg>)
 Figura 10 - Tela histórico clínico tutor
 
 ### Tela de Histórico Clínico Veterinário 
@@ -101,7 +101,7 @@ Tela onde o usuário veterinário pode adicionar informações anteriores sobre 
 
 Requisitos associados: RF-04: O sistema deve gerar uma linha do tempo cronológica de eventos médicos e permitir a ambos (Tutor e Veterinário) o upload e a categorização de exames.
 
-![alt text](<Histórico clínico vet.jpeg>)
+![alt text](<img/Histórico clínico vet.jpeg>)
 Figura 11 - Tela histórico clínico veterinário
 
 ### Tela do Diário do Pet
@@ -112,10 +112,10 @@ Requisitos associados: RF-05: O sistema deve permitir ao Tutor registrar sintoma
 
 Visualização do usuário tutor:
 
-![alt text](<Diário do pet tutor.jpeg>)
+![alt text](<img/Diário do pet tutor.jpeg>)
 Figura 12 - Tela diário do pet visão tutor
 
 Visualização do usuário veterinário: 
 
-![alt text](<Diário do pet vet.jpeg>)
+![alt text](<img/Diário do pet vet.jpeg>)
 Figura 13 - Tela diário do pet visão veterinário
