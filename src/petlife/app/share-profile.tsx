@@ -1,13 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import React from "react";
-import {
-  Image,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 //export default function ShareProfileScreen é o container da tela em si
@@ -18,6 +11,7 @@ export default function ShareProfileScreen() {
       <ScrollView contentContainerStyle={styles.scrollContent}>
         {" "}
         {/*ScrollView permite a rolagem da tela quando existe muito conteúdo*/}
+        
         {/* Header */}
         <View style={styles.header}>
           {" "}
@@ -30,6 +24,7 @@ export default function ShareProfileScreen() {
           <Text style={styles.headerTitle}>Compartilhamento</Text>{" "}
           {/* Text mostra os textos desejados */}
         </View>
+        
         {/* Card do QR Code */}
         <View style={styles.card}>
           <Ionicons name="qr-code-outline" size={70} color="#2563EB" />
@@ -43,8 +38,10 @@ export default function ShareProfileScreen() {
             <Text style={styles.primaryButtonText}>Gerar QR Code</Text>
           </TouchableOpacity>
         </View>
+        
         {/* Título da seção "Veterinários próximos" */}
         <Text style={styles.sectionTitle}>Veterinários Próximos</Text>
+       
         {/* Alerta para adicionar endereço */}
         <View style={styles.warningBox}>
           <Ionicons
@@ -57,14 +54,13 @@ export default function ShareProfileScreen() {
             <Text style={styles.warningLink}> seu perfil</Text>.
           </Text>
         </View>
-        {/* Card do veterinário */}
+       
+       {/* Card do veterinário */}
         <View style={styles.vetCard}>
           <View style={styles.vetTopRow}>
             {/* Image é um container que abriga uma imagem */}
             <Image
-              source={{
-                uri: "https://images.unsplash.com/photo-1575936123452-b647898fc705?w=400",
-              }}
+              source={require("../assets/images/foto_de_perfil.jpg")}
               style={styles.vetAvatar}
             />
 
@@ -206,8 +202,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   vetAvatar: {
-    width: 58,
-    height: 58,
+    width: 60,
+    height: 60,
     borderRadius: 29,
     marginRight: 12,
   },
