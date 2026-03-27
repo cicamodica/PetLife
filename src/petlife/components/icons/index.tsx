@@ -1,0 +1,58 @@
+import React from 'react';
+import { TouchableOpacity, StyleSheet } from 'react-native';
+import { ArrowLeft, QrCode, Info, MapPin, Check } from 'lucide-react-native';
+
+type IconProps = {
+  size?: number;
+  color?: string;
+};
+
+type IconButtonProps = IconProps & {
+  onPress?: () => void;
+};
+
+export function ArrowLeftButton({
+  onPress,
+  size = 20,
+  color = '#fff',
+}: IconButtonProps) {
+  return (
+    <TouchableOpacity onPress={onPress} style={styles.button}>
+      <ArrowLeft size={size} color={color} />
+    </TouchableOpacity>
+  );
+}
+
+export function QrCodeIcon({
+  size = 64,
+  color = '#2563EB',
+}: IconProps) {
+  return <QrCode size={size} color={color} />;
+}
+
+export function InfoIcon({
+  size = 18,
+  color = '#B45309',
+}: IconProps) {
+  return <Info size={size} color={color} />;
+}
+
+export function MapPinIcon({
+  size = 14,
+  color = '#6B7280',
+}: IconProps) {
+  return <MapPin size={size} color={color} />;
+}
+
+export function CheckIcon({
+  size = 16,
+  color = '#16A34A',
+}: IconProps) {
+  return <Check size={size} color={color} />;
+}
+
+const styles = StyleSheet.create({
+  button: {
+    padding: 6,
+  },
+});
