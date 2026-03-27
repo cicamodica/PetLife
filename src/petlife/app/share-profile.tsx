@@ -1,4 +1,4 @@
-import { Ionicons } from "@expo/vector-icons";
+import { ArrowLeftButton, QrCodeIcon, InfoIcon, MapPinIcon, CheckIcon } from '../components/icons';
 import React from "react";
 import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -19,7 +19,7 @@ export default function ShareProfileScreen() {
           <TouchableOpacity style={styles.backButton}>
             {" "}
             {/* TouchableOpacity deixa o ícone clicável com aparência e visual de botão */}
-            <Ionicons name="arrow-back" size={22} color="#FFFFFF" />
+            <ArrowLeftButton onPress={() => console.log('voltar')} />
           </TouchableOpacity>
           <Text style={styles.headerTitle}>Compartilhamento</Text>{" "}
           {/* Text mostra os textos desejados */}
@@ -27,7 +27,7 @@ export default function ShareProfileScreen() {
         
         {/* Card do QR Code */}
         <View style={styles.card}>
-          <Ionicons name="qr-code-outline" size={70} color="#2563EB" />
+          <QrCodeIcon/>
           <Text style={styles.cardTitle}>QR Code</Text>
           <Text style={styles.cardDescription}>
             Mostre este código para seu veterinário ter acesso ao perfil do seu
@@ -44,11 +44,7 @@ export default function ShareProfileScreen() {
        
         {/* Alerta para adicionar endereço */}
         <View style={styles.warningBox}>
-          <Ionicons
-            name="information-circle-outline"
-            size={18}
-            color="#B45309"
-          />
+          <InfoIcon/>
           <Text style={styles.warningText}>
             Para ver veterinários próximos, adicione seu endereço no
             <Text style={styles.warningLink}> seu perfil</Text>.
@@ -69,13 +65,13 @@ export default function ShareProfileScreen() {
               <Text style={styles.vetClinic}>Clínica Animal Saúde</Text>
 
               <View style={styles.distanceRow}>
-                <Ionicons name="location-outline" size={14} color="#6B7280" />
+                <MapPinIcon/>
                 <Text style={styles.distanceText}>5km</Text>
               </View>
             </View>
 
             <TouchableOpacity style={styles.activeButton}>
-              <Ionicons name="checkmark" size={16} color="#16A34A" />
+              <CheckIcon/>
               <Text style={styles.activeButtonText}>Ativo</Text>
             </TouchableOpacity>
           </View>
