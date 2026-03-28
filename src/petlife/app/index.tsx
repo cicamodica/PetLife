@@ -1,47 +1,103 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet, Button } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
+import { ActivityIcon, BellIcon, CalendarIcon, HeartIcon } from '@/components/icons';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link, useRouter } from 'expo-router';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useRouter } from 'expo-router';
 
 export default function HomeScreen() {
     const router = useRouter()
 
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Pet Life</ThemedText>
-      </ThemedView>
-      <ThemedView>
-        <Button title="Começar agora" onPress={() => router.navigate('/register')}/>
-
-        <Button title="Página de compartilhamento" onPress={() => router.navigate('/share-profile')}/>
-      </ThemedView>
-    </ParallaxScrollView>
+    <View style={styles.pageContainer}>
+      <LinearGradient
+        colors={['#ff8a04d0','#fb64b7d8', '#51a2ffd7']}
+        end={{ x: 0.5, y: 0.1 }}
+        locations={[0.01, 0.5, 0.9]}
+        style={styles.background}
+      />
+      <View style={styles.titleContainer}>
+        <View style={styles.heartIconContainer}>
+          <HeartIcon size={65}/>
+        </View>
+        <ThemedText lightColor='white' style={styles.title} type="title">Pet Life</ThemedText>
+        <ThemedText lightColor='white' style={styles.subtitle} type="default">Cuide da saúde e rotina do seu pet</ThemedText>
+        <View style={styles.card}>
+          <View style={styles.descriptionItemContainer}>
+            <View style={styles.descriptionIconContainer}>
+              <CalendarIcon/>
+            </View>
+            <ThemedText lightColor='white' type='default'>Gerencie vacinas e medicamentos</ThemedText>
+          </View>
+          <View style={styles.descriptionItemContainer}>
+            <View style={styles.descriptionIconContainer}>
+              <ActivityIcon/>
+            </View>
+            <ThemedText lightColor='white' type='default'>Acompanhe histórico clínico</ThemedText>
+          </View>
+          <View style={styles.descriptionItemContainer}>
+            <View style={styles.descriptionIconContainer}>
+              <BellIcon/>
+            </View>
+            <ThemedText lightColor='white' type='default'>Receba lembretes importantes</ThemedText>
+          </View>
+        </View>
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  title: {
+    fontSize: 45,
+    marginBottom: 15
+  },
+  subtitle: {
+    fontSize: 18
+  },
+  pageContainer: {
+    height: '100%',
+    backgroundColor: 'white',
+  },
+  background: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: 0,
+    height: '100%',
+  },
   titleContainer: {
-    flexDirection: 'row',
+    marginTop: '40%',
+    flexDirection: 'column',
     alignItems: 'center',
     gap: 8,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  heartIconContainer: {
+    marginBottom: 15,
+    backgroundColor: 'white',
+    padding: 23,
+    borderRadius: 25
   },
+  card: {
+    marginTop: 25,
+    width: '90%',
+    height: 220,
+    padding: 20,
+    borderColor: '#ffffff3f',
+    borderStyle: 'solid',
+    borderWidth: 1,
+    borderRadius: 20,
+    backgroundColor: '#ffffff2d'
+  },
+  descriptionItemContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    gap: 15,
+    alignItems: 'center'
+  },
+  descriptionIconContainer: {
+    backgroundColor: '#ffffff4f',
+    borderRadius: 50,
+    padding: 10
+  }
 });
