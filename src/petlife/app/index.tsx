@@ -2,6 +2,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { ActivityIcon, BellIcon, CalendarIcon, HeartIcon } from '@/components/icons';
 import { ThemedText } from '@/components/themed-text';
+import { Button } from '@react-navigation/elements';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 
@@ -12,8 +13,9 @@ export default function HomeScreen() {
     <View style={styles.pageContainer}>
       <LinearGradient
         colors={['#ff8a04d0','#fb64b7d8', '#51a2ffd7']}
-        end={{ x: 0.5, y: 0.1 }}
-        locations={[0.01, 0.5, 0.9]}
+        start={{x: 0, y: 0.1}}
+        end={{ x: 1, y: 1 }}
+        locations={[0.01, 0.2, 1]}
         style={styles.background}
       />
       <View style={styles.titleContainer}>
@@ -42,6 +44,8 @@ export default function HomeScreen() {
             <ThemedText lightColor='white' type='default'>Receba lembretes importantes</ThemedText>
           </View>
         </View>
+        <Button color='#ff6900' style={styles.startButton}>Começar agora</Button>
+        <ThemedText lightColor='white' type='default'>Grátis para tutores e veterinários</ThemedText>
       </View>
     </View>
   );
@@ -99,5 +103,11 @@ const styles = StyleSheet.create({
     backgroundColor: '#ffffff4f',
     borderRadius: 50,
     padding: 10
+  },
+  startButton: {
+    backgroundColor: 'white',
+    borderRadius: 10,
+    width: '90%',
+    marginTop: 20,
   }
 });
