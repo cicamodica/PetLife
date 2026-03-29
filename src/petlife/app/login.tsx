@@ -44,8 +44,7 @@ export default function LoginScreen() {
           <GradientButton
             text="Entrar"
             handlePress={() => {
-              // TODO: ramificar por papel (ex.: veterinário).
-              router.replace('/tutor');
+              router.navigate("/choose-profile");
             }}
           />
         </View>
