@@ -89,6 +89,13 @@ export default function TabLayout() {
           title: 'Compartilhamento',
         }}
       />
+      <Tabs.Screen 
+      name="treatments" 
+      options={{ 
+        href: null,
+        title: 'Tratamentos',
+        }} />
+
     </Tabs>
   );
 }
