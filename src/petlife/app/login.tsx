@@ -12,30 +12,54 @@ export default function LoginScreen() {
     const [senha, setSenha] = useState('')
 
     return (
-        <View style={styles.view}>
-            <GradientBanner title='Bem-vindo' subtitle='Entre para cuidar do seu pet'/>
-            <View style={styles.inputContainer}>
-                <ThemedText style={styles.label} type="default">E-mail</ThemedText>
-                <TextInput style={styles.input} onChangeText={setEmail} value={email} placeholder='seu@email'/>
-            </View>
-            <View style={styles.inputContainer}>
-                <ThemedText style={styles.label} type="default">Senha</ThemedText>
-                <TextInput secureTextEntry={true} style={styles.input} onChangeText={setSenha} value={senha} placeholder='Digite sua senha' />
-            </View>
-            <View style={styles.inputContainer}>
-                <GradientButton text='Entrar' handlePress={() => {}}/>
-            </View>
-            <View>
-                <ThemedText
-                style={styles.linkedText}
-                type="default"
-                onPress={() => router.navigate('/register')}
-                >
-                Não tem conta? Criar agora
-                </ThemedText>
-            </View>
+      <View style={styles.view}>
+        <GradientBanner
+          title="Bem-vindo"
+          subtitle="Entre para cuidar do seu pet"
+        />
+        <View style={styles.inputContainer}>
+          <ThemedText style={styles.label} type="default">
+            E-mail
+          </ThemedText>
+          <TextInput
+            style={styles.input}
+            onChangeText={setEmail}
+            value={email}
+            placeholder="seu@email"
+          />
         </View>
-        )
+        <View style={styles.inputContainer}>
+          <ThemedText style={styles.label} type="default">
+            Senha
+          </ThemedText>
+          <TextInput
+            secureTextEntry={true}
+            style={styles.input}
+            onChangeText={setSenha}
+            value={senha}
+            placeholder="Digite sua senha"
+          />
+        </View>
+        <View style={styles.inputContainer}>
+          <GradientButton
+            text="Entrar"
+            handlePress={() => {
+              // TODO: ramificar por papel (ex.: veterinário).
+              router.replace('/tutor');
+            }}
+          />
+        </View>
+        <View>
+          <ThemedText
+            style={styles.linkedText}
+            type="default"
+            onPress={() => router.navigate("/register")}
+          >
+            Não tem conta? Criar agora
+          </ThemedText>
+        </View>
+      </View>
+    );
     }
 
 const styles = StyleSheet.create({

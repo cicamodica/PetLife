@@ -1,0 +1,94 @@
+import { HapticTab } from '@/components/haptic-tab';
+import { Colors } from '@/constants/theme';
+import { Tabs } from 'expo-router';
+import { Calendar, Home, Search, User } from 'lucide-react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+export default function TabLayout() {
+  const insets = useSafeAreaInsets();
+
+  return (
+    <Tabs
+      screenOptions={{
+        headerShown: false,
+        tabBarActiveTintColor: Colors.orangeMedium,
+        tabBarInactiveTintColor: '#9ca3af',
+        tabBarShowLabel: true,
+        tabBarLabelPosition: 'below-icon',
+        tabBarStyle: {
+          backgroundColor: '#fff',
+          borderTopColor: '#e5e7eb',
+          borderTopWidth: 1,
+          height: 62 + insets.bottom,
+          paddingHorizontal: 10,
+        },
+        tabBarLabelStyle: {
+          fontSize: 11,
+          fontWeight: '600',
+          marginBottom: 0,
+        },
+        tabBarItemStyle: {
+          borderRadius: 14,
+          marginHorizontal: 4,
+          paddingVertical: 4,
+        },
+        tabBarIconStyle: {
+          marginBottom: 1,
+        },
+        tabBarActiveBackgroundColor: '#fde9de',
+        tabBarButton: HapticTab,
+      }}
+    >
+      <Tabs.Screen
+        name="tutor"
+        options={{
+          title: 'Início',
+          tabBarIcon: ({ color, focused }) => (
+            <Home size={22} color={color} strokeWidth={focused ? 2.5 : 2} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="search"
+        options={{
+          title: 'Buscar',
+          tabBarIcon: ({ color, focused }) => (
+            <Search size={22} color={color} strokeWidth={focused ? 2.5 : 2} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="calendar"
+        options={{
+          title: 'Calendário',
+          tabBarIcon: ({ color, focused }) => (
+            <Calendar size={22} color={color} strokeWidth={focused ? 2.5 : 2} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: 'Perfil',
+          tabBarIcon: ({ color, focused }) => (
+            <User size={22} color={color} strokeWidth={focused ? 2.5 : 2} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="vaccines"
+        options={{
+          href: null,
+          title: 'Vacinas',
+        }}
+      />
+      <Tabs.Screen
+        name="share-profile"
+        options={{
+          href: null,
+          title: 'Compartilhamento',
+        }}
+      />
+    </Tabs>
+  );
+}
