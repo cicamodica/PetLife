@@ -1,10 +1,10 @@
-import { StyleSheet, View } from 'react-native';
-
 import { ActivityIcon, BellIcon, CalendarIcon, HeartIcon } from '@/components/icons';
 import { ThemedText } from '@/components/themed-text';
+import { Colors } from '@/constants/theme';
 import { Button } from '@react-navigation/elements';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
+import { StyleSheet, View } from 'react-native';
 
 export default function HomeScreen() {
     const router = useRouter()
@@ -12,7 +12,7 @@ export default function HomeScreen() {
   return (
     <View style={styles.pageContainer}>
       <LinearGradient
-        colors={['#ff8a04d0','#fb64b7d8', '#51a2ffd7']}
+        colors={[Colors.orangeTransparent,Colors.pinkTransparent, Colors.blueTransparent]}
         start={{x: 0, y: 0.1}}
         end={{ x: 1, y: 1 }}
         locations={[0.01, 0.2, 1]}
@@ -44,7 +44,7 @@ export default function HomeScreen() {
             <ThemedText lightColor='white' type='default'>Receba lembretes importantes</ThemedText>
           </View>
         </View>
-        <Button color='#ff6900' style={styles.startButton}>Começar agora</Button>
+        <Button onPressIn={() => router.navigate('/register')} color={Colors.orangeMedium} style={styles.startButton}>Começar agora</Button>
         <ThemedText lightColor='white' type='default'>Grátis para tutores e veterinários</ThemedText>
       </View>
     </View>
@@ -87,11 +87,11 @@ const styles = StyleSheet.create({
     width: '90%',
     height: 220,
     padding: 20,
-    borderColor: '#ffffff3f',
+    borderColor: Colors.transparentWhiteBorder,
     borderStyle: 'solid',
     borderWidth: 1,
     borderRadius: 20,
-    backgroundColor: '#ffffff2d'
+    backgroundColor: Colors.transparentWhiteBg
   },
   descriptionItemContainer: {
     flex: 1,
@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   descriptionIconContainer: {
-    backgroundColor: '#ffffff4f',
+    backgroundColor: Colors.transparentWhiteBg,
     borderRadius: 50,
     padding: 10
   },

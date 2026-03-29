@@ -1,3 +1,4 @@
+import { Colors } from '@/constants/theme';
 import { Activity, ArrowLeft, Bell, Calendar, Check, Heart, Info, MapPin, QrCode } from 'lucide-react-native';
 import React from 'react';
 import { StyleSheet, TouchableOpacity } from 'react-native';
@@ -12,7 +13,7 @@ type IconButtonProps = IconProps & {
   onPress?: () => void;
 };
 
-export function HeartIcon({size = 64, color = '#ff6900', fill = '#ff6900'}: IconProps) {
+export function HeartIcon({size = 64, color = Colors.orangeMedium, fill = Colors.orangeMedium}: IconProps) {
   return <Heart size={size} color={color} fill={fill}/>
 }
 
