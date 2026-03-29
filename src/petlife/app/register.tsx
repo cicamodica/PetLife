@@ -1,8 +1,9 @@
+import GradientBanner from '@/components/gradient-banner';
+import GradientButton from '@/components/gradient-button';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
 import { useRouter } from 'expo-router';
 import { useState } from "react";
-import { Button, StyleSheet, TextInput } from 'react-native';
+import { StyleSheet, TextInput, View } from 'react-native';
 
 export default function RegisterScreen() {
     const router = useRouter()
@@ -12,26 +13,24 @@ export default function RegisterScreen() {
     const [senha, setSenha] = useState('')
 
     return (
-        <ThemedView style={styles.view}>
-            <ThemedView style={styles.titleContainer}>
-                <ThemedText type="defaultSemiBold">Preencha seus dados para começar</ThemedText>
-            </ThemedView>
-            <ThemedView style={styles.inputContainer}>
-                <ThemedText style={styles.label} type="defaultSemiBold">Nome completo</ThemedText>
-                <TextInput style={styles.input} onChangeText={setNome} value={nome} />
-            </ThemedView>
-            <ThemedView style={styles.inputContainer}>
-                <ThemedText style={styles.label} type="defaultSemiBold">E-mail</ThemedText>
-                <TextInput style={styles.input} onChangeText={setEmail} value={email} />
-            </ThemedView>
-            <ThemedView style={styles.inputContainer}>
-                <ThemedText style={styles.label} type="defaultSemiBold">Senha</ThemedText>
-                <TextInput secureTextEntry={true} style={styles.input} onChangeText={setSenha} value={senha} />
-            </ThemedView>
-            <ThemedView style={styles.inputContainer}>
-                <Button title="Criar conta"/>
-            </ThemedView>
-            <ThemedView>
+        <View style={styles.view}>
+            <GradientBanner title='Criar conta' subtitle='Preencha seus dados para começar'/>
+            <View style={styles.inputContainer}>
+                <ThemedText style={styles.label} type="default">Nome completo</ThemedText>
+                <TextInput style={styles.input} onChangeText={setNome} value={nome} placeholder='Digite seu nome' />
+            </View>
+            <View style={styles.inputContainer}>
+                <ThemedText style={styles.label} type="default">E-mail</ThemedText>
+                <TextInput style={styles.input} onChangeText={setEmail} value={email} placeholder='seu@email'/>
+            </View>
+            <View style={styles.inputContainer}>
+                <ThemedText style={styles.label} type="default">Senha</ThemedText>
+                <TextInput secureTextEntry={true} style={styles.input} onChangeText={setSenha} value={senha} placeholder='Digite sua senha' />
+            </View>
+            <View style={styles.inputContainer}>
+                <GradientButton text='Criar conta' handlePress={() => {}}/>
+            </View>
+            <View>
                 <ThemedText
                 style={styles.linkedText}
                 type="default"
@@ -39,8 +38,8 @@ export default function RegisterScreen() {
                 >
                 Já tem conta? entrar
                 </ThemedText>
-            </ThemedView>
-        </ThemedView>
+            </View>
+        </View>
         )
     }
 
@@ -48,13 +47,6 @@ const styles = StyleSheet.create({
     view: {
         height: '100%'
         },
-    titleContainer: {
-        flex: 0,
-        justifyContent: 'center',
-        alignItems: 'center',
-        marginTop: '40%',
-        marginBottom: 50
-    },
     inputContainer: {
         marginBottom: 20,
         marginLeft: 20,
@@ -66,15 +58,18 @@ const styles = StyleSheet.create({
         color: '#333',
     },
     input: {
-        height: 40,
-        borderColor: 'gray',
-        borderWidth: 1,
+        backgroundColor: 'white',
+        height: 45,
+        borderColor: 'grey',
+        borderWidth: 0.3,
         paddingHorizontal: 10,
-        borderRadius: 5,
+        borderRadius: 10,
     },
     linkedText: {
         color: "blue",
         textAlign: 'center',
         marginTop: 20
-        }
+    }
 })
+
+

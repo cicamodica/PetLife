@@ -10,6 +10,8 @@ const tintColorDark = '#fff';
 
 export const Colors = {
   orangeMedium: '#ff6900',
+  pinkMedium: '#fb64b7',
+  blueMedium: '#51a2ff',
   // gradient colors
   orangeTransparent: '#ff8a04d0',
   pinkTransparent: '#fb64b7d8',
