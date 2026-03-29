@@ -44,7 +44,7 @@ export default function HomeScreen() {
             <ThemedText lightColor='white' type='default'>Receba lembretes importantes</ThemedText>
           </View>
         </View>
-        <Button onPressIn={() => router.navigate('/register')} color={Colors.orangeMedium} style={styles.startButton}>Começar agora</Button>
+        <Button onPressIn={() => router.navigate('/login')} color={Colors.orangeMedium} style={styles.startButton}>Começar agora</Button>
         <ThemedText lightColor='white' type='default'>Grátis para tutores e veterinários</ThemedText>
       </View>
     </View>
