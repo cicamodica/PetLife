@@ -157,6 +157,7 @@ export default function TutorHomeScreen() {
 
         <MyPetsSection
           onNewPet={() => router.push('/tutor/add-pet')}
+          onPetPress={(id) => router.push(`/tutor/pet-diary?id=${id}`)}
         />
       </ScrollView>
     </SafeAreaView>
