@@ -1,43 +1,22 @@
+import { PETS, type MyPetItem } from '@/data/pets';
 import { Colors } from '@/constants/theme';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Plus } from 'lucide-react-native';
-import type { ImageSourcePropType } from 'react-native';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-export type MyPetItem = {
-  id: string;
-  name: string;
-  breedAge: string;
-  weightLabel: string;
-  image: ImageSourcePropType;
-};
-
-const DEFAULT_PETS: MyPetItem[] = [
-  {
-    id: '1',
-    name: 'Luna',
-    breedAge: 'Golden Retriever • 3 anos',
-    weightLabel: 'Peso: 28kg',
-    image: require('../assets/images/pet-of-day.png'),
-  },
-  {
-    id: '2',
-    name: 'Mingau',
-    breedAge: 'Persa • 2 anos',
-    weightLabel: 'Peso: 4.5kg',
-    image: require('../assets/images/pet-mingau.png'),
-  },
-];
+export type { MyPetItem } from '@/data/pets';
 
 type MyPetsSectionProps = Readonly<{
   pets?: MyPetItem[];
   onNewPet?: () => void;
+  onPressPet?: (pet: MyPetItem) => void;
 }>;
 
 export function MyPetsSection({
-  pets = DEFAULT_PETS,
+  pets = PETS,
   onNewPet,
+  onPressPet,
 }: MyPetsSectionProps) {
   return (
     <View style={styles.section}>
@@ -63,7 +42,13 @@ export function MyPetsSection({
       </View>
 
       {pets.map((pet) => (
-        <View key={pet.id} style={styles.petRowCard}>
+        <Pressable
+          key={pet.id}
+          style={styles.petRowCard}
+          onPress={() => onPressPet?.(pet)}
+          accessibilityRole="button"
+          accessibilityLabel={`Abrir perfil de ${pet.name}`}
+        >
           <Image
             source={pet.image}
             style={styles.petThumb}
@@ -74,7 +59,7 @@ export function MyPetsSection({
             <Text style={styles.petRowSub}>{pet.breedAge}</Text>
             <Text style={styles.petRowWeight}>{pet.weightLabel}</Text>
           </View>
-        </View>
+        </Pressable>
       ))}
     </View>
   );

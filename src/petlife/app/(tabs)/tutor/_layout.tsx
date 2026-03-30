@@ -5,6 +5,7 @@ export default function TutorStackLayout() {
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="index" />
       <Stack.Screen name="add-pet" />
+      <Stack.Screen name="pet/[id]" />
     </Stack>
   );
 }
