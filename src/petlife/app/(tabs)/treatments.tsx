@@ -57,7 +57,10 @@ export default function TreatmentsScreen() { //ferramenta para descobrir o taman
             <Feather name="arrow-left" size={24} color="#FFF" />
           </TouchableOpacity>
           
-          <TouchableOpacity style={styles.newButton}>
+          <TouchableOpacity 
+            style={styles.newButton} 
+            onPress={() => router.push('/add-treatment' as any)}
+          >
             <Feather name="plus" size={16} color="#E5006D" />
             <Text style={styles.newButtonText}>Novo</Text>
           </TouchableOpacity>

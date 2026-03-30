@@ -94,6 +94,13 @@ export default function TabLayout() {
       options={{ 
         href: null,
         title: 'Tratamentos',
+        }} 
+      />
+      <Tabs.Screen 
+      name="add-treatment" 
+      options={{ 
+        href: null,
+        title: 'Adicionar Tratamento',
         }} />
 
     </Tabs>
