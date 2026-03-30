@@ -33,11 +33,13 @@ const DEFAULT_PETS: MyPetItem[] = [
 type MyPetsSectionProps = Readonly<{
   pets?: MyPetItem[];
   onNewPet?: () => void;
+  onPetPress?: (id: string) => void;
 }>;
 
 export function MyPetsSection({
   pets = DEFAULT_PETS,
   onNewPet,
+  onPetPress,
 }: MyPetsSectionProps) {
   return (
     <View style={styles.section}>
@@ -63,17 +65,19 @@ export function MyPetsSection({
       </View>
 
       {pets.map((pet) => (
-        <View key={pet.id} style={styles.petRowCard}>
-          <Image
-            source={pet.image}
-            style={styles.petThumb}
-            contentFit="cover"
-          />
-          <View style={styles.petMeta}>
-            <Text style={styles.petRowName}>{pet.name}</Text>
-            <Text style={styles.petRowSub}>{pet.breedAge}</Text>
-            <Text style={styles.petRowWeight}>{pet.weightLabel}</Text>
-          </View>
+        <View key={pet.id} style={styles.petRowCard} >
+          <Pressable onPress={() => onPetPress?.(pet.id)}>
+            <Image
+              source={pet.image}
+              style={styles.petThumb}
+              contentFit="cover"
+            />
+            <View style={styles.petMeta}>            
+              <Text style={styles.petRowName}>{pet.name}</Text>            
+              <Text style={styles.petRowSub}>{pet.breedAge}</Text>
+              <Text style={styles.petRowWeight}>{pet.weightLabel}</Text>            
+            </View>
+          </Pressable>
         </View>
       ))}
     </View>
