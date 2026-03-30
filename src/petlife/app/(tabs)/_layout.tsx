@@ -12,19 +12,19 @@ export default function TabLayout() {
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: Colors.orangeMedium,
-        tabBarInactiveTintColor: '#9ca3af',
+        tabBarInactiveTintColor: "#9ca3af",
         tabBarShowLabel: true,
-        tabBarLabelPosition: 'below-icon',
+        tabBarLabelPosition: "below-icon",
         tabBarStyle: {
-          backgroundColor: '#fff',
-          borderTopColor: '#e5e7eb',
+          backgroundColor: "#fff",
+          borderTopColor: "#e5e7eb",
           borderTopWidth: 1,
           height: 62 + insets.bottom,
           paddingHorizontal: 10,
         },
         tabBarLabelStyle: {
           fontSize: 11,
-          fontWeight: '600',
+          fontWeight: "600",
           marginBottom: 0,
         },
         tabBarItemStyle: {
@@ -35,14 +35,14 @@ export default function TabLayout() {
         tabBarIconStyle: {
           marginBottom: 1,
         },
-        tabBarActiveBackgroundColor: '#fde9de',
+        tabBarActiveBackgroundColor: "#fde9de",
         tabBarButton: HapticTab,
       }}
     >
       <Tabs.Screen
         name="tutor"
         options={{
-          title: 'Início',
+          title: "Início",
           tabBarIcon: ({ color, focused }) => (
             <Home size={22} color={color} strokeWidth={focused ? 2.5 : 2} />
           ),
@@ -51,16 +51,16 @@ export default function TabLayout() {
       <Tabs.Screen
         name="search"
         options={{
-          title: 'Buscar',
+          title: "Buscar",
           tabBarIcon: ({ color, focused }) => (
             <Search size={22} color={color} strokeWidth={focused ? 2.5 : 2} />
           ),
         }}
       />
       <Tabs.Screen
-        name="calendar"
+        name="calendario"
         options={{
-          title: 'Calendário',
+          title: "Calendário",
           tabBarIcon: ({ color, focused }) => (
             <Calendar size={22} color={color} strokeWidth={focused ? 2.5 : 2} />
           ),
@@ -69,7 +69,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="profile"
         options={{
-          title: 'Perfil',
+          title: "Perfil",
           tabBarIcon: ({ color, focused }) => (
             <User size={22} color={color} strokeWidth={focused ? 2.5 : 2} />
           ),
@@ -79,14 +79,14 @@ export default function TabLayout() {
         name="vaccines"
         options={{
           href: null,
-          title: 'Vacinas',
+          title: "Vacinas",
         }}
       />
       <Tabs.Screen
         name="share-profile"
         options={{
           href: null,
-          title: 'Compartilhamento',
+          title: "Compartilhamento",
         }}
       />
     </Tabs>
