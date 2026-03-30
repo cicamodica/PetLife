@@ -10,6 +10,7 @@ import {
   FileText,
   Heart,
   Pill,
+  Share2,
   SquarePen,
   Syringe,
   Trash2,
@@ -278,6 +279,23 @@ export default function PetProfileScreen() {
               <Text style={styles.cardTitle}>Veterinário Responsável</Text>
               <Text style={styles.vetName}>{pet.vetName}</Text>
             </View>
+
+            <Pressable
+              style={styles.shareProfileButton}
+              onPress={() =>
+                router.push({
+                  pathname: '/share-profile',
+                  params: { petId: pet.id },
+                })
+              }
+              accessibilityRole="button"
+              accessibilityLabel="Compartilhar perfil do pet"
+            >
+              <Share2 size={22} color="#fff" strokeWidth={2} />
+              <Text style={styles.shareProfileButtonText}>
+                Compartilhar Perfil
+              </Text>
+            </Pressable>
           </>
         ) : null}
 
@@ -309,7 +327,7 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingHorizontal: 20,
-    paddingBottom: 28,
+    paddingBottom: 32,
   },
   missingWrap: {
     flex: 1,
@@ -569,6 +587,23 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '600',
     color: '#111',
+  },
+  shareProfileButton: {
+    marginTop: 6,
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 10,
+    backgroundColor: '#2563EB',
+    borderRadius: 14,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+  },
+  shareProfileButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '700',
   },
   placeholderText: {
     fontSize: 14,
