@@ -3,31 +3,38 @@
 
 A metodologia adotada para conduzir o desenvolvimento do Pet Life é a ágil Scrum, famosa por sua capacidade de organizar o trabalho em ciclos curtos (sprints), colaborativos e altamente adaptáveis. A dinâmica do Scrum permite acompanhar a evolução do aplicativo de forma contínua, garantindo entregas frequentes, correções rápidas e alinhamento constante entre os membros do time, sempre focando na melhoria da experiência de tutores e veterinários — usuários centrais da solução. 
 
+<br>
+
 ## Relação de Ambientes de Trabalho
 
 Os artefatos do projeto são produzidos em diferentes plataformas. A tabela a seguir apresenta os ambientes, suas plataformas e o link de acesso. Além disso, contempla os frameworks e os recursos adotados para o desenvolvimento móvel. 
 
+<br>
+
 | Ambiente | Plataforma | Link de Acesso |
 | :--- | :--- | :--- |
 | Repositório do código-fonte | GitHub (organização ICEI-PUC-Minas-PMV-ADS) | [https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t7-g1-petlife](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t7-g1-petlife) |
-| Gerenciamento de Tarefas do Projeto | GitHub Projects | Quadro de projeto (Kanban) |[https://github.com/orgs/ICEI-PUC-Minas-PMV-ADS/projects/2570] (Quadro de projeto (Kanban))
-| Comunicação (reuniões e alinhamentos) | Microsoft Teams / WhatsApp |[https://teams.microsoft.com/meet/36141619449188?p=ObhjCKSPk3qt4CDh3x](Daily)/[https://chat.whatsapp.com/HSnl8YIJAdk69vf09S2IQ7?mode=gi_t](Grupo PUC Eixo 3 \|PetLife)|
-| Prototipação de UI/UX | Figma | Projeto PetLife | 
+| Gerenciamento de Tarefas do Projeto | GitHub Projects | [Quadro de projeto (Kanban)](https://github.com/orgs/ICEI-PUC-Minas-PMV-ADS/projects/2570)|
+| Comunicação (reuniões e alinhamentos) | Microsoft Teams / WhatsApp |[Daily](https://teams.microsoft.com/meet/36141619449188?p=ObhjCKSPk3qt4CDh3x)/[Grupo PUC Eixo 3 \|PetLife](https://chat.whatsapp.com/HSnl8YIJAdk69vf09S2IQ7?mode=gi_t)|
+| Prototipação de UI/UX | Figma | [Projeto PetLife](https://www.figma.com/make/LyTlsfB4d5RSnKgftVikKw/Pet-Life-Mobile-App-Wireframe?t=YLzKHRHWBxRPhgqi-1) | 
 | Diagramas (fluxos/arquitetura) | draw.io / dbdiagram.io / Lucidchart | |
 | Framework mobile | React Native | |
 | Hospedagem | | |
 | Banco de Dados | | |
 | Desenvolvimento mobile | | |
 
+<br>
+
 ## Controle de Versão
 
 A ferramenta de controle de versão adotada é o **Git** e o repositório é hospedado no GitHub. 
+
+<br>
 
 ### Convenção de branches
 
 O projeto segue a seguinte convenção para **branches de linha principal**: 
  
-
 - **main**: versão estável, aprovada e pronta para entrega. 
 
 - **unstable**: versão testada, porém potencialmente instável. 
@@ -36,10 +43,11 @@ O projeto segue a seguinte convenção para **branches de linha principal**:
 
 - **dev**: versão ativa de desenvolvimento. 
 
-
 Para cada requisito, história ou correção, é criada uma branch específica, seguindo o padrão: 
 
-<tipo>/<descricao-curta> 
+`<tipo>/<descricao-curta>`
+
+<br>
 
 **Exemplos** 
 
@@ -51,6 +59,7 @@ Para cada requisito, história ou correção, é criada uma branch específica, 
 
 Isso garante isolamento das funcionalidades e facilita revisões por meio de Pull Requests. 
 
+<br>
 
 ## Commits, merges e tags 
 
@@ -65,7 +74,8 @@ As mensagens de **commit** seguem o padrão recomendado:
 - Evitar commits diretos na main; 
 
 - Pelo menos **um colega revisa a PR** antes de integrar. 
- 
+
+<br>
 
 **Exemplos de commits**: 
 
@@ -75,6 +85,7 @@ As mensagens de **commit** seguem o padrão recomendado:
 
 - docs: atualiza fluxo de navegação no README. 
  
+<br>
 
 **Merges**: integração via **Pull Request (PR)**, com no mínimo **1 revisor**. Para manter o histórico claro, a equipe privilegia **rebase** em branches de uma pessoa e **merge commit** quando a branch é colaborativa (conforme as diretrizes do material interno). 
  
@@ -82,6 +93,7 @@ As mensagens de **commit** seguem o padrão recomendado:
 
 Essas práticas organizam o histórico, facilitam auditorias e reduzem possíveis conflitos de código. 
  
+<br>
 
 ### Issues e etiquetas 
 
@@ -95,17 +107,15 @@ Quanto à gerência de **issues**, adotam-se as seguintes etiquetas:
 
 - **feature**: novas funcionalidades 
 
-
 As issues são vinculadas ao **GitHub Projects (kanban)**, a PRs relacionadas e, quando aplicável, a milestones — prática recomendada pela própria documentação do GitHub para planejamento e rastreabilidade. 
  
+<br>
 
 ## Gerenciamento de Projeto
 
 ### Divisão de Papéis
 
 A equipe utiliza **Scrum** como base metodológica, com a seguinte organização: 
-
- 
 
 **Scrum Master**: Matheus — responsável por garantir as cerimônias do Scrum e remover impedimentos.  
 
@@ -115,8 +125,12 @@ A equipe utiliza **Scrum** como base metodológica, com a seguinte organização
 
 **Equipe de Design (UI/UX)**: Márcia e Erison — responsáveis por desenvolverem wireframes, protótipos e o fluxo visual do apicativo no Figma, garantindo usabilidade e experiência consistente aos usuários. 
 
+<br>
+
 >Observação 
 Os papéis acima seguem o modelo de referência de Scrum (SM, PO e Time de Desenvolvimento), conforme boas práticas amplamente difundidas.
+
+<br>
 
 ### Processo
 
@@ -134,6 +148,8 @@ O grupo acompanha a execução das tarefas e status de desenvolvimento pelo **Gi
 
 Esse processo assegura visibilidade, colaboração e rastreabilidade entre requisitos, issues, PRs e entregas — exatamente o uso recomendado pela documentação do 
 **GitHub Projects**.
+
+<br>
 
 ### Ferramentas
 
