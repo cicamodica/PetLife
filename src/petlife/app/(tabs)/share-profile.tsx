@@ -1,13 +1,10 @@
 import {
   ArrowLeftButton,
-  CheckIcon,
   InfoIcon,
-  MapPinIcon,
   QrCodeIcon,
 } from '@/components/icons';
 import { useRouter } from 'expo-router';
 import {
-  Image,
   ScrollView,
   StyleSheet,
   Text,
@@ -15,6 +12,7 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { VetCard } from '@/components/cards/VetCard';
 
 export default function ShareProfileScreen() {
   const router = useRouter();
@@ -37,7 +35,7 @@ export default function ShareProfileScreen() {
             pet
           </Text>
 
-          <TouchableOpacity style={styles.primaryButton}>
+          <TouchableOpacity style={styles.primaryButton} onPress={() => {}}>
             <Text style={styles.primaryButtonText}>Gerar QR Code</Text>
           </TouchableOpacity>
         </View>
@@ -51,35 +49,14 @@ export default function ShareProfileScreen() {
             <Text style={styles.warningLink}> seu perfil</Text>.
           </Text>
         </View>
+        
+        <VetCard
+          name="Dr. Carlos"
+          clinic="Clínica Animal Saúde"
+          distance="5km"
+          avatar={require('../../assets/images/profile-photo.jpg')}
+        />
 
-        <View style={styles.vetCard}>
-          <View style={styles.vetTopRow}>
-            <Image
-              source={require('../../assets/images/profile-photo.jpg')}
-              style={styles.vetAvatar}
-            />
-
-            <View style={styles.vetInfo}>
-              <Text style={styles.vetName}>Dr. Carlos</Text>
-              <Text style={styles.vetClinic}>Clínica Animal Saúde</Text>
-
-              <View style={styles.distanceRow}>
-                <MapPinIcon />
-                <Text style={styles.distanceText}>5km</Text>
-              </View>
-            </View>
-
-            <TouchableOpacity style={styles.activeButton}>
-              <CheckIcon />
-              <Text style={styles.activeButtonText}>Ativo</Text>
-            </TouchableOpacity>
-          </View>
-
-          <View style={styles.vetFooter}>
-            <Text style={styles.permissionText}>✓ Permissão concedida</Text>
-            <Text style={styles.revokeText}>Revogar</Text>
-          </View>
-        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -177,84 +154,5 @@ const styles = StyleSheet.create({
   warningLink: {
     textDecorationLine: 'underline',
     fontWeight: '600',
-  },
-  vetCard: {
-    marginTop: 18,
-    marginHorizontal: 16,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 18,
-    padding: 16,
-    shadowColor: '#000',
-    shadowOpacity: 0.06,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 2,
-  },
-  vetTopRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  vetAvatar: {
-    width: 60,
-    height: 60,
-    borderRadius: 29,
-    marginRight: 12,
-  },
-  vetInfo: {
-    flex: 1,
-  },
-  vetName: {
-    fontSize: 17,
-    fontWeight: '700',
-    color: '#111827',
-  },
-  vetClinic: {
-    fontSize: 14,
-    color: '#4B5563',
-    marginTop: 2,
-  },
-  distanceRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 6,
-  },
-  distanceText: {
-    marginLeft: 4,
-    fontSize: 13,
-    color: '#6B7280',
-  },
-  activeButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#16A34A',
-    borderRadius: 10,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    gap: 6,
-  },
-  activeButtonText: {
-    color: '#16A34A',
-    fontWeight: '600',
-    fontSize: 14,
-  },
-  vetFooter: {
-    marginTop: 14,
-    paddingTop: 12,
-    borderTopWidth: 1,
-    borderTopColor: '#E5E7EB',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  permissionText: {
-    color: '#16A34A',
-    fontSize: 13,
-    fontWeight: '500',
-  },
-  revokeText: {
-    color: '#DC2626',
-    fontSize: 13,
-    fontWeight: '500',
   },
 });
