@@ -26,6 +26,8 @@ export default function HomeScreen() {
         <Button title="Começar agora" onPress={() => router.navigate('/register')}/>
 
         <Button title="Página de compartilhamento" onPress={() => router.navigate('/share-profile')}/>
+        <Button title="Calendário" onPress={()=> router.navigate('/calendario')}/>
+
       </ThemedView>
     </ParallaxScrollView>
   );
