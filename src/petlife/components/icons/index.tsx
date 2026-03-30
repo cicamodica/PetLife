@@ -1,15 +1,37 @@
+import { Colors } from '@/constants/theme';
+import { Activity, ArrowLeft, Bell, Calendar, Check, Heart, Info, MapPin, QrCode, Stethoscope } from 'lucide-react-native';
 import React from 'react';
-import { TouchableOpacity, StyleSheet } from 'react-native';
-import { ArrowLeft, QrCode, Info, MapPin, Check } from 'lucide-react-native';
+import { StyleSheet, TouchableOpacity } from 'react-native';
 
 type IconProps = {
   size?: number;
   color?: string;
+  fill?: string;
 };
 
 type IconButtonProps = IconProps & {
   onPress?: () => void;
 };
+
+export function StethoscopeIcon({size = 64, color = 'white'}: IconProps) {
+  return <Stethoscope size={size} color={color}/>
+}
+
+export function HeartIcon({size = 64, color = Colors.orangeMedium, fill = Colors.orangeMedium}: IconProps) {
+  return <Heart size={size} color={color} fill={fill}/>
+}
+
+export function CalendarIcon ({size = 20, color = 'white'}: IconProps) {
+  return <Calendar size={size} color={color} />
+}
+
+export function BellIcon ({size = 20, color = 'white'}: IconProps) {
+  return <Bell size={size} color={color} />
+}
+
+export function ActivityIcon ({size = 20, color = 'white'}: IconProps) {
+  return <Activity size={size} color={color} />
+}
 
 export function ArrowLeftButton({
   onPress,

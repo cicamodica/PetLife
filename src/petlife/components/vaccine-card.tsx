@@ -1,10 +1,10 @@
 import { View, Text, StyleSheet }   from "react-native";
 import {Ionicons } from '@expo/vector-icons';
 
-export default function CartaoVacina() {
+export default function VaccineCard() {
     return (
-        <View style={styles.cartao}>
-            <View style={styles.linhaTopo}>
+        <View style={styles.card}>
+            <View style={styles.topRow}>
                  <View>
                  <Text style={styles.nomeVacina}>V10</Text>
                   <Text style={styles.dataDaAplicao}>Aplicada em 29/08/2023</Text>
@@ -30,7 +30,7 @@ export default function CartaoVacina() {
     )
 }
 const styles = StyleSheet.create({
-  cartao: {
+  card: {
     backgroundColor: '#FFFFFF',
     padding: 30,
     borderRadius: 12,
@@ -39,7 +39,7 @@ const styles = StyleSheet.create({
     marginBottom: 12, 
     gap: 30,
   },
-  linhaTopo: {
+  topRow: {
     flexDirection: 'row', //
     justifyContent: 'space-between', 
     marginTop: -19,

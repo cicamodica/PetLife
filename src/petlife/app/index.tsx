@@ -1,49 +1,113 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet, Button } from 'react-native';
-
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
+import { ActivityIcon, BellIcon, CalendarIcon, HeartIcon } from '@/components/icons';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link, useRouter } from 'expo-router';
+import { Colors } from '@/constants/theme';
+import { Button } from '@react-navigation/elements';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useRouter } from 'expo-router';
+import { StyleSheet, View } from 'react-native';
 
 export default function HomeScreen() {
     const router = useRouter()
 
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Pet Life</ThemedText>
-      </ThemedView>
-      <ThemedView>
-        <Button title="Começar agora" onPress={() => router.navigate('/register')}/>
-
-        <Button title="Página de compartilhamento" onPress={() => router.navigate('/share-profile')}/>
-        <Button title="Calendário" onPress={()=> router.navigate('/calendario')}/>
-
-      </ThemedView>
-    </ParallaxScrollView>
+    <View style={styles.pageContainer}>
+      <LinearGradient
+        colors={[Colors.orangeTransparent,Colors.pinkTransparent, Colors.blueTransparent]}
+        start={{x: 0, y: 0.1}}
+        end={{ x: 1, y: 1 }}
+        locations={[0.01, 0.2, 1]}
+        style={styles.background}
+      />
+      <View style={styles.titleContainer}>
+        <View style={styles.heartIconContainer}>
+          <HeartIcon size={65}/>
+        </View>
+        <ThemedText lightColor='white' style={styles.title} type="title">Pet Life</ThemedText>
+        <ThemedText lightColor='white' style={styles.subtitle} type="default">Cuide da saúde e rotina do seu pet</ThemedText>
+        <View style={styles.card}>
+          <View style={styles.descriptionItemContainer}>
+            <View style={styles.descriptionIconContainer}>
+              <CalendarIcon/>
+            </View>
+            <ThemedText lightColor='white' type='default'>Gerencie vacinas e medicamentos</ThemedText>
+          </View>
+          <View style={styles.descriptionItemContainer}>
+            <View style={styles.descriptionIconContainer}>
+              <ActivityIcon/>
+            </View>
+            <ThemedText lightColor='white' type='default'>Acompanhe histórico clínico</ThemedText>
+          </View>
+          <View style={styles.descriptionItemContainer}>
+            <View style={styles.descriptionIconContainer}>
+              <BellIcon/>
+            </View>
+            <ThemedText lightColor='white' type='default'>Receba lembretes importantes</ThemedText>
+          </View>
+        </View>
+        <Button onPressIn={() => router.navigate('/login')} color={Colors.orangeMedium} style={styles.startButton}>Começar agora</Button>
+        <ThemedText lightColor='white' type='default'>Grátis para tutores e veterinários</ThemedText>
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  title: {
+    fontSize: 45,
+    marginBottom: 15
+  },
+  subtitle: {
+    fontSize: 18
+  },
+  pageContainer: {
+    height: '100%',
+    backgroundColor: 'white',
+  },
+  background: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: 0,
+    height: '100%',
+  },
   titleContainer: {
-    flexDirection: 'row',
+    marginTop: '40%',
+    flexDirection: 'column',
     alignItems: 'center',
     gap: 8,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  heartIconContainer: {
+    marginBottom: 15,
+    backgroundColor: 'white',
+    padding: 23,
+    borderRadius: 25
   },
+  card: {
+    marginTop: 25,
+    width: '90%',
+    height: 220,
+    padding: 20,
+    borderColor: Colors.transparentWhiteBorder,
+    borderStyle: 'solid',
+    borderWidth: 1,
+    borderRadius: 20,
+    backgroundColor: Colors.transparentWhiteBg
+  },
+  descriptionItemContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    gap: 15,
+    alignItems: 'center'
+  },
+  descriptionIconContainer: {
+    backgroundColor: Colors.transparentWhiteBg,
+    borderRadius: 50,
+    padding: 10
+  },
+  startButton: {
+    backgroundColor: 'white',
+    borderRadius: 10,
+    width: '90%',
+    marginTop: 20,
+  }
 });
