@@ -3,7 +3,8 @@ import {
   InfoIcon,
   QrCodeIcon,
 } from '@/components/icons';
-import { useRouter } from 'expo-router';
+import { getPetById } from '@/data/pets';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import {
   ScrollView,
   StyleSheet,
@@ -16,6 +17,9 @@ import { VetCard } from '@/components/cards/VetCard';
 
 export default function ShareProfileScreen() {
   const router = useRouter();
+  const { petId } = useLocalSearchParams<{ petId?: string }>();
+  const petIdRaw = Array.isArray(petId) ? petId[0] : petId;
+  const pet = petIdRaw ? getPetById(petIdRaw) : undefined;
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
@@ -24,15 +28,23 @@ export default function ShareProfileScreen() {
           <View style={styles.backButtonWrap}>
             <ArrowLeftButton onPress={() => router.back()} />
           </View>
-          <Text style={styles.headerTitle}>Compartilhamento</Text>
+          <View style={styles.headerTitles}>
+            <Text style={styles.headerTitle}>Compartilhamento</Text>
+            {pet ? (
+              <Text style={styles.headerSubtitle}>{pet.name}</Text>
+            ) : null}
+          </View>
         </View>
 
         <View style={styles.card}>
           <QrCodeIcon />
           <Text style={styles.cardTitle}>QR Code</Text>
           <Text style={styles.cardDescription}>
-            Mostre este código para seu veterinário ter acesso ao perfil do seu
-            pet
+            Mostre este código para seu veterinário ter acesso ao perfil
+            {pet ? ' de ' : ' do seu pet'}
+            {pet ? (
+              <Text style={styles.cardDescriptionEmphasis}>{pet.name}</Text>
+            ) : null}
           </Text>
 
           <TouchableOpacity style={styles.primaryButton} onPress={() => {}}>
@@ -81,10 +93,19 @@ const styles = StyleSheet.create({
   backButtonWrap: {
     marginRight: 12,
   },
+  headerTitles: {
+    flex: 1,
+  },
   headerTitle: {
     color: '#FFFFFF',
     fontSize: 22,
     fontWeight: '700',
+  },
+  headerSubtitle: {
+    marginTop: 4,
+    color: 'rgba(255,255,255,0.88)',
+    fontSize: 15,
+    fontWeight: '600',
   },
   card: {
     backgroundColor: '#FFFFFF',
@@ -112,6 +133,10 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     lineHeight: 22,
     paddingHorizontal: 6,
+  },
+  cardDescriptionEmphasis: {
+    fontWeight: '700',
+    color: '#111827',
   },
   primaryButton: {
     marginTop: 22,

@@ -1,14 +1,14 @@
 import { MyPetsSection } from '@/components/my-pets-section';
+import { HomeHeader } from '@/components/home-header';
 import { Colors } from '@/constants/theme';
+import { getPetById } from '@/data/pets';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Image } from 'expo-image';
-import { useRouter } from 'expo-router';
+import { useRouter } from "expo-router";
 import {
   AlertCircle,
-  Bell,
   ChevronRight,
   FileText,
-  Heart,
 } from 'lucide-react-native';
 import {
   Pressable,
@@ -16,10 +16,9 @@ import {
   StyleSheet,
   Text,
   View,
+  //TouchableOpacity add para tela de tratamentos 
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-
-const petOfDayImage = require('../../../assets/images/pet-of-day.png');
 
 const ALERTS = [
   {
@@ -59,65 +58,62 @@ const VET_UPDATES = [
 
 export default function TutorHomeScreen() {
   const router = useRouter();
+  const featuredPet = getPetById('1');
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
+    <SafeAreaView style={styles.safe} edges={["top"]}>
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.header}>
-          <View style={styles.logoRow}>
-            <View style={styles.logoCircle}>
-              <Heart
-                size={22}
-                color={Colors.orangeMedium}
-                fill={Colors.orangeMedium}
-              />
-            </View>
-            <View style={styles.logoTextRow}>
-              <Text style={styles.logoPet}>Pet </Text>
-              <Text style={styles.logoLife}>Life</Text>
-            </View>
-          </View>
-          <Pressable style={styles.bellWrap} hitSlop={12}>
-            <Bell size={26} color="#374151" strokeWidth={2} />
-            <View style={styles.badge}>
-              <Text style={styles.badgeText}>4</Text>
-            </View>
-          </Pressable>
-        </View>
+        <HomeHeader notificationCount={4} />
 
-        <LinearGradient
-          colors={[Colors.orangeMedium, Colors.pinkMedium, Colors.blueMedium]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={styles.petCard}
-        >
-          <Image
-            source={petOfDayImage}
-            style={styles.petPhoto}
-            contentFit="cover"
-          />
-          <View style={styles.petInfo}>
-            <View style={styles.petNameRow}>
-              <Text style={styles.petName}>Luna</Text>
-              <View style={styles.petChip}>
-                <Text style={styles.petChipText}>Pet do Dia</Text>
+        {featuredPet ? (
+          <Pressable
+            onPress={() => router.push(`/tutor/pet/${featuredPet.id}`)}
+            accessibilityRole="button"
+            accessibilityLabel={`Abrir perfil de ${featuredPet.name}`}
+          >
+            <LinearGradient
+              colors={[
+                Colors.orangeMedium,
+                Colors.pinkMedium,
+                Colors.blueMedium,
+              ]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={styles.petCard}
+            >
+              <Image
+                source={featuredPet.image}
+                style={styles.petPhoto}
+                contentFit="cover"
+              />
+              <View style={styles.petInfo}>
+                <View style={styles.petNameRow}>
+                  <Text style={styles.petName}>{featuredPet.name}</Text>
+                  <View style={styles.petChip}>
+                    <Text style={styles.petChipText}>Pet do Dia</Text>
+                  </View>
+                </View>
+                <Text style={styles.petLine}>{featuredPet.breedAge}</Text>
+                <Text style={styles.petLine}>{featuredPet.weightLabel}</Text>
+                <Text style={styles.petLine}>
+                  {featuredPet.nextVaccineLine}
+                </Text>
+                <Text style={styles.petLine}>{featuredPet.medicationLine}</Text>
               </View>
-            </View>
-            <Text style={styles.petLine}>Golden Retriever • 3 anos</Text>
-            <Text style={styles.petLine}>Peso: 28kg</Text>
-            <Text style={styles.petLine}>Próxima vacina: 2026-01-15</Text>
-            <Text style={styles.petLine}>
-              Medicamento em andamento: Antibiótico (Amoxicilina)
-            </Text>
-          </View>
-        </LinearGradient>
+            </LinearGradient>
+          </Pressable>
+        ) : null}
 
         <View style={styles.sectionHeader}>
-          <AlertCircle size={22} color={Colors.orangeMedium} strokeWidth={2.5} />
+          <AlertCircle
+            size={22}
+            color={Colors.orangeMedium}
+            strokeWidth={2.5}
+          />
           <Text style={styles.sectionTitle}>Alertas e Lembretes</Text>
         </View>
 
@@ -126,7 +122,7 @@ export default function TutorHomeScreen() {
             key={item.id}
             style={[
               styles.alertCard,
-              item.accent === 'blue'
+              item.accent === "blue"
                 ? styles.alertBorderBlue
                 : styles.alertBorderPink,
             ]}
@@ -156,8 +152,16 @@ export default function TutorHomeScreen() {
         ))}
 
         <MyPetsSection
-          onNewPet={() => router.push('/tutor/add-pet')}
+          onNewPet={() => router.push("/tutor/add-pet")}
+          onPressPet={(pet) => router.push(`/tutor/pet/${pet.id}`)}
         />
+        {/*}
+        <Link href="/treatments" asChild>
+          <TouchableOpacity style={styles.testButton}>
+            <Text style={styles.testButtonText}>Ir para Tela de Tratamentos</Text>
+          </TouchableOpacity>
+        </Link>
+        add para tela de tratamentos*/}
       </ScrollView>
     </SafeAreaView>
   );
@@ -174,66 +178,6 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingHorizontal: 20,
     paddingBottom: 24,
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginBottom: 20,
-    paddingTop: 4,
-  },
-  logoRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-  },
-  logoCircle: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.08,
-    shadowRadius: 3,
-    elevation: 2,
-  },
-  logoTextRow: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-  },
-  logoPet: {
-    fontSize: 22,
-    fontWeight: '700',
-    color: Colors.orangeMedium,
-  },
-  logoLife: {
-    fontSize: 22,
-    fontWeight: '700',
-    color: Colors.pinkMedium,
-  },
-  bellWrap: {
-    position: 'relative',
-    padding: 4,
-  },
-  badge: {
-    position: 'absolute',
-    top: -2,
-    right: -2,
-    minWidth: 20,
-    height: 20,
-    borderRadius: 10,
-    backgroundColor: Colors.pinkMedium,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 5,
-  },
-  badgeText: {
-    color: '#fff',
-    fontSize: 11,
-    fontWeight: '700',
   },
   petCard: {
     flexDirection: 'row',
@@ -379,4 +323,18 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#9ca3af',
   },
+  /*
+  testButton: {
+    backgroundColor: Colors.pinkMedium, 
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 16,
+    borderRadius: 16,
+    marginTop: 20, 
+  },
+  testButtonText: {
+    color: '#FFF',
+    fontSize: 16,
+    fontWeight: 'bold',
+  }, add para tela de tratamentos*/
 });

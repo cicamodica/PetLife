@@ -2,13 +2,13 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { StyleSheet, View } from 'react-native';
 
-export default function CalendarioScreen() {
+export default function PerfilScreen() {
   return (
     <ThemedView style={styles.container}>
       <View style={styles.content}>
-        <ThemedText type="title">Calendário</ThemedText>
+        <ThemedText type="title">Perfil</ThemedText>
         <ThemedText style={styles.subtitle} type="default">
-          Agende e visualize consultas, vacinas e lembretes do seu pet.
+          Gerencie seus dados e preferências de tutor.
         </ThemedText>
       </View>
     </ThemedView>

@@ -28,7 +28,7 @@ export default function RegisterScreen() {
                 <TextInput secureTextEntry={true} style={styles.input} onChangeText={setSenha} value={senha} placeholder='Digite sua senha' />
             </View>
             <View style={styles.inputContainer}>
-                <GradientButton text='Criar conta' handlePress={() => {}}/>
+                <GradientButton text='Criar conta' handlePress={() => router.push('/choose-profile')}/>
             </View>
             <View>
                 <ThemedText
