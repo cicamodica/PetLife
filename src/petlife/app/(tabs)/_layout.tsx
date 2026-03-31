@@ -110,6 +110,13 @@ export default function TabLayout() {
         title: 'Perfil do Tutor',
         }} />
 
+     <Tabs.Screen 
+      name="profile-vet" 
+      options={{ 
+        href: null,
+        title: 'Perfil do Veterinário',
+        }} />
+
     </Tabs>
   );
 }
