@@ -89,6 +89,34 @@ export default function TabLayout() {
           title: "Compartilhamento",
         }}
       />
+      <Tabs.Screen 
+      name="treatments" 
+      options={{ 
+        href: null,
+        title: 'Tratamentos',
+        }} 
+      />
+      <Tabs.Screen 
+      name="add-treatment" 
+      options={{ 
+        href: null,
+        title: 'Adicionar Tratamento',
+        }} />
+
+     <Tabs.Screen 
+      name="profile-tutor" 
+      options={{ 
+        href: null,
+        title: 'Perfil do Tutor',
+        }} />
+
+     <Tabs.Screen 
+      name="profile-vet" 
+      options={{ 
+        href: null,
+        title: 'Perfil do Veterinário',
+        }} />
+
     </Tabs>
   );
 }

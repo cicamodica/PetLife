@@ -1,8 +1,9 @@
 import { MyPetsSection } from '@/components/my-pets-section';
 import { Colors } from '@/constants/theme';
+import { getPetById } from '@/data/pets';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Image } from 'expo-image';
-import { useRouter } from 'expo-router';
+import { useRouter } from "expo-router";
 import {
   AlertCircle,
   Bell,
@@ -16,10 +17,9 @@ import {
   StyleSheet,
   Text,
   View,
+  //TouchableOpacity add para tela de tratamentos 
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-
-const petOfDayImage = require('../../../assets/images/pet-of-day.png');
 
 const ALERTS = [
   {
@@ -59,9 +59,10 @@ const VET_UPDATES = [
 
 export default function TutorHomeScreen() {
   const router = useRouter();
+  const featuredPet = getPetById('1');
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
+    <SafeAreaView style={styles.safe} edges={["top"]}>
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.scrollContent}
@@ -89,35 +90,51 @@ export default function TutorHomeScreen() {
           </Pressable>
         </View>
 
-        <LinearGradient
-          colors={[Colors.orangeMedium, Colors.pinkMedium, Colors.blueMedium]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={styles.petCard}
-        >
-          <Image
-            source={petOfDayImage}
-            style={styles.petPhoto}
-            contentFit="cover"
-          />
-          <View style={styles.petInfo}>
-            <View style={styles.petNameRow}>
-              <Text style={styles.petName}>Luna</Text>
-              <View style={styles.petChip}>
-                <Text style={styles.petChipText}>Pet do Dia</Text>
+        {featuredPet ? (
+          <Pressable
+            onPress={() => router.push(`/tutor/pet/${featuredPet.id}`)}
+            accessibilityRole="button"
+            accessibilityLabel={`Abrir perfil de ${featuredPet.name}`}
+          >
+            <LinearGradient
+              colors={[
+                Colors.orangeMedium,
+                Colors.pinkMedium,
+                Colors.blueMedium,
+              ]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={styles.petCard}
+            >
+              <Image
+                source={featuredPet.image}
+                style={styles.petPhoto}
+                contentFit="cover"
+              />
+              <View style={styles.petInfo}>
+                <View style={styles.petNameRow}>
+                  <Text style={styles.petName}>{featuredPet.name}</Text>
+                  <View style={styles.petChip}>
+                    <Text style={styles.petChipText}>Pet do Dia</Text>
+                  </View>
+                </View>
+                <Text style={styles.petLine}>{featuredPet.breedAge}</Text>
+                <Text style={styles.petLine}>{featuredPet.weightLabel}</Text>
+                <Text style={styles.petLine}>
+                  {featuredPet.nextVaccineLine}
+                </Text>
+                <Text style={styles.petLine}>{featuredPet.medicationLine}</Text>
               </View>
-            </View>
-            <Text style={styles.petLine}>Golden Retriever • 3 anos</Text>
-            <Text style={styles.petLine}>Peso: 28kg</Text>
-            <Text style={styles.petLine}>Próxima vacina: 2026-01-15</Text>
-            <Text style={styles.petLine}>
-              Medicamento em andamento: Antibiótico (Amoxicilina)
-            </Text>
-          </View>
-        </LinearGradient>
+            </LinearGradient>
+          </Pressable>
+        ) : null}
 
         <View style={styles.sectionHeader}>
-          <AlertCircle size={22} color={Colors.orangeMedium} strokeWidth={2.5} />
+          <AlertCircle
+            size={22}
+            color={Colors.orangeMedium}
+            strokeWidth={2.5}
+          />
           <Text style={styles.sectionTitle}>Alertas e Lembretes</Text>
         </View>
 
@@ -126,7 +143,7 @@ export default function TutorHomeScreen() {
             key={item.id}
             style={[
               styles.alertCard,
-              item.accent === 'blue'
+              item.accent === "blue"
                 ? styles.alertBorderBlue
                 : styles.alertBorderPink,
             ]}
@@ -156,8 +173,16 @@ export default function TutorHomeScreen() {
         ))}
 
         <MyPetsSection
-          onNewPet={() => router.push('/tutor/add-pet')}
+          onNewPet={() => router.push("/tutor/add-pet")}
+          onPressPet={(pet) => router.push(`/tutor/pet/${pet.id}`)}
         />
+        {/*}
+        <Link href="/treatments" asChild>
+          <TouchableOpacity style={styles.testButton}>
+            <Text style={styles.testButtonText}>Ir para Tela de Tratamentos</Text>
+          </TouchableOpacity>
+        </Link>
+        add para tela de tratamentos*/}
       </ScrollView>
     </SafeAreaView>
   );
@@ -379,4 +404,18 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#9ca3af',
   },
+  /*
+  testButton: {
+    backgroundColor: Colors.pinkMedium, 
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 16,
+    borderRadius: 16,
+    marginTop: 20, 
+  },
+  testButtonText: {
+    color: '#FFF',
+    fontSize: 16,
+    fontWeight: 'bold',
+  }, add para tela de tratamentos*/
 });
