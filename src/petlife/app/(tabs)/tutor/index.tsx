@@ -3,7 +3,7 @@ import { Colors } from '@/constants/theme';
 import { getPetById } from '@/data/pets';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Image } from 'expo-image';
-import { useRouter } from 'expo-router';
+import { useRouter, Link } from 'expo-router';
 import {
   AlertCircle,
   Bell,
@@ -17,6 +17,7 @@ import {
   StyleSheet,
   Text,
   View,
+  //TouchableOpacity add para tela de tratamentos 
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -164,7 +165,15 @@ export default function TutorHomeScreen() {
         <MyPetsSection
           onNewPet={() => router.push('/tutor/add-pet')}
           onPressPet={(pet) => router.push(`/tutor/pet/${pet.id}`)}
+          onPetPress={(id) => router.push(`/tutor/pet-diary?id=${id}`)}
         />
+        {/*}
+        <Link href="/treatments" asChild>
+          <TouchableOpacity style={styles.testButton}>
+            <Text style={styles.testButtonText}>Ir para Tela de Tratamentos</Text>
+          </TouchableOpacity>
+        </Link>
+        add para tela de tratamentos*/}
       </ScrollView>
     </SafeAreaView>
   );
@@ -386,4 +395,18 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#9ca3af',
   },
+  /*
+  testButton: {
+    backgroundColor: Colors.pinkMedium, 
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 16,
+    borderRadius: 16,
+    marginTop: 20, 
+  },
+  testButtonText: {
+    color: '#FFF',
+    fontSize: 16,
+    fontWeight: 'bold',
+  }, add para tela de tratamentos*/
 });

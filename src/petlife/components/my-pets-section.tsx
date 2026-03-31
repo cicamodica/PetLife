@@ -11,12 +11,14 @@ type MyPetsSectionProps = Readonly<{
   pets?: MyPetItem[];
   onNewPet?: () => void;
   onPressPet?: (pet: MyPetItem) => void;
+  onPetPress?: (id: string) => void;
 }>;
 
 export function MyPetsSection({
   pets = PETS,
   onNewPet,
   onPressPet,
+  onPetPress,
 }: MyPetsSectionProps) {
   return (
     <View style={styles.section}>
@@ -45,7 +47,10 @@ export function MyPetsSection({
         <Pressable
           key={pet.id}
           style={styles.petRowCard}
-          onPress={() => onPressPet?.(pet)}
+          onPress={() => {
+            onPressPet?.(pet);
+            onPetPress?.(pet.id);
+          }}
           accessibilityRole="button"
           accessibilityLabel={`Abrir perfil de ${pet.name}`}
         >

@@ -208,7 +208,12 @@ export default function PetProfileScreen() {
           </Pressable>
           <Pressable
             style={styles.quickCard}
-            onPress={() => Alert.alert('Diário', 'Diário do pet em breve.')}
+            onPress={() =>
+              router.push({
+                pathname: '/tutor/pet-diary',
+                params: { id: pet.id },
+              })
+            }
           >
             <View style={styles.quickIconWrap}>
               <BookOpen size={22} color={QUICK_PURPLE} strokeWidth={2} />

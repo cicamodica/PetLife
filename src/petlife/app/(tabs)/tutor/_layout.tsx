@@ -6,6 +6,8 @@ export default function TutorStackLayout() {
       <Stack.Screen name="index" />
       <Stack.Screen name="add-pet" />
       <Stack.Screen name="pet/[id]" />
+      <Stack.Screen name="pet-diary" />
+      <Stack.Screen name="tutor-pets" />
     </Stack>
   );
 }
