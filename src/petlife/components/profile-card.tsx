@@ -39,7 +39,7 @@ const ProfileCard = ({ type, handlePress }: ProfileCardProps) => {
       handlePress();
     } else {
       // Navega direto usando a lógica no argumento
-      router.push((isOwner ? "/profile-tutor" : "/vet") as any);
+      router.push((isOwner ? "/profile-tutor" : "/profile-vet") as any);
       }
       }}
       >
