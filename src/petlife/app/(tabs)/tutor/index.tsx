@@ -3,7 +3,7 @@ import { Colors } from '@/constants/theme';
 import { getPetById } from '@/data/pets';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Image } from 'expo-image';
-import { useRouter, Link } from 'expo-router';
+import { useRouter } from "expo-router";
 import {
   AlertCircle,
   Bell,
@@ -62,7 +62,7 @@ export default function TutorHomeScreen() {
   const featuredPet = getPetById('1');
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
+    <SafeAreaView style={styles.safe} edges={["top"]}>
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.scrollContent}
@@ -97,7 +97,11 @@ export default function TutorHomeScreen() {
             accessibilityLabel={`Abrir perfil de ${featuredPet.name}`}
           >
             <LinearGradient
-              colors={[Colors.orangeMedium, Colors.pinkMedium, Colors.blueMedium]}
+              colors={[
+                Colors.orangeMedium,
+                Colors.pinkMedium,
+                Colors.blueMedium,
+              ]}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={styles.petCard}
@@ -116,7 +120,9 @@ export default function TutorHomeScreen() {
                 </View>
                 <Text style={styles.petLine}>{featuredPet.breedAge}</Text>
                 <Text style={styles.petLine}>{featuredPet.weightLabel}</Text>
-                <Text style={styles.petLine}>{featuredPet.nextVaccineLine}</Text>
+                <Text style={styles.petLine}>
+                  {featuredPet.nextVaccineLine}
+                </Text>
                 <Text style={styles.petLine}>{featuredPet.medicationLine}</Text>
               </View>
             </LinearGradient>
@@ -124,7 +130,11 @@ export default function TutorHomeScreen() {
         ) : null}
 
         <View style={styles.sectionHeader}>
-          <AlertCircle size={22} color={Colors.orangeMedium} strokeWidth={2.5} />
+          <AlertCircle
+            size={22}
+            color={Colors.orangeMedium}
+            strokeWidth={2.5}
+          />
           <Text style={styles.sectionTitle}>Alertas e Lembretes</Text>
         </View>
 
@@ -133,7 +143,7 @@ export default function TutorHomeScreen() {
             key={item.id}
             style={[
               styles.alertCard,
-              item.accent === 'blue'
+              item.accent === "blue"
                 ? styles.alertBorderBlue
                 : styles.alertBorderPink,
             ]}
@@ -163,9 +173,8 @@ export default function TutorHomeScreen() {
         ))}
 
         <MyPetsSection
-          onNewPet={() => router.push('/tutor/add-pet')}
+          onNewPet={() => router.push("/tutor/add-pet")}
           onPressPet={(pet) => router.push(`/tutor/pet/${pet.id}`)}
-          onPetPress={(id) => router.push(`/tutor/pet-diary?id=${id}`)}
         />
         {/*}
         <Link href="/treatments" asChild>
