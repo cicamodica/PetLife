@@ -6,11 +6,12 @@ import GradientHeart from "./gradient-heart"
 import { StethoscopeIcon } from "./icons"
 import { ThemedText } from "./themed-text"
 
-interface ProfileCard {
+interface ProfileCardProps {
     type: 'tutor' | 'vet'
+    handlePress: () => void
 }
 
-const ProfileCard = ({type}: ProfileCard) => {
+const ProfileCard = ({ type, handlePress }: ProfileCardProps) => {
 
     const router = useRouter();
 
@@ -18,8 +19,7 @@ const ProfileCard = ({type}: ProfileCard) => {
     const title = isOwner ? "Sou tutor" : "Sou veterinário"
     const subtitle = isOwner ? "Gerencie a saúde e rotina dos seus pets" : "Acompanhe e cuide dos seus pacientes"
 
-    // const url = isOwner ? '/tutor' : '/vet' descomentar essa linha quando tiver pagina de vet
-    const url = "/tutor"
+    
 
     const tutorIcon = 
     <View style={styles.tutorIconContainer}>
@@ -34,7 +34,15 @@ const ProfileCard = ({type}: ProfileCard) => {
     </View>
 
     return (
-        <Pressable style={styles.profileCardContainer} onPress={() => router.navigate(url)}>
+        <Pressable style={styles.profileCardContainer} onPress={() => {
+    if (handlePress) {
+      handlePress();
+    } else {
+      // Navega direto usando a lógica no argumento
+      router.push((isOwner ? "/profile-tutor" : "/vet") as any);
+      }
+      }}
+      >
         <View style={styles.profileCard}>
             {isOwner && <GradientHeart/>}
             {!isOwner && tutorIcon}

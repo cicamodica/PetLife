@@ -103,6 +103,13 @@ export default function TabLayout() {
         title: 'Adicionar Tratamento',
         }} />
 
+     <Tabs.Screen 
+      name="profile-tutor" 
+      options={{ 
+        href: null,
+        title: 'Perfil do Tutor',
+        }} />
+
     </Tabs>
   );
 }
