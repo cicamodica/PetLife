@@ -12,7 +12,7 @@ import {
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context'; 
 import { Feather } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useRouter, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { Heart, Bell } from 'lucide-react-native';
 import { Colors } from '@/constants/theme';
@@ -36,6 +36,8 @@ export default function AddTreatmentScreen() {
 
   return (
     
+    <>
+    <Stack.Screen options={{ headerShown: false }} />
     <View style={styles.container}>
       <StatusBar style="dark" />
 
@@ -162,6 +164,7 @@ export default function AddTreatmentScreen() {
         </View>
       </ScrollView>
     </View>
+    </>
   );
 }
 

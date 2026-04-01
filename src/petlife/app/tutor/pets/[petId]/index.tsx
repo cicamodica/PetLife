@@ -64,13 +64,13 @@ export default function TutorPetProfileScreen() {
       icon: <Pill size={22} color={Colors.pinkMedium} strokeWidth={2} />,
       badgeCount: pet.medicineCount > 0 ? pet.medicineCount : undefined,
       badgeColor: 'pink',
-      onPress: () => Alert.alert('Remédios', 'Lista de medicamentos em breve.'),
+      onPress: () => router.push('../../../shared/pets/[petId]/treatments/treatments'), 
     },
     {
       id: 'history',
       label: 'Histórico',
       icon: <FileText size={22} color={QUICK_TEAL} strokeWidth={2} />,
-      onPress: () => Alert.alert('Histórico', 'Histórico clínico em breve.'),
+      onPress: () => router.push('../../../shared/pets/[petId]/clinical-history/clinical-history'),
     },
     {
       id: 'diary',
