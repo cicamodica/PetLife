@@ -8,7 +8,7 @@ import { PetProfileHero } from '@/components/pet-profile/pet-profile-hero';
 import { PetSegmentTabs } from '@/components/pet-profile/pet-segment-tabs';
 import { Colors } from '@/constants/theme';
 import { getPetById } from '@/data/pets';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
 import { BookOpen, FileText, Pill, Syringe } from 'lucide-react-native';
 import { useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -21,21 +21,19 @@ const QUICK_ORANGE = '#f97316';
 
 export default function VetPetProfileScreen() {
   const router = useRouter();
-  const { id } = useLocalSearchParams<{ id: string }>();
-  const petId = Array.isArray(id) ? id[0] : id;
-  const pet = petId ? getPetById(petId) : undefined;
+  const { petId } = useLocalSearchParams<{ petId: string }>();
+  const resolvedPetId = Array.isArray(petId) ? petId[0] : petId;
+  const pet = resolvedPetId ? getPetById(resolvedPetId) : undefined;
   const [segment, setSegment] = useState<VetSegment>('overview');
 
   if (!pet) {
     return (
-      <SafeAreaView style={styles.safe} edges={['top']}>
         <View style={styles.missingWrap}>
           <Text style={styles.missingTitle}>Pet não encontrado</Text>
           <Pressable style={styles.missingButton} onPress={() => router.back()}>
             <Text style={styles.missingButtonText}>Voltar</Text>
           </Pressable>
         </View>
-      </SafeAreaView>
     );
   }
 
@@ -46,7 +44,7 @@ export default function VetPetProfileScreen() {
       icon: <Syringe size={22} color={Colors.blueMedium} strokeWidth={2} />,
       badgeCount: pet.vaccineCount,
       badgeColor: 'blue',
-      onPress: () => router.push('/vaccines'),
+      onPress: () => router.push('../../../shared/pets/[petId]/vaccines/vaccines'),
     },
     {
       id: 'medicines',
@@ -66,7 +64,7 @@ export default function VetPetProfileScreen() {
       icon: <BookOpen size={22} color={QUICK_ORANGE} strokeWidth={2} />,
       badgeCount: 1,
       badgeColor: 'orange',
-      onPress: () => router.push({ pathname: '/tutor/pet-diary', params: { id: pet.id } }),
+      onPress: () => router.push({ pathname: '/vet/patients/[petId]/diary/patient-diary', params: { petId: pet.id } })
     },
   ];
   const vaccineRows =
@@ -78,6 +76,8 @@ export default function VetPetProfileScreen() {
       : [{ name: 'V4', date: '2025-03-01' }];
 
   return (
+    <>
+    <Stack.Screen options={{ headerShown: false }} />
     <SafeAreaView style={styles.safe} edges={['top']}>
       <ScrollView
         style={styles.scroll}
@@ -152,6 +152,7 @@ export default function VetPetProfileScreen() {
         )}
       </ScrollView>
     </SafeAreaView>
+  </>
   );
 }
 

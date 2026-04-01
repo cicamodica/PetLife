@@ -8,7 +8,7 @@ import { PetProfileHero } from '@/components/pet-profile/pet-profile-hero';
 import { PetSegmentTabs } from '@/components/pet-profile/pet-segment-tabs';
 import { Colors } from '@/constants/theme';
 import { getPetById } from '@/data/pets';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
 import {
   BookOpen,
   FileText,
@@ -29,9 +29,9 @@ const QUICK_PURPLE = '#9333ea';
 
 export default function TutorPetProfileScreen() {
   const router = useRouter();
-  const { id } = useLocalSearchParams<{ id: string }>();
-  const petId = Array.isArray(id) ? id[0] : id;
-  const pet = petId ? getPetById(petId) : undefined;
+  const { petId } = useLocalSearchParams<{ petId: string }>();
+  const resolvedPetId = Array.isArray(petId) ? petId[0] : petId;
+  const pet = resolvedPetId ? getPetById(resolvedPetId) : undefined;
   const [segment, setSegment] = useState<TutorSegment>('overview');
 
   const goBack = () => router.back();
@@ -56,7 +56,7 @@ export default function TutorPetProfileScreen() {
       icon: <Syringe size={22} color={Colors.blueMedium} strokeWidth={2} />,
       badgeCount: pet.vaccineCount,
       badgeColor: 'blue',
-      onPress: () => router.push('/vaccines'),
+      onPress: () => router.push('../../../shared/pets/[petId]/vaccines/vaccines'),
     },
     {
       id: 'medicines',
@@ -76,11 +76,13 @@ export default function TutorPetProfileScreen() {
       id: 'diary',
       label: 'Diário',
       icon: <BookOpen size={22} color={QUICK_PURPLE} strokeWidth={2} />,
-      onPress: () => router.push({ pathname: '/tutor/pet-diary', params: { id: pet.id } }),
+      onPress: () => router.push({ pathname: '/tutor/pets/[petId]/diary/pet-diary', params: { petId: String(pet.id) } }),
     },
   ];
 
   return (
+    <>
+    <Stack.Screen options={{ headerShown: false }} />
     <SafeAreaView style={styles.safe} edges={['top']}>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <HomeHeader notificationCount={4} />
@@ -164,6 +166,7 @@ export default function TutorPetProfileScreen() {
         ) : null}
       </ScrollView>
     </SafeAreaView>
+  </>
   );
 }
 

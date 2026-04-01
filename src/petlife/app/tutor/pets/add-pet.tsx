@@ -1,6 +1,6 @@
 import { Colors } from '@/constants/theme';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useRouter } from 'expo-router';
+import { useRouter, Stack } from 'expo-router';
 import {
   Bell,
   ChevronLeft,
@@ -36,6 +36,8 @@ export default function AddPetScreen() {
       : { borderStyle: 'solid' as const };
 
   return (
+    <>
+    <Stack.Screen options={{ headerShown: false }} />
     <SafeAreaView style={styles.safe} edges={['top']}>
       <View style={styles.topHeader}>
         <View style={styles.logoRow}>
@@ -188,6 +190,7 @@ export default function AddPetScreen() {
         </ScrollView>
       </LinearGradient>
     </SafeAreaView>
+    </>
   );
 }
 

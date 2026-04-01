@@ -72,7 +72,7 @@ export default function VetHomeScreen() {
             weight={patient.weight}
             tutor={patient.tutor}
             image={patient.photo}
-            onPress={() => router.push(`/vet/pet/${patient.id}`)}
+            onPress={() => router.push({ pathname: '/vet/patients/[petId]', params: { petId: String(patient.id) },})}
           />
         ))}
       </ScrollView>

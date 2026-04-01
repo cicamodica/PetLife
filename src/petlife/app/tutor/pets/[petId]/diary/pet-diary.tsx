@@ -1,4 +1,4 @@
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter, Stack } from "expo-router";
 import { ArrowLeft, Plus, BookOpen, Tag } from "lucide-react-native";
 import { View, Text, ScrollView, Pressable, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -25,6 +25,8 @@ export default function PetDiary() {
   const petDiary = diaryEntries.filter((d) => d.petId === id);
 
   return (
+    <>
+    <Stack.Screen options={{ headerShown: false }} />
     <SafeAreaView style={styles.container}>
       <ScrollView style={styles.scrollView}>
         <LinearGradient colors={['#9333ea', '#7c3aed']} style={styles.header}>
@@ -32,7 +34,7 @@ export default function PetDiary() {
             <Pressable onPress={() => router.back()} style={styles.backButton}>
               <ArrowLeft size={20} color="white" />
             </Pressable>
-            <Pressable onPress={() => router.push('/tutor/add-pet')} style={styles.newButtonPressable}>
+            <Pressable onPress={() => router.push('/tutor/pets/[petId]/diary/add')} style={styles.newButtonPressable}>
               <Plus size={16} color="#9333ea" />
               <Text style={styles.newButtonText}>Novo Registro</Text>
             </Pressable>
@@ -69,6 +71,7 @@ export default function PetDiary() {
         </View>
       </ScrollView>
     </SafeAreaView>
+    </>
   );
 }
 
