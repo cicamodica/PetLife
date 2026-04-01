@@ -8,7 +8,7 @@ import { useRouter } from 'expo-router';
 import { Heart, Bell } from 'lucide-react-native';
 import { Colors } from '@/constants/theme'; 
 
-import { MedicationCard, Medication } from '../../components/medicationCard';
+import { MedicationCard, Medication } from '../../../../../components/medicationCard';
 
 export default function TreatmentsScreen() { //ferramenta para descobrir o tamanho do topo da tela em dispositivos com notch (iPhone, etc) e ajustar o padding para não ficar embaixo da barra de status
   const insets = useSafeAreaInsets(); 

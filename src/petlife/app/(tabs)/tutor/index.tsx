@@ -71,7 +71,7 @@ export default function TutorHomeScreen() {
 
         {featuredPet ? (
           <Pressable
-            onPress={() => router.push(`/tutor/pet/${featuredPet.id}`)}
+            onPress={() => router.push(`/tutor/pets/${featuredPet.id}`)}
             accessibilityRole="button"
             accessibilityLabel={`Abrir perfil de ${featuredPet.name}`}
           >
@@ -152,9 +152,14 @@ export default function TutorHomeScreen() {
         ))}
 
         <MyPetsSection
-          onNewPet={() => router.push("/tutor/add-pet")}
-          onPressPet={(pet) => router.push(`/tutor/pet/${pet.id}`)}
-        />
+          onNewPet={() => router.push('/tutor/pets/add-pet')}
+          onPressPet={(pet) =>
+           router.push({
+            pathname: '/tutor/pets/[petId]',
+             params: { petId: String(pet.id) },
+           })
+  }
+/>
         {/*}
         <Link href="/treatments" asChild>
           <TouchableOpacity style={styles.testButton}>

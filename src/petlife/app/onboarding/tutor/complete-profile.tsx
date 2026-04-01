@@ -2,59 +2,63 @@ import React from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
-import { FormInput } from '../../components/form-input';
+import { FormInput } from '../../../components/form-input';
 import { useRouter } from 'expo-router';
-import { HomeHeader } from '../../components/home-header';
+import { HomeHeader } from '../../../components/home-header';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function ProfileTutorScreen() {
   const router = useRouter();
 
   return (
-    <View style={styles.container}>
-      <StatusBar style="dark" />
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
-        <HomeHeader notificationCount={4} />
-        <Text style={styles.headerTitle}>Complete seu Perfil</Text>
-        <View style={styles.alertCard}>
-          <Text style={styles.alertText}>
-            Complete seus dados obrigatórios para começar a usar o Pet Life
-          </Text>
-        </View>
+    <SafeAreaView style={styles.safe} edges={['top']}>
+      <View style={styles.container}>
+        <StatusBar style="dark" />
+        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
+          <HomeHeader notificationCount={4} />
+          <Text style={styles.headerTitle}>Complete seu Perfil</Text>
+          <View style={styles.alertCard}>
+            <Text style={styles.alertText}>
+              Complete seus dados obrigatórios para começar a usar o Pet Life
+            </Text>
+          </View>
 
-        <View style={styles.photoContainer}>
-          <TouchableOpacity style={styles.photoCircle}>
-            <Feather name="camera" size={32} color="#A0AEC0" />
-            <View style={styles.cameraBadge}>
-              <Feather name="camera" size={14} color="#FFF" />
-            </View>
+          <View style={styles.photoContainer}>
+            <TouchableOpacity style={styles.photoCircle}>
+              <Feather name="camera" size={32} color="#A0AEC0" />
+              <View style={styles.cameraBadge}>
+                <Feather name="camera" size={14} color="#FFF" />
+              </View>
+            </TouchableOpacity>
+            <Text style={styles.photoLabel}>Foto (opcional)</Text>
+          </View>
+
+          <FormInput label="Nome Completo" placeholder="Ex: Mariana Gressi" />
+          <FormInput label="CPF" placeholder="000.000.000-00" keyboardType="numeric" />
+
+          <View style={styles.inputGroup}>
+            <Text style={styles.label}>Data de Nascimento *</Text>
+            <TouchableOpacity style={styles.dateInput}>
+              <Text style={styles.datePlaceholder}>dd/mm/aaaa</Text>
+              <Feather name="calendar" size={18} color="#4A5568" />
+            </TouchableOpacity>
+          </View>
+
+          <FormInput label="E-mail" placeholder="Mary@gmail.com" keyboardType="email-address" />
+          <FormInput label="Telefone" placeholder="(00) 00000-0000" keyboardType="phone-pad" />
+          <FormInput label="Endereço" placeholder="Rua, número, bairro, cidade, estado" />
+
+          <TouchableOpacity style={styles.button} onPress={() => router.push('/tutor' as any)}>
+            <Text style={styles.buttonText}>Começar a Usar</Text>
           </TouchableOpacity>
-          <Text style={styles.photoLabel}>Foto (opcional)</Text>
-        </View>
-
-        <FormInput label="Nome Completo" placeholder="Ex: Mariana Gressi" />
-        <FormInput label="CPF" placeholder="000.000.000-00" keyboardType="numeric" />
-
-        <View style={styles.inputGroup}>
-          <Text style={styles.label}>Data de Nascimento *</Text>
-          <TouchableOpacity style={styles.dateInput}>
-            <Text style={styles.datePlaceholder}>dd/mm/aaaa</Text>
-            <Feather name="calendar" size={18} color="#4A5568" />
-          </TouchableOpacity>
-        </View>
-
-        <FormInput label="E-mail" placeholder="Mary@gmail.com" keyboardType="email-address" />
-        <FormInput label="Telefone" placeholder="(00) 00000-0000" keyboardType="phone-pad" />
-        <FormInput label="Endereço" placeholder="Rua, número, bairro, cidade, estado" />
-
-        <TouchableOpacity style={styles.button} onPress={() => router.push('/tutor' as any)}>
-          <Text style={styles.buttonText}>Começar a Usar</Text>
-        </TouchableOpacity>
-      </ScrollView>
-    </View>
+        </ScrollView>
+      </View>
+    </SafeAreaView>  
   );
 }
 
 const styles = StyleSheet.create({
+  safe: { flex: 1, backgroundColor: '#eef2f7' },
   container: { flex: 1, backgroundColor: '#FFF' },
   headerTitle: { fontSize: 22, fontWeight: 'bold', color: '#1A202C', marginBottom: 15 },
   scrollContent: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 40 },

@@ -11,8 +11,8 @@ const ChooseProfileScreen = () => {
         <View style={styles.chooseProfile}>
             <ThemedText style={styles.chooseProfileTitle} type="title">Qual é o seu perfil?</ThemedText>
             <ThemedText style={styles.chooseProfileSubtitle} type="default">Selecione como você vai usar o Pet Life</ThemedText>
-            <ProfileCard type="tutor" handlePress={() => router.push('/(onboarding)/profile-tutor' as any)}/>
-            <ProfileCard type="vet" handlePress={() => router.push('/(onboarding)/profile-vet' as any)}/>
+            <ProfileCard type="tutor" handlePress={() => router.push('/onboarding/tutor/complete-profile' as any)}/>
+            <ProfileCard type="vet" handlePress={() => router.push('/onboarding/vet/complete-profile' as any)}/>
         </View>
     )
 }

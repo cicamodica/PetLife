@@ -65,9 +65,9 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="calendario"
+        name="calendar"
         options={{
-          href: isVetView ? null : "/calendario",
+          href: isVetView ? null : "/calendar",
           title: "Calendário",
           tabBarIcon: ({ color, focused }) => (
             <Calendar size={22} color={color} strokeWidth={focused ? 2.5 : 2} />
@@ -77,53 +77,11 @@ export default function TabLayout() {
       <Tabs.Screen
         name="profile"
         options={{
-          href: isVetView ? null : "/profile",
+          href: isVetView ? null : "/tutor/profile",
           title: "Perfil",
           tabBarIcon: ({ color, focused }) => (
             <User size={22} color={color} strokeWidth={focused ? 2.5 : 2} />
           ),
-        }}
-      />
-      <Tabs.Screen
-        name="vaccines"
-        options={{
-          href: null,
-          title: "Vacinas",
-        }}
-      />
-      <Tabs.Screen
-        name="share-profile"
-        options={{
-          href: null,
-          title: "Compartilhamento",
-        }}
-      />
-      <Tabs.Screen
-        name="treatments"
-        options={{
-          href: null,
-          title: "Tratamentos",
-        }}
-      />
-      <Tabs.Screen
-        name="add-treatment"
-        options={{
-          href: null,
-          title: "Adicionar Tratamento",
-        }}
-      />
-      <Tabs.Screen
-        name="tutor/pet/[id]"
-        options={{
-          href: null,
-          title: "Perfil do Pet",
-        }}
-      />
-      <Tabs.Screen
-        name="vet/pet/[id]"
-        options={{
-          href: null,
-          title: "Perfil do Paciente",
         }}
       />
       {/* Vet */}
