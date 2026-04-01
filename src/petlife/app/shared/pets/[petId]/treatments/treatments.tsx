@@ -2,7 +2,7 @@ import React from 'react';
 import { FlatList, StyleSheet, View, Text, TouchableOpacity, Pressable } from 'react-native'; 
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';//
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import { useRouter, Stack, useLocalSearchParams } from 'expo-router';
 
 // Importações novas para a barra superior branca
 import { Heart, Bell } from 'lucide-react-native';
@@ -13,6 +13,7 @@ import { MedicationCard, Medication } from '../../../../../components/medication
 export default function TreatmentsScreen() { //ferramenta para descobrir o tamanho do topo da tela em dispositivos com notch (iPhone, etc) e ajustar o padding para não ficar embaixo da barra de status
   const insets = useSafeAreaInsets(); 
   const router = useRouter();
+  const { petId } = useLocalSearchParams<{ petId: string }>();
 
   const mockData: Medication[] = [  //simulação de dados para a lista de medicamentos, depois isso virá da API
     { 
@@ -27,6 +28,8 @@ export default function TreatmentsScreen() { //ferramenta para descobrir o taman
 
   //interface Medication (visual)
   return (
+    <>
+    <Stack.Screen options={{ headerShown: false }} />
     <View style={styles.container}>
       
       {/* === CABEÇALHO BRANCO (PET LIFE) === */}
@@ -59,7 +62,12 @@ export default function TreatmentsScreen() { //ferramenta para descobrir o taman
           
           <TouchableOpacity 
             style={styles.newButton} 
-            onPress={() => router.push('/add-treatment' as any)}
+            onPress={() =>
+    router.push({
+      pathname: '/shared/pets/[petId]/treatments/add-treatment',
+      params: { petId: String(petId) },
+    })
+  }
           >
             <Feather name="plus" size={16} color="#E5006D" />
             <Text style={styles.newButtonText}>Novo</Text>
@@ -83,6 +91,7 @@ export default function TreatmentsScreen() { //ferramenta para descobrir o taman
         showsVerticalScrollIndicator={false}
       />
     </View>
+    </>
   );
 }
 
