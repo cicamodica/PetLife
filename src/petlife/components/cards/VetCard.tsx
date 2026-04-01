@@ -14,9 +14,11 @@ type VetCardProps = {
   clinic: string;
   distance: string;
   avatar: ImageSourcePropType;
+  hasAccess?: boolean;
   statusText?: string;
   permissionText?: string;
   actionText?: string;
+  onActionPress?: () => void;
 };
 
 export function VetCard({
@@ -24,10 +26,16 @@ export function VetCard({
   clinic,
   distance,
   avatar,
-  statusText = 'Ativo',
-  permissionText = '✓ Permissão concedida',
-  actionText = 'Revogar',
+  hasAccess = true,
+  statusText,
+  permissionText,
+  actionText,
+  onActionPress,
 }: VetCardProps) {
+  const computedStatusText = statusText ?? (hasAccess ? 'Compartilhado' : 'Compartilhar');
+  const computedPermissionText = permissionText ?? '✓ Permissão concedida';
+  const computedActionText = actionText ?? (hasAccess ? 'Revogar' : 'Compartilhar');
+
   return (
     <View style={styles.vetCard}>
       <View style={styles.vetTopRow}>
@@ -43,29 +51,37 @@ export function VetCard({
           </View>
         </View>
 
-        <View style={styles.activeButton}>
-          <CheckIcon />
-          <Text style={styles.activeButtonText}>{statusText}</Text>
-        </View>
-      </View>
-
-      <View style={styles.vetFooter}>
-        <Text style={styles.permissionText}>{permissionText}</Text>
-        <TouchableOpacity onPress={() => {}}>
-          <Text style={styles.revokeText}>{actionText}</Text>
+        <TouchableOpacity
+          style={hasAccess ? styles.activeButton : styles.shareButton}
+          onPress={onActionPress}
+          activeOpacity={0.8}
+        >
+          {hasAccess && <CheckIcon />}
+          <Text style={hasAccess ? styles.activeButtonText : styles.shareButtonText}>
+            {computedStatusText}
+          </Text>
         </TouchableOpacity>
       </View>
+
+      {hasAccess && (
+        <View style={styles.vetFooter}>
+          <Text style={styles.permissionText}>{computedPermissionText}</Text>
+          <TouchableOpacity onPress={onActionPress} activeOpacity={0.7}>
+            <Text style={styles.revokeText}>{computedActionText}</Text>
+          </TouchableOpacity>
+        </View>
+      )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   vetCard: {
-    marginTop: 18,
-    marginHorizontal: 16,
     backgroundColor: '#FFFFFF',
     borderRadius: 18,
     padding: 16,
+    marginBottom: 12,
+    marginTop: 8,
     shadowColor: '#000',
     shadowOpacity: 0.06,
     shadowRadius: 8,
@@ -114,9 +130,23 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingHorizontal: 12,
     gap: 6,
+    backgroundColor: '#FFFFFF',
   },
   activeButtonText: {
     color: '#16A34A',
+    fontWeight: '600',
+    fontSize: 14,
+  },
+  shareButton: {
+    borderRadius: 10,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    backgroundColor: '#2563EB',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  shareButtonText: {
+    color: '#FFFFFF',
     fontWeight: '600',
     fontSize: 14,
   },

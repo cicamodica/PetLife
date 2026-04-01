@@ -4,7 +4,7 @@ import {
   QrCodeIcon,
 } from '@/components/icons';
 import { getPetById } from '@/data/pets';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
 import {
   ScrollView,
   StyleSheet,
@@ -21,7 +21,7 @@ export default function ShareProfileScreen() {
   const petIdRaw = Array.isArray(petId) ? petId[0] : petId;
   const pet = petIdRaw ? getPetById(petIdRaw) : undefined;
 
-  return (
+  return ( <><Stack.Screen options={{ headerShown: false }} />
     <SafeAreaView style={styles.safeArea} edges={['top']}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.header}>
@@ -66,11 +66,12 @@ export default function ShareProfileScreen() {
           name="Dr. Carlos"
           clinic="Clínica Animal Saúde"
           distance="5km"
-          avatar={require('../../assets/images/profile-photo.jpg')}
+          avatar={require('../../../../assets/images/profile-photo.jpg')}
         />
 
       </ScrollView>
     </SafeAreaView>
+    </>
   );
 }
 

@@ -141,7 +141,7 @@ export default function TutorPetProfileScreen() {
             </PetInfoCard>
             <Pressable
               style={styles.shareProfileButton}
-              onPress={() => router.push({ pathname: '/share-profile', params: { petId: pet.id } })}
+              onPress={() => router.push({ pathname: '/tutor/pets/[petId]/share-profile', params: { petId: pet.id } })}
               accessibilityRole="button"
               accessibilityLabel="Compartilhar perfil do pet"
             >
