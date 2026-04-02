@@ -126,65 +126,63 @@ Com base na análise das personas forma identificadas as seguintes histórias de
 
 ## Modelagem do Processo de Negócio
 
-### Análise da Situação Atual
+
+# 1. Análise da Situação Atual
 
 Atualmente, o controle da saúde dos pets é realizado, na maioria das vezes, de maneira manual e descentralizada. Muitos tutores utilizam carteiras físicas de vacinação, receitas impressas, anotações em papéis ou até aplicativos genéricos de lembrete que não possuem integração com médicos veterinários. 
 
-Esse modelo acaba gerando diversos problemas no dia a dia. É comum ocorrer a perda de carteiras de vacinação e exames, além da dificuldade em controlar corretamente horários e duração de múltiplos medicamentos, principalmente em tratamentos mais complexos. Também há uma ausência de histórico estruturado, o que dificulta consultas futuras e pode comprometer a continuidade do cuidado. 
+Esse modelo acaba gerando diversos problemas no dia a dia. É comum ocorrer a perda de carteiras de vacinação e exames, além da dificuldade em controlar corretamente horários e duração de múltiplos medicamentos, principalmente em tratamentos mais complexos. Também há uma ausência de histórico estruturado, o que dificulta consultas futuras e pode comprometer a continuidade do cuidado. Outro ponto crítico é o risco de erro na administração de medicamentos, seja por esquecimento, confusão de horários ou até alteração inadequada da dose. Além disso, o compartilhamento de informações com veterinários nem sempre é simples ou rápido, o que pode atrasar diagnósticos e decisões clínicas. Como consequência, muitas vezes ocorre retrabalho por falta de um histórico consolidado e acessível. 
 
-Outro ponto crítico é o risco de erro na administração de medicamentos, seja por esquecimento, confusão de horários ou até alteração inadequada da dose. Além disso, o compartilhamento de informações com veterinários nem sempre é simples ou rápido, o que pode atrasar diagnósticos e decisões clínicas. Como consequência, muitas vezes ocorre retrabalho por falta de um histórico consolidado e acessível. 
+Do ponto de vista dos veterinários, o cenário também apresenta desafios significativos. Há perda de tempo na tentativa de reconstruir o histórico do animal durante a consulta, especialmente quando os relatos dos tutores são imprecisos ou incompletos. Também existe dificuldade em acompanhar se o tratamento está sendo seguido corretamente fora da clínica e em acessar rapidamente exames anteriores. Dessa forma, o processo atual pode ser considerado fragmentado, majoritariamente manual e sujeito a falhas humanas.
 
-Do ponto de vista dos veterinários, o cenário também apresenta desafios significativos. Há perda de tempo na tentativa de reconstruir o histórico do animal durante a consulta, especialmente quando os relatos dos tutores são imprecisos ou incompletos. Também existe dificuldade em acompanhar se o tratamento está sendo seguido corretamente fora da clínica e em acessar rapidamente exames anteriores. 
+### Impacto e Possibilidades de Automação
+A transição desse modelo manual para um fluxo digital revela grandes possibilidades de automação com alto impacto positivo. A automação do cálculo de datas para vacinas de reforço e o disparo de notificações automatizadas para os tutores eliminam a dependência da memória humana, reduzindo drasticamente o abandono vacinal. Além disso, a automação do vínculo entre a prescrição gerada pelo veterinário e o calendário do tutor impacta diretamente a adesão aos tratamentos, reduzindo o tempo administrativo da clínica e mitigando os riscos de superdosagem ou esquecimento.
 
-Dessa forma, o processo atual pode ser considerado fragmentado, majoritariamente manual e sujeito a falhas humanas. 
+---
 
-### Descrição Geral da Proposta
+## 2. Modelagem da Situação Atual (AS-IS)
 
-Diante desse cenário, a proposta do Prontuário Pet Inteligente é desenvolver um aplicativo mobile , com o objetivo de centralizar todas as informações clínicas do pet em um único ambiente digital seguro e organizado. 
+Para ilustrar os gargalos descritos, foram modelados os processos atuais (AS-IS) em BPMN, demonstrando as ineficiências na gestão de dados físicos.
 
-A ideia é oferecer uma solução prática tanto para tutores quanto para veterinários, permitindo o gerenciamento completo da saúde do animal por meio de funcionalidades como: 
+### Processo 1 AS-IS: Atendimento Clínico Tradicional
+Este processo evidencia a dependência de documentos físicos e da memória do tutor. O fluxo se inicia com o tutor buscando a carteira de vacinação ou exames físicos em casa. Caso não encontre, ele é obrigado a tentar recordar o histórico médico de memória. Ao chegar na clínica, o tutor repassa essas informações fragmentadas ao veterinário, que precisa gastar o tempo da consulta tentando reconstruir a linha do tempo do paciente antes de iniciar o exame clínico.
 
-Cadastro de múltiplos pets 
-
-Registro de vacinas com cálculo automático das próximas doses de reforço 
-
-Prescrição digital de medicamentos realizada pelo veterinário; 
-
-Confirmação de administração das doses pelo tutor; 
-
-Diário clínico organizado em linha do tempo; 
-
-Upload e armazenamento digital de exames e documentos; 
-
-Compartilhamento controlado do perfil do pet com veterinários; 
-
-Envio de notificações automáticas para lembretes importantes; 
+<img width="2280" height="1029" alt="Captura de tela 2026-04-02 145405" src="https://github.com/user-attachments/assets/21dfe965-fca8-4f0f-a26e-40b4f72df685" />
 
 
-O sistema busca integrar informações que hoje estão dispersas, tornando o acompanhamento mais eficiente, seguro e acessível. 
+
+### Processo 2 AS-IS: Prescrição e Tratamento Tradicional
+Este fluxo demonstra o risco de falha na continuidade do cuidado. Após o atendimento, o veterinário preenche uma receita em papel e a entrega ao tutor, além de anotar os dados na ficha física da clínica. O tutor recebe a via física e precisa criar alarmes manuais no celular ou tentar memorizar os horários das medicações. Caso ocorra a perda da receita ou o esquecimento de configurar os alertas, o processo culmina em um evento de falha (atraso ou omissão de doses), comprometendo a saúde do pet.
+
+<img width="2338" height="1135" alt="Captura de tela 2026-04-02 150147" src="https://github.com/user-attachments/assets/8bc14463-fe17-4fcb-81fc-71c33510292d" />
 
 
-A solução proposta contribui diretamente para a melhoria do cuidado animal, trazendo benefícios como: 
 
-Redução de erros na administração de medicamentos; 
+---
 
-Melhoria na comunicação entre tutor e veterinário; 
+## 3. Descrição Geral da Proposta
 
-Aumento da segurança clínica por meio de dados organizados e rastreáveis; 
+Diante desse cenário, a proposta do Prontuário Pet Inteligente é desenvolver um aplicativo mobile com o objetivo de centralizar todas as informações clínicas do pet em um único ambiente digital seguro e organizado. A ideia é oferecer uma solução prática tanto para tutores quanto para veterinários, permitindo o gerenciamento completo da saúde do animal por meio de funcionalidades integradas.
 
-Organização da memória clínica do pet em uma linha do tempo estruturada;
+O sistema busca unir informações que hoje estão dispersas, tornando o acompanhamento mais eficiente, seguro e acessível. A solução proposta contribui diretamente para a melhoria do cuidado animal, trazendo benefícios como a redução de erros na administração de medicamentos, melhoria na comunicação entre tutor e veterinário, e a organização da memória clínica do pet em uma linha do tempo estruturada.
 
-Prevenção de doenças, graças a alertas automáticos de vacinas e tratamentos; 
+### Potencialidades e Oportunidades de Melhoria (Fundamentação)
+Segundo dados do mercado pet brasileiro, o país possui uma das maiores populações de animais de estimação do mundo, o que exige uma rápida profissionalização do cuidado. Academicamente, a literatura e as referências mercadológicas atuais sobre Transformação Digital em Saúde e o uso de Prontuários Eletrônicos do Paciente (PEP) demonstram que a adoção de sistemas integrados reduz erros de prescrição e melhora substancialmente a continuidade do tratamento. O Prontuário Pet Inteligente aplica esses mesmos conceitos validados na medicina humana para o contexto veterinário, preenchendo uma lacuna latente de mercado e promovendo a saúde preventiva.
 
-Com isso, o Prontuário Pet Inteligente se posiciona como uma ferramenta de apoio à saúde preventiva e ao acompanhamento contínuo dos pets, promovendo mais segurança, organização e eficiência no cuidado animal. 
+---
 
-### Processo 1 – Atendimento Pet Inteligente
+## 4. Modelagem da Situação Futura (TO-BE)
 
-<img width="1564" height="966" alt="image" src="https://github.com/user-attachments/assets/cc23f3d1-05e8-4336-bfcb-840959e6df37" />
+Para viabilizar a proposta e mitigar os problemas do modelo AS-IS, foram modelados os processos futuros (TO-BE) utilizando a notação BPMN, demonstrando a interação direta e automatizada entre o Tutor, o Sistema e o Veterinário.
+
+### Processo 1 TO-BE: Atendimento Pet Inteligente
+Este processo descreve o fluxo digital de autorização e acesso seguro ao histórico do animal. O fluxo é iniciado pelo Tutor, que solicita a geração de um link de acesso no aplicativo. O sistema então gera e envia um link com um código temporário. Ao receber o link, o Veterinário tenta realizar o acesso, passando por um gateway de validação do sistema. Se válido, o veterinário é direcionado para a visualização do perfil, podendo consultar o histórico de saúde completo e imediato do pet para dar andamento ao atendimento, eliminando a dependência de documentos físicos.
+
+ <img width="1564" height="966" alt="image" src="https://github.com/user-attachments/assets/cc23f3d1-05e8-4336-bfcb-840959e6df37" />
 
 
-### Processo 2 – Registro de Atendimento e Precrição
-
+### Processo 2 TO-BE: Registro de Atendimento e Prescrição
+Este processo ilustra o fluxo de digitalização do tratamento. O Veterinário realiza a consulta e, a partir do diagnóstico, prescreve a medicação e os tratamentos diretamente no sistema. Neste momento, o Sistema assume o fluxo em *background*, armazenando os dados e enviando alertas automáticos sobre o novo tratamento. Paralelamente, o Tutor recebe a notificação estruturada das dosagens e horários, permitindo que ele apenas realize a rotina de medicação e marque no sistema cada dose administrada, fechando o ciclo de acompanhamento com total rastreabilidade.
 
 <img width="2146" height="964" alt="image" src="https://github.com/user-attachments/assets/da5b70cd-e42e-48b5-b8d7-cfb282f23963" />
 
