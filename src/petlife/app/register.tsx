@@ -1,3 +1,4 @@
+import GoBackButton from '@/components/go-back-button';
 import GradientBanner from '@/components/gradient-banner';
 import GradientButton from '@/components/gradient-button';
 import { ThemedText } from '@/components/themed-text';
@@ -14,6 +15,7 @@ export default function RegisterScreen() {
 
     return (
         <View style={styles.view}>
+            <GoBackButton/>
             <GradientBanner title='Criar conta' subtitle='Preencha seus dados para começar'/>
             <View style={styles.inputContainer}>
                 <ThemedText style={styles.label} type="default">Nome completo</ThemedText>
