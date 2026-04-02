@@ -2,12 +2,13 @@ import { ThemedText } from '@/components/themed-text';
 import NewVaccineButton from '@/components/new-vaccine-button';
 import VaccineCard from '@/components/vaccine-card';
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter, Stack } from 'expo-router';
+import { useRouter, Stack, useLocalSearchParams } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function VaccinesScreen() {
   const router = useRouter();
+  const { petId } = useLocalSearchParams<{ petId: string }>();
 
   return (
     <>
@@ -26,7 +27,7 @@ export default function VaccinesScreen() {
             <Ionicons name="arrow-back" size={20} color="white" />
           </Pressable>
 
-          <NewVaccineButton />
+          <NewVaccineButton petId={petId || ''} />
         </View>
 
         <View

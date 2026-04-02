@@ -1,10 +1,13 @@
-import { StyleSheet, Text, TouchableOpacity } from  "react-native";
-
-export default function NewVaccineButton() {
+import { StyleSheet, Text, TouchableOpacity, Pressable} from  "react-native";
+import { Link } from 'expo-router';
+  
+export default function NewVaccineButton({ petId }: { petId: string }) {
     return (
-        <TouchableOpacity style={styles.button}>
-            <Text style={{ color: '#4A8AE6' }}>+ Nova Vacina</Text>
-        </TouchableOpacity>
+        <Link href={`/shared/pets/${petId}/vaccines/add-vaccines`} asChild>
+            <TouchableOpacity style={styles.button}>
+                <Text style={{ color: '#4A8AE6' }}>+ Nova Vacina</Text>
+            </TouchableOpacity>
+        </Link>
     )
 }
 const styles = StyleSheet.create({
