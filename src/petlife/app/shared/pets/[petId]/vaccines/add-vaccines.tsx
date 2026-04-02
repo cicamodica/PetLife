@@ -3,6 +3,7 @@ import { useRouter, Stack } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View, TextInput } from 'react-native';
 import { ArrowLeftButton } from '@/components/icons';
 import { useState } from 'react';
+import { CancelButton } from '@/components/ui/cancel-button';
 
 export default function AddVaccinesScreen() {
   const router = useRouter();
@@ -31,9 +32,9 @@ const handleSave = () => {
         </View>
       </View>
 
-      <ScrollView contentContainerStyle={styles.formulario}></ScrollView>
+     
 
-      <View style={styles.formulario}>
+      <View style={[styles.formulario, { flex: 1 }]}>
         <View style={styles.inputGroup}>
           <Text style={styles.label}>Nome da Vacina</Text>
           <TextInput 
@@ -75,8 +76,16 @@ const handleSave = () => {
            />
         </View>
 
+        
+         <View style={styles.botoesContainer}>
+       <CancelButton onPress={() => router.back()} />
+  
+         
+        </View>
+      
       </View>
-
+      
+        
     </View>
   );
 }
@@ -99,8 +108,10 @@ const handleSave = () => {
     fontWeight: 'bold',
     color: '#000000',
   },
-  formulario: {
-    padding: 20,
+ formulario: {
+    paddingHorizontal: 20,
+    paddingTop: 20, 
+    paddingBottom: 40, 
   },
   inputGroup: {
     marginBottom: 20,
