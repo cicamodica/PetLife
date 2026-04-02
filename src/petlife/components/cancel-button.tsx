@@ -1,6 +1,6 @@
 import React from 'react';
 import { TouchableOpacity, Text, StyleSheet, TouchableOpacityProps } from 'react-native';
-
+import { Colors } from '@/constants/theme';
 
 interface CancelButtonProps extends TouchableOpacityProps {
   title?: string; 
@@ -9,11 +9,11 @@ interface CancelButtonProps extends TouchableOpacityProps {
 export function CancelButton({ title = 'Cancelar', ...rest }: CancelButtonProps) {
   return (
     <TouchableOpacity 
-      style={styles.button} 
+      style={[styles.button, { borderColor: Colors.light.icon + '40' }]}
       activeOpacity={0.7} 
       {...rest}
     >
-      <Text style={styles.text}>{title}</Text>
+      <Text style={[styles.text, { color: Colors.light.text }]}>{title}</Text>
     </TouchableOpacity>
   );
 }

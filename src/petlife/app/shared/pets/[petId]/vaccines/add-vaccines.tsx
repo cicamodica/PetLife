@@ -3,7 +3,8 @@ import { useRouter, Stack } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View, TextInput } from 'react-native';
 import { ArrowLeftButton } from '@/components/icons';
 import { useState } from 'react';
-import { CancelButton } from '@/components/ui/cancel-button';
+import { CancelButton } from '@/components/cancel-button';
+import { SaveButton } from '@/components/SaveButton';
 
 export default function AddVaccinesScreen() {
   const router = useRouter();
@@ -76,10 +77,10 @@ const handleSave = () => {
            />
         </View>
 
-        
+
          <View style={styles.botoesContainer}>
        <CancelButton onPress={() => router.back()} />
-  
+        <SaveButton onPress={handleSave} />
          
         </View>
       
