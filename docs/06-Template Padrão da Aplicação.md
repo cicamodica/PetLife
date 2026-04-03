@@ -5,6 +5,10 @@
 
 A escolha tem como objetivo sintetizar visualmente a complexidade do problema que o aplicativo se propõe a resolver, traduzindo-o em uma imagem amigável, moderna e confiável. 
 
+
+![alt](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t7-g1-petlife/blob/main/src/petlife/assets/images/Logo%20Pet%20Life%20Oficial%20_Nunito.png)
+
+
 Observe como os elementos visuais desta marca se conectam perfeitamente com os objetivos, a justificativa e o público-alvo deste projeto: 
 
 **1. Simbolismo e Forma (A Pata e o Ícone)** 
@@ -39,6 +43,12 @@ A sombra sutil projetada pela pata dentro do círculo adiciona uma camada de pro
 
 ## Definição de identidade visual  
 
+### Paleta de cores
+
+![paleta de cores](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t7-g1-petlife/blob/main/src/petlife/assets/images/paleta%20de%20cores%20PetLife.png)
+
+<br>
+
 ### Tipografia
 As escolhas tipográficas não foram aleatórias — cada fonte foi selecionada a partir de três eixos: o DNA visual do logo, os dois perfis de usuário (tutor e veterinário) e a psicologia das formas tipográficas. Por isso a escolha dos ícones foi [Lucide](https://lucide.dev/).
 
@@ -51,30 +61,41 @@ O app tem dois perfis radicalmente diferentes convivendo na mesma interface:
 
 A estratégia é criar uma hierarquia tipográfica que atenda os dois públicos simultaneamente. Desta forma, cada camada do texto "fala" com um usuário diferente. 
 
+<br>
+
 >**Fonte da logomarca / Primária - Identidade e impacto emocional** 
 >
+>![Nunito Extra Bold Fonte Primária](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t7-g1-petlife/blob/main/src/petlife/assets/images/tipografia-nunito-primaria-extrabold-600.png)
+>
 >[Nunito](https://fonts.google.com/specimen/Nunito?specimen.preview.text=Todos+os+seres+humanos+nascem+livres+e+iguais&preview.script=Latn&preview.lang=pt_Latn)
+>
 >As terminações circulares ativam percepção de segurança — o mesmo princípio de design de brinquedos infantis e logotipos de saúde. Essa tipografia remete a: afeto, confiança, acolhimento e leveza. 
 
 <br>
 
 >**Fonte Secundária - organização e navegação** 
 >
->[Nunito](https://fonts.google.com/specimen/Nunito?specimen.preview.text=Todos+os+seres+humanos+nascem+livres+e+iguais&preview.script=Latn&preview.lang=pt_Latn)
+> ![Nunito Fonte secundária](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t7-g1-petlife/blob/main/src/petlife/assets/images/fonte-secundaria-nunito-semibold-600.png)
+>
+> [Nunito](https://fonts.google.com/specimen/Nunito?specimen.preview.text=Todos+os+seres+humanos+nascem+livres+e+iguais&preview.script=Latn&preview.lang=pt_Latn)
+>
 >A escolha pela mesma tipografia Nunito, porém variando para o SemiBold 600, mantém a coesão visual enquanto reduz a carga emocional, realizando uma transição suave para o conteúdo técnico. Assim essa variação traz: organização, clareza e familiaridade.
 
 <br>
 
 >**Fonte de texto / corpo - precisão e legibilidade** 
 >
+> ![Fonte Nunito Regular](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t7-g1-petlife/blob/main/src/petlife/assets/images/Tipografia_nunito-regular-400.png) 
+>
 >[Nunito](https://fonts.google.com/specimen/Nunito?specimen.preview.text=Todos+os+seres+humanos+nascem+livres+e+iguais&preview.script=Latn&preview.lang=pt_Latn)
+>
 >A diminuição de "personalidade" é intencional — em contexto clínico, a fonte "desaparece" e o dado assume o protagonismo. Assim, a variação do Nunito Regular 400 traz credibilidade, precisão, neutralidade e profissionalismo. 
 
 <br>
 
 ### Iconografia
 
-A iconografia precisa seguir o mesmo princípio da tipografia: **acolhedora na camada emocional, precisa na camada clínica**. A escolha do estilo de ícone é tão estratégica quanto a escolha da fonte.
+A iconografia precisa seguir o mesmo princípio da tipografia: **acolhedora na camada emocional, precisa na camada clínica**. A escolha do estilo de ícone é tão estratégica quanto a escolha da fonte. Por isso a escolha dos ícones foi [Lucide](https://lucide.dev/).
 
 - **Ícones outlined** têm leveza visual e não competem com o texto — fundamentais num app com muita informação clínica.
   
@@ -82,14 +103,23 @@ A iconografia precisa seguir o mesmo princípio da tipografia: **acolhedora na c
   
 - **Tamanho fixo:** 24×24px na interface, 48×48px em destaque. Grade de 24px garante alinhamento com a tipografia Nunito Regular 400 em 14px — eles respiram juntos.
   
-- **Cor semântica:** Rosa #E64A92 para ações do tutor (afeto, cuidado), azul #185FA5 para contexto clínico (dados, diagnóstico), laranja #E6764A para navegação estrutural.
+- **Cor semântica:** Rosa #E64A92 para ações do tutor (afeto, cuidado), azul #4A8AE6 para contexto clínico (dados, diagnóstico), laranja #E6764A para navegação estrutural.
+
+<br>
+
+![cor semantica](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t7-g1-petlife/blob/main/src/petlife/assets/images/Cor-semantica-iconografia.png)
+
+<br>
 
 **Alguns padrões usados no PetLife:** 
 
+![iconografia](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t7-g1-petlife/blob/main/src/petlife/assets/images/Captura%20de%20tela%202026-04-02%20223759.png)
 
 <br>
 
 ### Responsividade
+
+![responsividade](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t7-g1-petlife/blob/main/src/petlife/assets/images/responsividade.png)
 
 - **Mobile-first** 
 O design começa pelo menor ecrã — 390px. Isso garante que a experiência do tutor (usuário principal, acessa pelo celular) seja prioridade absoluta.  
