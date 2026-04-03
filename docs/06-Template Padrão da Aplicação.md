@@ -1,12 +1,120 @@
+
 # Template Padrão da Aplicação
 
-<span style="color:red">Pré-requisitos: <a href="2-Especificação do Projeto.md"> Especificação do Projeto</a></span>, <a href="3-Projeto de Interface.md"> Projeto de Interface</a>, <a href="4-Metodologia.md"> Metodologia</a>
+## Logo
 
-Layout padrão da aplicação que será utilizado em todas as páginas com a definição de identidade visual, aspectos de responsividade e iconografia.
+A escolha tem como objetivo sintetizar visualmente a complexidade do problema que o aplicativo se propõe a resolver, traduzindo-o em uma imagem amigável, moderna e confiável. 
 
-> **Links Úteis**:
+Observe como os elementos visuais desta marca se conectam perfeitamente com os objetivos, a justificativa e o público-alvo deste projeto: 
+
+**1. Simbolismo e Forma (A Pata e o Ícone)** 
+
+- **A Pata (Foco no Animal):** O uso da pata é o símbolo universal do cuidado animal. Ela deixa claro, em uma fração de segundo, sobre o que é o aplicativo. Ao colocar a pata no centro de tudo, a logo reforça a premissa do projeto: "o histórico acompanha o animal, não a clínica". 
+- **O Círculo (Centralização e Proteção):** A pata está inserida dentro de um círculo perfeito. Isso remete diretamente ao seu objetivo de ser o "dossiê de saúde definitivo" e centralizado. O círculo transmite a ideia de um ciclo contínuo (a rotina e a memória clínica do pet) e de proteção, mostrando que os dados estão guardados em um ambiente seguro (mitigando os riscos e perdas de informação). 
+- **O Container Quadrado Arredondado:** O formato externo remete imediatamente a um ícone de aplicativo mobile. Isso estabelece a natureza digital e tecnológica da solução, indicando facilidade de acesso na palma da mão, o que é essencial tanto para o tutor no dia a dia quanto para o veterinário em emergências.
+
+<br>
+
+**2. A Paleta de Cores e o Gradiente** 
+
+As cores escolhidas fazem a ponte exata entre os dois públicos-alvo (Tutor e Veterinário): 
+
+- **Laranja/Pêssego (O Círculo Central):** O tom quente no centro transmite acolhimento, energia, empatia e o afeto da relação entre o tutor e seu pet. Ajuda a quebrar a frieza de um sistema puramente médico, reduzindo a "ansiedade da gestão de saúde animal" mencionada na sua justificativa. 
+- **Gradiente de Fundo (Roxo, Rosa e Laranja):** O uso do gradiente moderno (que transita de tons frios para quentes) traz um forte apelo tecnológico. O azul/roxo remete à confiança, inteligência de dados, governança e segurança médica (essencial para a adesão do médico veterinário). A transição suave das cores representa a fluidez e a colaboração interoperável que o app propõe entre a casa (tutor) e a clínica (veterinário).
+  
+<br>
+
+**3. A Tipografia (Fonte Nunito)** 
+
+- **Clareza e Acessibilidade:** A fonte Nunito é uma tipografia sem serifa com terminações arredondadas. Ela é extremamente legível nas telas dos smartphones, o que facilita o uso diário e rápido. 
+- **Tom de Voz Amigável:** Suas curvas suaves transmitem uma sensação de proximidade e segurança. Ela não é excessivamente rígida ou corporativa, o que poderia afastar o tutor, mas é limpa e estruturada o suficiente para transmitir a seriedade e o rigor clínico exigidos pelo médico veterinário.
+
+<br>
+
+**4. O Efeito de Sombra (Drop Shadow)**
+
+A sombra sutil projetada pela pata dentro do círculo adiciona uma camada de profundidade (design tridimensional/Material Design). Isso passa a sensação de que o aplicativo é uma ferramenta tátil, moderna, atualizada e com uma interface de usuário (UI) de alta qualidade, o que gera credibilidade imediata. 
+
+**Resumo da Escolha:** A logo equilibra o aspecto emocional do cuidado pet (pata, cores quentes, cantos arredondados) com a segurança tecnológica necessária para um prontuário médico (design limpo, tipografia clara, formato de app, gradiente digital). Ela convida o tutor ao uso diário sem assustá-lo, ao mesmo tempo em que transmite ao veterinário que se trata de uma ferramenta séria e organizada. 
+
+## Definição de identidade visual  
+
+### Tipografia
+As escolhas tipográficas não foram aleatórias — cada fonte foi selecionada a partir de três eixos: o DNA visual do logo, os dois perfis de usuário (tutor e veterinário) e a psicologia das formas tipográficas. Por isso a escolha dos ícones foi [Lucide](https://lucide.dev/).
+
+**A estratégia dos dois usuários** 
+
+O app tem dois perfis radicalmente diferentes convivendo na mesma interface: 
+
+- O tutor está num estado emocional carregado. Cuida de um ser que ama, sente ansiedade quando o pet adoece, busca segurança, familiaridade. Ele precisa que a interface pareça acolhedora, quase terapêutica. 
+- Já o veterinário está em modo técnico. Lê prontuários, prescreve, toma decisões clínicas. Ele precisa que a interface seja precisa, limpa e sem ruído visual. 
+
+A estratégia é criar uma hierarquia tipográfica que atenda os dois públicos simultaneamente. Desta forma, cada camada do texto "fala" com um usuário diferente. 
+
+>**Fonte da logomarca / Primária - Identidade e impacto emocional** 
 >
-> - [CSS Website Layout (W3Schools)](https://www.w3schools.com/css/css_website_layout.asp)
-> - [Website Page Layouts](http://www.cellbiol.com/bioinformatics_web_development/chapter-3-your-first-web-page-learning-html-and-css/website-page-layouts/)
-> - [Perfect Liquid Layout](https://matthewjamestaylor.com/perfect-liquid-layouts)
-> - [How and Why Icons Improve Your Web Design](https://usabilla.com/blog/how-and-why-icons-improve-you-web-design/)
+>[Nunito](https://fonts.google.com/specimen/Nunito?specimen.preview.text=Todos+os+seres+humanos+nascem+livres+e+iguais&preview.script=Latn&preview.lang=pt_Latn)
+>As terminações circulares ativam percepção de segurança — o mesmo princípio de design de brinquedos infantis e logotipos de saúde. Essa tipografia remete a: afeto, confiança, acolhimento e leveza. 
+
+<br>
+
+>**Fonte Secundária - organização e navegação** 
+>
+>[Nunito](https://fonts.google.com/specimen/Nunito?specimen.preview.text=Todos+os+seres+humanos+nascem+livres+e+iguais&preview.script=Latn&preview.lang=pt_Latn)
+>A escolha pela mesma tipografia Nunito, porém variando para o SemiBold 600, mantém a coesão visual enquanto reduz a carga emocional, realizando uma transição suave para o conteúdo técnico. Assim essa variação traz: organização, clareza e familiaridade.
+
+<br>
+
+>**Fonte de texto / corpo - precisão e legibilidade** 
+>
+>[Nunito](https://fonts.google.com/specimen/Nunito?specimen.preview.text=Todos+os+seres+humanos+nascem+livres+e+iguais&preview.script=Latn&preview.lang=pt_Latn)
+>A diminuição de "personalidade" é intencional — em contexto clínico, a fonte "desaparece" e o dado assume o protagonismo. Assim, a variação do Nunito Regular 400 traz credibilidade, precisão, neutralidade e profissionalismo. 
+
+<br>
+
+### Iconografia
+
+A iconografia precisa seguir o mesmo princípio da tipografia: **acolhedora na camada emocional, precisa na camada clínica**. A escolha do estilo de ícone é tão estratégica quanto a escolha da fonte.
+
+- **Ícones outlined** têm leveza visual e não competem com o texto — fundamentais num app com muita informação clínica.
+  
+- **Cantos arredondados** espelham a tipografia. O mesmo arredondamento do Nunito deve aparecer nos terminais dos traços — consistência entre fonte e ícone é o que faz o sistema parecer desenhado por um único autor.
+  
+- **Tamanho fixo:** 24×24px na interface, 48×48px em destaque. Grade de 24px garante alinhamento com a tipografia Nunito Regular 400 em 14px — eles respiram juntos.
+  
+- **Cor semântica:** Rosa #E64A92 para ações do tutor (afeto, cuidado), azul #185FA5 para contexto clínico (dados, diagnóstico), laranja #E6764A para navegação estrutural.
+
+**Alguns padrões usados no PetLife:** 
+
+
+<br>
+
+### Responsividade
+
+- **Mobile-first** 
+O design começa pelo menor ecrã — 390px. Isso garante que a experiência do tutor (usuário principal, acessa pelo celular) seja prioridade absoluta.  
+Base: 390px  
+Nunito 22px mínimo - títulos  
+Nunito 13px - corpo 
+
+- **Layout 100% fluido** 
+Os elementos usam porcentagens, fr units ou max-width. Os cards de paciente, os campos do formulário e os blocos do prontuário se expandem e contraem conforme a tela, sem quebrar e transbordar. Desse modo, o conteúdo não fica estático num tamanho rígido. 
+width: 100% 
+max-width por breakpoint 
+
+- **Bottom bar sempre fixa** 
+A barra de navegação inferior com os ícones Lucide fica fixada no rodapé, independentemente do scroll. Assim, os ícones de Início e Perfil permanecem acessíveis em qualquer tela ou contexto. 
+Position: fixed - bottom: 0 
+Lucide 20px - área toque 44px 
+Nunito Semibold 600: labels 
+
+- **Sidebar não aparece no mobile** 
+A sidebar de navegação lateral — usada no tablet e Desktop é completamente ocultada no mobile. No celular, essa navegação migra para a Bottom bar  (sempre fixa). Isso evita que a tela pequena fique cheia de informação supérflua e foque no que importa: no conteúdo principal. 
+Display: none abaixo de 768px  
+Nunito Semibold 600: itens 
+ 
+- **Elementos adaptáveis, usando tokens de cor e radius** 
+Cores, raios de borda e espaçamentos são definidos como design tokens — variáveis centralizadas que mudam automaticamente conforme o contexto (modo claro/escuro, tamanho de tela). Os tokens da paleta PetLife (#E64A92, #4A8AE6, #E6764A) e os radius do Nunito são aplicados de forma consistente em todos os dispositivos sem reescrever regras. 
+
+ 
+
