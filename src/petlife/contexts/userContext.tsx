@@ -6,7 +6,7 @@ export interface User {
   password: string;
   isLoggedIn: boolean;
   perfil: "tutor" | "veterinario";
-  id: number
+  id: string  // usar crypto.randomUUID() para gerar o id no cadastro
 }
 
 interface UserContextType {
