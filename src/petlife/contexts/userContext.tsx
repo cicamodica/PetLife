@@ -6,6 +6,7 @@ export interface User {
   password: string;
   isLoggedIn: boolean;
   perfil: "tutor" | "veterinario";
+  id: number
 }
 
 interface UserContextType {

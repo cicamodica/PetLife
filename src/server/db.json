@@ -1,7 +1,7 @@
 {
   "users": [
     {
-      "id": 1,
+      "id": "1",
       "email": "erisonn.santos@gmail.com",
       "name": "Erison Guimarães",
       "password": "12345",
@@ -9,12 +9,13 @@
       "perfil": "tutor"
     },
     {
-      "id": 2,
+      "id": "2",
       "email": "ceciliacmodica@gmail.com",
       "name": "Cecilia Modica",
       "password": "12345",
       "isLoggedIn": false,
       "perfil": "veterinario"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
