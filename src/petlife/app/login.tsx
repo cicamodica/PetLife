@@ -16,10 +16,12 @@ export default function LoginScreen() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const isLoginDisabled = !email.length || password.length < 6;
+
   if (loading)
     return (
       <View>
-        <Text>Carregando...</Text>
+        <Text>...</Text>
       </View>
     );
 
@@ -85,7 +87,7 @@ export default function LoginScreen() {
 
       <View style={styles.inputContainer}>
         {error && (
-          <ThemedText style={styles.label} type="default">
+          <ThemedText style={styles.error} type="default">
             {error}
           </ThemedText>
         )}
@@ -112,7 +114,11 @@ export default function LoginScreen() {
         />
       </View>
       <View style={styles.inputContainer}>
-        <GradientButton text="Entrar" handlePress={handleLogin} />
+        <GradientButton
+          disabled={isLoginDisabled}
+          text="Entrar"
+          handlePress={handleLogin}
+        />
       </View>
       <View>
         <ThemedText
@@ -140,6 +146,11 @@ const styles = StyleSheet.create({
     fontSize: 16,
     marginBottom: 5,
     color: "#333",
+  },
+  error: {
+    fontSize: 16,
+    marginBottom: 5,
+    color: "red",
   },
   input: {
     backgroundColor: "white",
