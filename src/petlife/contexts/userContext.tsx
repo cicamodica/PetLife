@@ -1,11 +1,11 @@
 import { createContext, useState } from "react";
 
-interface User {
-    email: string
-    name: string
-    password: string
-    isLoggedIn: boolean
-    perfil: "tutor" | "veterinario"
+export interface User {
+  email: string;
+  name: string;
+  password: string;
+  isLoggedIn: boolean;
+  perfil: "tutor" | "veterinario";
 }
 
 interface UserContextType {
@@ -14,18 +14,14 @@ interface UserContextType {
 }
 
 export const UserContext = createContext<UserContextType>({
-    user: null,
-    setUser: (user: User | null) => {}
+  user: null,
+  setUser: (user: User | null) => {},
 });
 
-const UserProvider = ({children}: {children: React.ReactNode}) => {
-     const [ user, setUser] = useState<User | null>(null)
+const UserProvider = ({ children }: { children: React.ReactNode }) => {
+  const [user, setUser] = useState<User | null>(null);
 
-     return (
-        <UserContext value={{ user, setUser }}>
-            {children}
-        </UserContext>
-     )
-}
+  return <UserContext value={{ user, setUser }}>{children}</UserContext>;
+};
 
 export default UserProvider;
