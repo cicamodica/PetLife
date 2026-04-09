@@ -66,7 +66,7 @@ export default function ShareProfileScreen() {
           name="Dr. Carlos"
           clinic="Clínica Animal Saúde"
           distance="5km"
-          avatar={require('../../../../assets/images/profile-photo.jpg')}
+          avatar={require('@/assets/images/profile-photo.jpg')}
         />
 
       </ScrollView>
