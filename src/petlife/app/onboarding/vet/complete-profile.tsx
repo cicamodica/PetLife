@@ -3,9 +3,11 @@ import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-nati
 import { Feather } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
 import { useRouter } from 'expo-router';
-import { FormInput } from '../../../components/form-input';
-import { HomeHeader } from '../../../components/home-header';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Colors, Spacing, Radius, Typography, IconSize } from '@/constants/theme';
+import { FormInput } from '../../../components/form-input'; 
+import { HomeHeader } from '../../../components/home-header'; 
+import { Button } from '../../../components/ui/button';
 
 export default function ProfileVetScreen() {
   const router = useRouter();
@@ -25,20 +27,20 @@ export default function ProfileVetScreen() {
 
                   <View style={styles.photoContainer}>
                     <TouchableOpacity style={styles.photoCircle}>
-                      <Feather name="camera" size={32} color="#A0AEC0" />
+                      <Feather name="camera" size={IconSize.xl + 4} color="#A0AEC0" />
                         <View style={styles.cameraBadge}>
-                          <Feather name="camera" size={14} color="#FFF" />
+                          <Feather name="camera" size={14} color={Colors.textLight} />
                         </View>
                     </TouchableOpacity>
                       <Text style={styles.photoLabel}>Foto *</Text>
                   </View>
 
-                  <FormInput label="Nome Completo" placeholder="Ex: Mariana Gressi" />
+                  <FormInput label="Nome Completo" placeholder="Ex: João da Silva" />
                   <View style={styles.inputGroup}>
                     <Text style={styles.label}>Data de Nascimento *</Text>
                     <TouchableOpacity style={styles.dateInput}>
                       <Text style={styles.datePlaceholder}>dd/mm/aaaa</Text>
-                      <Feather name="calendar" size={18} color="#4A5568" />
+                      <Feather name="calendar" size={IconSize.md} color={Colors.textLight} />
                     </TouchableOpacity>
                   </View>
 
@@ -47,7 +49,7 @@ export default function ProfileVetScreen() {
                   <View style={styles.inputGroup}>
                     <Text style={styles.label}>Comprovação CRMV *</Text>
                     <TouchableOpacity style={styles.uploadBox}>
-                      <Feather name="upload" size={24} color="#64748B" style={styles.uploadIcon} />
+                      <Feather name="upload" size={IconSize.lg} color={Colors.textLight} style={styles.uploadIcon} />
                       <Text style={styles.uploadText}>Fazer upload do documento</Text>
                     </TouchableOpacity>
                   </View>
@@ -55,9 +57,12 @@ export default function ProfileVetScreen() {
                   <FormInput label="CNPJ (opcional)" placeholder="00.000.000/0000-00" keyboardType="numeric" />
                   <FormInput label="Endereço de Trabalho" placeholder="Rua, número, bairro, cidade, estado" />
 
-                  <TouchableOpacity style={styles.button} onPress={() => router.push('/vet' as any)}>
-                    <Text style={styles.buttonText}>Começar a Usar</Text>
-                  </TouchableOpacity>
+                 <TouchableOpacity 
+                style={styles.vetButton} 
+                onPress={() => router.push('/vet' as any)}
+              >
+                <Text style={styles.vetButtonText}>Começar a Usar</Text>
+              </TouchableOpacity>
           </ScrollView>
         </View>
       </SafeAreaView>
@@ -67,86 +72,88 @@ export default function ProfileVetScreen() {
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: Colors.white,
   },
-  container: { flex: 1, backgroundColor: '#FFF' },
-  headerTitle: { fontSize: 22, fontWeight: 'bold', color: '#1A202C', marginBottom: 15 },
-  scrollContent: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 40 },
+  container: { flex: 1, backgroundColor: Colors.white },
+  headerTitle: { fontSize: Typography.xxl - 2, fontWeight: 'bold', color: Colors.black, marginBottom: Spacing.lg },
+  scrollContent: { paddingHorizontal: Spacing.xl, paddingTop: Spacing.sm, paddingBottom: 40 },
   alertCard: {
-    backgroundColor: '#EFF6FF',
+    backgroundColor: Colors.infoSoft,
     borderLeftWidth: 4,
-    borderLeftColor: '#3B82F6',
-    padding: 16,
-    borderRadius: 8,
-    marginBottom: 24,
-    marginTop: 10,
-    borderTopRightRadius: 12,
-    borderBottomRightRadius: 12,
+    borderLeftColor: Colors.info,
+    padding: Spacing.lg,
+    borderRadius: Radius.sm,
+    marginBottom: Spacing.xxl,
+    marginTop: Spacing.md,
   },
-  alertText: { color: '#1D4ED8', fontSize: 14, lineHeight: 20 },
-  photoContainer: { alignItems: 'center', marginBottom: 30 },
+  alertText: { color:Colors.info, fontSize: Typography.sm, lineHeight: 20 , fontWeight: '600'},
+  photoContainer: { alignItems: 'center', marginBottom: Spacing.xxxl },
   photoCircle: {
     width: 120,
     height: 120,
-    borderRadius: 60,
-    backgroundColor: '#EDF2F7',
+    borderRadius: Radius.pill,
+    backgroundColor: Colors.border,
     alignItems: 'center',
     justifyContent: 'center',
     position: 'relative',
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: Colors.borderStrong,
   },
   cameraBadge: {
     position: 'absolute',
     bottom: 5,
     right: 5,
-    backgroundColor: '#2563EB',
+    backgroundColor: Colors.info,
     width: 32,
     height: 32,
-    borderRadius: 16,
+    borderRadius: Radius.pill,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 2,
-    borderColor: '#FFF',
+    borderColor: Colors.white,
   },
-  photoLabel: { marginTop: 8, color: '#4A5568', fontSize: 12 },
-  inputGroup: { marginBottom: 16 },
-  label: { fontSize: 14, fontWeight: '600', color: '#4A5568', marginBottom: 8 },
+  photoLabel: { marginTop: Spacing.sm, color: Colors.textMuted, fontSize: Typography.xs },
+  inputGroup: { marginBottom: Spacing.lg },
+  label: { fontSize: Typography.sm, fontWeight: '600', color: Colors.black, marginBottom: Spacing.xs },
   dateInput: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#F7FAFC',
+    backgroundColor: Colors.border,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
-    borderRadius: 12,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
+    borderColor: Colors.borderStrong,
+    borderRadius: Radius.md,
+    paddingHorizontal: Spacing.lg,
+    minHeight: 48,
   },
-  datePlaceholder: { color: '#1A202C', fontSize: 16 },
+  datePlaceholder: { color: Colors.textLight, fontSize: Typography.md },
   uploadBox: {
-    backgroundColor: '#F8FAFC',
+    backgroundColor: Colors.white,
     borderWidth: 1.5,
-    borderColor: '#CBD5E1',
+    borderColor: Colors.textLight,
     borderStyle: 'dashed',
-    borderRadius: 12,
-    paddingVertical: 24,
+    borderRadius: Radius.md,
+    paddingVertical: Spacing.xxl,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  uploadIcon: { marginBottom: 8 },
-  uploadText: { color: '#334155', fontSize: 14, fontWeight: '500' },
-  button: {
-    backgroundColor: '#2563EB',
-    borderRadius: 12,
-    paddingVertical: 18,
+  uploadIcon: { marginBottom: Spacing.xs },
+  uploadText: { color: Colors.textMuted, fontSize: Typography.sm, fontWeight: '500' },
+
+ vetButton: {
+    backgroundColor: Colors.info, 
+    borderRadius: Radius.pill, 
     alignItems: 'center',
-    marginTop: 20,
-    elevation: 4,
-    shadowColor: '#2563EB',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 6,
+    justifyContent: 'center',
+    minHeight: 44, 
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: Spacing.md,
+    marginTop: Spacing.md,
+    width: '100%',
   },
-  buttonText: { color: '#FFF', fontSize: 18, fontWeight: 'bold' },
+  vetButtonText: {
+    color: Colors.white,
+    fontSize: Typography.sm,
+    fontWeight: '600',
+  }
 });
