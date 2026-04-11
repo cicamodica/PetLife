@@ -52,7 +52,7 @@ export default function ProfileTutorScreen() {
 
           <View style={styles.buttonWrapper}>
             <Button 
-              title="Começar a Usar" 
+              title="Salvar" 
               variant="secondary" 
               onPress={() => router.push('/tutor' as any)} 
             />

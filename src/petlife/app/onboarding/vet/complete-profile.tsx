@@ -61,7 +61,7 @@ export default function ProfileVetScreen() {
                 style={styles.vetButton} 
                 onPress={() => router.push('/vet' as any)}
               >
-                <Text style={styles.vetButtonText}>Começar a Usar</Text>
+                <Text style={styles.vetButtonText}>Salvar</Text>
               </TouchableOpacity>
           </ScrollView>
         </View>
