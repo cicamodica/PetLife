@@ -1,6 +1,9 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Feather } from '@expo/vector-icons';
+import { Colors, Spacing, IconSize } from '@/constants/theme'; 
+import { Card, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
 
 export interface Medication {
   id: string;
@@ -13,29 +16,44 @@ export interface Medication {
 
 export function MedicationCard({ data }: { data: Medication }) {
   return (
-    <View style={styles.cardContainer}>
-      <View style={styles.cardHeader}>
-        <Text style={styles.cardTitle}>{data.name}</Text>
-        <View style={styles.badge}>
-          <Text style={styles.badgeText}>{data.type}</Text>
+    <Card style={styles.cardContainer}>
+      
+      {/* Cabeçalho do Card: Agrupa o Título, o Badge e a Descrição (dosagem) */}
+      <CardHeader>
+        <View style={styles.headerRow}>
+          <CardTitle style={styles.title}>{data.name}</CardTitle>
+          
+          {/* Variante 'info' que  herda a cor azul padrão do tema */}
+          <Badge label={data.type} variant="info" />
         </View>
-      </View>
-      <Text style={styles.cardSubtitle}>{data.dosage} • {data.frequency}</Text>
-      <View style={styles.cardFooter}>
-        <Feather name="clock" size={14} color="#888" />
-        <Text style={styles.footerText}>Até {data.endDate}</Text>
-      </View>
-    </View>
+        
+        {/* CardDescription já vem com a cor textMuted e o tamanho correto */}
+        <CardDescription>
+          {data.dosage} • {data.frequency}
+        </CardDescription>
+      </CardHeader>
+
+      {/* Rodapé do Card: Já vem com flexDirection='row' e gap configurados no Design System */}
+      <CardFooter>
+        <Feather name="clock" size={14} color={Colors.textMuted} />
+        <CardDescription>Até {data.endDate}</CardDescription>
+      </CardFooter>
+
+    </Card>
   );
 }
 
 const styles = StyleSheet.create({
-  cardContainer: { backgroundColor: '#FFF', borderRadius: 16, padding: 20, marginBottom: 16, elevation: 3, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.05, shadowRadius: 4 },
-  cardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
-  cardTitle: { fontSize: 18, fontWeight: 'bold', color: '#1A202C', flex: 1 },
-  badge: { backgroundColor: '#E6F0FF', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 12, marginLeft: 10 },
-  badgeText: { color: '#3B82F6', fontSize: 12, fontWeight: 'bold' },
-  cardSubtitle: { fontSize: 14, color: '#718096', marginTop: 8, marginBottom: 16 },
-  cardFooter: { flexDirection: 'row', alignItems: 'center' },
-  footerText: { fontSize: 14, color: '#718096', marginLeft: 6 },
+  cardContainer: {
+     marginBottom: Spacing.lg,
+    },
+  headerRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+  },
+  title: {
+    flex: 1,
+    marginRight: Spacing.md, 
+  },
 });
