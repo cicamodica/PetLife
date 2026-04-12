@@ -117,6 +117,14 @@ export default function TabLayout() {
         title: 'Perfil do Veterinário',
         }} />
 
+        <Tabs.Screen
+            name="add-evento"
+            options={{
+              href: null,
+              title: 'Adicionar Evento',
+            }}/>
+
+
     </Tabs>
   );
 }
