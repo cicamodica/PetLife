@@ -42,7 +42,7 @@ export default function TabLayout() {
         tabBarActiveBackgroundColor: "#fde9de",
         tabBarButton: HapticTab,
       }}
-    >
+      >
       {/* Tutor */}
       <Tabs.Screen
         name="tutor"
@@ -105,6 +105,64 @@ export default function TabLayout() {
           ),
         }}
       />
+      <Tabs.Screen name="tutor/pets/add-pet" options={{ href: null }} />
+      <Tabs.Screen name="tutor/pets/[petId]/index" options={{ href: null }} />
+      <Tabs.Screen name="tutor/pets/[petId]/share-profile" options={{ href: null }} />
+      <Tabs.Screen name="tutor/pets/[petId]/diary/index" options={{ href: null }} />
+      <Tabs.Screen name="tutor/pets/[petId]/diary/add" options={{ href: null }} />
+      <Tabs.Screen name="tutor/pets/[petId]/diary/pet-diary" options={{ href: null }} />
+      <Tabs.Screen name="vet/patients/[petId]/index" options={{ href: null }} />
+      <Tabs.Screen name="vet/patients/[petId]/diary/patient-diary" options={{ href: null }} />
+      <Tabs.Screen
+        name="vaccines"
+        options={{
+          href: null,
+          title: "Vacinas",
+        }}
+      />
+      <Tabs.Screen
+        name="share-profile"
+        options={{
+          href: null,
+          title: "Compartilhamento",
+        }}
+      />
+      <Tabs.Screen
+      name="treatments"
+      options={{
+        href: null,
+        title: 'Tratamentos',
+        }}
+      />
+      <Tabs.Screen
+      name="add-treatment"
+      options={{
+        href: null,
+        title: 'Adicionar Tratamento',
+        }} />
+
+     <Tabs.Screen
+      name="profile-tutor"
+      options={{
+        href: null,
+        title: 'Perfil do Tutor',
+        }} />
+
+     <Tabs.Screen
+      name="profile-vet"
+      options={{
+        href: null,
+        title: 'Perfil do Veterinário',
+        }} />
+
+        <Tabs.Screen
+            name="add-evento"
+            options={{
+              href: null,
+              title: 'Adicionar Evento',
+            }}/>
+
+
     </Tabs>
   );
 }

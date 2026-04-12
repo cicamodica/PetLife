@@ -4,8 +4,10 @@ import { Feather } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
 import { FormInput } from '../../../components/form-input';
 import { useRouter } from 'expo-router';
-import { HomeHeader } from '../../../components/home-header';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Colors, Spacing, Radius, Typography, IconSize } from '@/constants/theme';
+import { Button } from '../../../components/ui/button';         
+import { HomeHeader } from '../../../components/home-header';
 
 export default function ProfileTutorScreen() {
   const router = useRouter();
@@ -25,32 +27,36 @@ export default function ProfileTutorScreen() {
 
           <View style={styles.photoContainer}>
             <TouchableOpacity style={styles.photoCircle}>
-              <Feather name="camera" size={32} color="#A0AEC0" />
+              <Feather name="camera" size={IconSize.xl + 4} color={Colors.textLight} />
               <View style={styles.cameraBadge}>
-                <Feather name="camera" size={14} color="#FFF" />
+                <Feather name="camera" size={IconSize.sm} color={Colors.white} />
               </View>
             </TouchableOpacity>
             <Text style={styles.photoLabel}>Foto (opcional)</Text>
           </View>
 
-          <FormInput label="Nome Completo" placeholder="Ex: Mariana Gressi" />
+          <FormInput label="Nome Completo" placeholder="Ex: João da Silva" />
           <FormInput label="CPF" placeholder="000.000.000-00" keyboardType="numeric" />
 
           <View style={styles.inputGroup}>
             <Text style={styles.label}>Data de Nascimento *</Text>
             <TouchableOpacity style={styles.dateInput}>
               <Text style={styles.datePlaceholder}>dd/mm/aaaa</Text>
-              <Feather name="calendar" size={18} color="#4A5568" />
+              <Feather name="calendar" size={IconSize.md} color={Colors.black} />
             </TouchableOpacity>
           </View>
 
-          <FormInput label="E-mail" placeholder="Mary@gmail.com" keyboardType="email-address" />
+          <FormInput label="E-mail" placeholder="email@gmail.com" keyboardType="email-address" />
           <FormInput label="Telefone" placeholder="(00) 00000-0000" keyboardType="phone-pad" />
           <FormInput label="Endereço" placeholder="Rua, número, bairro, cidade, estado" />
 
-          <TouchableOpacity style={styles.button} onPress={() => router.push('/tutor' as any)}>
-            <Text style={styles.buttonText}>Começar a Usar</Text>
-          </TouchableOpacity>
+          <View style={styles.buttonWrapper}>
+            <Button 
+              title="Salvar" 
+              variant="secondary" 
+              onPress={() => router.push('/tutor' as any)} 
+            />
+          </View>
         </ScrollView>
       </View>
     </SafeAreaView>  
@@ -58,71 +64,61 @@ export default function ProfileTutorScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: '#eef2f7' },
-  container: { flex: 1, backgroundColor: '#FFF' },
-  headerTitle: { fontSize: 22, fontWeight: 'bold', color: '#1A202C', marginBottom: 15 },
-  scrollContent: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 40 },
+  safe: { flex: 1, backgroundColor: Colors.white },
+  container: { flex: 1, backgroundColor: Colors.white },
+  headerTitle: { fontSize: Typography.xxl - 2, fontWeight: 'bold', color: Colors.black, marginBottom: Spacing.lg },
+  scrollContent: { paddingHorizontal: Spacing.xl, paddingTop: Spacing.sm, paddingBottom: 40 },
   alertCard: {
-    backgroundColor: '#FFF5F0',
+    backgroundColor: Colors.warningSoft,
     borderLeftWidth: 4,
-    borderLeftColor: '#F6AD55',
-    padding: 16,
-    borderRadius: 8,
-    marginBottom: 24,
-    marginTop: 10,
+    borderLeftColor: Colors.warning,
+    padding: Spacing.lg,
+    borderRadius:Radius.sm,
+    marginBottom: Spacing.xxl,
+    marginTop: Spacing.md,
   },
-  alertText: { color: '#C05621', fontSize: 14, lineHeight: 20 },
-  photoContainer: { alignItems: 'center', marginBottom: 30 },
+  alertText: { color: Colors.warning, fontSize: Typography.sm, lineHeight: 20 ,fontWeight: '600'},
+  photoContainer: { alignItems: 'center', marginBottom: Spacing.xxxl },
   photoCircle: {
     width: 120,
     height: 120,
-    borderRadius: 60,
-    backgroundColor: '#EDF2F7',
+    borderRadius: Radius.pill,
+    backgroundColor: Colors.border,
     alignItems: 'center',
     justifyContent: 'center',
     position: 'relative',
     borderWidth: 1,
-    borderColor: '#E2E8F0',
+    borderColor: Colors.borderStrong,
   },
   cameraBadge: {
     position: 'absolute',
     bottom: 5,
     right: 5,
-    backgroundColor: '#FF6B00',
+    backgroundColor: Colors.orangeMedium,
     width: 32,
     height: 32,
-    borderRadius: 16,
+    borderRadius: Radius.pill,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 2,
-    borderColor: '#FFF',
+    borderColor: Colors.white,
   },
-  photoLabel: { marginTop: 8, color: '#718096', fontSize: 12 },
-  inputGroup: { marginBottom: 16 },
-  label: { fontSize: 14, fontWeight: '600', color: '#4A5568', marginBottom: 8 },
+  photoLabel: { marginTop: Spacing.sm, color: Colors.textMuted, fontSize: Typography.xs },
+  inputGroup: { marginBottom: Spacing.lg },
+  label: { fontSize: Typography.sm, fontWeight: '600', color: Colors.black, marginBottom: Spacing.xs },
   dateInput: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#F7FAFC',
+    backgroundColor: Colors.border,
     borderWidth: 1,
-    borderColor: '#E2E8F0',
-    borderRadius: 12,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
+    borderColor: Colors.borderStrong,
+    borderRadius: Radius.md,
+    paddingHorizontal: Spacing.lg,
+    minHeight: 48,
   },
-  datePlaceholder: { color: '#A0AEC0', fontSize: 16 },
-  button: {
-    backgroundColor: '#E5006D',
-    borderRadius: 12,
-    paddingVertical: 18,
-    alignItems: 'center',
-    marginTop: 20,
-    elevation: 4,
-    shadowColor: '#E5006D',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 6,
-  },
-  buttonText: { color: '#FFF', fontSize: 18, fontWeight: 'bold' },
+  datePlaceholder: { color: Colors.textLight, fontSize: Typography.md },
+  buttonWrapper: {
+    marginTop: Spacing.md,
+  }
 });
