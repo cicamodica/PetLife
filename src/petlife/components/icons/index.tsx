@@ -1,5 +1,5 @@
 import { Colors } from '@/constants/theme';
-import { Activity, ArrowLeft, Bell, Calendar, Check, Heart, Info, MapPin, QrCode, Stethoscope } from 'lucide-react-native';
+import { Activity, ArrowLeft, Bell, Calendar, Check, Heart, Info, MapPin, QrCode, Shield, Stethoscope } from 'lucide-react-native';
 import React from 'react';
 import { StyleSheet, TouchableOpacity } from 'react-native';
 
@@ -71,6 +71,13 @@ export function CheckIcon({
   color = '#16A34A',
 }: IconProps) {
   return <Check size={size} color={color} />;
+}
+
+export function ShieldIcon({
+  size = 28,
+  color = '#FFFFFF',
+}: IconProps) {
+  return <Shield size={size} color={color} />;
 }
 
 const styles = StyleSheet.create({
