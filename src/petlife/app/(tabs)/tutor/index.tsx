@@ -1,4 +1,5 @@
 import { MyPetsSection } from '@/components/my-pets-section';
+import { HomeHeader } from '@/components/home-header';
 import { Colors } from '@/constants/theme';
 import { getPetById } from '@/data/pets';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -6,10 +7,8 @@ import { Image } from 'expo-image';
 import { useRouter } from "expo-router";
 import {
   AlertCircle,
-  Bell,
   ChevronRight,
   FileText,
-  Heart,
 } from 'lucide-react-native';
 import {
   Pressable,
@@ -68,31 +67,11 @@ export default function TutorHomeScreen() {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.header}>
-          <View style={styles.logoRow}>
-            <View style={styles.logoCircle}>
-              <Heart
-                size={22}
-                color={Colors.orangeMedium}
-                fill={Colors.orangeMedium}
-              />
-            </View>
-            <View style={styles.logoTextRow}>
-              <Text style={styles.logoPet}>Pet </Text>
-              <Text style={styles.logoLife}>Life</Text>
-            </View>
-          </View>
-          <Pressable style={styles.bellWrap} hitSlop={12}>
-            <Bell size={26} color="#374151" strokeWidth={2} />
-            <View style={styles.badge}>
-              <Text style={styles.badgeText}>4</Text>
-            </View>
-          </Pressable>
-        </View>
+        <HomeHeader notificationCount={4} />
 
         {featuredPet ? (
           <Pressable
-            onPress={() => router.push(`/tutor/pet/${featuredPet.id}`)}
+            onPress={() => router.push(`/tutor/pets/${featuredPet.id}`)}
             accessibilityRole="button"
             accessibilityLabel={`Abrir perfil de ${featuredPet.name}`}
           >
@@ -173,9 +152,14 @@ export default function TutorHomeScreen() {
         ))}
 
         <MyPetsSection
-          onNewPet={() => router.push("/tutor/add-pet")}
-          onPressPet={(pet) => router.push(`/tutor/pet/${pet.id}`)}
-        />
+          onNewPet={() => router.push('/tutor/pets/add-pet')}
+          onPressPet={(pet) =>
+           router.push({
+            pathname: '/tutor/pets/[petId]',
+             params: { petId: String(pet.id) },
+           })
+  }
+/>
         {/*}
         <Link href="/treatments" asChild>
           <TouchableOpacity style={styles.testButton}>
@@ -199,66 +183,6 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingHorizontal: 20,
     paddingBottom: 24,
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginBottom: 20,
-    paddingTop: 4,
-  },
-  logoRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-  },
-  logoCircle: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.08,
-    shadowRadius: 3,
-    elevation: 2,
-  },
-  logoTextRow: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-  },
-  logoPet: {
-    fontSize: 22,
-    fontWeight: '700',
-    color: Colors.orangeMedium,
-  },
-  logoLife: {
-    fontSize: 22,
-    fontWeight: '700',
-    color: Colors.pinkMedium,
-  },
-  bellWrap: {
-    position: 'relative',
-    padding: 4,
-  },
-  badge: {
-    position: 'absolute',
-    top: -2,
-    right: -2,
-    minWidth: 20,
-    height: 20,
-    borderRadius: 10,
-    backgroundColor: Colors.pinkMedium,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 5,
-  },
-  badgeText: {
-    color: '#fff',
-    fontSize: 11,
-    fontWeight: '700',
   },
   petCard: {
     flexDirection: 'row',

@@ -1,0 +1,201 @@
+import { HomeHeader } from '@/components/home-header';
+import { PetInfoCard } from '@/components/pet-profile/pet-info-card';
+import {
+  PetQuickActions,
+  type PetQuickActionItem,
+} from '@/components/pet-profile/pet-quick-actions';
+import { PetProfileHero } from '@/components/pet-profile/pet-profile-hero';
+import { PetSegmentTabs } from '@/components/pet-profile/pet-segment-tabs';
+import { Colors } from '@/constants/theme';
+import { getPetById } from '@/data/pets';
+import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
+import {
+  BookOpen,
+  FileText,
+  Pill,
+  Share2,
+  SquarePen,
+  Syringe,
+  Trash2,
+} from 'lucide-react-native';
+import { useState } from 'react';
+import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+type TutorSegment = 'overview' | 'health' | 'routine';
+
+const QUICK_TEAL = '#0d9488';
+const QUICK_PURPLE = '#9333ea';
+
+export default function TutorPetProfileScreen() {
+  const router = useRouter();
+  const { petId } = useLocalSearchParams<{ petId: string }>();
+  const resolvedPetId = Array.isArray(petId) ? petId[0] : petId;
+  const pet = resolvedPetId ? getPetById(resolvedPetId) : undefined;
+  const [segment, setSegment] = useState<TutorSegment>('overview');
+
+  const goBack = () => router.back();
+
+  if (!pet) {
+    return (
+      <SafeAreaView style={styles.safe} edges={['top']}>
+        <View style={styles.missingWrap}>
+          <Text style={styles.missingTitle}>Pet não encontrado</Text>
+          <Pressable style={styles.missingButton} onPress={goBack}>
+            <Text style={styles.missingButtonText}>Voltar</Text>
+          </Pressable>
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  const quickActions: PetQuickActionItem[] = [
+    {
+      id: 'vaccines',
+      label: 'Vacinas',
+      icon: <Syringe size={22} color={Colors.blueMedium} strokeWidth={2} />,
+      badgeCount: pet.vaccineCount,
+      badgeColor: 'blue',
+      onPress: () => router.push('../../../shared/pets/[petId]/vaccines/vaccines'),
+    },
+    {
+      id: 'medicines',
+      label: 'Remédios',
+      icon: <Pill size={22} color={Colors.pinkMedium} strokeWidth={2} />,
+      badgeCount: pet.medicineCount > 0 ? pet.medicineCount : undefined,
+      badgeColor: 'pink',
+      onPress: () => router.push('../../../shared/pets/[petId]/treatments/treatments'), 
+    },
+    {
+      id: 'history',
+      label: 'Histórico',
+      icon: <FileText size={22} color={QUICK_TEAL} strokeWidth={2} />,
+      onPress: () => router.push('../../../shared/pets/[petId]/clinical-history/clinical-history'),
+    },
+    {
+      id: 'diary',
+      label: 'Diário',
+      icon: <BookOpen size={22} color={QUICK_PURPLE} strokeWidth={2} />,
+      onPress: () => router.push({ pathname: '/tutor/pets/[petId]/diary/pet-diary', params: { petId: String(pet.id) } }),
+    },
+  ];
+
+  return (
+    <>
+    <Stack.Screen options={{ headerShown: false }} />
+    <SafeAreaView style={styles.safe} edges={['top']}>
+      <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+        <HomeHeader notificationCount={4} />
+
+        <PetProfileHero
+          petImage={pet.image}
+          petName={pet.name}
+          petBreedAge={pet.breedAge}
+          petWeight={pet.weightLabel}
+          microchip={pet.microchip}
+          onBack={goBack}
+          rightActions={[
+            {
+              id: 'edit',
+              icon: <SquarePen size={22} color="#fff" strokeWidth={2} />,
+              onPress: () => Alert.alert('Editar', 'Funcionalidade em breve.'),
+              accessibilityLabel: 'Editar pet',
+            },
+            {
+              id: 'delete',
+              icon: <Trash2 size={22} color="#fff" strokeWidth={2} />,
+              onPress: () =>
+                Alert.alert('Excluir pet', 'Tem certeza? Esta ação não pode ser desfeita.', [
+                  { text: 'Cancelar', style: 'cancel' },
+                  { text: 'Excluir', style: 'destructive' },
+                ]),
+              accessibilityLabel: 'Excluir pet',
+            },
+          ]}
+        />
+
+        <PetQuickActions items={quickActions} />
+
+        <PetSegmentTabs<TutorSegment>
+          activeKey={segment}
+          onChange={setSegment}
+          items={[
+            { key: 'overview', label: 'Visão Geral' },
+            { key: 'health', label: 'Saúde' },
+            { key: 'routine', label: 'Rotina' },
+          ]}
+        />
+
+        {segment === 'overview' ? (
+          <>
+            <PetInfoCard
+              title="Informações Gerais"
+              rows={[
+                { label: 'Espécie', value: pet.species },
+                { label: 'Raça', value: pet.breed },
+                { label: 'Idade', value: pet.ageLabel },
+                { label: 'Peso Atual', value: pet.weightLabel.replace(/^Peso:\s*/i, '') },
+                { label: 'Microchip', value: pet.microchip, mono: true },
+              ]}
+            />
+            <PetInfoCard title="Veterinário Responsável">
+              <Text style={styles.vetName}>{pet.vetName}</Text>
+            </PetInfoCard>
+            <Pressable
+              style={styles.shareProfileButton}
+              onPress={() => router.push({ pathname: '/tutor/pets/[petId]/share-profile', params: { petId: pet.id } })}
+              accessibilityRole="button"
+              accessibilityLabel="Compartilhar perfil do pet"
+            >
+              <Share2 size={22} color="#fff" strokeWidth={2} />
+              <Text style={styles.shareProfileButtonText}>Compartilhar Perfil</Text>
+            </Pressable>
+          </>
+        ) : null}
+
+        {segment === 'health' ? (
+          <PetInfoCard title="Saúde">
+            <Text style={styles.placeholderText}>{pet.healthNote}</Text>
+          </PetInfoCard>
+        ) : null}
+
+        {segment === 'routine' ? (
+          <PetInfoCard title="Rotina">
+            <Text style={styles.placeholderText}>{pet.routineNote}</Text>
+          </PetInfoCard>
+        ) : null}
+      </ScrollView>
+    </SafeAreaView>
+  </>
+  );
+}
+
+const styles = StyleSheet.create({
+  safe: { flex: 1, backgroundColor: '#fff' },
+  scroll: { flex: 1 },
+  scrollContent: { paddingHorizontal: 20, paddingBottom: 32 },
+  missingWrap: { flex: 1, padding: 24, justifyContent: 'center', alignItems: 'center' },
+  missingTitle: { fontSize: 18, fontWeight: '700', color: '#111', marginBottom: 16 },
+  missingButton: {
+    backgroundColor: Colors.blueMedium,
+    paddingVertical: 12,
+    paddingHorizontal: 24,
+    borderRadius: 12,
+  },
+  missingButtonText: { color: '#fff', fontSize: 16, fontWeight: '700' },
+  vetName: { fontSize: 16, fontWeight: '600', color: '#111' },
+  shareProfileButton: {
+    marginTop: 6,
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 10,
+    backgroundColor: '#2563EB',
+    borderRadius: 14,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+  },
+  shareProfileButtonText: { color: '#fff', fontSize: 16, fontWeight: '700' },
+  placeholderText: { fontSize: 14, color: '#374151', lineHeight: 22 },
+});

@@ -1,11 +1,15 @@
 import { HapticTab } from '@/components/haptic-tab';
 import { Colors } from '@/constants/theme';
-import { Tabs } from 'expo-router';
+import { Tabs, useSegments } from "expo-router";
 import { Calendar, Home, Search, User } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function TabLayout() {
   const insets = useSafeAreaInsets();
+  const segments = useSegments();
+  const segmentPath = segments.join("/");
+  const isVetView =
+    segmentPath.includes("vet") || segmentPath.includes("profile-vet");
 
   return (
     <Tabs
@@ -38,10 +42,12 @@ export default function TabLayout() {
         tabBarActiveBackgroundColor: "#fde9de",
         tabBarButton: HapticTab,
       }}
-    >
+      >
+      {/* Tutor */}
       <Tabs.Screen
         name="tutor"
         options={{
+          href: isVetView ? null : "/tutor",
           title: "Início",
           tabBarIcon: ({ color, focused }) => (
             <Home size={22} color={color} strokeWidth={focused ? 2.5 : 2} />
@@ -51,6 +57,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="search"
         options={{
+          href: isVetView ? null : "/search",
           title: "Buscar",
           tabBarIcon: ({ color, focused }) => (
             <Search size={22} color={color} strokeWidth={focused ? 2.5 : 2} />
@@ -58,8 +65,9 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-        name="calendario"
+        name="calendar"
         options={{
+          href: isVetView ? null : "/calendar",
           title: "Calendário",
           tabBarIcon: ({ color, focused }) => (
             <Calendar size={22} color={color} strokeWidth={focused ? 2.5 : 2} />
@@ -69,13 +77,43 @@ export default function TabLayout() {
       <Tabs.Screen
         name="profile"
         options={{
+          href: isVetView ? null : "/tutor/profile",
           title: "Perfil",
           tabBarIcon: ({ color, focused }) => (
             <User size={22} color={color} strokeWidth={focused ? 2.5 : 2} />
           ),
         }}
       />
+      {/* Vet */}
       <Tabs.Screen
+        name="vet/index"
+        options={{
+          href: isVetView ? "/vet" : null,
+          title: "Início",
+          tabBarIcon: ({ color, focused }) => (
+            <Home size={22} color={color} strokeWidth={focused ? 2.5 : 2} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="vet/profile"
+        options={{
+          href: isVetView ? "/vet/profile" : null,
+          title: "Perfil",
+          tabBarIcon: ({ color, focused }) => (
+            <User size={22} color={color} strokeWidth={focused ? 2.5 : 2} />
+          ),
+        }}
+      />
+      <Tabs.Screen name="tutor/pets/add-pet" options={{ href: null }} />
+      <Tabs.Screen name="tutor/pets/[petId]/index" options={{ href: null }} />
+      <Tabs.Screen name="tutor/pets/[petId]/share-profile" options={{ href: null }} />
+      <Tabs.Screen name="tutor/pets/[petId]/diary/index" options={{ href: null }} />
+      <Tabs.Screen name="tutor/pets/[petId]/diary/add" options={{ href: null }} />
+      <Tabs.Screen name="tutor/pets/[petId]/diary/pet-diary" options={{ href: null }} />
+      <Tabs.Screen name="vet/patients/[petId]/index" options={{ href: null }} />
+      <Tabs.Screen name="vet/patients/[petId]/diary/patient-diary" options={{ href: null }} />
+
         name="vaccines"
         options={{
           href: null,
@@ -89,30 +127,30 @@ export default function TabLayout() {
           title: "Compartilhamento",
         }}
       />
-      <Tabs.Screen 
-      name="treatments" 
-      options={{ 
+      <Tabs.Screen
+      name="treatments"
+      options={{
         href: null,
         title: 'Tratamentos',
-        }} 
+        }}
       />
-      <Tabs.Screen 
-      name="add-treatment" 
-      options={{ 
+      <Tabs.Screen
+      name="add-treatment"
+      options={{
         href: null,
         title: 'Adicionar Tratamento',
         }} />
 
-     <Tabs.Screen 
-      name="profile-tutor" 
-      options={{ 
+     <Tabs.Screen
+      name="profile-tutor"
+      options={{
         href: null,
         title: 'Perfil do Tutor',
         }} />
 
-     <Tabs.Screen 
-      name="profile-vet" 
-      options={{ 
+     <Tabs.Screen
+      name="profile-vet"
+      options={{
         href: null,
         title: 'Perfil do Veterinário',
         }} />
