@@ -6,7 +6,6 @@
       "name": "Erison Guimarães",
       "email": "erisonn.santos@gmail.com",
       "password": "123456",
-      "senha_hash": "$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
       "perfil": "tutor",
       "telefone": "(31) 99999-1111",
       "crmv": null,
@@ -19,10 +18,12 @@
       "name": "Cecilia Modica",
       "email": "ceciliacmodica@gmail.com",
       "password": "123456",
-      "senha_hash": "$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
       "perfil": "veterinario",
       "telefone": "(31) 98888-2222",
       "crmv": "MG-12345",
+      "data_nascimento": "2000-07-12",
+      "cnpj": "12.345.678/0001-99",
+      "endereco_trabalho": "Av. Afonso Pena, 3000 — Belo Horizonte/MG",
       "isLoggedIn": true,
       "criado_at": "2026-01-08T14:30:00.000Z"
     }
@@ -51,6 +52,28 @@
       "especie": "Gato",
       "raca": "Persa",
       "criado_at": "2026-01-12T09:05:00.000Z"
+    },
+    {
+      "nome": "Luninha",
+      "tutor_id": 1,
+      "especie": "Cão",
+      "raca": "SRD",
+      "foto_url": null,
+      "criado_at": "2026-04-12T13:21:05.239Z",
+      "peso_kg": 10,
+      "data_nascimento": "2018-04-12",
+      "id": "QFjGV06TX9o"
+    },
+    {
+      "nome": "Reis",
+      "tutor_id": 1,
+      "especie": "Cão",
+      "raca": "SRD",
+      "foto_url": null,
+      "criado_at": "2026-04-12T13:23:20.381Z",
+      "peso_kg": 5,
+      "data_nascimento": "2011-04-12",
+      "id": "HOkJx4f2bNc"
     }
   ],
   "compartilhamentos": [

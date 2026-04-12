@@ -1,4 +1,6 @@
 import { Colors } from '@/constants/theme';
+import { UserContext } from '@/contexts/userContext';
+import { getJsonServerBaseUrl } from '@/lib/jsonServerBaseUrl';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter, Stack } from 'expo-router';
 import {
@@ -7,8 +9,9 @@ import {
   Heart,
   Upload,
 } from '@/lib/lucide';
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import {
+  ActivityIndicator,
   Platform,
   Pressable,
   ScrollView,
@@ -19,16 +22,96 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+function parsePesoKg(raw: string): number | null {
+  const s = raw.replaceAll(/\s/g, '').replace(',', '.').replaceAll(/kg/gi, '');
+  if (!s) return null;
+  const n = Number.parseFloat(s);
+  return Number.isFinite(n) ? Math.round(n * 100) / 100 : null;
+}
+
+/** Converte "3 anos", "3" em data aproximada de nascimento (YYYY-MM-DD). */
+function parseIdadeToDataNascimento(idadeStr: string): string | null {
+  const t = idadeStr.trim().toLowerCase();
+  const re = /^(\d+)\s*(ano|anos)?$/;
+  const mYears = re.exec(t);
+  if (!mYears) return null;
+  const years = Number.parseInt(mYears[1], 10);
+  if (!Number.isFinite(years) || years < 0 || years > 40) return null;
+  const d = new Date();
+  d.setFullYear(d.getFullYear() - years);
+  return d.toISOString().slice(0, 10);
+}
+
 export default function AddPetScreen() {
   const router = useRouter();
+  const { user } = useContext(UserContext);
   const [nome, setNome] = useState('');
   const [especie, setEspecie] = useState('');
   const [raca, setRaca] = useState('');
   const [idade, setIdade] = useState('');
   const [peso, setPeso] = useState('');
   const [microchip, setMicrochip] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const goBack = () => router.back();
+
+  const canSubmit =
+    nome.trim().length > 0 && especie.trim().length > 0 && !saving;
+
+  const submit = async () => {
+    setError(null);
+    if (!nome.trim() || !especie.trim()) {
+      setError('Preencha pelo menos o nome e a espécie.');
+      return;
+    }
+    if (!user?.id) {
+      setError('Sessão inválida. Entre novamente.');
+      return;
+    }
+    const tutorId = Number.parseInt(String(user.id), 10);
+    if (Number.isNaN(tutorId)) {
+      setError('Não foi possível identificar o tutor.');
+      return;
+    }
+
+    const pesoKg = parsePesoKg(peso);
+    const dataNascimento = parseIdadeToDataNascimento(idade);
+    const chip = microchip.trim();
+
+    const body: Record<string, unknown> = {
+      nome: nome.trim(),
+      tutor_id: tutorId,
+      especie: especie.trim(),
+      raca: raca.trim() || null,
+      foto_url: null,
+      criado_at: new Date().toISOString(),
+    };
+    if (pesoKg != null) body.peso_kg = pesoKg;
+    if (dataNascimento) body.data_nascimento = dataNascimento;
+    if (chip.length > 0) body.microchip = chip;
+
+    setSaving(true);
+    try {
+      const base = getJsonServerBaseUrl();
+      const res = await fetch(`${base}/pets`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      if (!res.ok) {
+        const msg = await res.text().catch(() => '');
+        throw new Error(msg || `HTTP ${res.status}`);
+      }
+      router.back();
+    } catch {
+      setError(
+        'Não foi possível salvar. Verifique se o json-server está rodando.',
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
 
   const photoBorderStyle =
     Platform.OS === 'ios'
@@ -159,6 +242,8 @@ export default function AddPetScreen() {
             keyboardType="numeric"
           />
 
+          {error ? <Text style={styles.errorText}>{error}</Text> : null}
+
           <View style={styles.actionsRow}>
             <Pressable
               style={({ pressed }) => [
@@ -175,15 +260,20 @@ export default function AddPetScreen() {
               colors={[Colors.orangeMedium, Colors.pinkMedium]}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 0 }}
-              style={styles.addGradient}
+              style={[styles.addGradient, !canSubmit && styles.addBtnDisabled]}
             >
               <Pressable
                 style={styles.addBtn}
-                onPress={goBack}
+                onPress={submit}
+                disabled={!canSubmit}
                 accessibilityRole="button"
                 accessibilityLabel="Adicionar pet"
               >
-                <Text style={styles.addBtnText}>Adicionar</Text>
+                {saving ? (
+                  <ActivityIndicator color="#fff" />
+                ) : (
+                  <Text style={styles.addBtnText}>Adicionar</Text>
+                )}
               </Pressable>
             </LinearGradient>
           </View>
@@ -377,5 +467,14 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '700',
     color: '#fff',
+  },
+  addBtnDisabled: {
+    opacity: 0.55,
+  },
+  errorText: {
+    color: '#b91c1c',
+    fontSize: 14,
+    marginBottom: 12,
+    lineHeight: 20,
   },
 });

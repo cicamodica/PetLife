@@ -7,7 +7,10 @@ import {
 import { PetProfileHero } from '@/components/pet-profile/pet-profile-hero';
 import { PetSegmentTabs } from '@/components/pet-profile/pet-segment-tabs';
 import { Colors } from '@/constants/theme';
-import { getPetById } from '@/data/pets';
+import { UserContext } from '@/contexts/userContext';
+import { getPetById, type PetProfile } from '@/data/pets';
+import { fetchPetProfileDetail } from '@/lib/tutorHomeData';
+import { useFocusEffect } from '@react-navigation/native';
 import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
 import {
   BookOpen,
@@ -18,8 +21,16 @@ import {
   Syringe,
   Trash2,
 } from '@/lib/lucide';
-import { useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useCallback, useContext, useState } from 'react';
+import {
+  ActivityIndicator,
+  Alert,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 type TutorSegment = 'overview' | 'health' | 'routine';
@@ -29,12 +40,52 @@ const QUICK_PURPLE = '#9333ea';
 
 export default function TutorPetProfileScreen() {
   const router = useRouter();
+  const { user } = useContext(UserContext);
   const { petId } = useLocalSearchParams<{ petId: string }>();
   const resolvedPetId = Array.isArray(petId) ? petId[0] : petId;
-  const pet = resolvedPetId ? getPetById(resolvedPetId) : undefined;
+
+  const [pet, setPet] = useState<PetProfile | undefined>(undefined);
+  const [loading, setLoading] = useState(true);
   const [segment, setSegment] = useState<TutorSegment>('overview');
 
   const goBack = () => router.back();
+
+  const load = useCallback(async () => {
+    if (!resolvedPetId) {
+      setPet(undefined);
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
+    try {
+      if (user?.id) {
+        const remote = await fetchPetProfileDetail(resolvedPetId, user.id);
+        if (remote) {
+          setPet(remote);
+          return;
+        }
+      }
+      setPet(getPetById(resolvedPetId));
+    } finally {
+      setLoading(false);
+    }
+  }, [resolvedPetId, user?.id]);
+
+  useFocusEffect(
+    useCallback(() => {
+      void load();
+    }, [load]),
+  );
+
+  if (loading) {
+    return (
+      <SafeAreaView style={styles.safe} edges={['top']}>
+        <View style={styles.loadingWrap}>
+          <ActivityIndicator size="large" color={Colors.orangeMedium} />
+        </View>
+      </SafeAreaView>
+    );
+  }
 
   if (!pet) {
     return (
@@ -49,6 +100,8 @@ export default function TutorPetProfileScreen() {
     );
   }
 
+  const petIdParam = String(pet.id);
+
   const quickActions: PetQuickActionItem[] = [
     {
       id: 'vaccines',
@@ -56,7 +109,11 @@ export default function TutorPetProfileScreen() {
       icon: <Syringe size={22} color={Colors.blueMedium} strokeWidth={2} />,
       badgeCount: pet.vaccineCount,
       badgeColor: 'blue',
-      onPress: () => router.push('../../../shared/pets/[petId]/vaccines/vaccines'),
+      onPress: () =>
+        router.push({
+          pathname: '/shared/pets/[petId]/vaccines/vaccines',
+          params: { petId: petIdParam },
+        }),
     },
     {
       id: 'medicines',
@@ -64,19 +121,31 @@ export default function TutorPetProfileScreen() {
       icon: <Pill size={22} color={Colors.pinkMedium} strokeWidth={2} />,
       badgeCount: pet.medicineCount > 0 ? pet.medicineCount : undefined,
       badgeColor: 'pink',
-      onPress: () => router.push('../../../shared/pets/[petId]/treatments/treatments'), 
+      onPress: () =>
+        router.push({
+          pathname: '/shared/pets/[petId]/treatments/treatments',
+          params: { petId: petIdParam },
+        }),
     },
     {
       id: 'history',
       label: 'Histórico',
       icon: <FileText size={22} color={QUICK_TEAL} strokeWidth={2} />,
-      onPress: () => router.push('../../../shared/pets/[petId]/clinical-history/clinical-history'),
+      onPress: () =>
+        router.push({
+          pathname: '/shared/pets/[petId]/clinical-history/clinical-history',
+          params: { petId: petIdParam },
+        }),
     },
     {
       id: 'diary',
       label: 'Diário',
       icon: <BookOpen size={22} color={QUICK_PURPLE} strokeWidth={2} />,
-      onPress: () => router.push({ pathname: '/tutor/pets/[petId]/diary/pet-diary', params: { petId: String(pet.id) } }),
+      onPress: () =>
+        router.push({
+          pathname: '/tutor/pets/[petId]/diary/pet-diary',
+          params: { petId: petIdParam },
+        }),
     },
   ];
 
@@ -143,7 +212,7 @@ export default function TutorPetProfileScreen() {
             </PetInfoCard>
             <Pressable
               style={styles.shareProfileButton}
-              onPress={() => router.push({ pathname: '/tutor/pets/[petId]/share-profile', params: { petId: pet.id } })}
+              onPress={() => router.push({ pathname: '/tutor/pets/[petId]/share-profile', params: { petId: petIdParam } })}
               accessibilityRole="button"
               accessibilityLabel="Compartilhar perfil do pet"
             >
@@ -174,6 +243,12 @@ const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: '#fff' },
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: 20, paddingBottom: 32 },
+  loadingWrap: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 24,
+  },
   missingWrap: { flex: 1, padding: 24, justifyContent: 'center', alignItems: 'center' },
   missingTitle: { fontSize: 18, fontWeight: '700', color: '#111', marginBottom: 16 },
   missingButton: {

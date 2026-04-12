@@ -8,7 +8,7 @@ CREATE TABLE usuarios (
     id INT NOT NULL AUTO_INCREMENT,
     nome VARCHAR(100) NOT NULL,
     email VARCHAR(150) UNIQUE NOT NULL,
-    senha_hash TEXT NOT NULL,
+senha TEXT NOT NULL,
     perfil ENUM('tutor', 'veterinario') NOT NULL,
     telefone VARCHAR(20),
     crmv VARCHAR(20),
