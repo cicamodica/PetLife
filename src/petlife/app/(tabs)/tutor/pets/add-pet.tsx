@@ -69,11 +69,13 @@ export default function AddPetScreen() {
       setError('Sessão inválida. Entre novamente.');
       return;
     }
-    const tutorId = Number.parseInt(String(user.id), 10);
-    if (Number.isNaN(tutorId)) {
-      setError('Não foi possível identificar o tutor.');
-      return;
-    }
+
+    // const tutorId = Number.parseInt(String(user.id), 10);
+    // if (Number.isNaN(tutorId)) {
+    //   console.log(tutorId)
+    //   setError('Não foi possível identificar o tutor.');
+    //   return;
+    // }
 
     const pesoKg = parsePesoKg(peso);
     const dataNascimento = parseIdadeToDataNascimento(idade);
@@ -81,7 +83,7 @@ export default function AddPetScreen() {
 
     const body: Record<string, unknown> = {
       nome: nome.trim(),
-      tutor_id: tutorId,
+      tutor_id: user?.id, //tutorId
       especie: especie.trim(),
       raca: raca.trim() || null,
       foto_url: null,
