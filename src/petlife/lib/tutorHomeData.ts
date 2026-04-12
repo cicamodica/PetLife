@@ -412,6 +412,65 @@ export async function fetchTutorHomeData(tutorId: string): Promise<{
   };
 }
 
+type JsonTutorUserProfile = {
+  id?: string | number;
+  nome?: string;
+  name?: string;
+  email?: string;
+  telefone?: string;
+  cpf?: string | null;
+  data_nascimento?: string | null;
+  endereco?: string | null;
+};
+
+function dashTutorProfileField(s: string | null | undefined): string {
+  const t = s != null ? String(s).trim() : "";
+  return t.length > 0 ? t : "—";
+}
+
+export type TutorProfileScreenData = {
+  displayName: string;
+  cpf: string;
+  birthDate: string;
+  email: string;
+  phone: string;
+  address: string;
+  /** Mesma lógica dos alertas da home do tutor. */
+  notificationCount: number;
+};
+
+/** Perfil do tutor na tela “Minha conta” + contagem de alertas (header). */
+export async function fetchTutorProfileScreenData(
+  tutorId: string,
+): Promise<TutorProfileScreenData> {
+  const tid = nid(tutorId);
+  const [user, home] = await Promise.all([
+    fetchJson<JsonTutorUserProfile>(`/users/${encodeURIComponent(tid)}`),
+    fetchTutorHomeData(tid),
+  ]);
+
+  const displayName =
+    dashTutorProfileField(user.nome) !== "—"
+      ? String(user.nome).trim()
+      : dashTutorProfileField(user.name);
+
+  const birthRaw = user.data_nascimento;
+  const birthDate =
+    birthRaw != null && String(birthRaw).trim() !== ""
+      ? formatDatePt(String(birthRaw))
+      : "—";
+
+  return {
+    displayName,
+    cpf: dashTutorProfileField(user.cpf),
+    birthDate,
+    email: dashTutorProfileField(user.email),
+    phone: dashTutorProfileField(user.telefone),
+    address: dashTutorProfileField(user.endereco),
+    notificationCount: home.alerts.length,
+  };
+}
+
 type JsonDiario = {
   id: string | number;
   pet_id: string | number;

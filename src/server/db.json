@@ -9,6 +9,9 @@
       "perfil": "tutor",
       "telefone": "(31) 99999-1111",
       "crmv": null,
+      "cpf": "123.456.789-00",
+      "data_nascimento": "1992-03-22",
+      "endereco": "Rua dos Jacarandás, 450 — Belo Horizonte/MG",
       "isLoggedIn": true,
       "criado_at": "2026-01-10T10:00:00.000Z"
     },
