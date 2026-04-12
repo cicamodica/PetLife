@@ -77,7 +77,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="profile"
         options={{
-          href: isVetView ? null : "/tutor/profile",
+          href: isVetView ? null : "/profile",
           title: "Perfil",
           tabBarIcon: ({ color, focused }) => (
             <User size={22} color={color} strokeWidth={focused ? 2.5 : 2} />
