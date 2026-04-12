@@ -4,7 +4,6 @@ import {
   ImageSourcePropType,
   StyleSheet,
   Text,
-  TouchableOpacity,
   View,
 } from 'react-native';
 import { CheckIcon, MapPinIcon } from '../icons';
@@ -35,7 +34,7 @@ export function VetCard({
   actionText,
   onActionPress,
 }: VetCardProps) {
-  const computedStatusText = statusText ?? (hasAccess ? 'Compartilhado' : 'Compartilhar');
+  const computedStatusText = statusText ?? (hasAccess ? 'Ativo' : 'Compartilhar');
   const computedPermissionText = permissionText ?? '✓ Permissão concedida';
   const computedActionText = actionText ?? (hasAccess ? 'Revogar' : 'Compartilhar');
 
@@ -72,7 +71,7 @@ export function VetCard({
              <Button
               title={computedActionText}
               onPress={onActionPress}
-              variant="ghost"
+              variant="default"
               size="sm"
               fullWidth={false}
             />
@@ -85,8 +84,9 @@ export function VetCard({
 
 const styles = StyleSheet.create({
   vetCard: {
-    marginTop: Spacing.sm,
+    marginTop: Spacing.lg,
     marginBottom: Spacing.md,
+    marginHorizontal: Spacing.lg,
   },
 
   inner: {

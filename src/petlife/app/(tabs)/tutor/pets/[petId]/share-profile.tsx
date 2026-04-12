@@ -1,19 +1,20 @@
 import {
   ArrowLeftButton,
   InfoIcon,
-  QrCodeIcon,
 } from '@/components/icons';
 import { getPetById } from '@/data/pets';
-import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import {
   ScrollView,
   StyleSheet,
   Text,
-  TouchableOpacity,
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { VetCard } from '@/components/cards/VetCard';
+import { ShareCard } from '@/components/cards/ShareCard'
+import { HomeHeader } from '@/components/home-header';
+import { Colors, Radius, Spacing, Typography } from '@/constants/theme';
 
 export default function ShareProfileScreen() {
   const router = useRouter();
@@ -21,9 +22,12 @@ export default function ShareProfileScreen() {
   const petIdRaw = Array.isArray(petId) ? petId[0] : petId;
   const pet = petIdRaw ? getPetById(petIdRaw) : undefined;
 
-  return ( <><Stack.Screen options={{ headerShown: false }} />
+  return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
+        <View style={styles.homeHeaderWrapper}>
+          <HomeHeader notificationCount={4} />
+        </View>
         <View style={styles.header}>
           <View style={styles.backButtonWrap}>
             <ArrowLeftButton onPress={() => router.back()} />
@@ -36,21 +40,10 @@ export default function ShareProfileScreen() {
           </View>
         </View>
 
-        <View style={styles.card}>
-          <QrCodeIcon />
-          <Text style={styles.cardTitle}>QR Code</Text>
-          <Text style={styles.cardDescription}>
-            Mostre este código para seu veterinário ter acesso ao perfil
-            {pet ? ' de ' : ' do seu pet'}
-            {pet ? (
-              <Text style={styles.cardDescriptionEmphasis}>{pet.name}</Text>
-            ) : null}
-          </Text>
-
-          <TouchableOpacity style={styles.primaryButton} onPress={() => {}}>
-            <Text style={styles.primaryButtonText}>Gerar QR Code</Text>
-          </TouchableOpacity>
-        </View>
+        <ShareCard
+           petName={pet?.name}
+           onGenerateQrCode={() => {}}
+        />
 
         <Text style={styles.sectionTitle}>Veterinários Próximos</Text>
 
@@ -68,113 +61,71 @@ export default function ShareProfileScreen() {
           distance="5km"
           avatar={require('@/assets/images/profile-photo.jpg')}
         />
-
       </ScrollView>
     </SafeAreaView>
-    </>
   );
 }
 
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: Colors.light.background,
   },
   scrollContent: {
-    paddingBottom: 24,
+    paddingBottom: Spacing.xxl,
   },
+  homeHeaderWrapper: {
+  marginHorizontal: Spacing.lg,
+},
   header: {
-    backgroundColor: '#2563EB',
-    paddingHorizontal: 16,
-    paddingTop: 12,
+    backgroundColor: Colors.info,
+    paddingHorizontal: Spacing.lg,
+    paddingTop: Spacing.lg,
     paddingBottom: 28,
     flexDirection: 'row',
     alignItems: 'center',
   },
   backButtonWrap: {
-    marginRight: 12,
+    marginRight: Spacing.md,
   },
   headerTitles: {
     flex: 1,
   },
   headerTitle: {
-    color: '#FFFFFF',
-    fontSize: 22,
+    color: Colors.white,
+    fontSize: Typography.xl + 2,
     fontWeight: '700',
   },
   headerSubtitle: {
-    marginTop: 4,
-    color: 'rgba(255,255,255,0.88)',
-    fontSize: 15,
+    marginTop: Spacing.xs,
+    color: Colors.white,
+    fontSize: Typography.sm + 1,
     fontWeight: '600',
-  },
-  card: {
-    backgroundColor: '#FFFFFF',
-    marginHorizontal: 16,
-    marginTop: -8,
-    borderRadius: 20,
-    padding: 20,
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOpacity: 0.08,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 3 },
-    elevation: 3,
-  },
-  cardTitle: {
-    marginTop: 10,
-    fontSize: 18,
-    fontWeight: '700',
-    color: '#111827',
-  },
-  cardDescription: {
-    marginTop: 14,
-    fontSize: 15,
-    color: '#4B5563',
-    textAlign: 'center',
-    lineHeight: 22,
-    paddingHorizontal: 6,
-  },
-  cardDescriptionEmphasis: {
-    fontWeight: '700',
-    color: '#111827',
-  },
-  primaryButton: {
-    marginTop: 22,
-    width: '100%',
-    backgroundColor: '#2563EB',
-    borderRadius: 14,
-    paddingVertical: 14,
-    alignItems: 'center',
-  },
-  primaryButtonText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '700',
+    opacity: 0.88,
   },
   sectionTitle: {
     marginTop: 26,
-    marginHorizontal: 16,
-    fontSize: 16,
+    marginHorizontal: Spacing.lg,
+    fontSize: Typography.md,
     fontWeight: '700',
-    color: '#111827',
+    color: Colors.light.text,
   },
   warningBox: {
-    marginTop: 12,
-    marginHorizontal: 16,
+    marginTop: Spacing.md,
+    marginHorizontal: Spacing.lg,
     backgroundColor: '#FFF7ED',
     borderWidth: 1,
     borderColor: '#F5D0A9',
-    borderRadius: 16,
+    borderRadius: Radius.lg,
     padding: 14,
     flexDirection: 'row',
     alignItems: 'flex-start',
-    gap: 8,
+    gap: Spacing.sm,
   },
   warningText: {
     flex: 1,
     color: '#B45309',
-    fontSize: 14,
+    fontSize: Typography.sm,
     lineHeight: 20,
   },
   warningLink: {
