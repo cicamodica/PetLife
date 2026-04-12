@@ -2,7 +2,7 @@ import React from 'react';
 import { View, StyleSheet, ScrollView, Text } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Chip } from 'react-native-paper';
-import { Calendar } from 'lucide-react-native';
+import { Calendar } from '@/lib/lucide';
 import CalendarioCard from '@/components/CalendarioCard';
 import BotaoNovoEvento from '@/components/BotaoNovoEvento';
 

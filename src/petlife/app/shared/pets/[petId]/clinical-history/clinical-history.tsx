@@ -9,7 +9,7 @@ import {
   Stethoscope,
   Hospital,
   Scissors,
-} from 'lucide-react-native';
+} from '@/lib/lucide';
 
 type Pet = {
   id: string;

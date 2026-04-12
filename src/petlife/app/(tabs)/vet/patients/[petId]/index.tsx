@@ -9,7 +9,7 @@ import { PetSegmentTabs } from '@/components/pet-profile/pet-segment-tabs';
 import { Colors } from '@/constants/theme';
 import { getPetById } from '@/data/pets';
 import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
-import { BookOpen, FileText, Pill, Syringe } from 'lucide-react-native';
+import { BookOpen, FileText, Pill, Syringe } from '@/lib/lucide';
 import { useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';

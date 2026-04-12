@@ -3,9 +3,12 @@ import GradientBanner from "@/components/gradient-banner";
 import GradientButton from "@/components/gradient-button";
 import { ThemedText } from "@/components/themed-text";
 import { User, UserContext } from "@/contexts/userContext";
+import { getJsonServerBaseUrl } from "@/lib/jsonServerBaseUrl";
 import { useRouter } from "expo-router";
 import { useContext, useState } from "react";
 import { StyleSheet, TextInput, View, Text } from "react-native";
+
+const MIN_PASSWORD_LEN = 5;
 
 export default function LoginScreen() {
   const router = useRouter();
@@ -16,7 +19,8 @@ export default function LoginScreen() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const isLoginDisabled = !email.length || password.length < 6;
+  const isLoginDisabled =
+    !email.length || password.length < MIN_PASSWORD_LEN;
 
   if (loading)
     return (
@@ -31,7 +35,8 @@ export default function LoginScreen() {
       setLoading(false);
       return;
     }
-    fetch(`http://10.0.2.2:3000/users/${data.id}`, {
+    const base = getJsonServerBaseUrl();
+    fetch(`${base}/users/${data.id}`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",
@@ -40,13 +45,23 @@ export default function LoginScreen() {
         isLoggedIn: true,
       }),
     })
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        return res.json();
+      })
       .then((data) => {
         setUser(data);
         const homeUrl = data.perfil === "tutor" ? "/tutor" : "/vet";
         router.navigate(homeUrl);
       })
-      .catch((error) => console.log(error));
+      .catch(() => {
+        setError(
+          "Não foi possível conectar ao servidor. Verifique se o json-server está rodando.",
+        );
+        setLoading(false);
+      });
   };
 
   const handleLogin = () => {
@@ -62,19 +77,31 @@ export default function LoginScreen() {
     }
 
     setLoading(true);
-    fetch(`http://10.0.2.2:3000/users?email=${email}`)
-      .then((res) => res.json())
+    const base = getJsonServerBaseUrl();
+    const q = encodeURIComponent(email);
+    fetch(`${base}/users?email=${q}`)
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        return res.json();
+      })
       .then((data) => {
-        if (!data.length) {
+        if (data.length > 0) {
+          login(data[0]);
+        } else {
           setLoading(false);
           setError(
             "As informações de login que você inseriu estão incorretas.",
           );
-        } else {
-          login(data[0]);
         }
       })
-      .catch((error) => console.log(error));
+      .catch(() => {
+        setError(
+          "Não foi possível conectar ao servidor. Verifique se o json-server está rodando.",
+        );
+        setLoading(false);
+      });
   };
 
   return (

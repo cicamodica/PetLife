@@ -9,7 +9,7 @@ import {
   AlertCircle,
   ChevronRight,
   FileText,
-} from 'lucide-react-native';
+} from '@/lib/lucide';
 import {
   Pressable,
   ScrollView,

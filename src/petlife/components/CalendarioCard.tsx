@@ -1,7 +1,7 @@
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { Card, Avatar } from "react-native-paper";
-import { Calendar } from 'lucide-react-native';
+import { Calendar } from '@/lib/lucide';
 
 const CalendarioCard = ({ titulo, pet, data, hora, tipo }) => {
   return (

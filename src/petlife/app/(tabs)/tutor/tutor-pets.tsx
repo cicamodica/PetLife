@@ -1,5 +1,5 @@
 import { useRouter } from "expo-router";
-import { Plus, Heart } from "lucide-react-native";
+import { Plus, Heart } from "@/lib/lucide";
 import { View, Text, ScrollView, Pressable, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LinearGradient } from 'expo-linear-gradient';

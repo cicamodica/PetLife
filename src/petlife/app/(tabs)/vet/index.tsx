@@ -2,7 +2,7 @@ import { HomeHeader } from '@/components/home-header';
 import { PatientCard } from '@/components/patient-card';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
-import { Search } from 'lucide-react-native';
+import { Search } from '@/lib/lucide';
 import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 

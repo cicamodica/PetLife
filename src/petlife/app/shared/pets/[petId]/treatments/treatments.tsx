@@ -3,7 +3,7 @@ import { FlatList, StyleSheet, View, Text, TouchableOpacity, Pressable } from 'r
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';//
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter, Stack, useLocalSearchParams } from 'expo-router';
-import { Heart, Bell } from 'lucide-react-native';
+import { Heart, Bell } from '@/lib/lucide';
 import { Colors, Spacing, Radius, Typography, Shadows, IconSize} from '@/constants/theme'; 
 
 import { MedicationCard, Medication } from '../../../../../components/medicationCard';

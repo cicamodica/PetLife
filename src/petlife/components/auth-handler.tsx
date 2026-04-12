@@ -1,4 +1,5 @@
 import { User, UserContext } from "@/contexts/userContext";
+import { getJsonServerBaseUrl } from "@/lib/jsonServerBaseUrl";
 import { useRouter } from "expo-router";
 import { useContext, useEffect, useState } from "react";
 import { View, Text } from "react-native";
@@ -13,8 +14,14 @@ const AuthHandler = ({ children }: AuthHandler) => {
   const { setUser } = useContext(UserContext);
 
   useEffect(() => {
-    fetch("http://10.0.2.2:3000/users")
-      .then((res) => res.json())
+    const base = getJsonServerBaseUrl();
+    fetch(`${base}/users`)
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        return res.json();
+      })
       .then((data) => {
         const loggedUser = data.find((user: User) => user.isLoggedIn === true);
         if (loggedUser) {
@@ -25,7 +32,9 @@ const AuthHandler = ({ children }: AuthHandler) => {
           router.navigate("/");
         }
       })
-      .catch((error) => console.log(error))
+      .catch(() => {
+        router.navigate("/");
+      })
       .finally(() => {
         setLoading(false);
       });

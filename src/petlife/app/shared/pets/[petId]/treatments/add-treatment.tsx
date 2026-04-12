@@ -13,7 +13,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
 import { useRouter, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { Heart, Bell } from 'lucide-react-native';
+import { Heart, Bell } from '@/lib/lucide';
 import { Colors , Spacing, Radius, Typography, Shadows, IconSize} from '@/constants/theme';
 import { FormInput } from '@/components/form-input'; 
 import { Button } from '@/components/ui/button';

@@ -1,7 +1,7 @@
 import { HapticTab } from '@/components/haptic-tab';
 import { Colors } from '@/constants/theme';
 import { Tabs, useSegments } from "expo-router";
-import { Calendar, Home, Search, User } from 'lucide-react-native';
+import { Calendar, Home, Search, User } from '@/lib/lucide';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function TabLayout() {

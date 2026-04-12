@@ -1,5 +1,5 @@
 import { useLocalSearchParams, useRouter, Stack } from "expo-router";
-import { ArrowLeft, Plus, BookOpen, Tag } from "lucide-react-native";
+import { ArrowLeft, Plus, BookOpen, Tag } from "@/lib/lucide";
 import { View, Text, ScrollView, Pressable, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LinearGradient } from 'expo-linear-gradient';

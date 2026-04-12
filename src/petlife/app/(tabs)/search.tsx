@@ -7,7 +7,7 @@ import {
   View,
   ImageSourcePropType,
 } from 'react-native';
-import { Search } from 'lucide-react-native';
+import { Search } from '@/lib/lucide';
 import { HomeHeader } from '@/components/home-header';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { VetCard } from '@/components/cards/VetCard';

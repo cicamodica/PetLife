@@ -6,7 +6,7 @@ import {
   ChevronLeft,
   Heart,
   Upload,
-} from 'lucide-react-native';
+} from '@/lib/lucide';
 import { useState } from 'react';
 import {
   Platform,

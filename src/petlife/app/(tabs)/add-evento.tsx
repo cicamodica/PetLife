@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, StyleSheet, ScrollView, Text, TextInput, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Chip } from 'react-native-paper';
-import { Calendar } from 'lucide-react-native';
+import { Calendar } from '@/lib/lucide';
 import { useRouter } from 'expo-router';
 
 const AddCalendarioScreen = () => {

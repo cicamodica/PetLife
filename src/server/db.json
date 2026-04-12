@@ -1,20 +1,249 @@
 {
   "users": [
     {
-      "id": "88927710-a75b-4830-adc9-08e71bd0c651",
-      "email": "erisonn.santos@gmail.com",
+      "id": "1",
+      "nome": "Erison Guimarães",
       "name": "Erison Guimarães",
-      "password": "12345",
-      "isLoggedIn": false,
-      "perfil": "tutor"
+      "email": "erisonn.santos@gmail.com",
+      "password": "123456",
+      "senha_hash": "$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "perfil": "tutor",
+      "telefone": "(31) 99999-1111",
+      "crmv": null,
+      "isLoggedIn": true,
+      "criado_at": "2026-01-10T10:00:00.000Z"
     },
     {
-      "id": "a1e84808-51f8-44db-8799-627721cef613",
-      "email": "ceciliacmodica@gmail.com",
+      "id": "2",
+      "nome": "Cecilia Modica",
       "name": "Cecilia Modica",
-      "password": "12345",
-      "isLoggedIn": false,
-      "perfil": "veterinario"
+      "email": "ceciliacmodica@gmail.com",
+      "password": "123456",
+      "senha_hash": "$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy",
+      "perfil": "veterinario",
+      "telefone": "(31) 98888-2222",
+      "crmv": "MG-12345",
+      "isLoggedIn": true,
+      "criado_at": "2026-01-08T14:30:00.000Z"
+    }
+  ],
+  "pets": [
+    {
+      "id": "1",
+      "tutor_id": 1,
+      "nome": "Luna",
+      "foto_url": null,
+      "peso_kg": 28,
+      "microchip": "982000123456789",
+      "data_nascimento": "2023-02-15",
+      "especie": "Cão",
+      "raca": "Golden Retriever",
+      "criado_at": "2026-01-12T09:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "tutor_id": 1,
+      "nome": "Mingau",
+      "foto_url": null,
+      "peso_kg": 4.5,
+      "microchip": "982000987654321",
+      "data_nascimento": "2024-03-01",
+      "especie": "Gato",
+      "raca": "Persa",
+      "criado_at": "2026-01-12T09:05:00.000Z"
+    }
+  ],
+  "compartilhamentos": [
+    {
+      "id": "1",
+      "pet_id": 1,
+      "veterinario_id": 2,
+      "data_compartilhamento": "2026-01-15T11:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "pet_id": 2,
+      "veterinario_id": 2,
+      "data_compartilhamento": "2026-01-15T11:05:00.000Z"
+    }
+  ],
+  "vacinas": [
+    {
+      "id": "1",
+      "pet_id": 1,
+      "veterinario_id": 2,
+      "tipo": "V10 (múltipla canina)",
+      "data_aplicacao": "2025-06-10",
+      "data_proxima_dose": "2026-01-15",
+      "comprovante_url": null,
+      "alerta_reforco": true,
+      "observacoes": "Pet em boas condições após aplicação."
+    },
+    {
+      "id": "2",
+      "pet_id": 1,
+      "veterinario_id": 2,
+      "tipo": "Antirrábica",
+      "data_aplicacao": "2025-06-10",
+      "data_proxima_dose": "2026-06-10",
+      "comprovante_url": null,
+      "alerta_reforco": true,
+      "observacoes": null
+    },
+    {
+      "id": "3",
+      "pet_id": 2,
+      "veterinario_id": 2,
+      "tipo": "V4 (panleucopenia + respiratórias)",
+      "data_aplicacao": "2025-09-20",
+      "data_proxima_dose": "2026-03-01",
+      "comprovante_url": null,
+      "alerta_reforco": true,
+      "observacoes": "Reforço anual sugerido."
+    }
+  ],
+  "tratamentos": [
+    {
+      "id": "1",
+      "pet_id": 1,
+      "veterinario_id": 2,
+      "medicamento": "Amoxicilina",
+      "dose": "250 mg",
+      "frequencia_horas": 12,
+      "data_inicio": "2026-02-01",
+      "data_fim": "2026-02-10",
+      "ativo": false
+    },
+    {
+      "id": "2",
+      "pet_id": 1,
+      "veterinario_id": 2,
+      "medicamento": "Omeprazol",
+      "dose": "10 mg",
+      "frequencia_horas": 24,
+      "data_inicio": "2026-03-01",
+      "data_fim": null,
+      "ativo": true
+    }
+  ],
+  "doses_administradas": [
+    {
+      "id": "1",
+      "tratamento_id": 1,
+      "data_hora_confirmacao": "2026-02-01T08:00:00.000Z",
+      "observacao": "Primeira dose com alimento."
+    },
+    {
+      "id": "2",
+      "tratamento_id": 1,
+      "data_hora_confirmacao": "2026-02-01T20:00:00.000Z",
+      "observacao": null
+    },
+    {
+      "id": "3",
+      "tratamento_id": 2,
+      "data_hora_confirmacao": "2026-03-01T07:30:00.000Z",
+      "observacao": null
+    }
+  ],
+  "documentos": [
+    {
+      "id": "1",
+      "pet_id": 1,
+      "usuario_id": 1,
+      "titulo": "Exame de sangue — check-up",
+      "tipo_doc": "laboratorial",
+      "arquivo_url": "https://example.com/docs/luna-hemograma.pdf",
+      "data_upload": "2026-01-20T16:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "pet_id": 2,
+      "usuario_id": 2,
+      "titulo": "Laudo radiográfico",
+      "tipo_doc": "imagem",
+      "arquivo_url": "https://example.com/docs/mingau-rx.pdf",
+      "data_upload": "2026-02-05T10:15:00.000Z"
+    }
+  ],
+  "eventos_medicos": [
+    {
+      "id": "1",
+      "pet_id": 1,
+      "veterinario_id": 2,
+      "tipo": "consulta",
+      "descricao": "Consulta de rotina; peso estável. Orientações sobre dieta.",
+      "data_evento": "2026-01-18T14:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "pet_id": 2,
+      "veterinario_id": 2,
+      "tipo": "consulta",
+      "descricao": "Avaliação dental; agendar profilaxia na próxima visita.",
+      "data_evento": "2026-02-02T09:30:00.000Z"
+    },
+    {
+      "id": "3",
+      "pet_id": 1,
+      "veterinario_id": null,
+      "tipo": "outro",
+      "descricao": "Registro enviado pelo tutor: pet mais ativo pela manhã.",
+      "data_evento": "2026-03-10T07:00:00.000Z"
+    }
+  ],
+  "diario_pet": [
+    {
+      "id": "1",
+      "pet_id": 1,
+      "Registro": "Passeio de 30 minutos; apetite normal.",
+      "data_registro": "2026-04-01T07:30:00.000Z"
+    },
+    {
+      "id": "2",
+      "pet_id": 1,
+      "Registro": "Refeições às 8h e 19h conforme orientação.",
+      "data_registro": "2026-04-02T20:00:00.000Z"
+    },
+    {
+      "id": "3",
+      "pet_id": 2,
+      "Registro": "Brincadeira leve à tarde; uso do arranhador.",
+      "data_registro": "2026-04-03T18:00:00.000Z"
+    }
+  ],
+  "eventos_rotina": [
+    {
+      "id": "1",
+      "pet_id": 1,
+      "servico": "Banho e tosa",
+      "data_hora": "2026-04-15T10:00:00.000Z",
+      "recorrente": true,
+      "intervalo_dias": 30
+    },
+    {
+      "id": "2",
+      "pet_id": 2,
+      "servico": "Consulta vacinação (reforço)",
+      "data_hora": "2026-03-01T09:00:00.000Z",
+      "recorrente": false,
+      "intervalo_dias": null
+    }
+  ],
+  "contatos_referencia": [
+    {
+      "id": "1",
+      "tutor_id": 1,
+      "nome_contato": "Dr. Carlos Mendes",
+      "telefone": "(31) 97777-3333",
+      "clinica_vinculada": "Clínica Veterinária Centro"
+    },
+    {
+      "id": "2",
+      "tutor_id": 1,
+      "nome_contato": "Dra. Maria Silva",
+      "telefone": "(31) 96666-4444",
+      "clinica_vinculada": "Pet Care Sul"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
