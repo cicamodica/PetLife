@@ -11,7 +11,6 @@
       "crmv": null,
       "cpf": "123.456.789-00",
       "data_nascimento": "1992-03-22",
-      "endereco": "Rua dos Jacarandás, 450 — Belo Horizonte/MG",
       "isLoggedIn": true,
       "criado_at": "2026-01-10T10:00:00.000Z"
     },
@@ -26,9 +25,41 @@
       "crmv": "MG-12345",
       "data_nascimento": "2000-07-12",
       "cnpj": "12.345.678/0001-99",
-      "endereco_trabalho": "Av. Afonso Pena, 3000 — Belo Horizonte/MG",
       "isLoggedIn": true,
       "criado_at": "2026-01-08T14:30:00.000Z"
+    },
+    {
+      "nome": "Lucas Costa",
+      "name": "Lucas Costa",
+      "email": "mirandacosta10@gmail.com",
+      "password": "123456",
+      "perfil": "tutor",
+      "isLoggedIn": true,
+      "criado_at": "2026-04-12T19:20:10.705Z",
+      "id": "pOf1ktOaxQg",
+      "telefone": "31991100093",
+      "cpf": "12696661740",
+      "data_nascimento": "1997-01-16"
+    }
+  ],
+  "enderecos": [
+    {
+      "id": "1",
+      "usuario_id": 1,
+      "tipo": "residencial",
+      "logradouro": "Rua dos Jacarandás, 450 — Belo Horizonte/MG"
+    },
+    {
+      "id": "2",
+      "usuario_id": 2,
+      "tipo": "trabalho",
+      "logradouro": "Av. Afonso Pena, 3000 — Belo Horizonte/MG"
+    },
+    {
+      "usuario_id": "pOf1ktOaxQg",
+      "tipo": "residencial",
+      "logradouro": "Rua serra dos aimorés, 412",
+      "id": "yhUH-CRpIl0"
     }
   ],
   "pets": [

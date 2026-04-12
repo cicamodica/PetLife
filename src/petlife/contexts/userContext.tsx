@@ -1,4 +1,9 @@
-import { createContext, useState } from "react";
+import {
+  createContext,
+  useState,
+  type Dispatch,
+  type SetStateAction,
+} from "react";
 
 export interface User {
   email: string;
@@ -11,7 +16,7 @@ export interface User {
 
 interface UserContextType {
   user: User | null;
-  setUser: (user: User | null) => void;
+  setUser: Dispatch<SetStateAction<User | null>>;
 }
 
 export const UserContext = createContext<UserContextType>({
