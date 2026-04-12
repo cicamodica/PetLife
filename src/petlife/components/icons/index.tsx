@@ -1,5 +1,5 @@
 import { Colors } from '@/constants/theme';
-import { Activity, ArrowLeft, Bell, Calendar, Check, Heart, Info, MapPin, QrCode, Stethoscope } from 'lucide-react-native';
+import { Activity, ArrowLeft, Bell, Calendar, Check, Heart, Info, MapPin, QrCode, Stethoscope } from '@/lib/lucide';
 import React from 'react';
 import { StyleSheet, TouchableOpacity } from 'react-native';
 

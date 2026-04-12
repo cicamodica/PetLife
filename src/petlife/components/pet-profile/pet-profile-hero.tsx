@@ -1,7 +1,7 @@
 import { Colors } from '@/constants/theme';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import { ChevronLeft } from 'lucide-react-native';
+import { ChevronLeft } from '@/lib/lucide';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 type HeroAction = Readonly<{

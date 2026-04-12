@@ -1,7 +1,7 @@
 import { HapticTab } from '@/components/haptic-tab';
 import { Colors } from '@/constants/theme';
 import { Tabs, useSegments } from "expo-router";
-import { Calendar, Home, Search, User } from 'lucide-react-native';
+import { Calendar, Home, Search, User } from '@/lib/lucide';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function TabLayout() {
@@ -77,7 +77,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="profile"
         options={{
-          href: isVetView ? null : "/tutor/profile",
+          href: isVetView ? null : "/profile",
           title: "Perfil",
           tabBarIcon: ({ color, focused }) => (
             <User size={22} color={color} strokeWidth={focused ? 2.5 : 2} />

@@ -11,6 +11,7 @@
   "include": [
     "**/*.ts",
     "**/*.tsx",
+    "lucide-deep-icons.d.ts",
     ".expo/types/**/*.ts",
     "expo-env.d.ts"
   ]
