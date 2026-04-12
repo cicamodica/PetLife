@@ -1,4 +1,4 @@
-import React, { useCallback, useContext, useRef, useState } from 'react';
+import React, { useCallback, useContext, useRef, useState } from "react";
 import {
   ActivityIndicator,
   StyleSheet,
@@ -7,34 +7,41 @@ import {
   ScrollView,
   TouchableOpacity,
   Pressable,
-} from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
-import { StatusBar } from 'expo-status-bar';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
-import { useFocusEffect } from '@react-navigation/native';
+} from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
+import { StatusBar } from "expo-status-bar";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useRouter } from "expo-router";
+import { useFocusEffect } from "@react-navigation/native";
 
-import { Colors, Radius, Spacing, Typography, IconSize } from '@/constants/theme';
-import { HomeHeader } from '@/components/home-header';
-import { Card, CardTitle, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { ConfirmationModal } from '@/components/ui/confirmationModal';
-import { UserContext } from '@/contexts/userContext';
+import {
+  Colors,
+  Radius,
+  Spacing,
+  Typography,
+  IconSize,
+} from "@/constants/theme";
+import { HomeHeader } from "@/components/home-header";
+import { Card, CardTitle, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { IconSymbol } from "@/components/ui/icon-symbol";
+import { ConfirmationModal } from "@/components/ui/confirmationModal";
+import { UserContext } from "@/contexts/userContext";
 import {
   fetchTutorProfileScreenData,
   type TutorProfileScreenData,
-} from '@/lib/tutorHomeData';
+} from "@/lib/tutorHomeData";
+import { logout } from "@/helpers/logout";
 
-type IconName = React.ComponentProps<typeof IconSymbol>['name'];
+type IconName = React.ComponentProps<typeof IconSymbol>["name"];
 
 const EMPTY_PROFILE: TutorProfileScreenData = {
-  displayName: '—',
-  cpf: '—',
-  birthDate: '—',
-  email: '—',
-  phone: '—',
-  address: '—',
+  displayName: "—",
+  cpf: "—",
+  birthDate: "—",
+  email: "—",
+  phone: "—",
+  address: "—",
   notificationCount: 0,
 };
 
@@ -68,12 +75,12 @@ export default function ProfileScreen() {
         setProfile(data);
       } catch {
         setLoadError(
-          'Não foi possível carregar o perfil. Verifique o json-server.',
+          "Não foi possível carregar o perfil. Verifique o json-server.",
         );
         setProfile({
           ...EMPTY_PROFILE,
-          displayName: user.name?.trim() ? user.name : '—',
-          email: user.email?.trim() ? user.email : '—',
+          displayName: user.name?.trim() ? user.name : "—",
+          email: user.email?.trim() ? user.email : "—",
         });
       } finally {
         if (showSpinner) setLoading(false);
@@ -81,6 +88,12 @@ export default function ProfileScreen() {
     },
     [user?.id, user?.name, user?.email],
   );
+
+  const handleLogout = () => {
+    setUser(null);
+    setShowLogoutModal(false);
+    router.replace("/");
+  };
 
   useFocusEffect(
     useCallback(() => {
@@ -161,9 +174,9 @@ export default function ProfileScreen() {
               <GradientButton
                 title="Editar Perfil"
                 icon="pencil"
-                colors={['#FF8A04', '#F642B3']}
+                colors={["#FF8A04", "#F642B3"]}
                 onPress={() =>
-                  router.push('/onboarding/tutor/complete-profile' as any)
+                  router.push("/onboarding/tutor/complete-profile" as any)
                 }
               />
 
@@ -206,9 +219,7 @@ export default function ProfileScreen() {
         confirmVariant="default"
         onCancel={() => setShowLogoutModal(false)}
         onConfirm={() => {
-          setUser(null);
-          setShowLogoutModal(false);
-          router.replace('/');
+          logout(handleLogout, user?.id);
         }}
       />
     </>
@@ -219,7 +230,7 @@ function InfoRow({ label, value }: { label: string; value: string }) {
   return (
     <View style={styles.infoRow}>
       <Text style={styles.infoLabel}>{label}</Text>
-      <Text style={styles.infoValue}>{value || '—'}</Text>
+      <Text style={styles.infoValue}>{value || "—"}</Text>
     </View>
   );
 }
@@ -233,16 +244,16 @@ function ActionButton({
 }: {
   title: string;
   icon: IconName;
-  variant?: 'outline' | 'default';
+  variant?: "outline" | "default";
   iconColor?: string;
   onPress?: () => void;
 }) {
   const defaultIconColor =
-    variant === 'outline' ? Colors.default : Colors.white;
+    variant === "outline" ? Colors.default : Colors.white;
   return (
     <Button
       title={title}
-      variant={variant || 'default'}
+      variant={variant || "default"}
       size="lg"
       onPress={onPress}
       leftIcon={
@@ -289,24 +300,24 @@ const styles = StyleSheet.create({
   scrollContent: { padding: Spacing.xl, gap: Spacing.xxl },
   loadingWrap: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     padding: Spacing.xl,
   },
   errorBanner: {
     padding: Spacing.md,
     borderRadius: Radius.lg,
-    backgroundColor: '#fef2f2',
+    backgroundColor: "#fef2f2",
     borderWidth: 1,
-    borderColor: '#fecaca',
+    borderColor: "#fecaca",
     gap: Spacing.sm,
   },
   errorText: {
     fontSize: Typography.sm,
-    color: '#b91c1c',
+    color: "#b91c1c",
   },
   retryBtn: {
-    alignSelf: 'flex-start',
+    alignSelf: "flex-start",
     paddingVertical: Spacing.xs,
     paddingHorizontal: Spacing.md,
     backgroundColor: Colors.orangeMedium,
@@ -314,12 +325,12 @@ const styles = StyleSheet.create({
   },
   retryText: {
     color: Colors.white,
-    fontWeight: '700',
+    fontWeight: "700",
     fontSize: Typography.xs,
   },
   userCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     padding: Spacing.xl,
     borderRadius: Radius.lg,
     gap: Spacing.lg,
@@ -329,13 +340,13 @@ const styles = StyleSheet.create({
     height: 64,
     borderRadius: 32,
     backgroundColor: Colors.defaultSoft,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   userName: {
     flex: 1,
     fontSize: Typography.lg,
-    fontWeight: '700',
+    fontWeight: "700",
     color: Colors.white,
   },
   infoCard: {
@@ -347,22 +358,26 @@ const styles = StyleSheet.create({
   },
   infoRow: { gap: Spacing.xxs },
   infoLabel: { fontSize: Typography.xs, color: Colors.textMuted },
-  infoValue: { fontSize: Typography.sm, color: Colors.black, fontWeight: '500' },
+  infoValue: {
+    fontSize: Typography.sm,
+    color: Colors.black,
+    fontWeight: "500",
+  },
   actionGroup: { gap: Spacing.md },
   gradientButton: {
     minHeight: 52,
     borderRadius: Radius.pill,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
   },
   buttonContent: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: Spacing.sm,
   },
   gradientButtonText: {
     color: Colors.white,
     fontSize: Typography.sm,
-    fontWeight: '600',
+    fontWeight: "600",
   },
 });

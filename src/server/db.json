@@ -11,7 +11,7 @@
       "crmv": null,
       "cpf": "123.456.789-00",
       "data_nascimento": "1992-03-22",
-      "isLoggedIn": true,
+      "isLoggedIn": false,
       "criado_at": "2026-01-10T10:00:00.000Z"
     },
     {
@@ -25,7 +25,7 @@
       "crmv": "MG-12345",
       "data_nascimento": "2000-07-12",
       "cnpj": "12.345.678/0001-99",
-      "isLoggedIn": true,
+      "isLoggedIn": false,
       "criado_at": "2026-01-08T14:30:00.000Z"
     },
     {
@@ -34,7 +34,7 @@
       "email": "mirandacosta10@gmail.com",
       "password": "123456",
       "perfil": "tutor",
-      "isLoggedIn": true,
+      "isLoggedIn": false,
       "criado_at": "2026-04-12T19:20:10.705Z",
       "id": "pOf1ktOaxQg",
       "telefone": "31991100093",
