@@ -1,3 +1,4 @@
+import "@/lib/setup-default-fonts";
 import AuthHandler from "@/components/auth-handler";
 import UserProvider from "@/contexts/userContext";
 import { useColorScheme } from "@/hooks/use-color-scheme";
