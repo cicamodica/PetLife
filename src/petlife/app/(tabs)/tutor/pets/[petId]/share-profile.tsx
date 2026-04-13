@@ -15,6 +15,7 @@ import { VetCard } from '@/components/cards/VetCard';
 import { ShareCard } from '@/components/cards/ShareCard'
 import { HomeHeader } from '@/components/home-header';
 import { Colors, Radius, Spacing, Typography } from '@/constants/theme';
+import { FontFamily } from '@/constants/theme'
 
 export default function ShareProfileScreen() {
   const router = useRouter();
@@ -92,22 +93,22 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   headerTitle: {
+    fontFamily: FontFamily.primary,
     color: Colors.white,
     fontSize: Typography.xl + 2,
-    fontWeight: '700',
   },
   headerSubtitle: {
+    fontFamily: FontFamily.secondary,
     marginTop: Spacing.xs,
     color: Colors.white,
     fontSize: Typography.sm + 1,
-    fontWeight: '600',
     opacity: 0.88,
   },
   sectionTitle: {
+    fontFamily: FontFamily.primary,
     marginTop: 26,
     marginHorizontal: Spacing.lg,
     fontSize: Typography.md,
-    fontWeight: '700',
     color: Colors.light.text,
   },
   warningBox: {
@@ -127,9 +128,10 @@ const styles = StyleSheet.create({
     color: '#B45309',
     fontSize: Typography.sm,
     lineHeight: 20,
+    fontFamily: FontFamily.secondary,
   },
   warningLink: {
     textDecorationLine: 'underline',
-    fontWeight: '600',
+    fontFamily: FontFamily.primary,
   },
 });

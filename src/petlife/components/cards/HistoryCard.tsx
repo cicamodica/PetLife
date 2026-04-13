@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Card, CardContent } from '@/components/ui/card';
 import { Colors, Radius, Spacing, Typography } from '@/constants/theme';
+import { FontFamily } from '@/constants/theme'
 
 type HistoryCardProps = {
   icon: React.ReactNode;
@@ -69,25 +70,27 @@ const styles = StyleSheet.create({
   },
 
   eventType: {
+    fontFamily: FontFamily.primary,
     fontSize: Typography.xs,
-    fontWeight: '600',
     marginBottom: Spacing.xs,
     textTransform: 'capitalize',
   },
 
   eventTitle: {
+    fontFamily: FontFamily.primary,
     fontSize: Typography.md,
-    fontWeight: '700',
     color: Colors.light.text,
   },
 
   eventDate: {
+    fontFamily: FontFamily.secondary,
     fontSize: Typography.xs + 1,
     color: Colors.textMuted,
     marginTop: Spacing.xs,
   },
 
   eventDescription: {
+    fontFamily: FontFamily.secondary,
     fontSize: Typography.sm,
     color: Colors.light.text,
     marginTop: Spacing.sm,

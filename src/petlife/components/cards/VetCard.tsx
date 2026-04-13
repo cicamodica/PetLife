@@ -10,6 +10,8 @@ import { CheckIcon, MapPinIcon } from '../icons';
 import { Card } from '@/components/ui/card';
 import { Colors, Radius, Spacing, Typography } from '@/constants/theme';
 import { Button } from '@/components/ui/button';
+import { FontFamily } from '@/constants/theme'
+
 
 type VetCardProps = {
   name: string;
@@ -84,8 +86,8 @@ export function VetCard({
 
 const styles = StyleSheet.create({
   vetCard: {
-    marginTop: Spacing.lg,
-    marginBottom: Spacing.md,
+    marginTop: Spacing.sm,
+    marginBottom: Spacing.sm,
     marginHorizontal: Spacing.lg,
   },
 
@@ -111,12 +113,13 @@ const styles = StyleSheet.create({
   },
 
   vetName: {
-    fontSize: Typography.md + 1,
-    fontWeight: '700',
+    fontFamily: FontFamily.primary,
+    fontSize: Typography.md,
     color: Colors.light.text,
   },
 
   vetClinic: {
+    fontFamily: FontFamily.secondary,
     fontSize: Typography.sm,
     color: Colors.textMuted,
     marginTop: 2,
@@ -129,6 +132,7 @@ const styles = StyleSheet.create({
   },
 
   distanceText: {
+    fontFamily: FontFamily.secondary,
     marginLeft: Spacing.xs,
     fontSize: Typography.xs + 1,
     color: Colors.textMuted,
@@ -145,6 +149,7 @@ const styles = StyleSheet.create({
   },
 
   permissionText: {
+    fontFamily: FontFamily.secondary,
     color: Colors.success,
     fontSize: Typography.xs + 1,
     fontWeight: '500',
