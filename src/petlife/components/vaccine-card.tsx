@@ -1,89 +1,82 @@
 import { View, Text, StyleSheet }   from "react-native";
 import {Ionicons } from '@expo/vector-icons';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardAction, CardFooter } from '@/components/ui/card';
+import { ShieldIcon } from '@/components/icons';
+import { Spacing, Radius } from '@/constants/theme';
 
 export default function VaccineCard() {
     return (
-        <View style={styles.card}>
-            <View style={styles.topRow}>
-                 <View>
-                 <Text style={styles.nomeVacina}>V10</Text>
-                  <Text style={styles.dataDaAplicao}>Aplicada em 29/08/2023</Text>
+
+      
+    <Card style={styles.cardMargin}>
+        <CardHeader style={styles.headerRow}>
+        <View style={styles.headerTexts}>
+                 <CardTitle>V10</CardTitle>
+                  <CardDescription>Aplicada em 29/08/2023</CardDescription>
                   </View>
 
-             <View style={styles.iconeContainer}>
-                   <Ionicons name="shield-outline" size={22} color="#3B5BDB" />
-                      </View>
+             <CardAction>
+          <View style={styles.iconContainer}>
+            <ShieldIcon size={22} color="#3B5BDB" />
+          </View>
+        </CardAction>
+      </CardHeader>
 
-           </View>
-
-<View style={styles.proximaDoseBox}>
-    
-    <View style={styles.proximaDoseTextos}>
-      <Text style={styles.proximaDoseLabel}>Próxima dose</Text>
-      <Text style={styles.proximaDoseData}>2026-01-15</Text>
-    </View>
-  </View>
-
-
-           <Text style={styles.descricao}>1º Dose - Aplicada</Text>
+<CardContent style={{ paddingTop: Spacing.sm }}>
+        <View style={styles.nextDoseBox}>
+          <View style={styles.nextDoseTexts}>
+            <Text style={styles.nextDoseLabel}>Proxima dose</Text>
+            <Text style={styles.nextDoseDate}>2026-01-15</Text>
+          </View>
         </View>
-    )
+      </CardContent>
+
+      <CardFooter style={{ paddingTop: Spacing.sm }}>
+        <CardDescription>1 Dose - Aplicada</CardDescription>
+      </CardFooter>
+
+    </Card>
+  );
 }
+
+
 const styles = StyleSheet.create({
-  card: {
-    backgroundColor: '#FFFFFF',
-    padding: 30,
-    borderRadius: 12,
-    borderWidth: 1, 
-    borderColor: '#E5E5E5', 
-    marginBottom: 12, 
-    gap: 30,
+  cardMargin: {
+    marginBottom: Spacing.md, 
   },
-  topRow: {
-    flexDirection: 'row', //
-    justifyContent: 'space-between', 
-    marginTop: -19,
+  headerRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
   },
-  nomeVacina: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#333333',
+ headerTexts: {
+    gap: 4, 
   },
- proximaDoseBox: {
-  flexDirection: 'row',
-  alignItems: 'center',
-  backgroundColor: '#FFF8F0',
-  borderRadius: 10,
-  borderWidth: 1,
-  borderColor: '#FDDCBB',
-  padding: 12,
-  gap: 10,
-},
-proximaDoseLabel: {
-  fontSize: 12,
-  color: '#888888',
-},
-proximaDoseData: {
-  fontSize: 14,
-  fontWeight: 'bold',
-  color: '#E07B39',
-},
-proximaDoseTextos: {
-  flexDirection: 'column',
-},
-  descricao: {
-    fontSize: 14,
-    color: '#888888',
+  iconContainer: {
+    backgroundColor: '#EEF2FF', 
+    padding: 8,
+    borderRadius: 50, 
   },
-  dataDaAplicao: {
+  nextDoseBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFF8F0',
+    borderRadius: Radius.md, // Usando a sua variável global de borda
+    borderWidth: 1,
+    borderColor: '#FDDCBB',
+    padding: 12,
+    gap: 10,
+  },
+ nextDoseTexts: {
+    flexDirection: 'column',
+  },
+nextDoseLabel: {
     fontSize: 12,
     color: '#888888',
-    
   },
-  iconeContainer: {
-  backgroundColor: '#EEF2FF', 
-  padding: 8,
-  borderRadius: 50, 
-},
-
+  nextDoseDate: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: '#E07B39',
+  },
 });
