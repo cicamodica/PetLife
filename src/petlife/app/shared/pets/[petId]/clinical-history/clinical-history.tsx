@@ -1,15 +1,20 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
+import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
 import {
   ArrowLeft,
-  Plus,
+  PlusIcon,
   FileText,
   Activity,
   Stethoscope,
   Hospital,
   Scissors,
-} from '@/lib/lucide';
+}  from '@/lib/lucide';
+import { HomeHeader } from '@/components/home-header';
+import { Button } from '@/components/ui/button';
+import { Colors, Spacing, Typography } from '@/constants/theme';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { HistoryCard } from '@/components/cards/HistoryCard';
 
 type Pet = {
   id: string;
@@ -45,16 +50,14 @@ export default function ClinicalHistoryScreen() {
   const { petId } = useLocalSearchParams<{ petId: string }>();
   const router = useRouter();
 
-  const pets: Pet[] = [
-    { id: String(petId), name: 'Mel' },
-  ];
+  const pets: Pet[] = [{ id: String(petId), name: 'Mel' }];
 
   const exams: Exam[] = [
     {
       id: '1',
       petId: String(petId),
       type: 'Hemograma',
-      date: '2026-03-20',
+      date: '20/03/2026',
       notes: 'Exame dentro da normalidade',
     },
   ];
@@ -63,15 +66,15 @@ export default function ClinicalHistoryScreen() {
     {
       id: '2',
       petId: String(petId),
-      type: 'consulta',
-      date: '2026-03-18',
+      type: 'Consulta',
+      date: '18/03/2026',
       description: 'Consulta de rotina para avaliação geral',
     },
     {
       id: '3',
       petId: String(petId),
-      type: 'cirurgia',
-      date: '2026-02-10',
+      type: 'Cirurgia',
+      date: '10/02/2026',
       description: 'Procedimento realizado sem intercorrências',
     },
   ];
@@ -99,109 +102,167 @@ export default function ClinicalHistoryScreen() {
     })),
   ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
-  const getEventIcon = (type: string) => {
+  const getEventMeta = (type: string) => {
     const lowerType = type.toLowerCase();
 
-    if (lowerType === 'exame') return <FileText size={20} color="#0f766e" />;
-    if (lowerType === 'consulta') return <Stethoscope size={20} color="#2563eb" />;
-    if (lowerType === 'retorno') return <Activity size={20} color="#7c3aed" />;
-    if (lowerType === 'internação' || lowerType === 'internacao') return <Hospital size={20} color="#ea580c" />;
-    if (lowerType === 'cirurgia') return <Scissors size={20} color="#dc2626" />;
+    if (lowerType === 'exame') {
+      return {
+        icon: <FileText size={20} color={Colors.greenMedium} />,
+        accentColor: Colors.greenMedium,
+      };
+    }
 
-    return <Activity size={20} color="#4b5563" />;
+    if (lowerType === 'consulta') {
+      return {
+        icon: <Stethoscope size={20} color={Colors.info} />,
+        accentColor: Colors.info,
+      };
+    }
+
+    if (lowerType === 'retorno') {
+      return {
+        icon: <Activity size={20} color={Colors.purpleMedium} />,
+        accentColor: Colors.purpleMedium,
+      };
+    }
+
+    if (lowerType === 'internação' || lowerType === 'internacao') {
+      return {
+        icon: <Hospital size={20} color={Colors.orangeMedium} />,
+        accentColor: Colors.orangeMedium,
+      };
+    }
+
+    if (lowerType === 'cirurgia') {
+      return {
+        icon: <Scissors size={20} color={Colors.danger} />,
+        accentColor: Colors.danger,
+      };
+    }
+
+    return {
+      icon: <Activity size={20} color={Colors.textMuted} />,
+      accentColor: Colors.textMuted,
+    };
   };
 
   return (
     <>
-    <Stack.Screen options={{ headerShown: false }} />
-    <View style={styles.container}>
-      <View style={styles.header}>
-        <Pressable style={styles.backButton} onPress={() => router.back()}>
-          <ArrowLeft size={20} color="#fff" />
-        </Pressable>
+      <Stack.Screen options={{ headerShown: false }} />
 
-        <Text style={styles.title}>Histórico Clínico</Text>
-        <Text style={styles.subtitle}>{pet?.name ?? 'Pet'}</Text>
-      </View>
+      <SafeAreaView style={styles.safeArea} edges={['top']}>
+        <View style={styles.homeHeaderWrapper}>
+          <HomeHeader notificationCount={4} />
+        </View>
 
-      <ScrollView contentContainerStyle={styles.content}>
-        <Pressable
-          style={styles.addButton}
-          onPress={() =>
-          router.push({
-            pathname: '/shared/pets/[petId]/clinical-history/add-history',
-            params: { petId: String(petId) },
-          })
-  }
-        >
-          <Plus size={18} color="#fff" />
-          <Text style={styles.addButtonText}>Adicionar</Text>
-        </Pressable>
+        <View style={styles.container}>
+          <View style={styles.header}>
+            <View style={styles.headerTopRow}>
+              <Button
+                title=""
+                onPress={() => router.back()}
+                variant="ghost"
+                size="sm"
+                leftIcon={<ArrowLeft size={18} color={Colors.white} />}
+                fullWidth={false}
+              />
 
-        {allEvents.map((event) => (
-          <View key={`${event.originalType}-${event.id}`} style={styles.card}>
-            <View style={styles.cardRow}>
-              <View style={styles.iconBox}>{getEventIcon(event.type)}</View>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.eventType}>{event.type}</Text>
-                <Text style={styles.eventTitle}>{event.title}</Text>
-                <Text style={styles.eventDate}>{event.date}</Text>
-                {!!event.description && (
-                  <Text style={styles.eventDescription}>{event.description}</Text>
-                )}
-              </View>
+              <Button
+                title="Adicionar"
+                onPress={() =>
+                  router.push({
+                    pathname: '/shared/pets/[petId]/clinical-history/add-history',
+                    params: { petId: String(petId) },
+                  })
+                }
+                variant="whiteOutline"
+                size="sm"
+                leftIcon={<PlusIcon size={16} color={Colors.greenMedium} />}
+                fullWidth={false}
+              />
             </View>
+
+            <View style={styles.titleRow}>
+              <FileText size={22} color={Colors.white} />
+              <Text style={styles.title}>Histórico Clínico</Text>
+            </View>
+            <Text style={styles.subtitle}>{pet?.name ?? 'Pet'}</Text>
           </View>
-        ))}
-      </ScrollView>
-    </View>
+
+          <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+            {allEvents.map((event) => {
+              const meta = getEventMeta(event.type);
+
+              return (
+                <HistoryCard
+                  key={`${event.originalType}-${event.id}`}
+                  icon={meta.icon}
+                  accentColor={meta.accentColor}
+                  type={event.type}
+                  title={event.title}
+                  date={event.date}
+                  description={event.description}
+                />
+              );
+            })}
+          </ScrollView>
+        </View>
+      </SafeAreaView>
     </>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f8fafc' },
-  header: { paddingTop: 56, paddingHorizontal: 16, paddingBottom: 20, backgroundColor: '#0d9488' },
-  backButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 999,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(255,255,255,0.2)',
-    marginBottom: 12,
+  safeArea: {
+    flex: 1,
+    backgroundColor: Colors.light.background,
   },
-  title: { fontSize: 24, fontWeight: '700', color: '#fff' },
-  subtitle: { fontSize: 14, color: '#ccfbf1', marginTop: 4 },
-  content: { padding: 16 },
-  addButton: {
-    height: 48,
-    borderRadius: 14,
-    backgroundColor: '#0d9488',
+
+  homeHeaderWrapper: {
+    marginHorizontal: Spacing.lg,
+  },
+
+  container: {
+    flex: 1,
+    backgroundColor: Colors.light.background,
+  },
+
+  header: {
+    backgroundColor: Colors.greenMedium,
+    paddingHorizontal: Spacing.xl,
+    paddingTop: Spacing.xl,
+    paddingBottom: Spacing.xl,
+  },
+
+  headerTopRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    marginBottom: 16,
+    justifyContent: 'space-between',
+    marginBottom: Spacing.lg,
   },
-  addButtonText: { color: '#fff', fontWeight: '600', fontSize: 15 },
-  card: {
-    backgroundColor: '#fff',
-    borderRadius: 18,
-    padding: 16,
-    marginBottom: 12,
+
+  titleRow: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  gap: Spacing.lg,
+},
+
+  title: {
+    fontSize: Typography.xxl,
+    fontWeight: '700',
+    color: Colors.white,
   },
-  cardRow: { flexDirection: 'row', gap: 12 },
-  iconBox: {
-    width: 40,
-    height: 40,
-    borderRadius: 999,
-    backgroundColor: '#f3f4f6',
-    alignItems: 'center',
-    justifyContent: 'center',
+
+  subtitle: {
+    marginTop: Spacing.xs,
+    fontSize: Typography.sm,
+    color: Colors.white,
+    opacity: 0.88,
   },
-  eventType: { fontSize: 12, fontWeight: '600', color: '#0f766e', marginBottom: 4 },
-  eventTitle: { fontSize: 16, fontWeight: '700', color: '#111827' },
-  eventDate: { fontSize: 13, color: '#6b7280', marginTop: 4 },
-  eventDescription: { fontSize: 14, color: '#374151', marginTop: 8, lineHeight: 20 },
+
+  content: {
+    padding: Spacing.lg,
+    gap: Spacing.md,
+  },
+
 });
