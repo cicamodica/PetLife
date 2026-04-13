@@ -1,7 +1,7 @@
 //estilos de botões de ações específicas (excluir, adicionar, compartilhar etc) contendo tamanho, variantes e textos.
 
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleProp, StyleSheet, Text, TextStyle, View, ViewStyle } from 'react-native';
 import { Colors, FontFamily, Radius, Spacing, Typography } from '@/constants/theme';
 
 type ButtonVariant = 'default' | 'secondary' | 'outline' | 'ghost' | 'destructive' | 'info' | 'successOutline' | 'whiteOutline' ;
@@ -16,6 +16,8 @@ type ButtonProps = {
   rightIcon?: React.ReactNode; //ícone á direita do texto
   disabled?: boolean;
   fullWidth?: boolean;
+  style?: StyleProp<ViewStyle>;
+  textStyle?: StyleProp<TextStyle>;
 };
 
 export function Button({
@@ -27,6 +29,8 @@ export function Button({
   rightIcon,
   disabled = false,
   fullWidth = true,
+  style,
+  textStyle,
 }: ButtonProps) {
   return (
     <Pressable
@@ -39,11 +43,12 @@ export function Button({
         variantStyles[variant],
         pressed && !disabled && styles.pressed,
         disabled && styles.disabled,
+        style,
       ]}
     >
       <View style={styles.content}>
         {leftIcon ? <View style={styles.leftIcon}>{leftIcon}</View> : null}
-        <Text style={[styles.text, textStyles[variant]]}>{title}</Text>
+        <Text style={[styles.text, textStyles[variant], textStyle]}>{title}</Text>
         {rightIcon ? <View style={styles.rightIcon}>{rightIcon}</View> : null}
       </View>
     </Pressable>

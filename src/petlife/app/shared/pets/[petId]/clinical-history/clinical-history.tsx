@@ -3,7 +3,7 @@ import { View, Text, StyleSheet, ScrollView } from 'react-native';
 import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
 import {
   ArrowLeft,
-  PlusIcon,
+  Plus,
   FileText,
   Activity,
   Stethoscope,
@@ -177,7 +177,7 @@ export default function ClinicalHistoryScreen() {
                 }
                 variant="whiteOutline"
                 size="sm"
-                leftIcon={<PlusIcon size={16} color={Colors.greenMedium} />}
+                leftIcon={<Plus size={16} color={Colors.greenMedium} />}
                 fullWidth={false}
               />
             </View>
