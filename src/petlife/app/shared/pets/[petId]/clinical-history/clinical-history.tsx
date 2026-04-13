@@ -15,6 +15,7 @@ import { Button } from '@/components/ui/button';
 import { Colors, Spacing, Typography } from '@/constants/theme';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { HistoryCard } from '@/components/cards/HistoryCard';
+import { FontFamily } from '@/constants/theme'
 
 type Pet = {
   id: string;
@@ -235,6 +236,7 @@ const styles = StyleSheet.create({
   },
 
   headerTopRow: {
+    fontFamily: FontFamily.secondary,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -248,12 +250,13 @@ const styles = StyleSheet.create({
 },
 
   title: {
+    fontFamily: FontFamily.primary,
     fontSize: Typography.xxl,
-    fontWeight: '700',
     color: Colors.white,
   },
 
   subtitle: {
+    fontFamily: FontFamily.secondary,
     marginTop: Spacing.xs,
     fontSize: Typography.sm,
     color: Colors.white,

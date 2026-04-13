@@ -12,6 +12,7 @@ import { HomeHeader } from '@/components/home-header';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { VetCard } from '@/components/cards/VetCard';
 import { Colors, Radius, Spacing, Typography } from '@/constants/theme';
+import { FontFamily } from '@/constants/theme'
 
 type Veterinarian = {
   id: string;
@@ -153,7 +154,6 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
   },
   scrollContent: {
-    paddingHorizontal: Spacing.xl,
     paddingBottom: Spacing.xxl,
   },
   container: {
@@ -161,13 +161,15 @@ const styles = StyleSheet.create({
   },
   header: {
     marginBottom: Spacing.xxl,
+    marginHorizontal: Spacing.xl,
   },
   title: {
+    fontFamily: FontFamily.primary,
     fontSize: Typography.xxl,
-    fontWeight: '700',
     color: Colors.light.text,
   },
   subtitle: {
+    fontFamily: FontFamily.secondary,
     marginTop: Spacing.xs + 2,
     fontSize: Typography.sm,
     lineHeight: 20,
@@ -180,10 +182,10 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   searchWrapper: {
-    position: 'relative',
+     position: 'relative',
     justifyContent: 'center',
     marginBottom: Spacing.xxl,
-    width: '100%',
+    marginHorizontal: Spacing.xl,
   },
   searchIcon: {
     position: 'absolute',
@@ -191,6 +193,7 @@ const styles = StyleSheet.create({
     zIndex: 1,
   },
   searchInput: {
+    fontFamily: FontFamily.secondary,
     height: 52,
     backgroundColor: Colors.white,
     borderWidth: 1,
@@ -202,21 +205,23 @@ const styles = StyleSheet.create({
     color: Colors.light.text,
   },
   resultsTitle: {
+    fontFamily: FontFamily.primary,
     marginBottom: Spacing.md,
+    marginHorizontal: Spacing.xl,
     fontSize: Typography.sm,
-    fontWeight: '600',
     color: Colors.textMuted,
   },
   emptyState: {
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 48,
+    marginHorizontal: Spacing.xl,
   },
   emptyTitle: {
+    fontFamily: FontFamily.secondary,
     marginTop: Spacing.md,
     fontSize: 15,
     color: Colors.textMuted,
-    fontWeight: '500',
   },
   emptySubtitle: {
     marginTop: Spacing.xs,

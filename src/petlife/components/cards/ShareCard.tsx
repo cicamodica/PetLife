@@ -4,6 +4,7 @@ import { QrCodeIcon } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Colors, Radius, Shadows, Spacing, Typography } from '@/constants/theme';
+import { FontFamily } from '@/constants/theme'
 
 type ShareCardProps = {
   petName?: string;
@@ -52,12 +53,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   cardTitle: {
+    fontFamily: FontFamily.primary,
     marginTop: Spacing.md - 2,
     fontSize: Typography.lg,
-    fontWeight: '700',
     color: Colors.light.text,
   },
   cardDescription: {
+    fontFamily: FontFamily.secondary,
     marginTop: Spacing.lg - 2,
     fontSize: Typography.sm + 1,
     color: Colors.textMuted,
@@ -67,7 +69,7 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.lg,
   },
   cardDescriptionEmphasis: {
-    fontWeight: '700',
+    fontFamily: FontFamily.primary,
     color: Colors.light.text,
   },
 });
