@@ -9,7 +9,7 @@ import {
   ScrollView,
 } from 'react-native';
 import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
-import { ArrowLeft, FileText, Upload } from 'lucide-react-native';
+import { ArrowLeft, FileText, Upload } from '@/lib/lucide';
 import * as DocumentPicker from 'expo-document-picker';
 
 const EVENT_TYPES = [

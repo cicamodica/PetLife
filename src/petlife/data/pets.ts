@@ -20,6 +20,16 @@ export type PetProfile = MyPetItem & {
   routineNote: string;
   nextVaccineLine: string;
   medicationLine: string;
+  /** Preenchido a partir do JSON Server (ex.: tela do veterinário). */
+  vaccineList?: ReadonlyArray<{
+    name: string;
+    date: string;
+    nextDose?: string;
+  }>;
+  /** Vacinas com alerta de reforço para este pet. */
+  vaccineReminderCount?: number;
+  /** Quantidade de registros no diário (JSON Server). */
+  diaryEntryCount?: number;
 };
 
 export const PETS: PetProfile[] = [

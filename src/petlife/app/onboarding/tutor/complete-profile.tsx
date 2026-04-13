@@ -1,23 +1,178 @@
-import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import React, { useCallback, useContext, useEffect, useState } from 'react';
+import {
+  ActivityIndicator,
+  Alert,
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  TouchableOpacity,
+  TextInput,
+} from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
-import { FormInput } from '../../../components/form-input';
+import { FormInput } from '@/components/form-input';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, Spacing, Radius, Typography, IconSize } from '@/constants/theme';
-import { Button } from '../../../components/ui/button';         
-import { HomeHeader } from '../../../components/home-header';
+import { Button } from '@/components/ui/button';
+import { HomeHeader } from '@/components/home-header';
+import { UserContext, type User } from '@/contexts/userContext';
+import {
+  loadTutorCompleteProfile,
+  parseBirthBrToIso,
+  saveTutorCompleteProfile,
+} from '@/lib/tutorCompleteProfileApi';
+import { fetchTutorProfileScreenData } from '@/lib/tutorHomeData';
 
 export default function ProfileTutorScreen() {
   const router = useRouter();
+  const { user, setUser } = useContext(UserContext);
+
+  const [nome, setNome] = useState('');
+  const [cpf, setCpf] = useState('');
+  const [birthDateBr, setBirthDateBr] = useState('');
+  const [email, setEmail] = useState('');
+  const [telefone, setTelefone] = useState('');
+  const [logradouro, setLogradouro] = useState('');
+  const [enderecoId, setEnderecoId] = useState<string | null>(null);
+
+  const [initialLoading, setInitialLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [notificationCount, setNotificationCount] = useState(0);
+
+  const load = useCallback(async () => {
+    if (!user?.id || user.perfil !== 'tutor') {
+      setInitialLoading(false);
+      return;
+    }
+    setInitialLoading(true);
+    try {
+      const [form, profile] = await Promise.all([
+        loadTutorCompleteProfile(user.id),
+        fetchTutorProfileScreenData(user.id),
+      ]);
+      setNome(form.nome);
+      setCpf(form.cpf);
+      setBirthDateBr(form.birthDateBr);
+      setEmail(form.email);
+      setTelefone(form.telefone);
+      setLogradouro(form.logradouro);
+      setEnderecoId(form.enderecoId);
+      setNotificationCount(profile.notificationCount);
+    } catch {
+      Alert.alert(
+        'Erro',
+        'Não foi possível carregar seus dados. Verifique o json-server.',
+      );
+    } finally {
+      setInitialLoading(false);
+    }
+  }, [user?.id, user?.perfil]);
+
+  useEffect(() => {
+    if (!user) {
+      router.replace('/');
+      return;
+    }
+    if (user.perfil !== 'tutor') {
+      router.replace('/vet');
+      return;
+    }
+    void load();
+  }, [user, load, router]);
+
+  const validate = (): string | null => {
+    if (!nome.trim()) return 'Informe o nome completo.';
+    if (!cpf.trim()) return 'Informe o CPF.';
+    if (!birthDateBr.trim()) {
+      return 'Informe a data de nascimento (dd/mm/aaaa).';
+    }
+    if (parseBirthBrToIso(birthDateBr) == null) {
+      return 'Data inválida. Use o formato dd/mm/aaaa.';
+    }
+    if (!email.trim()) return 'Informe o e-mail.';
+    if (!telefone.trim()) return 'Informe o telefone.';
+    if (!logradouro.trim()) return 'Informe o endereço.';
+    return null;
+  };
+
+  const handleSave = async () => {
+    const err = validate();
+    if (err) {
+      Alert.alert('Campos obrigatórios', err);
+      return;
+    }
+    if (!user?.id) return;
+
+    setSaving(true);
+    try {
+      const { user: updated, enderecoId: nextEid } =
+        await saveTutorCompleteProfile(
+          user.id,
+          {
+            nome,
+            cpf,
+            birthDateBr,
+            email,
+            telefone,
+            logradouro,
+          },
+          enderecoId,
+        );
+      setEnderecoId(nextEid);
+      setUser((prev) => {
+        if (prev == null) return prev;
+        const u = updated as {
+          nome?: string;
+          name?: string;
+          email?: string;
+          password?: string;
+        };
+        return {
+          ...prev,
+          ...updated,
+          name: String(u.nome ?? u.name ?? prev.name),
+          email: String(u.email ?? prev.email),
+          password: String(u.password ?? prev.password),
+        } as User;
+      });
+      Alert.alert('Perfil atualizado', 'Seus dados foram salvos.', [
+        { text: 'OK', onPress: () => router.replace('/tutor') },
+      ]);
+    } catch {
+      Alert.alert(
+        'Erro',
+        'Não foi possível salvar. Verifique a data (dd/mm/aaaa) e o json-server.',
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  if (user?.perfil !== 'tutor') {
+    return null;
+  }
+
+  if (initialLoading) {
+    return (
+      <SafeAreaView style={styles.safe} edges={['top']}>
+        <View style={styles.loadingWrap}>
+          <ActivityIndicator size="large" color={Colors.orangeMedium} />
+        </View>
+      </SafeAreaView>
+    );
+  }
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
       <View style={styles.container}>
         <StatusBar style="dark" />
-        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
-          <HomeHeader notificationCount={4} />
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.scrollContent}
+        >
+          <HomeHeader notificationCount={notificationCount} />
           <Text style={styles.headerTitle}>Complete seu Perfil</Text>
           <View style={styles.alertCard}>
             <Text style={styles.alertText}>
@@ -26,8 +181,12 @@ export default function ProfileTutorScreen() {
           </View>
 
           <View style={styles.photoContainer}>
-            <TouchableOpacity style={styles.photoCircle}>
-              <Feather name="camera" size={IconSize.xl + 4} color={Colors.textLight} />
+            <TouchableOpacity style={styles.photoCircle} activeOpacity={0.85}>
+              <Feather
+                name="camera"
+                size={IconSize.xl + 4}
+                color={Colors.textLight}
+              />
               <View style={styles.cameraBadge}>
                 <Feather name="camera" size={IconSize.sm} color={Colors.white} />
               </View>
@@ -35,49 +194,106 @@ export default function ProfileTutorScreen() {
             <Text style={styles.photoLabel}>Foto (opcional)</Text>
           </View>
 
-          <FormInput label="Nome Completo" placeholder="Ex: João da Silva" />
-          <FormInput label="CPF" placeholder="000.000.000-00" keyboardType="numeric" />
+          <FormInput
+            label="Nome Completo"
+            placeholder="Ex: João da Silva"
+            value={nome}
+            onChangeText={setNome}
+          />
+          <FormInput
+            label="CPF"
+            placeholder="000.000.000-00"
+            keyboardType="numeric"
+            value={cpf}
+            onChangeText={setCpf}
+          />
 
           <View style={styles.inputGroup}>
             <Text style={styles.label}>Data de Nascimento *</Text>
-            <TouchableOpacity style={styles.dateInput}>
-              <Text style={styles.datePlaceholder}>dd/mm/aaaa</Text>
+            <View style={styles.dateInput}>
+              <TextInput
+                style={styles.dateTextInput}
+                placeholder="dd/mm/aaaa"
+                placeholderTextColor={Colors.textLight}
+                value={birthDateBr}
+                onChangeText={setBirthDateBr}
+                keyboardType="numbers-and-punctuation"
+                maxLength={10}
+              />
               <Feather name="calendar" size={IconSize.md} color={Colors.black} />
-            </TouchableOpacity>
+            </View>
           </View>
 
-          <FormInput label="E-mail" placeholder="email@gmail.com" keyboardType="email-address" />
-          <FormInput label="Telefone" placeholder="(00) 00000-0000" keyboardType="phone-pad" />
-          <FormInput label="Endereço" placeholder="Rua, número, bairro, cidade, estado" />
+          <FormInput
+            label="E-mail"
+            placeholder="email@gmail.com"
+            keyboardType="email-address"
+            value={email}
+            onChangeText={setEmail}
+          />
+          <FormInput
+            label="Telefone"
+            placeholder="(00) 00000-0000"
+            keyboardType="phone-pad"
+            value={telefone}
+            onChangeText={setTelefone}
+          />
+          <FormInput
+            label="Endereço"
+            placeholder="Rua, número, bairro, cidade, estado"
+            value={logradouro}
+            onChangeText={setLogradouro}
+          />
 
           <View style={styles.buttonWrapper}>
-            <Button 
-              title="Salvar" 
-              variant="secondary" 
-              onPress={() => router.push('/tutor' as any)} 
+            <Button
+              title={saving ? 'Salvando…' : 'Salvar'}
+              variant="secondary"
+              disabled={saving}
+              onPress={() => void handleSave()}
             />
           </View>
         </ScrollView>
       </View>
-    </SafeAreaView>  
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: Colors.white },
   container: { flex: 1, backgroundColor: Colors.white },
-  headerTitle: { fontSize: Typography.xxl - 2, fontWeight: 'bold', color: Colors.black, marginBottom: Spacing.lg },
-  scrollContent: { paddingHorizontal: Spacing.xl, paddingTop: Spacing.sm, paddingBottom: 40 },
+  loadingWrap: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: Spacing.xl,
+  },
+  headerTitle: {
+    fontSize: Typography.xxl - 2,
+    fontWeight: 'bold',
+    color: Colors.black,
+    marginBottom: Spacing.lg,
+  },
+  scrollContent: {
+    paddingHorizontal: Spacing.xl,
+    paddingTop: Spacing.sm,
+    paddingBottom: 40,
+  },
   alertCard: {
     backgroundColor: Colors.warningSoft,
     borderLeftWidth: 4,
     borderLeftColor: Colors.warning,
     padding: Spacing.lg,
-    borderRadius:Radius.sm,
+    borderRadius: Radius.sm,
     marginBottom: Spacing.xxl,
     marginTop: Spacing.md,
   },
-  alertText: { color: Colors.warning, fontSize: Typography.sm, lineHeight: 20 ,fontWeight: '600'},
+  alertText: {
+    color: Colors.warning,
+    fontSize: Typography.sm,
+    lineHeight: 20,
+    fontWeight: '600',
+  },
   photoContainer: { alignItems: 'center', marginBottom: Spacing.xxxl },
   photoCircle: {
     width: 120,
@@ -103,9 +319,18 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: Colors.white,
   },
-  photoLabel: { marginTop: Spacing.sm, color: Colors.textMuted, fontSize: Typography.xs },
+  photoLabel: {
+    marginTop: Spacing.sm,
+    color: Colors.textMuted,
+    fontSize: Typography.xs,
+  },
   inputGroup: { marginBottom: Spacing.lg },
-  label: { fontSize: Typography.sm, fontWeight: '600', color: Colors.black, marginBottom: Spacing.xs },
+  label: {
+    fontSize: Typography.sm,
+    fontWeight: '600',
+    color: Colors.black,
+    marginBottom: Spacing.xs,
+  },
   dateInput: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -117,8 +342,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.lg,
     minHeight: 48,
   },
-  datePlaceholder: { color: Colors.textLight, fontSize: Typography.md },
+  dateTextInput: {
+    flex: 1,
+    fontSize: Typography.md,
+    color: Colors.black,
+    paddingVertical: 12,
+  },
   buttonWrapper: {
     marginTop: Spacing.md,
-  }
+  },
 });

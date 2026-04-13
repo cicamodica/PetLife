@@ -1,64 +1,96 @@
 import { MyPetsSection } from '@/components/my-pets-section';
 import { HomeHeader } from '@/components/home-header';
 import { Colors } from '@/constants/theme';
-import { getPetById } from '@/data/pets';
+import { UserContext } from '@/contexts/userContext';
+import {
+  fetchTutorHomeData,
+  type FeaturedPetHome,
+  type HomeAlert,
+  type HomeVetUpdate,
+} from '@/lib/tutorHomeData';
+import type { MyPetItem } from '@/data/pets';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Image } from 'expo-image';
+import { useFocusEffect } from '@react-navigation/native';
 import { useRouter } from "expo-router";
 import {
   AlertCircle,
   ChevronRight,
   FileText,
-} from 'lucide-react-native';
+} from '@/lib/lucide';
 import {
+  useCallback,
+  useContext,
+  useRef,
+  useState,
+} from 'react';
+import {
+  ActivityIndicator,
   Pressable,
   ScrollView,
   StyleSheet,
   Text,
   View,
-  //TouchableOpacity add para tela de tratamentos 
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-const ALERTS = [
-  {
-    id: '1',
-    pet: 'Luna',
-    message: 'Reforço da V10 em 15 dias',
-    accent: 'blue' as const,
-  },
-  {
-    id: '2',
-    pet: 'Luna',
-    message: 'Antibiótico (Amoxicilina) - próxima dose às 20:00',
-    accent: 'pink' as const,
-  },
-  {
-    id: '3',
-    pet: 'Luna',
-    message: 'Banho e tosa agendado para amanhã às 14:00',
-    accent: 'blue' as const,
-  },
-];
-
-const VET_UPDATES = [
-  {
-    id: '1',
-    pet: 'Luna',
-    description: 'Dr. Carlos adicionou nova vacina V10',
-    date: '2026-02-15',
-  },
-  {
-    id: '2',
-    pet: 'Mingau',
-    description: 'Dra. Maria atualizou o peso e histórico de consulta',
-    date: '2026-02-14',
-  },
-];
-
 export default function TutorHomeScreen() {
   const router = useRouter();
-  const featuredPet = getPetById('1');
+  const { user } = useContext(UserContext);
+
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [featuredPet, setFeaturedPet] = useState<FeaturedPetHome | null>(null);
+  const [alerts, setAlerts] = useState<HomeAlert[]>([]);
+  const [vetUpdates, setVetUpdates] = useState<HomeVetUpdate[]>([]);
+  const [myPets, setMyPets] = useState<MyPetItem[]>([]);
+
+  const lastUserIdRef = useRef<string | undefined>(undefined);
+  const skipSpinnerNextRef = useRef(false);
+
+  const load = useCallback(
+    async (options?: { showSpinner?: boolean }) => {
+      if (!user?.id) {
+        setLoading(false);
+        setFeaturedPet(null);
+        setAlerts([]);
+        setVetUpdates([]);
+        setMyPets([]);
+        return;
+      }
+      const showSpinner = options?.showSpinner ?? true;
+      if (showSpinner) setLoading(true);
+      setError(null);
+      try {
+        const data = await fetchTutorHomeData(user.id);
+        setFeaturedPet(data.featured);
+        setAlerts(data.alerts);
+        setVetUpdates(data.vetUpdates);
+        setMyPets(data.pets);
+      } catch {
+        setError('Não foi possível carregar os dados. Verifique o json-server.');
+        setFeaturedPet(null);
+        setAlerts([]);
+        setVetUpdates([]);
+        setMyPets([]);
+      } finally {
+        if (showSpinner) setLoading(false);
+      }
+    },
+    [user?.id],
+  );
+
+  useFocusEffect(
+    useCallback(() => {
+      if (lastUserIdRef.current !== user?.id) {
+        lastUserIdRef.current = user?.id;
+        skipSpinnerNextRef.current = false;
+      }
+      const showSpinner = !skipSpinnerNextRef.current;
+      skipSpinnerNextRef.current = true;
+      void load({ showSpinner });
+    }, [load]),
+  );
 
   return (
     <SafeAreaView style={styles.safe} edges={["top"]}>
@@ -67,9 +99,24 @@ export default function TutorHomeScreen() {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <HomeHeader notificationCount={4} />
+        <HomeHeader notificationCount={alerts.length} />
 
-        {featuredPet ? (
+        {loading ? (
+          <View style={styles.centered}>
+            <ActivityIndicator size="large" color={Colors.orangeMedium} />
+          </View>
+        ) : null}
+
+        {error ? (
+          <View style={styles.errorBox}>
+            <Text style={styles.errorText}>{error}</Text>
+            <Pressable onPress={() => load({ showSpinner: true })} style={styles.retryBtn}>
+              <Text style={styles.retryText}>Tentar novamente</Text>
+            </Pressable>
+          </View>
+        ) : null}
+
+        {!loading && !error && featuredPet ? (
           <Pressable
             onPress={() => router.push(`/tutor/pets/${featuredPet.id}`)}
             accessibilityRole="button"
@@ -108,6 +155,12 @@ export default function TutorHomeScreen() {
           </Pressable>
         ) : null}
 
+        {!loading && !error && !featuredPet ? (
+          <Text style={styles.emptyHint}>
+            Nenhum pet cadastrado. Adicione um pet para ver o resumo aqui.
+          </Text>
+        ) : null}
+
         <View style={styles.sectionHeader}>
           <AlertCircle
             size={22}
@@ -117,7 +170,11 @@ export default function TutorHomeScreen() {
           <Text style={styles.sectionTitle}>Alertas e Lembretes</Text>
         </View>
 
-        {ALERTS.map((item) => (
+        {alerts.length === 0 && !loading && !error ? (
+          <Text style={styles.subtle}>Nenhum alerta no momento.</Text>
+        ) : null}
+
+        {alerts.map((item) => (
           <Pressable
             key={item.id}
             style={[
@@ -137,7 +194,11 @@ export default function TutorHomeScreen() {
 
         <Text style={styles.vetSectionTitle}>Atualizações do Veterinário</Text>
 
-        {VET_UPDATES.map((item) => (
+        {vetUpdates.length === 0 && !loading && !error ? (
+          <Text style={styles.subtle}>Nenhuma atualização recente.</Text>
+        ) : null}
+
+        {vetUpdates.map((item) => (
           <Pressable key={item.id} style={styles.vetCard}>
             <View style={styles.vetIconCircle}>
               <FileText size={22} color={Colors.blueMedium} strokeWidth={2} />
@@ -152,6 +213,7 @@ export default function TutorHomeScreen() {
         ))}
 
         <MyPetsSection
+          pets={myPets}
           onNewPet={() => router.push('/tutor/pets/add-pet')}
           onPressPet={(pet) =>
            router.push({
@@ -160,13 +222,6 @@ export default function TutorHomeScreen() {
            })
   }
 />
-        {/*}
-        <Link href="/treatments" asChild>
-          <TouchableOpacity style={styles.testButton}>
-            <Text style={styles.testButtonText}>Ir para Tela de Tratamentos</Text>
-          </TouchableOpacity>
-        </Link>
-        add para tela de tratamentos*/}
       </ScrollView>
     </SafeAreaView>
   );
@@ -183,6 +238,41 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingHorizontal: 20,
     paddingBottom: 24,
+  },
+  centered: {
+    paddingVertical: 16,
+    alignItems: 'center',
+  },
+  errorBox: {
+    marginBottom: 16,
+    padding: 12,
+    backgroundColor: '#fef2f2',
+    borderRadius: 12,
+  },
+  errorText: {
+    color: '#b91c1c',
+    marginBottom: 8,
+  },
+  retryBtn: {
+    alignSelf: 'flex-start',
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    backgroundColor: Colors.orangeMedium,
+    borderRadius: 8,
+  },
+  retryText: {
+    color: '#fff',
+    fontWeight: '600',
+  },
+  emptyHint: {
+    color: '#6b7280',
+    marginBottom: 20,
+    fontSize: 15,
+  },
+  subtle: {
+    color: '#9ca3af',
+    marginBottom: 12,
+    fontSize: 14,
   },
   petCard: {
     flexDirection: 'row',
@@ -328,18 +418,4 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#9ca3af',
   },
-  /*
-  testButton: {
-    backgroundColor: Colors.pinkMedium, 
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: 16,
-    borderRadius: 16,
-    marginTop: 20, 
-  },
-  testButtonText: {
-    color: '#FFF',
-    fontSize: 16,
-    fontWeight: 'bold',
-  }, add para tela de tratamentos*/
 });

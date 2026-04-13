@@ -9,7 +9,7 @@ import {
   Stethoscope,
   Hospital,
   Scissors,
-} from 'lucide-react-native';
+}  from '@/lib/lucide';
 import { HomeHeader } from '@/components/home-header';
 import { Button } from '@/components/ui/button';
 import { Colors, Spacing, Typography } from '@/constants/theme';

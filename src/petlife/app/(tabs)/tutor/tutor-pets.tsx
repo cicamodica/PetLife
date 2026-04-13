@@ -1,37 +1,93 @@
-import { useRouter } from "expo-router";
-import { Plus, Heart } from "lucide-react-native";
-import { View, Text, ScrollView, Pressable, StyleSheet } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { LinearGradient } from 'expo-linear-gradient';
-import { Colors } from '@/constants/theme';
 import { PatientCard } from '@/components/patient-card';
+import { Colors } from '@/constants/theme';
+import { UserContext } from '@/contexts/userContext';
+import { fetchTutorPetsList, type TutorPetListRow } from '@/lib/tutorHomeData';
+import { Plus, Heart } from "@/lib/lucide";
+import { LinearGradient } from 'expo-linear-gradient';
+import { useFocusEffect } from '@react-navigation/native';
+import { useRouter } from "expo-router";
+import { useCallback, useContext, useRef, useState } from "react";
+import {
+  ActivityIndicator,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function TutorPets() {
   const router = useRouter();
+  const { user } = useContext(UserContext);
 
-  // Temporary hardcoded data
-  const pets = [
-    {
-      id: '1',
-      name: 'Luna',
-      species: 'Cachorro',
-      breed: 'Golden Retriever',
-      age: '3 anos',
-      weight: '28kg',
-      microchip: '123456789',
-      photo: require('../../../assets/images/pet-of-day.png'),
+  const [pets, setPets] = useState<TutorPetListRow[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const lastUserIdRef = useRef<string | undefined>(undefined);
+  const skipSpinnerNextRef = useRef(false);
+
+  const load = useCallback(
+    async (options?: { showSpinner?: boolean }) => {
+      if (!user?.id) {
+        setPets([]);
+        setLoading(false);
+        setError(null);
+        return;
+      }
+      const showSpinner = options?.showSpinner ?? true;
+      if (showSpinner) setLoading(true);
+      setError(null);
+      try {
+        const data = await fetchTutorPetsList(user.id);
+        setPets(data);
+      } catch {
+        setPets([]);
+        setError('Não foi possível carregar os pets. Verifique o json-server.');
+      } finally {
+        if (showSpinner) setLoading(false);
+      }
     },
-    {
-      id: '2',
-      name: 'Mingau',
-      species: 'Gato',
-      breed: 'Persa',
-      age: '2 anos',
-      weight: '4.5kg',
-      microchip: '987654321',
-      photo: require('../../../assets/images/pet-mingau.png'),
-    },
-  ];
+    [user?.id],
+  );
+
+  useFocusEffect(
+    useCallback(() => {
+      if (lastUserIdRef.current !== user?.id) {
+        lastUserIdRef.current = user?.id;
+        skipSpinnerNextRef.current = false;
+      }
+      const showSpinner = !skipSpinnerNextRef.current;
+      skipSpinnerNextRef.current = true;
+      void load({ showSpinner });
+    }, [load]),
+  );
+
+  const tutorName = user?.name ?? 'Tutor';
+
+  if (loading) {
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.centered}>
+          <ActivityIndicator size="large" color={Colors.orangeMedium} />
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  if (error) {
+    return (
+      <SafeAreaView style={styles.container}>
+        <View style={styles.centered}>
+          <Text style={styles.errorText}>{error}</Text>
+          <Pressable onPress={() => load({ showSpinner: true })} style={styles.retryBtn}>
+            <Text style={styles.retryText}>Tentar novamente</Text>
+          </Pressable>
+        </View>
+      </SafeAreaView>
+    );
+  }
 
   if (pets.length === 0) {
     return (
@@ -49,7 +105,7 @@ export default function TutorPets() {
             <Text style={styles.emptyTitle}>Nenhum pet cadastrado</Text>
             <Text style={styles.emptySubtitle}>Adicione seu primeiro pet para começar</Text>
           </View>
-          <Pressable onPress={() => router.push('/tutor/add-pet')} style={styles.addButton}>
+          <Pressable onPress={() => router.push('/tutor/pets/add-pet')} style={styles.addButton}>
             <LinearGradient
               colors={[Colors.orangeMedium, Colors.pinkMedium]}
               style={styles.addButtonGradient}
@@ -70,7 +126,7 @@ export default function TutorPets() {
       <ScrollView style={styles.scrollView}>
         <View style={styles.header}>
           <Text style={styles.headerTitle}>Meus Pets</Text>
-          <Pressable onPress={() => router.push('/tutor/add-pet')} style={styles.newButton}>
+          <Pressable onPress={() => router.push('/tutor/pets/add-pet')} style={styles.newButton}>
             <LinearGradient
               colors={[Colors.orangeMedium, Colors.pinkMedium]}
               style={styles.newButtonGradient}
@@ -92,9 +148,14 @@ export default function TutorPets() {
               breed={pet.breed}
               age={pet.age}
               weight={pet.weight}
-              tutor="Maria Silva"
+              tutor={tutorName}
               image={pet.photo}
-              onPress={() => router.push(`/tutor/pet-diary?id=${pet.id}`)}
+              onPress={() =>
+                router.push({
+                  pathname: '/tutor/pets/[petId]',
+                  params: { petId: pet.id },
+                })
+              }
             />
           ))}
         </View>
@@ -107,6 +168,27 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#fff',
+  },
+  centered: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 24,
+  },
+  errorText: {
+    color: '#b91c1c',
+    textAlign: 'center',
+    marginBottom: 16,
+  },
+  retryBtn: {
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    backgroundColor: Colors.orangeMedium,
+    borderRadius: 10,
+  },
+  retryText: {
+    color: '#fff',
+    fontWeight: '600',
   },
   emptyContainer: {
     flex: 1,
