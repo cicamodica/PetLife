@@ -2,6 +2,7 @@ import type { MyPetItem, PetProfile } from "@/data/pets";
 import type { ImageSource } from "expo-image";
 import type { ImageSourcePropType } from "react-native";
 import { getJsonServerBaseUrl } from "@/lib/jsonServerBaseUrl";
+import { loadTutorEnderecoResidencial } from "@/lib/tutorCompleteProfileApi";
 
 type JsonPet = {
   id: string | number;
@@ -444,9 +445,10 @@ export async function fetchTutorProfileScreenData(
   tutorId: string,
 ): Promise<TutorProfileScreenData> {
   const tid = nid(tutorId);
-  const [user, home] = await Promise.all([
+  const [user, home, endRes] = await Promise.all([
     fetchJson<JsonTutorUserProfile>(`/users/${encodeURIComponent(tid)}`),
     fetchTutorHomeData(tid),
+    loadTutorEnderecoResidencial(tid),
   ]);
 
   const displayName =
@@ -466,7 +468,9 @@ export async function fetchTutorProfileScreenData(
     birthDate,
     email: dashTutorProfileField(user.email),
     phone: dashTutorProfileField(user.telefone),
-    address: dashTutorProfileField(user.endereco),
+    address: dashTutorProfileField(
+      endRes.logradouro || user.endereco,
+    ),
     notificationCount: home.alerts.length,
   };
 }

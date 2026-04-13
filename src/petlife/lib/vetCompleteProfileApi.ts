@@ -45,11 +45,10 @@ export type VetCompleteProfileFormState = {
   enderecoId: string | null;
 };
 
-export async function loadVetCompleteProfile(
+/** Endereço de trabalho na coleção `enderecos` (json-server). */
+export async function loadVetEnderecoTrabalho(
   vetId: string,
-): Promise<VetCompleteProfileFormState> {
-  const uid = encodeURIComponent(vetId);
-  const user = await fetchJson<JsonVetUser>(`/users/${uid}`);
+): Promise<{ logradouro: string; enderecoId: string | null }> {
   let enderecos = await fetchJson<JsonEndereco[]>(
     `/enderecos?usuario_id=${encodeURIComponent(vetId)}`,
   );
@@ -63,7 +62,21 @@ export async function loadVetCompleteProfile(
       : [];
   }
   const row = enderecos.find((e) => e.tipo === "trabalho");
-  let logradouro = String(row?.logradouro ?? "").trim();
+  return {
+    logradouro: String(row?.logradouro ?? "").trim(),
+    enderecoId: row?.id != null ? String(row.id) : null,
+  };
+}
+
+export async function loadVetCompleteProfile(
+  vetId: string,
+): Promise<VetCompleteProfileFormState> {
+  const uid = encodeURIComponent(vetId);
+  const [user, endRes] = await Promise.all([
+    fetchJson<JsonVetUser>(`/users/${uid}`),
+    loadVetEnderecoTrabalho(vetId),
+  ]);
+  let logradouro = endRes.logradouro;
   if (logradouro === "" && user.endereco_trabalho != null) {
     logradouro = String(user.endereco_trabalho).trim();
   }
@@ -74,7 +87,7 @@ export async function loadVetCompleteProfile(
     crmv: String(user.crmv ?? "").trim(),
     cnpj: String(user.cnpj ?? "").trim(),
     logradouro,
-    enderecoId: row?.id != null ? String(row.id) : null,
+    enderecoId: endRes.enderecoId,
   };
 }
 

@@ -77,11 +77,10 @@ export type TutorCompleteProfileFormState = {
   enderecoId: string | null;
 };
 
-export async function loadTutorCompleteProfile(
+/** Endereço residencial na coleção `enderecos` (json-server). */
+export async function loadTutorEnderecoResidencial(
   tutorId: string,
-): Promise<TutorCompleteProfileFormState> {
-  const uid = encodeURIComponent(tutorId);
-  const user = await fetchJson<JsonTutorUser>(`/users/${uid}`);
+): Promise<{ logradouro: string; enderecoId: string | null }> {
   let enderecos = await fetchJson<JsonEndereco[]>(
     `/enderecos?usuario_id=${encodeURIComponent(tutorId)}`,
   );
@@ -96,13 +95,27 @@ export async function loadTutorCompleteProfile(
   }
   const res = enderecos.find((e) => e.tipo === "residencial");
   return {
+    logradouro: String(res?.logradouro ?? "").trim(),
+    enderecoId: res?.id != null ? String(res.id) : null,
+  };
+}
+
+export async function loadTutorCompleteProfile(
+  tutorId: string,
+): Promise<TutorCompleteProfileFormState> {
+  const uid = encodeURIComponent(tutorId);
+  const [user, endRes] = await Promise.all([
+    fetchJson<JsonTutorUser>(`/users/${uid}`),
+    loadTutorEnderecoResidencial(tutorId),
+  ]);
+  return {
     nome: String(user.nome ?? user.name ?? "").trim(),
     cpf: String(user.cpf ?? "").trim(),
     birthDateBr: formatIsoDateToBr(user.data_nascimento ?? undefined),
     email: String(user.email ?? "").trim(),
     telefone: String(user.telefone ?? "").trim(),
-    logradouro: String(res?.logradouro ?? "").trim(),
-    enderecoId: res?.id != null ? String(res.id) : null,
+    logradouro: endRes.logradouro,
+    enderecoId: endRes.enderecoId,
   };
 }
 

@@ -1,4 +1,5 @@
 import { getJsonServerBaseUrl } from "@/lib/jsonServerBaseUrl";
+import { loadVetEnderecoTrabalho } from "@/lib/vetCompleteProfileApi";
 import type { ImageSource } from "expo-image";
 
 type JsonCompartilhamento = {
@@ -162,9 +163,10 @@ export async function fetchVetProfileScreenData(
   vetId: string,
 ): Promise<VetProfileScreenData> {
   const id = String(vetId);
-  const [user, vacinas] = await Promise.all([
+  const [user, vacinas, endRes] = await Promise.all([
     fetchJson<JsonVetUserRow>(`/users/${encodeURIComponent(id)}`),
     loadVacinasForVet(id),
+    loadVetEnderecoTrabalho(id),
   ]);
 
   const displayName =
@@ -172,10 +174,11 @@ export async function fetchVetProfileScreenData(
       ? String(user.nome).trim()
       : dashText(user.name);
 
-  const workAddress =
-    dashText(user.endereco_trabalho) !== "—"
-      ? String(user.endereco_trabalho).trim()
-      : dashText(user.endereco);
+  const workAddressRaw =
+    endRes.logradouro.trim() ||
+    String(user.endereco_trabalho ?? "").trim() ||
+    String(user.endereco ?? "").trim();
+  const workAddress = dashText(workAddressRaw);
 
   const vaccineReminderCount = vacinas.filter((v) => v.alerta_reforco).length;
 

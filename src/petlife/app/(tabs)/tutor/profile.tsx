@@ -31,6 +31,7 @@ import {
   fetchTutorProfileScreenData,
   type TutorProfileScreenData,
 } from "@/lib/tutorHomeData";
+import { loadTutorEnderecoResidencial } from "@/lib/tutorCompleteProfileApi";
 import { logout } from "@/helpers/logout";
 
 type IconName = React.ComponentProps<typeof IconSymbol>["name"];
@@ -77,10 +78,19 @@ export default function ProfileScreen() {
         setLoadError(
           "Não foi possível carregar o perfil. Verifique o json-server.",
         );
+        let addressFallback = "—";
+        try {
+          const end = await loadTutorEnderecoResidencial(user.id);
+          const line = end.logradouro.trim();
+          if (line.length > 0) addressFallback = line;
+        } catch {
+          /* ignora: mesmo cenário de rede / json-server */
+        }
         setProfile({
           ...EMPTY_PROFILE,
           displayName: user.name?.trim() ? user.name : "—",
           email: user.email?.trim() ? user.email : "—",
+          address: addressFallback,
         });
       } finally {
         if (showSpinner) setLoading(false);
@@ -166,7 +176,7 @@ export default function ProfileScreen() {
                 <InfoRow label="Data de Nascimento" value={profile.birthDate} />
                 <InfoRow label="E-mail" value={profile.email} />
                 <InfoRow label="Telefone" value={profile.phone} />
-                <InfoRow label="Endereço" value={profile.address} />
+                <InfoRow label="Endereço" value={profile.address} multiline />
               </CardContent>
             </Card>
 
@@ -226,11 +236,23 @@ export default function ProfileScreen() {
   );
 }
 
-function InfoRow({ label, value }: { label: string; value: string }) {
+function InfoRow({
+  label,
+  value,
+  multiline,
+}: {
+  label: string;
+  value: string;
+  multiline?: boolean;
+}) {
   return (
     <View style={styles.infoRow}>
       <Text style={styles.infoLabel}>{label}</Text>
-      <Text style={styles.infoValue}>{value || "—"}</Text>
+      <Text
+        style={[styles.infoValue, multiline && styles.infoValueMultiline]}
+      >
+        {value || "—"}
+      </Text>
     </View>
   );
 }
@@ -362,6 +384,10 @@ const styles = StyleSheet.create({
     fontSize: Typography.sm,
     color: Colors.black,
     fontWeight: "500",
+  },
+  infoValueMultiline: {
+    flexShrink: 1,
+    lineHeight: Typography.sm * 1.35,
   },
   actionGroup: { gap: Spacing.md },
   gradientButton: {
