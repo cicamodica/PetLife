@@ -6,7 +6,7 @@ import {
   StyleSheet,
   TextInputProps,
 } from 'react-native';
-import { Colors, Radius, Spacing, Typography } from '@/constants/theme';
+import { Colors, FontFamily, Radius, Spacing, Typography } from '@/constants/theme';
 
 type FormInputProps = TextInputProps & { //FormInputProps herda TextInputProps, isso melhora pois o componente passa a aceitar outros props
   label?: string; 
@@ -50,7 +50,8 @@ const styles = StyleSheet.create({
   label: { //estilo do texto que nomeia o campo (nome do pet, email, senha etc)
     fontSize: Typography.sm,
     fontWeight: '600',
-    color: Colors.black, 
+    color: Colors.black,
+    fontFamily: FontFamily.secondary,
   },
   required: { //estilo aplicado apenas ao * que aparece quando o campo é obrigatório
     color: Colors.danger,
@@ -68,12 +69,14 @@ const styles = StyleSheet.create({
     borderColor: Colors.danger,
   },
   input: { //é o estilo do texto digitado (textInput)
-  fontSize: Typography.md,
-  color: Colors.black,
-  paddingVertical: 14,
-},
+    fontSize: Typography.md,
+    color: Colors.black,
+    paddingVertical: 14,
+    fontFamily: FontFamily.body,
+  },
   error: { //é o estilo da mensagem de erro (e-mail inválido, campo obrigatório etc.)
     fontSize: Typography.xs,
     color: Colors.danger,
+    fontFamily: FontFamily.body,
   },
 });
