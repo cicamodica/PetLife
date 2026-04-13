@@ -11,6 +11,13 @@ import {
 import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
 import { ArrowLeft, FileText, Upload } from '@/lib/lucide';
 import * as DocumentPicker from 'expo-document-picker';
+import { HomeHeader } from '@/components/home-header';
+import { Button } from '@/components/ui/button';
+import { Colors, Spacing, Typography, Radius } from '@/constants/theme';
+import { Card, CardContent } from '@/components/ui/card';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { FontFamily } from '@/constants/theme'
+
 
 const EVENT_TYPES = [
   'Consulta',
@@ -58,6 +65,7 @@ export default function AddHistoryScreen() {
   const router = useRouter();
 
   const [eventType, setEventType] = useState<EventType | ''>('');
+  const [isEventTypeOpen, setIsEventTypeOpen] = useState(false);
   const [selectedExam, setSelectedExam] = useState('');
   const [selectedSurgery, setSelectedSurgery] = useState('');
   const [reason, setReason] = useState('');
@@ -151,190 +159,261 @@ export default function AddHistoryScreen() {
 
   return (
     <>
-    <Stack.Screen options={{ headerShown: false }} />
-    <View style={styles.container}>
-      <View style={styles.header}>
-        <Pressable style={styles.backButton} onPress={() => router.back()}>
-          <ArrowLeft size={20} color="#ffffff" />
-        </Pressable>
+      <Stack.Screen options={{ headerShown: false }} />
 
-        <View>
-          <Text style={styles.headerTitle}>Novo Evento Clínico</Text>
-          <Text style={styles.headerSubtitle}>Pet ID: {String(petId)}</Text>
-        </View>
-      </View>
-
-      <ScrollView contentContainerStyle={styles.content}>
-        <View style={styles.card}>
-          <Text style={styles.label}>Tipo de Evento *</Text>
-          <View style={styles.chipsWrap}>
-            {EVENT_TYPES.map((item) => {
-              const selected = eventType === item;
-
-              return (
-                <Pressable
-                  key={item}
-                  onPress={() => setEventType(item)}
-                  style={[styles.chip, selected && styles.chipSelected]}
-                >
-                  <Text
-                    style={[
-                      styles.chipText,
-                      selected && styles.chipTextSelected,
-                    ]}
-                  >
-                    {item}
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </View>
-        </View>
-
-        {eventType === 'Exame' && (
-          <View style={styles.card}>
-            <Text style={styles.label}>Tipo de Exame *</Text>
-            <View style={styles.optionList}>
-              {EXAM_TYPES.map((exam) => {
-                const selected = selectedExam === exam;
-
-                return (
-                  <Pressable
-                    key={exam}
-                    onPress={() => setSelectedExam(exam)}
-                    style={[styles.optionButton, selected && styles.optionButtonSelected]}
-                  >
-                    <Text
-                      style={[
-                        styles.optionButtonText,
-                        selected && styles.optionButtonTextSelected,
-                      ]}
-                    >
-                      {exam}
-                    </Text>
-                  </Pressable>
-                );
-              })}
+        <SafeAreaView style={styles.safeArea} edges={['top']}>
+            <View style={styles.homeHeaderWrapper}>
+              <HomeHeader notificationCount={4} />
             </View>
-          </View>
-        )}
 
-        {eventType === 'Cirurgia' && (
-          <View style={styles.card}>
-            <Text style={styles.label}>Tipo de Cirurgia *</Text>
-            <View style={styles.optionList}>
-              {SURGERY_TYPES.map((surgery) => {
-                const selected = selectedSurgery === surgery;
-
-                return (
-                  <Pressable
-                    key={surgery}
-                    onPress={() => setSelectedSurgery(surgery)}
-                    style={[styles.optionButton, selected && styles.optionButtonSelected]}
-                  >
-                    <Text
-                      style={[
-                        styles.optionButtonText,
-                        selected && styles.optionButtonTextSelected,
-                      ]}
-                    >
-                      {surgery}
-                    </Text>
+            <View style={styles.container}>
+                <View style={styles.header}>
+                  <Pressable style={styles.backButton} onPress={() => router.back()}>
+                    <ArrowLeft size={20} color="#ffffff" />
                   </Pressable>
-                );
-              })}
-            </View>
-          </View>
-        )}
 
-        <View style={styles.card}>
-          <Text style={styles.label}>Motivo *</Text>
-          <TextInput
-            value={reason}
-            onChangeText={setReason}
-            placeholder="Ex: Check-up anual, suspeita de alergia..."
-            style={styles.input}
-          />
-        </View>
-
-        <View style={styles.row}>
-          <View style={[styles.card, styles.halfCard]}>
-            <Text style={styles.label}>Data *</Text>
-            <TextInput
-              value={date}
-              onChangeText={setDate}
-              placeholder="AAAA-MM-DD"
-              style={styles.input}
-            />
-          </View>
-
-          <View style={[styles.card, styles.halfCard]}>
-            <Text style={styles.label}>Hora *</Text>
-            <TextInput
-              value={time}
-              onChangeText={setTime}
-              placeholder="HH:mm"
-              style={styles.input}
-            />
-          </View>
-        </View>
-
-        <View style={styles.card}>
-          <Text style={styles.label}>Descrição Detalhada *</Text>
-          <TextInput
-            value={description}
-            onChangeText={setDescription}
-            placeholder="Descreva os detalhes do procedimento, diagnóstico, orientações recebidas..."
-            style={[styles.input, styles.textarea]}
-            multiline
-            textAlignVertical="top"
-          />
-        </View>
-
-        <View style={styles.card}>
-          <Text style={styles.label}>Documentos</Text>
-
-          <Pressable style={styles.uploadBox} onPress={handlePickDocuments}>
-            <Upload size={36} color="#9ca3af" />
-            <Text style={styles.uploadTitle}>Clique para anexar documentos</Text>
-            <Text style={styles.uploadSubtitle}>PDF, JPG ou PNG</Text>
-          </Pressable>
-
-          {documents.length > 0 && (
-            <View style={styles.documentsList}>
-              {documents.map((doc, index) => (
-                <View key={`${doc.uri}-${index}`} style={styles.documentItem}>
-                  <View style={styles.documentInfo}>
-                    <FileText size={16} color="#0f766e" />
-                    <Text style={styles.documentName}>{doc.name}</Text>
+                  <View>
+                    <View style={styles.titleRow}>
+                      <FileText size={22} color={Colors.white} />
+                      <Text style={styles.headerTitle}>Novo Evento Clínico</Text>
+                    </View>
+                    
+                    <Text style={styles.headerSubtitle}>Pet ID: {String(petId)}</Text>
                   </View>
+              </View>
 
-                  <Pressable onPress={() => removeDocument(index)}>
-                    <Text style={styles.removeText}>Remover</Text>
+  <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+            <Card>
+              <CardContent style={styles.sectionContent}>
+                <Text style={styles.label}>Tipo de Evento *</Text>
+                <View style={styles.selectWrapper}>
+                  <Pressable
+                    style={styles.selectField}
+                    onPress={() => setIsEventTypeOpen((prev) => !prev)}
+                  >
+                    <Text
+                      style={[
+                        styles.selectFieldText,
+                        !eventType && styles.selectPlaceholderText,
+                      ]}
+                    >
+                      {eventType || 'Selecione o tipo de evento'}
+                    </Text>
+                    <Text style={styles.selectArrow}>{isEventTypeOpen ? '▲' : '▼'}</Text>
                   </Pressable>
+
+                  {isEventTypeOpen && (
+                    <View style={styles.dropdown}>
+                      {EVENT_TYPES.map((item) => {
+                        const selected = eventType === item;
+
+                        return (
+                          <Pressable
+                            key={item}
+                            onPress={() => {
+                              setEventType(item);
+                              setIsEventTypeOpen(false);
+                            }}
+                            style={[
+                              styles.dropdownItem,
+                              selected && styles.dropdownItemSelected,
+                            ]}
+                          >
+                            <Text
+                              style={[
+                                styles.dropdownItemText,
+                                selected && styles.dropdownItemTextSelected,
+                              ]}
+                            >
+                              {item}
+                            </Text>
+                          </Pressable>
+                        );
+                      })}
+                    </View>
+                  )}
                 </View>
-              ))}
+              </CardContent>
+            </Card>
+
+            {eventType === 'Exame' && (
+              <Card>
+                <CardContent style={styles.sectionContent}>
+                  <Text style={styles.label}>Tipo de Exame *</Text>
+
+                  <View style={styles.optionList}>
+                    {EXAM_TYPES.map((exam) => {
+                      const selected = selectedExam === exam;
+
+                      return (
+                        <Pressable
+                          key={exam}
+                          onPress={() => setSelectedExam(exam)}
+                          style={[
+                            styles.optionButton,
+                            selected && styles.optionButtonSelected,
+                          ]}
+                        >
+                          <Text
+                            style={[
+                              styles.optionButtonText,
+                              selected && styles.optionButtonTextSelected,
+                            ]}
+                          >
+                            {exam}
+                          </Text>
+                        </Pressable>
+                      );
+                    })}
+                  </View>
+                </CardContent>
+              </Card>
+            )}
+
+            {eventType === 'Cirurgia' && (
+              <Card>
+                <CardContent style={styles.sectionContent}>
+                  <Text style={styles.label}>Tipo de Cirurgia *</Text>
+
+                  <View style={styles.optionList}>
+                    {SURGERY_TYPES.map((surgery) => {
+                      const selected = selectedSurgery === surgery;
+
+                      return (
+                        <Pressable
+                          key={surgery}
+                          onPress={() => setSelectedSurgery(surgery)}
+                          style={[
+                            styles.optionButton,
+                            selected && styles.optionButtonSelected,
+                          ]}
+                        >
+                          <Text
+                            style={[
+                              styles.optionButtonText,
+                              selected && styles.optionButtonTextSelected,
+                            ]}
+                          >
+                            {surgery}
+                          </Text>
+                        </Pressable>
+                      );
+                    })}
+                  </View>
+                </CardContent>
+              </Card>
+            )}
+
+            <Card>
+              <CardContent style={styles.sectionContent}>
+                <Text style={styles.label}>Motivo *</Text>
+                <TextInput
+                  value={reason}
+                  onChangeText={setReason}
+                  placeholder="Ex: Check-up anual, suspeita de alergia..."
+                  placeholderTextColor={Colors.textLight}
+                  style={styles.input}
+                />
+              </CardContent>
+            </Card>
+
+            <View style={styles.row}>
+              <Card style={styles.halfCard}>
+                <CardContent style={styles.sectionContent}>
+                  <Text style={styles.label}>Data *</Text>
+                  <TextInput
+                    value={date}
+                    onChangeText={setDate}
+                    placeholder="AAAA-MM-DD"
+                    placeholderTextColor={Colors.textLight}
+                    style={styles.input}
+                  />
+                </CardContent>
+              </Card>
+
+              <Card style={styles.halfCard}>
+                <CardContent style={styles.sectionContent}>
+                  <Text style={styles.label}>Hora *</Text>
+                  <TextInput
+                    value={time}
+                    onChangeText={setTime}
+                    placeholder="HH:mm"
+                    placeholderTextColor={Colors.textLight}
+                    style={styles.input}
+                  />
+                </CardContent>
+              </Card>
             </View>
-          )}
-        </View>
 
-        <View style={styles.actions}>
-          <Pressable
-            style={[styles.actionButton, styles.cancelButton]}
-            onPress={() => router.back()}
-          >
-            <Text style={styles.cancelButtonText}>Cancelar</Text>
-          </Pressable>
+            <Card>
+              <CardContent style={styles.sectionContent}>
+                <Text style={styles.label}>Descrição Detalhada *</Text>
+                <TextInput
+                  value={description}
+                  onChangeText={setDescription}
+                  placeholder="Descreva os detalhes do procedimento, diagnóstico, orientações recebidas..."
+                  placeholderTextColor={Colors.textLight}
+                  style={[styles.input, styles.textarea]}
+                  multiline
+                  textAlignVertical="top"
+                />
+              </CardContent>
+            </Card>
 
-          <Pressable
-            style={[styles.actionButton, styles.saveButton]}
-            onPress={handleSubmit}
-          >
-            <Text style={styles.saveButtonText}>Salvar Evento</Text>
-          </Pressable>
+            <Card>
+              <CardContent style={styles.sectionContent}>
+                <Text style={styles.label}>Documentos</Text>
+
+                <Pressable style={styles.uploadBox} onPress={handlePickDocuments}>
+                  <Upload size={36} color={Colors.textLight} />
+                  <Text style={styles.uploadTitle}>Clique para anexar documentos</Text>
+                  <Text style={styles.uploadSubtitle}>PDF, JPG ou PNG</Text>
+                </Pressable>
+
+                {documents.length > 0 && (
+                  <View style={styles.documentsList}>
+                    {documents.map((doc, index) => (
+                      <View key={`${doc.uri}-${index}`} style={styles.documentItem}>
+                        <View style={styles.documentInfo}>
+                          <FileText size={16} color={Colors.greenMedium} />
+                          <Text style={styles.documentName}>{doc.name}</Text>
+                        </View>
+
+                        <Pressable onPress={() => removeDocument(index)}>
+                          <Text style={styles.removeText}>Remover</Text>
+                        </Pressable>
+                      </View>
+                    ))}
+                  </View>
+                )}
+              </CardContent>
+            </Card>
+
+           <View style={styles.actions}>
+            <View style={styles.actionItem}>
+              <Button
+                title="Cancelar"
+                onPress={() => router.back()}
+                variant="outline"
+                size="sm"
+              />
+            </View>
+
+            <View style={styles.actionItem}>
+              <Button
+                title="Salvar Evento"
+                onPress={handleSubmit}
+                variant="default"
+                size="sm"
+                fullWidth={false}
+                style={{ backgroundColor: Colors.greenMedium }}
+                textStyle={{ color: Colors.white }}
+/>
+            </View>
+          </View>
+          </ScrollView>
         </View>
-      </ScrollView>
-    </View>
+      </SafeAreaView>
     </>
   );
 }
@@ -342,193 +421,262 @@ export default function AddHistoryScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f8fafc',
+    backgroundColor: Colors.white,
   },
+
+  safeArea: {
+    flex: 1,
+    backgroundColor: Colors.light.background,
+  },
+
+   homeHeaderWrapper: {
+      marginHorizontal: Spacing.lg,
+    },
+
   header: {
-    paddingTop: 56,
-    paddingHorizontal: 16,
-    paddingBottom: 20,
-    backgroundColor: '#0d9488',
-    gap: 12,
+    paddingTop: Spacing.lg,
+    paddingHorizontal: Spacing.xl,
+    paddingBottom: Spacing.lg,
+    backgroundColor: Colors.greenMedium,
+    gap: Spacing.lg,
   },
+
+  actionItem: {
+  flex: 1,
+},
+
+  titleRow: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  gap: Spacing.lg,
+},
+
   backButton: {
     width: 40,
     height: 40,
-    borderRadius: 999,
-    backgroundColor: 'rgba(255,255,255,0.18)',
+    borderRadius: Radius.pill,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 4,
+    marginBottom: Spacing.xs,
   },
+
   headerTitle: {
-    fontSize: 24,
-    fontWeight: '700',
-    color: '#fff',
+    fontFamily: FontFamily.primary,
+    fontSize: Typography.xxl,
+    color: Colors.white,
   },
+
   headerSubtitle: {
-    fontSize: 14,
-    color: '#ccfbf1',
+    fontFamily: FontFamily.secondary,
+    fontSize: Typography.sm,
+    color: Colors.white,
     marginTop: 2,
+    opacity: 0.88,
   },
+
   content: {
-    padding: 16,
-    paddingBottom: 32,
-    gap: 12,
+    padding: Spacing.lg,
+    paddingBottom: Spacing.xxxl,
+    gap: Spacing.md,
   },
-  card: {
-    backgroundColor: '#fff',
-    borderRadius: 20,
-    padding: 16,
+
+  sectionContent: {
+    paddingTop: Spacing.lg,
   },
+
   label: {
-    fontSize: 14,
-    fontWeight: '700',
-    color: '#111827',
-    marginBottom: 10,
+    fontFamily: FontFamily.primary,
+    fontSize: Typography.sm,
+    color: Colors.light.text,
+    marginBottom: Spacing.md - 2,
   },
-  chipsWrap: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-  },
-  chip: {
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    borderRadius: 12,
-    backgroundColor: '#f3f4f6',
-  },
-  chipSelected: {
-    backgroundColor: '#0d9488',
-  },
-  chipText: {
-    color: '#374151',
-    fontSize: 14,
-    fontWeight: '500',
-  },
-  chipTextSelected: {
-    color: '#fff',
-  },
+
+  selectWrapper: {
+  position: 'relative',
+},
+
+selectField: {
+  minHeight: 48,
+  borderRadius: Radius.md,
+  borderWidth: 1,
+  borderColor: Colors.border,
+  backgroundColor: Colors.white,
+  paddingHorizontal: Spacing.md + 2,
+  paddingVertical: Spacing.md,
+  flexDirection: 'row',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+},
+
+selectFieldText: {
+  fontFamily: FontFamily.secondary,
+  fontSize: Typography.sm,
+  color: Colors.light.text,
+},
+
+selectPlaceholderText: {
+  fontFamily: FontFamily.secondary,
+  color: Colors.textLight,
+},
+
+selectArrow: {
+  fontSize: Typography.sm,
+  color: Colors.textMuted,
+},
+
+dropdown: {
+  marginTop: Spacing.sm,
+  borderRadius: Radius.md,
+  borderWidth: 1,
+  borderColor: Colors.border,
+  backgroundColor: Colors.white,
+  overflow: 'hidden',
+},
+
+dropdownItem: {
+  paddingHorizontal: Spacing.md + 2,
+  paddingVertical: Spacing.md,
+  borderBottomWidth: 1,
+  borderBottomColor: Colors.border,
+},
+
+dropdownItemSelected: {
+  backgroundColor: Colors.greenMedium,
+},
+
+dropdownItemText: {
+  fontFamily: FontFamily.secondary,
+  fontSize: Typography.sm,
+  color: Colors.light.text,
+},
+
+dropdownItemTextSelected: {
+  fontFamily: FontFamily.secondary,
+  color: Colors.white,
+},
+
   optionList: {
-    gap: 8,
+    gap: Spacing.sm,
   },
+
   optionButton: {
     borderWidth: 1,
-    borderColor: '#e5e7eb',
-    borderRadius: 12,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    backgroundColor: '#fff',
+    borderColor: Colors.border,
+    borderRadius: Radius.md,
+    paddingHorizontal: Spacing.md + 2,
+    paddingVertical: Spacing.md,
+    backgroundColor: Colors.white,
   },
+
   optionButtonSelected: {
-    backgroundColor: '#ecfeff',
-    borderColor: '#0d9488',
+    backgroundColor: Colors.greenMedium,
+    borderColor: Colors.greenMedium,
   },
+
   optionButtonText: {
-    color: '#374151',
-    fontSize: 14,
+    fontFamily: FontFamily.secondary,
+    color: Colors.textMuted,
+    fontSize: Typography.sm,
   },
+
   optionButtonTextSelected: {
-    color: '#0f766e',
-    fontWeight: '600',
+    fontFamily: FontFamily.primary,
+    color: Colors.white,
   },
+
   row: {
     flexDirection: 'row',
-    gap: 12,
+    gap: Spacing.md,
   },
+
   halfCard: {
     flex: 1,
   },
+
   input: {
+    fontFamily: FontFamily.secondary,
     minHeight: 48,
-    borderRadius: 14,
+    borderRadius: Radius.md,
     borderWidth: 1,
-    borderColor: '#e5e7eb',
-    backgroundColor: '#fff',
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 14,
-    color: '#111827',
+    borderColor: Colors.border,
+    backgroundColor: Colors.white,
+    paddingHorizontal: Spacing.md + 2,
+    paddingVertical: Spacing.md,
+    fontSize: Typography.sm,
+    color: Colors.light.text,
   },
+
   textarea: {
+    fontFamily: FontFamily.secondary,
     minHeight: 120,
   },
+
   uploadBox: {
     borderWidth: 2,
     borderStyle: 'dashed',
-    borderColor: '#d1d5db',
-    borderRadius: 16,
-    paddingVertical: 24,
-    paddingHorizontal: 16,
+    borderColor: Colors.borderStrong,
+    borderRadius: Radius.lg,
+    paddingVertical: Spacing.xxl,
+    paddingHorizontal: Spacing.lg,
     alignItems: 'center',
+    backgroundColor: Colors.white,
   },
+
   uploadTitle: {
-    marginTop: 10,
-    fontSize: 14,
-    color: '#4b5563',
+    fontFamily: FontFamily.primary,
+    marginTop: Spacing.md - 2,
+    fontSize: Typography.sm,
+    color: Colors.textMuted,
   },
+
   uploadSubtitle: {
-    marginTop: 4,
-    fontSize: 12,
-    color: '#6b7280',
+    fontFamily: FontFamily.secondary,
+    marginTop: Spacing.xs,
+    fontSize: Typography.xs,
+    color: Colors.textLight,
   },
+
   documentsList: {
-    marginTop: 12,
-    gap: 8,
+    marginTop: Spacing.md,
+    gap: Spacing.sm,
   },
+
   documentItem: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#f9fafb',
-    borderRadius: 12,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
+    backgroundColor: Colors.light.background,
+    borderRadius: Radius.md,
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.sm + 2,
+    borderWidth: 1,
+    borderColor: Colors.border,
   },
+
   documentInfo: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: Spacing.sm,
     flex: 1,
-    marginRight: 12,
+    marginRight: Spacing.md,
   },
+
   documentName: {
-    fontSize: 14,
-    color: '#374151',
+    fontSize: Typography.sm,
+    color: Colors.textMuted,
     flexShrink: 1,
   },
+
   removeText: {
-    color: '#dc2626',
-    fontSize: 13,
-    fontWeight: '600',
+    fontFamily: FontFamily.primary,
+    color: Colors.danger,
+    fontSize: Typography.xs + 1,
   },
+
   actions: {
     flexDirection: 'row',
-    gap: 12,
-    marginTop: 4,
+    gap: Spacing.md,
+    marginTop: Spacing.xs,
   },
-  actionButton: {
-    flex: 1,
-    height: 48,
-    borderRadius: 14,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  cancelButton: {
-    backgroundColor: '#fff',
-    borderWidth: 1,
-    borderColor: '#d1d5db',
-  },
-  saveButton: {
-    backgroundColor: '#0d9488',
-  },
-  cancelButtonText: {
-    color: '#374151',
-    fontWeight: '600',
-    fontSize: 15,
-  },
-  saveButtonText: {
-    color: '#fff',
-    fontWeight: '600',
-    fontSize: 15,
-  },
+
 });
