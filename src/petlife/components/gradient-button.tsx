@@ -4,19 +4,24 @@ import { Pressable, StyleSheet } from "react-native"
 import { ThemedText } from "./themed-text"
 
 interface GradientButton {
+    disabled?: boolean
     text: string
     handlePress: () => void
 }
 
-const GradientButton = ({text, handlePress}: GradientButton) => {
+const GradientButton = ({disabled = false, text, handlePress}: GradientButton) => {
+
+    const color1 = disabled ? '#bbbbbb': Colors.orangeMedium
+    const color2 = disabled ? '#afafaf': Colors.pinkMedium
+
     return (
         <LinearGradient 
             style={styles.gradientButton}
-            colors={[Colors.orangeMedium,Colors.pinkMedium]}
+            colors={[color1, color2]}
             start={{x: 0, y: 0}}
             end={{ x: 1.5, y: 2 }}
             locations={[0.01, 0.5]}>
-            <Pressable onPress={handlePress}>
+            <Pressable disabled={disabled} onPress={handlePress}>
                 <ThemedText lightColor='white'>{text}</ThemedText>
             </Pressable>
         </LinearGradient>

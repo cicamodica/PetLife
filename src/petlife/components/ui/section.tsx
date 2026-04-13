@@ -2,7 +2,7 @@
 // É útil quando a tela tem blocos como 'vacinas', 'medicamentos, 'diário do pet', 'meus pets' e cada bloco pode virar uma section 
 
 import React from 'react'; import { StyleSheet, Text, View, ViewProps } from 'react-native'; 
-import { Colors, Spacing, Typography } from '@/constants/theme'; 
+import { Colors, FontFamily, Spacing, Typography } from '@/constants/theme';
 
 type SectionProps = ViewProps & {  //o section aceita todas as props normais de uma view e as props extras title, subtitle e rightSlot
     title?: string; 
@@ -52,15 +52,17 @@ const styles = StyleSheet.create({
         gap: Spacing.xs, 
     }, 
     title: { //estilo do título da seção
-        fontSize: Typography.lg, 
-        fontWeight: '700', 
-        color: Colors.black, 
-    }, 
+        fontSize: Typography.lg,
+        fontWeight: '700',
+        color: Colors.black,
+        fontFamily: FontFamily.primary,
+    },
     subtitle: { //estilo do subtítulo da seção
-        fontSize: Typography.sm, 
-        color: Colors.textMuted, 
-        lineHeight: 20, 
-    }, 
+        fontSize: Typography.sm,
+        color: Colors.textMuted,
+        lineHeight: 20,
+        fontFamily: FontFamily.body,
+    },
     content: { //cria espaçamento entre os filhos da seção (entre os conteúdos)
         gap: Spacing.md, 
     }, 

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Colors, Radius, Spacing, Typography } from '@/constants/theme';
+import { Colors, FontFamily, Radius, Spacing, Typography } from '@/constants/theme';
 
 type BadgeVariant = 'default' | 'success' | 'warning' | 'danger' | 'info';
 
@@ -29,6 +29,7 @@ const styles = StyleSheet.create({
   text: {
     fontSize: Typography.xs,
     fontWeight: '700',
+    fontFamily: FontFamily.primary,
   },
 });
 

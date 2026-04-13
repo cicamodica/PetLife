@@ -7,10 +7,11 @@ import {
   View,
   ImageSourcePropType,
 } from 'react-native';
-import { Search } from 'lucide-react-native';
+import { Search } from '@/lib/lucide';
 import { HomeHeader } from '@/components/home-header';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { VetCard } from '@/components/cards/VetCard';
+import { Colors, Radius, Spacing, Typography } from '@/constants/theme';
 
 type Veterinarian = {
   id: string;
@@ -149,41 +150,40 @@ export default function SearchScreen() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: Colors.white,
   },
   scrollContent: {
-    paddingHorizontal: 20,
-    paddingBottom: 24,
+    paddingHorizontal: Spacing.xl,
+    paddingBottom: Spacing.xxl,
   },
   container: {
-    paddingTop: 16,
+    paddingTop: Spacing.lg,
   },
   header: {
-    marginBottom: 24,
+    marginBottom: Spacing.xxl,
   },
   title: {
-    fontSize: 28,
+    fontSize: Typography.xxl,
     fontWeight: '700',
-    color: '#111827',
+    color: Colors.light.text,
   },
   subtitle: {
-    marginTop: 6,
-    fontSize: 14,
+    marginTop: Spacing.xs + 2,
+    fontSize: Typography.sm,
     lineHeight: 20,
-    color: '#6B7280',
+    color: Colors.textMuted,
   },
-    sectionHeader: {
+  sectionHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: Spacing.sm,
     marginBottom: 14,
   },
-
   searchWrapper: {
     position: 'relative',
     justifyContent: 'center',
-    marginBottom: 24,
-    width: '100%'
+    marginBottom: Spacing.xxl,
+    width: '100%',
   },
   searchIcon: {
     position: 'absolute',
@@ -192,20 +192,20 @@ const styles = StyleSheet.create({
   },
   searchInput: {
     height: 52,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.white,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
-    borderRadius: 24,
+    borderColor: Colors.border,
+    borderRadius: Radius.xl,
     paddingLeft: 44,
     paddingRight: 14,
     fontSize: 15,
-    color: '#111827',
+    color: Colors.light.text,
   },
   resultsTitle: {
-    marginBottom: 12,
-    fontSize: 14,
+    marginBottom: Spacing.md,
+    fontSize: Typography.sm,
     fontWeight: '600',
-    color: '#374151',
+    color: Colors.textMuted,
   },
   emptyState: {
     alignItems: 'center',
@@ -213,14 +213,14 @@ const styles = StyleSheet.create({
     paddingVertical: 48,
   },
   emptyTitle: {
-    marginTop: 12,
+    marginTop: Spacing.md,
     fontSize: 15,
-    color: '#4B5563',
+    color: Colors.textMuted,
     fontWeight: '500',
   },
   emptySubtitle: {
-    marginTop: 4,
+    marginTop: Spacing.xs,
     fontSize: 13,
-    color: '#9CA3AF',
+    color: Colors.textLight,
   },
-}); 
+});

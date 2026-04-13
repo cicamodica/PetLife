@@ -4,12 +4,12 @@ import {
   ImageSourcePropType,
   StyleSheet,
   Text,
-  TouchableOpacity,
   View,
 } from 'react-native';
 import { CheckIcon, MapPinIcon } from '../icons';
 import { Card } from '@/components/ui/card';
 import { Colors, Radius, Spacing, Typography } from '@/constants/theme';
+import { Button } from '@/components/ui/button';
 
 type VetCardProps = {
   name: string;
@@ -34,7 +34,7 @@ export function VetCard({
   actionText,
   onActionPress,
 }: VetCardProps) {
-  const computedStatusText = statusText ?? (hasAccess ? 'Compartilhado' : 'Compartilhar');
+  const computedStatusText = statusText ?? (hasAccess ? 'Ativo' : 'Compartilhar');
   const computedPermissionText = permissionText ?? '✓ Permissão concedida';
   const computedActionText = actionText ?? (hasAccess ? 'Revogar' : 'Compartilhar');
 
@@ -54,25 +54,27 @@ export function VetCard({
             </View>
           </View>
 
-          <TouchableOpacity
-            style={hasAccess ? styles.activeButton : styles.shareButton}
+          <Button
+            title={computedStatusText}
             onPress={onActionPress}
-            activeOpacity={0.8}
-          >
-            {hasAccess && <CheckIcon />}
-            <Text style={hasAccess ? styles.activeButtonText : styles.shareButtonText}>
-              {computedStatusText}
-            </Text>
-          </TouchableOpacity>
+            variant={hasAccess ? 'successOutline' : 'info'}
+            size="sm"
+            leftIcon={hasAccess ? <CheckIcon /> : undefined}
+            fullWidth={false}
+/>
         </View>
 
         {hasAccess && (
           <View style={styles.vetFooter}>
             <Text style={styles.permissionText}>{computedPermissionText}</Text>
 
-            <TouchableOpacity onPress={onActionPress} activeOpacity={0.7}>
-              <Text style={styles.revokeText}>{computedActionText}</Text>
-            </TouchableOpacity>
+             <Button
+              title={computedActionText}
+              onPress={onActionPress}
+              variant="default"
+              size="sm"
+              fullWidth={false}
+            />
           </View>
         )}
       </View>
@@ -82,8 +84,9 @@ export function VetCard({
 
 const styles = StyleSheet.create({
   vetCard: {
-    marginTop: 8,
-    marginBottom: 12,
+    marginTop: Spacing.lg,
+    marginBottom: Spacing.md,
+    marginHorizontal: Spacing.lg,
   },
 
   inner: {
@@ -98,22 +101,23 @@ const styles = StyleSheet.create({
   vetAvatar: {
     width: 60,
     height: 60,
-    borderRadius: 30,
-    marginRight: 12,
+    borderRadius: Radius.pill,
+    marginRight: Spacing.md,
   },
 
   vetInfo: {
     flex: 1,
+    marginRight: Spacing.md,
   },
 
   vetName: {
-    fontSize: 17,
+    fontSize: Typography.md + 1,
     fontWeight: '700',
     color: Colors.light.text,
   },
 
   vetClinic: {
-    fontSize: 14,
+    fontSize: Typography.sm,
     color: Colors.textMuted,
     marginTop: 2,
   },
@@ -125,42 +129,9 @@ const styles = StyleSheet.create({
   },
 
   distanceText: {
-    marginLeft: 4,
-    fontSize: 13,
+    marginLeft: Spacing.xs,
+    fontSize: Typography.xs + 1,
     color: Colors.textMuted,
-  },
-
-  activeButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#16A34A',
-    borderRadius: Radius.md,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    gap: 6,
-    backgroundColor: Colors.white,
-  },
-
-  activeButtonText: {
-    color: '#16A34A',
-    fontWeight: '600',
-    fontSize: 14,
-  },
-
-  shareButton: {
-    borderRadius: Radius.md,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    backgroundColor: '#2563EB',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-
-  shareButtonText: {
-    color: Colors.white,
-    fontWeight: '600',
-    fontSize: 14,
   },
 
   vetFooter: {
@@ -174,14 +145,8 @@ const styles = StyleSheet.create({
   },
 
   permissionText: {
-    color: '#16A34A',
-    fontSize: 13,
-    fontWeight: '500',
-  },
-
-  revokeText: {
-    color: '#DC2626',
-    fontSize: 13,
+    color: Colors.success,
+    fontSize: Typography.xs + 1,
     fontWeight: '500',
   },
 });

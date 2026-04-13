@@ -2,7 +2,7 @@ import { PETS, type MyPetItem } from '@/data/pets';
 import { Colors } from '@/constants/theme';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Plus } from 'lucide-react-native';
+import { Plus } from '@/lib/lucide';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 export type { MyPetItem } from '@/data/pets';

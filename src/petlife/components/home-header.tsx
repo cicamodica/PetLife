@@ -1,6 +1,6 @@
-import { Colors, } from '@/constants/theme';
-import { Bell, Heart } from 'lucide-react-native';
-import { Pressable, StyleSheet, Text, View,  } from 'react-native';
+import { Colors } from '@/constants/theme';
+import { Bell, Heart } from '@/lib/lucide';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 type HomeHeaderProps = Readonly<{
   notificationCount?: number;

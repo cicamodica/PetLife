@@ -2,9 +2,9 @@
 
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { Colors, Radius, Spacing, Typography } from '@/constants/theme';
+import { Colors, FontFamily, Radius, Spacing, Typography } from '@/constants/theme';
 
-type ButtonVariant = 'default' | 'secondary' | 'outline' | 'ghost' | 'destructive';
+type ButtonVariant = 'default' | 'secondary' | 'outline' | 'ghost' | 'destructive' | 'info' | 'successOutline' | 'whiteOutline' ;
 type ButtonSize = 'sm' | 'default' | 'lg';
 
 type ButtonProps = {
@@ -52,7 +52,7 @@ export function Button({
  
 const styles = StyleSheet.create({ //Estilos do botão
   base: {
-    borderRadius: Radius.pill,
+    borderRadius: Radius.sm,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -65,8 +65,9 @@ const styles = StyleSheet.create({ //Estilos do botão
     justifyContent: 'center',
   },
   text: { //text = Estilo base do texto do botão
-    fontSize: Typography.sm, 
+    fontSize: Typography.sm,
     fontWeight: '600',
+    fontFamily: FontFamily.secondary,
   },
   leftIcon: { //leftIcon = É aplicado quando existe um ícone à esquerda do texto do botão
     marginRight: Spacing.sm,
@@ -119,6 +120,20 @@ const variantStyles = StyleSheet.create({ //Variações no visual do botão depe
   destructive: { //destructive = botão de ação destrutiva (excluir, remover, cancelar etc.)
     backgroundColor: Colors.danger,
   },
+  info: {
+    backgroundColor: Colors.blueDark,
+  },
+  successOutline: {
+    backgroundColor: Colors.white,
+    borderWidth: 1,
+    borderColor: Colors.success,
+  },
+  whiteOutline: {
+  backgroundColor: Colors.white,
+  borderWidth: 1,
+  borderColor: Colors.white,
+  },
+
 });
 
 const textStyles = StyleSheet.create({ // Estilos de texto dos botões
@@ -136,5 +151,14 @@ const textStyles = StyleSheet.create({ // Estilos de texto dos botões
   },
   destructive: { // destructive = texto branco no botão vermelho 
     color: Colors.white,
+  },
+    info: {
+    color: Colors.white,
+  },
+  successOutline: {
+    color: Colors.success,
+  },
+  whiteOutline: {
+  color: Colors.greenMedium,
   },
 });
