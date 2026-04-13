@@ -4,7 +4,7 @@ import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Colors, Radius, Spacing, Typography } from '@/constants/theme';
 
-type ButtonVariant = 'default' | 'secondary' | 'outline' | 'ghost' | 'destructive' | 'info' | 'successOutline' ;
+type ButtonVariant = 'default' | 'secondary' | 'outline' | 'ghost' | 'destructive' | 'info' | 'successOutline' | 'whiteOutline' ;
 type ButtonSize = 'sm' | 'default' | 'lg';
 
 type ButtonProps = {
@@ -127,7 +127,12 @@ const variantStyles = StyleSheet.create({ //Variações no visual do botão depe
     borderWidth: 1,
     borderColor: Colors.success,
   },
-  
+  whiteOutline: {
+  backgroundColor: Colors.white,
+  borderWidth: 1,
+  borderColor: Colors.white,
+  },
+
 });
 
 const textStyles = StyleSheet.create({ // Estilos de texto dos botões
@@ -151,5 +156,8 @@ const textStyles = StyleSheet.create({ // Estilos de texto dos botões
   },
   successOutline: {
     color: Colors.success,
+  },
+  whiteOutline: {
+  color: Colors.greenMedium,
   },
 });
