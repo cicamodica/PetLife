@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { Colors, Radius, Spacing, Typography } from '@/constants/theme';
+import { Colors, FontFamily, Radius, Spacing, Typography } from '@/constants/theme';
 
 type ButtonVariant = 'default' | 'secondary' | 'outline' | 'ghost' | 'destructive' | 'info' | 'successOutline' ;
 type ButtonSize = 'sm' | 'default' | 'lg';
@@ -65,8 +65,9 @@ const styles = StyleSheet.create({ //Estilos do botão
     justifyContent: 'center',
   },
   text: { //text = Estilo base do texto do botão
-    fontSize: Typography.sm, 
+    fontSize: Typography.sm,
     fontWeight: '600',
+    fontFamily: FontFamily.secondary,
   },
   leftIcon: { //leftIcon = É aplicado quando existe um ícone à esquerda do texto do botão
     marginRight: Spacing.sm,

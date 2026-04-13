@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleSheet } from "react-native";
 import { Button } from 'react-native-paper';
 import { useRouter } from 'expo-router';
+import { FontFamily } from '@/constants/theme';
 
 
 export default function BotaoNovoEvento() {
@@ -37,5 +38,6 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#FFFFFF',
     textTransform: 'none',
+    fontFamily: FontFamily.primary,
   },
 });

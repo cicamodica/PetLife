@@ -83,6 +83,35 @@ export const Fonts = Platform.select({
   },
 });
 
+/**
+ * FontFamily — Família de fontes global do projeto PetLife
+ *
+ * Utiliza a fonte Nunito carregada via @expo-google-fonts/nunito.
+ *
+ * Como usar:
+ *   import { FontFamily } from '@/constants/theme';
+ *
+ *   StyleSheet.create({
+ *     meuTexto: { fontFamily: FontFamily.primary }
+ *   })
+ *
+ * Variantes disponíveis:
+ *   FontFamily.primary   → Nunito ExtraBold (800) — títulos, cabeçalhos, destaques
+ *   FontFamily.secondary → Nunito SemiBold  (600) — subtítulos, labels, botões
+ *   FontFamily.body      → Nunito Regular   (400) — textos corridos, inputs, texto geral
+ *
+ * IMPORTANTE: Sempre mantenha o fontWeight junto ao fontFamily para compatibilidade com a web.
+ * NÃO hardcode o nome da fonte — sempre importe FontFamily de '@/constants/theme'.
+ */
+export const FontFamily = {
+  /** Nunito ExtraBold (800) — use em títulos, cabeçalhos e elementos de destaque */
+  primary: 'Nunito_800ExtraBold',
+  /** Nunito SemiBold (600) — use em subtítulos, labels de formulário e textos de botões */
+  secondary: 'Nunito_600SemiBold',
+  /** Nunito Regular (400) — use em textos de parágrafo, inputs e texto geral */
+  body: 'Nunito_400Regular',
+} as const;
+
 export const Spacing = { //Espaçamento
   xxs: 2,
   xs: 4,

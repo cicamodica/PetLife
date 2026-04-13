@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet, Text, TextProps, View, ViewProps } from 'react-native';
-import { Colors, Radius, Shadows, Spacing, Typography } from '@/constants/theme';
+import { Colors, FontFamily, Radius, Shadows, Spacing, Typography } from '@/constants/theme';
 
 export function Card({ style, ...props }: ViewProps) { //Card = componente principal do card / style...props = pega a prop style que vier de fora
   return <View style={[styles.card, style]} {...props} />; // styles.card, style = o estilo padrão do card + o estilo extra passado pelo uso
@@ -49,12 +49,14 @@ const styles = StyleSheet.create({ //conjunto de estilos dos cards
     fontSize: Typography.md,
     fontWeight: '700',
     color: Colors.light.text,
+    fontFamily: FontFamily.primary,
   },
 
   description: { //define o visual do texto secundário
     fontSize: Typography.sm,
     color: Colors.textMuted,
     lineHeight: 20,
+    fontFamily: FontFamily.body,
   },
 
   action: { //posiciona a ação mais para o final do container pai Card
