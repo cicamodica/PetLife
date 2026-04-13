@@ -1,36 +1,23 @@
-import React from 'react';
-import { TouchableOpacity, Text, StyleSheet } from 'react-native';
+import { Button } from './ui/button';
 import { Colors } from '@/constants/theme'; 
+import React from 'react';
+import { View } from 'react-native';
 
-export function SaveButton({ onPress }: { onPress: () => void }) {
+type SaveButtonProps = {
+  onPress: () => void;
+  disabled?: boolean;
+};
+
+export function SaveButton({ onPress, disabled }: SaveButtonProps) {
   return (
-    <TouchableOpacity 
-      
-      style={[styles.button, { backgroundColor: Colors.blueDark }]} 
+    <View style={{ flex: 1 }}>
+<Button
+      title="Save" 
       onPress={onPress}
-      activeOpacity={0.8}
-    >
-      <Text style={styles.text}>Salvar</Text>
-    </TouchableOpacity>
+      disabled={disabled} 
+      //variant="info" 
+      fullWidth={true}
+    />
+    </View>
   );
 }
-
-const styles = StyleSheet.create({
-  button: {
-    flex: 1,
-    height: 56,
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.2,
-    shadowRadius: 2,
-  },
-  text: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
-});

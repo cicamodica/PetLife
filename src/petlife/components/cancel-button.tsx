@@ -1,38 +1,24 @@
 import React from 'react';
-import { TouchableOpacity, Text, StyleSheet, TouchableOpacityProps } from 'react-native';
+import { View } from 'react-native';
+import { Button } from './ui/button';
 import { Colors } from '@/constants/theme';
 
-interface CancelButtonProps extends TouchableOpacityProps {
-  title?: string; 
-}
+type CancelButtonProps = {
+  onPress: () => void;
+  disabled?: boolean;
+};
 
-export function CancelButton({ title = 'Cancelar', ...rest }: CancelButtonProps) {
+export function CancelButton({ onPress, disabled }: CancelButtonProps) {
   return (
-    <TouchableOpacity 
-      style={[styles.button, { borderColor: Colors.light.icon + '40' }]}
-      activeOpacity={0.7} 
-      {...rest}
-    >
-      <Text style={[styles.text, { color: Colors.light.text }]}>{title}</Text>
-    </TouchableOpacity>
+    <View style={{ flex: 1 }}>
+      <Button
+        title="Cancel"
+        onPress={onPress}
+        disabled={disabled}
+        variant="outline"
+        fullWidth={true}
+      />
+    </View>
   );
 }
 
-const styles = StyleSheet.create({
-  button: {
-    flex: 1, 
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    borderRadius: 12,
-    paddingVertical: 16,
-    alignItems: 'center',
-    justifyContent: 'center',
-    height: 56, 
-  },
-  text: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: '#333333',
-  },
-});
