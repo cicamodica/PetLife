@@ -1,50 +1,90 @@
-# Welcome to your Expo app 👋
+# PetLife (Expo / React Native)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+App mobile (e web) do projeto, com rotas em [Expo Router](https://docs.expo.dev/router/introduction/). A API de desenvolvimento é um **json-server** que lê o arquivo JSON em `src/server/db.json` (na raiz do repositório, um nível acima desta pasta).
 
-## Get started
+## Pré-requisitos
 
-1. Install dependencies
+- Node.js (versão compatível com o Expo SDK do `package.json`)
+- npm
+- Para dispositivo físico: Expo Go ou build de desenvolvimento; conta Expo opcional para tunnel
 
-   ```bash
-   npm install
-   ```
+## Instalação
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Na pasta deste app:
 
 ```bash
-npm run reset-project
+cd src/petlife
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 1. Subir o json-server (API fake)
 
-## Learn more
+O app espera a API na porta **3000** (veja `lib/jsonServerBaseUrl.ts`). Em outro terminal, ainda em `src/petlife`:
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npx json-server ../server/db.json --port 3000
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Confirme no terminal algo como `http://localhost:3000`. O servidor recarrega quando `db.json` muda.
 
-## Join the community
+### Onde o app aponta
 
-Join our community of developers creating universal apps.
+| Ambiente | URL padrão |
+|----------|------------|
+| Web e simulador iOS | `http://localhost:8081` |
+| Emulador Android | `http://10.0.2.2:8081` (mapeia para o `localhost` da sua máquina) |
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+**Dispositivo físico (celular na mesma rede Wi‑Fi):** defina a URL do seu computador, por exemplo:
+
+```bash
+EXPO_PUBLIC_JSON_SERVER_URL=http://192.168.0.10:8081 npx expo start
+```
+
+Substitua pelo IP local da máquina que está rodando o json-server. Sem isso, o app não alcança `localhost` do celular.
+
+## 2. Subir o app (React Native / Expo)
+
+Com o json-server já rodando:
+
+```bash
+cd src/petlife
+npm run start
+```
+
+Ou:
+
+```bash
+npx expo start
+```
+
+No terminal, escolha:
+
+- **a** — Android emulador  
+- **i** — simulador iOS  
+- **w** — navegador (web)  
+- Leia o QR code com **Expo Go** no aparelho físico  
+
+Outros scripts úteis:
+
+```bash
+npm run android   # build/run nativo Android (requer ambiente configurado)
+npm run ios       # build/run nativo iOS (macOS)
+npm run web       # Expo na web
+npm run lint      # ESLint (Expo)
+```
+
+## Dados de exemplo
+
+Usuários iniciais estão em `src/server/db.json` (por exemplo e-mails e senhas de tutor/veterinário de teste). Ajuste esse arquivo conforme necessário; o json-server persiste alterações no mesmo JSON.
+
+## Estrutura rápida
+
+- `app/` — telas e rotas (Expo Router)
+- `components/` — UI reutilizável
+- `lib/` — clientes de API, utilitários (inclui `getJsonServerBaseUrl`)
+- `../server/db.json` — banco fake REST para desenvolvimento
+
+## Referências
+
+- [Documentação Expo](https://docs.expo.dev/)
+- [JSON Server](https://github.com/typicode/json-server) (v1 beta usada como dependência)
