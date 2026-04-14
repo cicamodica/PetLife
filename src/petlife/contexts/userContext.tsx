@@ -21,7 +21,7 @@ interface UserContextType {
 
 export const UserContext = createContext<UserContextType>({
   user: null,
-  setUser: (user: User | null) => {},
+  setUser: (user) => {},
 });
 
 const UserProvider = ({ children }: { children: React.ReactNode }) => {
