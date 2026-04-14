@@ -6,7 +6,7 @@ import {
 } from '@/components/pet-profile/pet-quick-actions';
 import { PetProfileHero } from '@/components/pet-profile/pet-profile-hero';
 import { PetSegmentTabs } from '@/components/pet-profile/pet-segment-tabs';
-import { Colors } from '@/constants/theme';
+import { Colors, FontFamily } from '@/constants/theme';
 import { UserContext } from '@/contexts/userContext';
 import { getPetById, type PetProfile } from '@/data/pets';
 import { fetchPetProfileDetail } from '@/lib/tutorHomeData';
@@ -250,15 +250,31 @@ const styles = StyleSheet.create({
     padding: 24,
   },
   missingWrap: { flex: 1, padding: 24, justifyContent: 'center', alignItems: 'center' },
-  missingTitle: { fontSize: 18, fontWeight: '700', color: '#111', marginBottom: 16 },
+  missingTitle: {
+    fontFamily: FontFamily.secondary,
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#111',
+    marginBottom: 16,
+  },
   missingButton: {
     backgroundColor: Colors.blueMedium,
     paddingVertical: 12,
     paddingHorizontal: 24,
     borderRadius: 12,
   },
-  missingButtonText: { color: '#fff', fontSize: 16, fontWeight: '700' },
-  vetName: { fontSize: 16, fontWeight: '600', color: '#111' },
+  missingButtonText: {
+    fontFamily: FontFamily.secondary,
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  vetName: {
+    fontFamily: FontFamily.secondary,
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#111',
+  },
   shareProfileButton: {
     marginTop: 6,
     width: '100%',
@@ -271,6 +287,16 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     paddingHorizontal: 16,
   },
-  shareProfileButtonText: { color: '#fff', fontSize: 16, fontWeight: '700' },
-  placeholderText: { fontSize: 14, color: '#374151', lineHeight: 22 },
+  shareProfileButtonText: {
+    fontFamily: FontFamily.secondary,
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  placeholderText: {
+    fontFamily: FontFamily.body,
+    fontSize: 14,
+    color: '#374151',
+    lineHeight: 22,
+  },
 });

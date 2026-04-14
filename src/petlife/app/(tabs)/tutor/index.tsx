@@ -1,6 +1,6 @@
 import { MyPetsSection } from '@/components/my-pets-section';
 import { HomeHeader } from '@/components/home-header';
-import { Colors } from '@/constants/theme';
+import { Colors, FontFamily } from '@/constants/theme';
 import { UserContext } from '@/contexts/userContext';
 import {
   fetchTutorHomeData,
@@ -216,12 +216,12 @@ export default function TutorHomeScreen() {
           pets={myPets}
           onNewPet={() => router.push('/tutor/pets/add-pet')}
           onPressPet={(pet) =>
-           router.push({
-            pathname: '/tutor/pets/[petId]',
-             params: { petId: String(pet.id) },
-           })
-  }
-/>
+            router.push({
+              pathname: '/tutor/pets/[petId]',
+              params: { petId: String(pet.id) },
+            })
+          }
+        />
       </ScrollView>
     </SafeAreaView>
   );
@@ -250,6 +250,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   errorText: {
+    fontFamily: FontFamily.body,
     color: '#b91c1c',
     marginBottom: 8,
   },
@@ -261,15 +262,18 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   retryText: {
+    fontFamily: FontFamily.secondary,
     color: '#fff',
     fontWeight: '600',
   },
   emptyHint: {
+    fontFamily: FontFamily.body,
     color: '#6b7280',
     marginBottom: 20,
     fontSize: 15,
   },
   subtle: {
+    fontFamily: FontFamily.body,
     color: '#9ca3af',
     marginBottom: 12,
     fontSize: 14,
@@ -305,6 +309,7 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   petName: {
+    fontFamily: FontFamily.primary,
     fontSize: 24,
     fontWeight: '800',
     color: '#fff',
@@ -316,11 +321,13 @@ const styles = StyleSheet.create({
     borderRadius: 20,
   },
   petChipText: {
+    fontFamily: FontFamily.secondary,
     color: '#fff',
     fontSize: 12,
     fontWeight: '600',
   },
   petLine: {
+    fontFamily: FontFamily.body,
     color: 'rgba(255,255,255,0.95)',
     fontSize: 13,
     lineHeight: 18,
@@ -332,8 +339,9 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   sectionTitle: {
+    fontFamily: FontFamily.secondary,
     fontSize: 17,
-    fontWeight: '700',
+    fontWeight: '600',
     color: '#111',
   },
   alertCard: {
@@ -357,19 +365,22 @@ const styles = StyleSheet.create({
     marginRight: 8,
   },
   alertPet: {
+    fontFamily: FontFamily.body,
     fontSize: 13,
     color: '#6b7280',
     marginBottom: 4,
   },
   alertMessage: {
+    fontFamily: FontFamily.secondary,
     fontSize: 15,
     fontWeight: '600',
     color: '#111',
     lineHeight: 20,
   },
   vetSectionTitle: {
+    fontFamily: FontFamily.secondary,
     fontSize: 17,
-    fontWeight: '700',
+    fontWeight: '600',
     color: '#111',
     marginTop: 20,
     marginBottom: 14,
@@ -403,18 +414,21 @@ const styles = StyleSheet.create({
     marginRight: 8,
   },
   vetPet: {
+    fontFamily: FontFamily.secondary,
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: '600',
     color: '#111',
     marginBottom: 4,
   },
   vetDescription: {
+    fontFamily: FontFamily.body,
     fontSize: 14,
     color: '#374151',
     lineHeight: 20,
     marginBottom: 4,
   },
   vetDate: {
+    fontFamily: FontFamily.body,
     fontSize: 12,
     color: '#9ca3af',
   },

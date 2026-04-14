@@ -1,5 +1,5 @@
 import { PETS, type MyPetItem } from '@/data/pets';
-import { Colors } from '@/constants/theme';
+import { Colors, FontFamily } from '@/constants/theme';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Plus } from '@/lib/lucide';
@@ -81,8 +81,9 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   sectionTitle: {
+    fontFamily: FontFamily.secondary,
     fontSize: 17,
-    fontWeight: '700',
+    fontWeight: '600',
     color: '#111',
   },
   novoGradient: {
@@ -97,9 +98,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
   },
   novoText: {
+    fontFamily: FontFamily.secondary,
     color: '#fff',
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: '600',
   },
   petRowCard: {
     flexDirection: 'row',
@@ -126,17 +128,20 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   petRowName: {
+    fontFamily: FontFamily.secondary,
     fontSize: 17,
-    fontWeight: '700',
+    fontWeight: '600',
     color: '#111',
     marginBottom: 4,
   },
   petRowSub: {
+    fontFamily: FontFamily.body,
     fontSize: 14,
     color: '#374151',
     marginBottom: 2,
   },
   petRowWeight: {
+    fontFamily: FontFamily.body,
     fontSize: 13,
     color: '#9ca3af',
   },

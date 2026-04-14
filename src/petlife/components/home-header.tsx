@@ -1,4 +1,4 @@
-import { Colors } from '@/constants/theme';
+import { Colors, FontFamily } from '@/constants/theme';
 import { Bell, Heart } from '@/lib/lucide';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -73,13 +73,15 @@ const styles = StyleSheet.create({
     alignItems: 'baseline',
   },
   logoPet: {
+    fontFamily: FontFamily.secondary,
     fontSize: 22,
-    fontWeight: '700',
+    fontWeight: '600',
     color: Colors.orangeMedium,
   },
   logoLife: {
+    fontFamily: FontFamily.secondary,
     fontSize: 22,
-    fontWeight: '700',
+    fontWeight: '600',
     color: Colors.pinkMedium,
   },
   bellWrap: {
@@ -99,8 +101,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 5,
   },
   badgeText: {
+    fontFamily: FontFamily.secondary,
     color: '#fff',
     fontSize: 11,
-    fontWeight: '700',
+    fontWeight: '600',
   },
 });

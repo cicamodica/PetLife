@@ -1,6 +1,6 @@
 import { HomeHeader } from '@/components/home-header';
 import { PatientCard } from '@/components/patient-card';
-import { Colors } from '@/constants/theme';
+import { Colors, FontFamily } from '@/constants/theme';
 import { UserContext } from '@/contexts/userContext';
 import { fetchVetHomeData, type VetPatientRow } from '@/lib/vetHomeData';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -211,6 +211,7 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   errorText: {
+    fontFamily: FontFamily.body,
     fontSize: 15,
     color: '#b91c1c',
     textAlign: 'center',
@@ -222,8 +223,9 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   retryText: {
+    fontFamily: FontFamily.secondary,
     color: '#fff',
-    fontWeight: '700',
+    fontWeight: '600',
     fontSize: 15,
   },
   statsCard: {
@@ -233,12 +235,14 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   statsValue: {
+    fontFamily: FontFamily.primary,
     fontSize: 50,
     fontWeight: '800',
     color: '#fff',
     lineHeight: 56,
   },
   statsLabel: {
+    fontFamily: FontFamily.secondary,
     marginTop: 8,
     fontSize: 12,
     color: '#fff',
@@ -248,8 +252,9 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   sectionTitle: {
+    fontFamily: FontFamily.secondary,
     fontSize: 17,
-    fontWeight: '700',
+    fontWeight: '600',
     color: '#111827',
   },
   searchWrap: {
@@ -263,13 +268,15 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   searchInput: {
+    fontFamily: FontFamily.body,
     flex: 1,
     fontSize: 16,
     color: '#111827',
   },
   patientsTitle: {
+    fontFamily: FontFamily.primary,
     fontSize: 36,
-    fontWeight: '700',
+    fontWeight: '800',
     color: '#111827',
     marginBottom: 14,
   },
@@ -278,17 +285,20 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
   },
   emptyTitle: {
+    fontFamily: FontFamily.secondary,
     fontSize: 18,
-    fontWeight: '700',
+    fontWeight: '600',
     color: '#111827',
     marginBottom: 8,
   },
   emptySubtitle: {
+    fontFamily: FontFamily.body,
     fontSize: 15,
     color: '#6b7280',
     lineHeight: 22,
   },
   noMatch: {
+    fontFamily: FontFamily.body,
     fontSize: 15,
     color: '#6b7280',
     marginBottom: 12,
