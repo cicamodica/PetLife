@@ -30,7 +30,8 @@ import {
   fetchVetProfileScreenData,
   type VetProfileScreenData,
 } from "@/lib/vetHomeData";
-import { logout } from "@/helpers/logout";
+import { logout } from "@/lib/logoutUserApi";
+import { deleteUser } from "@/lib/deleteUserApi";
 
 type IconName = React.ComponentProps<typeof IconSymbol>["name"];
 
@@ -207,7 +208,7 @@ export default function ProfileVetScreen() {
         confirmVariant="destructive"
         onCancel={() => setShowDeleteModal(false)}
         onConfirm={() => {
-          setShowDeleteModal(false);
+          deleteUser(handleLogout, user?.id)
         }}
       />
 
