@@ -32,7 +32,8 @@ import {
   type TutorProfileScreenData,
 } from "@/lib/tutorHomeData";
 import { loadTutorEnderecoResidencial } from "@/lib/tutorCompleteProfileApi";
-import { logout } from "@/helpers/logout";
+import { logout } from "@/lib/logoutUserApi";
+import { deleteUser } from "@/lib/deleteUserApi";
 
 type IconName = React.ComponentProps<typeof IconSymbol>["name"];
 
@@ -217,7 +218,7 @@ export default function ProfileScreen() {
         confirmVariant="destructive"
         onCancel={() => setShowDeleteModal(false)}
         onConfirm={() => {
-          setShowDeleteModal(false);
+          deleteUser(handleLogout, user?.id);
         }}
       />
 
@@ -248,9 +249,7 @@ function InfoRow({
   return (
     <View style={styles.infoRow}>
       <Text style={styles.infoLabel}>{label}</Text>
-      <Text
-        style={[styles.infoValue, multiline && styles.infoValueMultiline]}
-      >
+      <Text style={[styles.infoValue, multiline && styles.infoValueMultiline]}>
         {value || "—"}
       </Text>
     </View>
