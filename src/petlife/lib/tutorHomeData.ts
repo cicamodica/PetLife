@@ -34,6 +34,11 @@ type JsonTratamento = {
   ativo?: boolean;
 };
 
+type JsonDoseAdministrada = {
+  id: string | number;
+  tratamento_id: string | number;
+};
+
 type JsonEventoRotina = {
   id: string | number;
   pet_id: string | number;
@@ -160,6 +165,99 @@ async function loadPetsForTutor(tutorId: string): Promise<JsonPet[]> {
       : [];
   }
   return pets;
+}
+
+type JsonResourceIdRow = {
+  id: string | number;
+};
+
+async function deleteResourceRows(
+  base: string,
+  path: string,
+  rows: JsonResourceIdRow[],
+): Promise<void> {
+  for (const row of rows) {
+    const id = encodeURIComponent(nid(row.id));
+    const res = await fetch(`${base}${path}/${id}`, { method: "DELETE" });
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+  }
+}
+
+/** Exclui pet do tutor e seus registros relacionados no JSON Server. */
+export async function deleteTutorPetCascade(
+  petId: string,
+  tutorId: string,
+): Promise<void> {
+  const pid = nid(petId);
+  const tid = nid(tutorId);
+  const base = getJsonServerBaseUrl();
+
+  const petRes = await fetch(`${base}/pets/${encodeURIComponent(pid)}`);
+  if (!petRes.ok) {
+    throw new Error(`HTTP ${petRes.status}`);
+  }
+  const pet = (await petRes.json()) as JsonPet;
+  if (nid(pet.tutor_id) !== tid) {
+    throw new Error("FORBIDDEN");
+  }
+
+  const [vacinasAll, tratamentosAll, diarioAll, docsAll, rotinaAll, eventosAll, compsAll, dosesAll] =
+    await Promise.all([
+      fetchJson<JsonVacina[]>("/vacinas"),
+      fetchJson<JsonTratamento[]>("/tratamentos"),
+      fetchJson<JsonDiario[]>("/diario_pet"),
+      fetchJson<JsonDocumento[]>("/documentos"),
+      fetchJson<JsonEventoRotina[]>("/eventos_rotina"),
+      fetchJson<JsonEventoMedico[]>("/eventos_medicos"),
+      fetchJson<JsonCompart[]>("/compartilhamentos"),
+      fetchJson<JsonDoseAdministrada[]>("/doses_administradas"),
+    ]);
+
+  const tratamentos = tratamentosAll.filter((t) => nid(t.pet_id) === pid);
+  const tratamentoIds = new Set(tratamentos.map((t) => nid(t.id)));
+  const doses = dosesAll.filter((d) => tratamentoIds.has(nid(d.tratamento_id)));
+
+  await deleteResourceRows(
+    base,
+    "/vacinas",
+    vacinasAll.filter((v) => nid(v.pet_id) === pid),
+  );
+  await deleteResourceRows(base, "/doses_administradas", doses);
+  await deleteResourceRows(base, "/tratamentos", tratamentos);
+  await deleteResourceRows(
+    base,
+    "/diario_pet",
+    diarioAll.filter((d) => nid(d.pet_id) === pid),
+  );
+  await deleteResourceRows(
+    base,
+    "/documentos",
+    docsAll.filter((d) => nid(d.pet_id) === pid),
+  );
+  await deleteResourceRows(
+    base,
+    "/eventos_rotina",
+    rotinaAll.filter((e) => nid(e.pet_id) === pid),
+  );
+  await deleteResourceRows(
+    base,
+    "/eventos_medicos",
+    eventosAll.filter((e) => nid(e.pet_id) === pid),
+  );
+  await deleteResourceRows(
+    base,
+    "/compartilhamentos",
+    compsAll.filter((c) => nid(c.pet_id) === pid),
+  );
+
+  const deletePetRes = await fetch(`${base}/pets/${encodeURIComponent(pid)}`, {
+    method: "DELETE",
+  });
+  if (!deletePetRes.ok) {
+    throw new Error(`HTTP ${deletePetRes.status}`);
+  }
 }
 
 export type TutorPetListRow = {

@@ -9,7 +9,7 @@ import { PetSegmentTabs } from '@/components/pet-profile/pet-segment-tabs';
 import { Colors, FontFamily } from '@/constants/theme';
 import { UserContext } from '@/contexts/userContext';
 import { getPetById, type PetProfile } from '@/data/pets';
-import { fetchPetProfileDetail } from '@/lib/tutorHomeData';
+import { deleteTutorPetCascade, fetchPetProfileDetail } from '@/lib/tutorHomeData';
 import { useFocusEffect } from '@react-navigation/native';
 import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
 import {
@@ -46,6 +46,7 @@ export default function TutorPetProfileScreen() {
 
   const [pet, setPet] = useState<PetProfile | undefined>(undefined);
   const [loading, setLoading] = useState(true);
+  const [deleting, setDeleting] = useState(false);
   const [segment, setSegment] = useState<TutorSegment>('overview');
 
   const goBack = () => router.back();
@@ -76,6 +77,38 @@ export default function TutorPetProfileScreen() {
       void load();
     }, [load]),
   );
+
+  const handleDeletePet = useCallback(() => {
+    if (deleting) return;
+    Alert.alert('Excluir pet', 'Tem certeza? Esta ação não pode ser desfeita.', [
+      { text: 'Cancelar', style: 'cancel' },
+      {
+        text: 'Excluir',
+        style: 'destructive',
+        onPress: async () => {
+          if (!resolvedPetId || !user?.id) {
+            Alert.alert('Erro', 'Não foi possível identificar o pet para exclusão.');
+            return;
+          }
+          setDeleting(true);
+          try {
+            await deleteTutorPetCascade(resolvedPetId, String(user.id));
+            Alert.alert('Pet excluído', 'O pet e os registros relacionados foram removidos.', [
+              { text: 'OK', onPress: () => router.back() },
+            ]);
+          } catch (error) {
+            const message =
+              error instanceof Error && error.message === 'FORBIDDEN'
+                ? 'Você não tem permissão para excluir este pet.'
+                : 'Não foi possível excluir o pet agora. Verifique se o json-server está rodando e tente novamente.';
+            Alert.alert('Erro ao excluir', message);
+          } finally {
+            setDeleting(false);
+          }
+        },
+      },
+    ]);
+  }, [deleting, resolvedPetId, router, user?.id]);
 
   if (loading) {
     return (
@@ -173,11 +206,7 @@ export default function TutorPetProfileScreen() {
             {
               id: 'delete',
               icon: <Trash2 size={22} color="#fff" strokeWidth={2} />,
-              onPress: () =>
-                Alert.alert('Excluir pet', 'Tem certeza? Esta ação não pode ser desfeita.', [
-                  { text: 'Cancelar', style: 'cancel' },
-                  { text: 'Excluir', style: 'destructive' },
-                ]),
+              onPress: handleDeletePet,
               accessibilityLabel: 'Excluir pet',
             },
           ]}
