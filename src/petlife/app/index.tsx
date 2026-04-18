@@ -21,7 +21,7 @@ export default function HomeScreen() {
       />
       <View style={styles.titleContainer}>
         <View style={styles.heartIconContainer}>
-          <Logo size={65} /> {/* Adicionei o componente de logo */}
+          <Logo size={65} />
         </View>
 
         <ThemedText lightColor='white' style={styles.title} type="title">Pet Life</ThemedText>
