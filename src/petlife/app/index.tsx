@@ -5,6 +5,7 @@ import { Button } from '@react-navigation/elements';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
+import Logo from '@/components/ui/logo'; //  Importa o componente de logo
 
 export default function HomeScreen() {
     const router = useRouter()
@@ -20,8 +21,9 @@ export default function HomeScreen() {
       />
       <View style={styles.titleContainer}>
         <View style={styles.heartIconContainer}>
-          <HeartIcon size={65}/>
+          <Logo size={65} />
         </View>
+
         <ThemedText lightColor='white' style={styles.title} type="title">Pet Life</ThemedText>
         <ThemedText lightColor='white' style={styles.subtitle} type="default">Cuide da saúde e rotina do seu pet</ThemedText>
         <View style={styles.card}>
