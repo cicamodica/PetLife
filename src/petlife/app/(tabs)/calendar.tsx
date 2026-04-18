@@ -2,19 +2,32 @@ import React from 'react';
 import { View, StyleSheet, ScrollView, Text } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Chip } from 'react-native-paper';
-import { Calendar } from '@/lib/lucide';
+import { Calendar } from 'lucide-react-native';
 import CalendarioCard from '@/components/CalendarioCard';
 import BotaoNovoEvento from '@/components/BotaoNovoEvento';
+import { HomeHeader } from "@/components/home-header";
+
+import {
+  Colors,
+  Radius,
+  Spacing,
+  Typography,
+  IconSize,
+} from "@/constants/theme";
 
 const CalendarioScreen = () => {
   return (
     <SafeAreaView style={styles.safeArea}>
+      <View style={{ paddingHorizontal: 20, paddingTop: 4 }}>
+      <HomeHeader />
+      </View>
+
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         <View style={styles.container}>
 
-          {/* HEADER: Título e Botão Estilo Pílula */}
+          {/* HEADER: Título "Rotina" conforme a imagem de referência [1] */}
           <View style={styles.headerRow}>
-            <Text style={styles.title}>Calendário</Text>
+            <Text style={styles.title}>Rotina</Text>
             <Chip
               icon={({ size, color }) => <Calendar size={size} color={color} />}
               mode="outlined"

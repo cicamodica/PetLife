@@ -1,6 +1,9 @@
+import { Colors } from '@/constants/theme';
+import { Bell } from '@/lib/lucide'; //removi Heart
 import { Colors, FontFamily } from '@/constants/theme';
 import { Bell, Heart } from '@/lib/lucide';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import Logo from '@/components/ui/logo'; //  Importei o componente de logo
 
 type HomeHeaderProps = Readonly<{
   notificationCount?: number;
@@ -15,11 +18,7 @@ export function HomeHeader({
     <View style={styles.header}>
       <View style={styles.logoRow}>
         <View style={styles.logoCircle}>
-          <Heart
-            size={22}
-            color={Colors.orangeMedium}
-            fill={Colors.orangeMedium}
-          />
+          <Logo size={35} />{/* Adicionei o componente de logo */}
         </View>
         <View style={styles.logoTextRow}>
           <Text style={styles.logoPet}>Pet </Text>
