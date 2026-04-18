@@ -16,7 +16,7 @@ export function HomeHeader({
     <View style={styles.header}>
       <View style={styles.logoRow}>
         <View style={styles.logoCircle}>
-          <Logo size={35} />{/* Adicionei o componente de logo */}
+          <Logo size={35} />
         </View>
         <View style={styles.logoTextRow}>
           <Text style={styles.logoPet}>Pet </Text>
