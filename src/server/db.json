@@ -34,12 +34,25 @@
       "email": "mirandacosta10@gmail.com",
       "password": "123456",
       "perfil": "tutor",
-      "isLoggedIn": true,
+      "isLoggedIn": false,
       "criado_at": "2026-04-12T19:20:10.705Z",
       "id": "pOf1ktOaxQg",
       "telefone": "31991100093",
       "cpf": "12696661740",
       "data_nascimento": "1997-01-16"
+    },
+    {
+      "nome": "Lara Silva",
+      "name": "Lara Silva",
+      "email": "larasilva@gmail.com",
+      "password": "123456",
+      "perfil": "tutor",
+      "isLoggedIn": false,
+      "criado_at": "2026-04-15T00:02:08.552Z",
+      "id": "KOWt08WIpAs",
+      "telefone": "37998661839",
+      "cpf": "74868757695",
+      "data_nascimento": "2000-01-01"
     }
   ],
   "enderecos": [
@@ -60,6 +73,12 @@
       "tipo": "residencial",
       "logradouro": "Rua serra dos aimorés, 412",
       "id": "yhUH-CRpIl0"
+    },
+    {
+      "usuario_id": "KOWt08WIpAs",
+      "tipo": "residencial",
+      "logradouro": "Rua das flores",
+      "id": "Uj4RmTCfyrM"
     }
   ],
   "pets": [
