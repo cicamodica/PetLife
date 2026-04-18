@@ -1,7 +1,5 @@
-import { Colors } from '@/constants/theme';
-import { Bell } from '@/lib/lucide'; //removi Heart
 import { Colors, FontFamily } from '@/constants/theme';
-import { Bell, Heart } from '@/lib/lucide';
+import { Bell, } from '@/lib/lucide';//removi Heart
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Logo from '@/components/ui/logo'; //  Importei o componente de logo
 
