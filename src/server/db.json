@@ -47,7 +47,7 @@
       "email": "larasilva@gmail.com",
       "password": "123456",
       "perfil": "tutor",
-      "isLoggedIn": false,
+      "isLoggedIn": true,
       "criado_at": "2026-04-15T00:02:08.552Z",
       "id": "KOWt08WIpAs",
       "telefone": "37998661839",
@@ -138,6 +138,18 @@
       "peso_kg": 4,
       "data_nascimento": "2022-04-13",
       "id": "QmPw3KY_wKM"
+    },
+    {
+      "nome": "Nala",
+      "tutor_id": "KOWt08WIpAs",
+      "especie": "Cao",
+      "raca": "Golden",
+      "foto_url": null,
+      "criado_at": "2026-04-18T22:44:54.642Z",
+      "peso_kg": 25,
+      "data_nascimento": "2025-04-18",
+      "microchip": "982000987654325",
+      "id": "eIuEyzGxl2M"
     }
   ],
   "compartilhamentos": [
@@ -315,6 +327,15 @@
       "data_hora": "2026-03-01T09:00:00.000Z",
       "recorrente": false,
       "intervalo_dias": null
+    },
+    {
+      "servico": "Banho e Tosa",
+      "pet_id": "Nala",
+      "data_hora": "2026-04-18T15:00:00.000Z",
+      "tipo": "Lembrete",
+      "recorrente": false,
+      "intervalo_dias": null,
+      "id": "vX9DsDXLqnU"
     }
   ],
   "contatos_referencia": [
