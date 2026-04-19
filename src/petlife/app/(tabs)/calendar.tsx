@@ -8,6 +8,8 @@ import CalendarioCard from '@/components/CalendarioCard';
 import BotaoNovoEvento from '@/components/BotaoNovoEvento';
 import { HomeHeader } from '@/components/home-header';
 import { UserContext } from '@/contexts/userContext';
+import { Colors, Spacing, Typography, Radius } from '@/constants/theme';
+import { FontFamily } from '@/constants/theme';
 
 const BASE_URL = 'http://10.0.2.2:3000';
 
@@ -132,19 +134,37 @@ const formatarRecorrencia = (evento: Evento) => {
 };
 
 const styles = StyleSheet.create({
-  safeArea: { flex: 1, backgroundColor: '#F3F4F6' },
-  scrollContent: { flexGrow: 1 },
-  container: { flex: 1, padding: 20 },
+  safeArea: {
+    flex: 1,
+    backgroundColor: Colors.white,
+  },
+  scrollContent: {
+    paddingBottom: Spacing.xxl,
+  },
+  container: {
+    paddingTop: Spacing.lg,
+  },
   headerRow: {
     flexDirection: 'row', justifyContent: 'space-between',
     alignItems: 'center', marginBottom: 20, marginTop: 10,
   },
   actionRow: { marginBottom: 20 },
-  title: { fontSize: 28, fontWeight: 'bold', color: '#000' },
+  title: {
+       fontFamily: FontFamily.primary,
+       fontSize: Typography.xxl,
+       color: Colors.light.text,
+     },
+ subtitle: {
+     fontFamily: FontFamily.secondary,
+     marginTop: Spacing.xs + 2,
+     fontSize: Typography.sm,
+     lineHeight: 20,
+     color: Colors.textMuted,
+   },
   sectionTitle: { fontSize: 20, fontWeight: '600', color: '#333', marginBottom: 15 },
   calendarChip: { backgroundColor: '#FFF', borderRadius: 12, borderColor: '#E0E0E0' },
   calendarText: { color: '#333', fontWeight: '500' },
-  empty: { color: '#9CA3AF', textAlign: 'center', marginTop: 40 },
+
 });
 
 export default CalendarioScreen;

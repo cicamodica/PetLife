@@ -1,17 +1,12 @@
 import React, { useState, useEffect, useContext } from 'react';
-import {
-  View,
-  StyleSheet,
-  ScrollView,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  ActivityIndicator,
-} from 'react-native';
+import {View, StyleSheet, ScrollView, Text, TextInput, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { HomeHeader } from '@/components/home-header';
 import { UserContext } from '@/contexts/userContext';
+import { ArrowLeftButton } from '@/components/icons';
+import { Colors, Radius, Spacing, Typography } from '@/constants/theme';
+import { FontFamily } from '@/constants/theme';
 
 const BASE_URL = 'http://10.0.2.2:3000';
 
@@ -126,6 +121,7 @@ const AddCalendarioScreen = () => {
         <View style={styles.container}>
 
           <View style={styles.headerRow}>
+         <ArrowLeftButton onPress={() => router.replace('/(tabs)/calendar')} color='black' />
             <Text style={styles.title}>Novo Evento</Text>
           </View>
 
@@ -306,16 +302,18 @@ const AddCalendarioScreen = () => {
 export default AddCalendarioScreen;
 
 const styles = StyleSheet.create({
-  safeArea: { flex: 1, backgroundColor: '#F3F4F6' },
+  safeArea: { flex: 1, backgroundColor: '#white' },
   centered: { justifyContent: 'center', alignItems: 'center' },
   loadingText: { marginTop: 12, fontSize: 15, color: '#333' },
   errorText: { color: '#b91c1c', marginHorizontal: 20, marginBottom: 8, fontSize: 14 },
   scrollContent: { flexGrow: 1 },
   container: { flex: 1, padding: 20 },
-  headerRow: {
-    flexDirection: 'row', justifyContent: 'space-between',
-    alignItems: 'center', marginBottom: 20, marginTop: 10,
-  },
+headerRow: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  marginBottom: 20,
+  marginTop: 10,
+},
   title: { fontSize: 26, fontWeight: 'bold' },
   label: { marginTop: 10, marginBottom: 5 },
   input: {
