@@ -43,6 +43,7 @@ export type VetCompleteProfileFormState = {
   cnpj: string;
   logradouro: string;
   enderecoId: string | null;
+  telefone: string;
 };
 
 /** Endereço de trabalho na coleção `enderecos` (json-server). */
@@ -88,6 +89,7 @@ export async function loadVetCompleteProfile(
     cnpj: String(user.cnpj ?? "").trim(),
     logradouro,
     enderecoId: endRes.enderecoId,
+    telefone: String(user.telefone ?? "").trim(),
   };
 }
 
@@ -97,6 +99,7 @@ export type SaveVetProfilePayload = {
   crmv: string;
   cnpj: string;
   logradouro: string;
+  telefone: string;
 };
 
 export type SaveVetCompleteProfileResult = {
@@ -124,6 +127,7 @@ export async function saveVetCompleteProfile(
     name: nomeTrim,
     crmv: data.crmv.trim(),
     data_nascimento: iso,
+    telefone: data.telefone.trim(),
   };
   if (cnpjTrim.length > 0) {
     userBody.cnpj = cnpjTrim;
