@@ -3,6 +3,7 @@ import type { ImageSource } from "expo-image";
 import type { ImageSourcePropType } from "react-native";
 import { getJsonServerBaseUrl } from "@/lib/jsonServerBaseUrl";
 import { loadTutorEnderecoResidencial } from "@/lib/tutorCompleteProfileApi";
+import { formatIsoDateToBr } from "@/lib/tutorCompleteProfileApi";
 
 type JsonPet = {
   id: string | number;
@@ -557,7 +558,7 @@ export async function fetchTutorProfileScreenData(
   const birthRaw = user.data_nascimento;
   const birthDate =
     birthRaw != null && String(birthRaw).trim() !== ""
-      ? formatDatePt(String(birthRaw))
+      ? formatIsoDateToBr(String(birthRaw))
       : "—";
 
   return {
