@@ -7,9 +7,10 @@ interface FormInputProps {
   value?: string;
   onChangeText?: (text: string) => void;
   keyboardType?: 'default' | 'email-address' | 'numeric' | 'phone-pad';
+  editable?: boolean;
 }
 
-export function FormInput({ label, placeholder, value, onChangeText, keyboardType }: FormInputProps) {
+export function FormInput({ label, placeholder, value, onChangeText, editable, keyboardType }: FormInputProps) {
   return (
     <View style={styles.container}>
       <Text style={styles.label}>{label} *</Text>
@@ -17,6 +18,7 @@ export function FormInput({ label, placeholder, value, onChangeText, keyboardTyp
         style={styles.input}
         placeholder={placeholder}
         placeholderTextColor="#A0AEC0"
+        editable={editable}
         value={value}
         onChangeText={onChangeText}
         keyboardType={keyboardType}

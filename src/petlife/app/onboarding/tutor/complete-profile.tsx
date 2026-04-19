@@ -8,11 +8,13 @@ import {
   ScrollView,
   TouchableOpacity,
   TextInput,
+  Platform,
 } from 'react-native';
+import DateTimePicker from '@react-native-community/datetimepicker';
 import { Feather } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
 import { FormInput } from '@/components/form-input';
-import { useRouter } from 'expo-router';
+import { useRouter, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, Spacing, Radius, Typography, IconSize } from '@/constants/theme';
 import { Button } from '@/components/ui/button';
@@ -27,6 +29,8 @@ import { fetchTutorProfileScreenData } from '@/lib/tutorHomeData';
 
 export default function ProfileTutorScreen() {
   const router = useRouter();
+  const params = useLocalSearchParams();
+  const isEditing = params.isEditing === 'true';
   const { user, setUser } = useContext(UserContext);
 
   const [nome, setNome] = useState('');
@@ -40,6 +44,9 @@ export default function ProfileTutorScreen() {
   const [initialLoading, setInitialLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [notificationCount, setNotificationCount] = useState(0);
+
+  const [showDatePicker, setShowDatePicker] = useState(false);
+  const [dateObj, setDateObj] = useState(new Date());
 
   const load = useCallback(async () => {
     if (!user?.id || user.perfil !== 'tutor') {
@@ -137,9 +144,31 @@ export default function ProfileTutorScreen() {
           password: String(u.password ?? prev.password),
         } as User;
       });
-      Alert.alert('Perfil atualizado', 'Seus dados foram salvos.', [
-        { text: 'OK', onPress: () => router.replace('/tutor') },
-      ]);
+      if (Platform.OS === 'web') {
+        // Alerta simples que funciona na Web
+        window.alert('Perfil atualizado! Seus dados foram salvos.');
+        
+        // Redirecionamento forçado com caminhos absolutos
+        if (isEditing) {
+          router.replace('/(tabs)/tutor/profile');
+        } else {
+          router.replace('/(tabs)/tutor');
+        }
+      } else {
+        // Alerta que funciona no Celular
+        Alert.alert('Perfil atualizado', 'Seus dados foram salvos.', [
+          {
+            text: 'OK',
+            onPress: () => {
+              if (isEditing) {
+                router.replace('/(tabs)/tutor/profile');
+              } else {
+                router.replace('/(tabs)/tutor');
+              }
+            },
+          },
+        ]);
+      }
     } catch {
       Alert.alert(
         'Erro',
@@ -148,6 +177,81 @@ export default function ProfileTutorScreen() {
     } finally {
       setSaving(false);
     }
+  };
+
+  const handleDateChange = (event: any, selectedDate?: Date) => {
+    if (Platform.OS === 'android') {
+      setShowDatePicker(false);
+    }
+    
+    if (selectedDate && event.type !== 'dismissed') {
+      setDateObj(selectedDate);
+      const dia = String(selectedDate.getDate()).padStart(2, '0');
+      const mes = String(selectedDate.getMonth() + 1).padStart(2, '0');
+      const ano = selectedDate.getFullYear();
+      setBirthDateBr(`${dia}/${mes}/${ano}`);
+    } else {
+      if(Platform.OS === 'ios' && event.type === 'dismissed') {
+        setShowDatePicker(false);
+      }
+    }
+  };
+  const handleDateInput = (text: string) => {
+    const cleaned = text.replace(/\D/g, '');
+
+    let formatted = cleaned;
+    if (cleaned.length > 2) {
+      formatted = `${cleaned.slice(0, 2)}/${cleaned.slice(2)}`;
+    }
+    if (cleaned.length > 4) {
+      formatted = `${cleaned.slice(0, 2)}/${cleaned.slice(2, 4)}/${cleaned.slice(4, 8)}`;
+    }
+
+    setBirthDateBr(formatted);
+  };
+
+  const handlePhoneInput = (text: string) => {
+    const cleaned = text.replace(/\D/g, '').slice(0, 11);
+
+    let formatted = cleaned;
+
+    if (cleaned.length > 2) {
+      formatted = `(${cleaned.slice(0, 2)}) ${cleaned.slice(2)}`;
+    }
+    
+  
+    if (cleaned.length > 6) {
+      if (cleaned.length < 11) {
+        // Formato para Fixo ou enquanto está digitando (XX) XXXX-XXXX
+        formatted = `(${cleaned.slice(0, 2)}) ${cleaned.slice(2, 6)}-${cleaned.slice(6, 10)}`;
+      } else {
+        // Formato para Celular (XX) XXXXX-XXXX
+        formatted = `(${cleaned.slice(0, 2)}) ${cleaned.slice(2, 7)}-${cleaned.slice(7, 11)}`;
+      }
+    }
+
+    
+    setTelefone(formatted);
+  };
+
+  const handleCPFInput = (text: string) => {
+    
+    const cleaned = text.replace(/\D/g, '').slice(0, 11);
+
+    
+    let formatted = cleaned;
+    if (cleaned.length > 3) {
+      formatted = `${cleaned.slice(0, 3)}.${cleaned.slice(3)}`;
+    }
+    if (cleaned.length > 6) {
+      formatted = `${cleaned.slice(0, 3)}.${cleaned.slice(3, 6)}.${cleaned.slice(6)}`;
+    }
+    if (cleaned.length > 9) {
+      formatted = `${cleaned.slice(0, 3)}.${cleaned.slice(3, 6)}.${cleaned.slice(6, 9)}-${cleaned.slice(9, 11)}`;
+    }
+
+    
+    setCpf(formatted);
   };
 
   if (user?.perfil !== 'tutor') {
@@ -173,10 +277,12 @@ export default function ProfileTutorScreen() {
           contentContainerStyle={styles.scrollContent}
         >
           <HomeHeader notificationCount={notificationCount} />
-          <Text style={styles.headerTitle}>Complete seu Perfil</Text>
+          <Text style={styles.headerTitle}>{isEditing ? 'Editar Perfil' : 'Complete seu Perfil'}</Text>
           <View style={styles.alertCard}>
             <Text style={styles.alertText}>
-              Complete seus dados obrigatórios para começar a usar o Pet Life
+             {isEditing 
+        ? 'Atualize suas informações. E-mail e CPF não podem ser alterados por segurança.'
+        : 'Complete seus dados obrigatórios para começar a usar o Pet Life'}
             </Text>
           </View>
 
@@ -205,7 +311,8 @@ export default function ProfileTutorScreen() {
             placeholder="000.000.000-00"
             keyboardType="numeric"
             value={cpf}
-            onChangeText={setCpf}
+            onChangeText={handleCPFInput}
+            editable={!isEditing} // Bloqueia se estiver no modo edição
           />
 
           <View style={styles.inputGroup}>
@@ -216,13 +323,26 @@ export default function ProfileTutorScreen() {
                 placeholder="dd/mm/aaaa"
                 placeholderTextColor={Colors.textLight}
                 value={birthDateBr}
-                onChangeText={setBirthDateBr}
-                keyboardType="numbers-and-punctuation"
-                maxLength={10}
+                onChangeText={handleDateInput}
+                keyboardType="numeric"
               />
-              <Feather name="calendar" size={IconSize.md} color={Colors.black} />
+              
+              <TouchableOpacity onPress={() => setShowDatePicker(true)}>
+                <Feather name="calendar" size={IconSize.md} color={Colors.black} />
+              </TouchableOpacity>
             </View>
           </View>
+
+          {/* O Calendário que aparece quando clica no ícone */}
+          {showDatePicker && (
+            <DateTimePicker
+              value={dateObj}
+              mode="date"
+              display={Platform.OS === 'ios' ? 'spinner' : 'default'}
+              onChange={handleDateChange}
+              maximumDate={new Date()} 
+            />
+          )}
 
           <FormInput
             label="E-mail"
@@ -230,13 +350,14 @@ export default function ProfileTutorScreen() {
             keyboardType="email-address"
             value={email}
             onChangeText={setEmail}
+            editable={!isEditing} //Bloqueia se estiver no modo edição
           />
           <FormInput
             label="Telefone"
             placeholder="(00) 00000-0000"
-            keyboardType="phone-pad"
+            keyboardType="numeric"
             value={telefone}
-            onChangeText={setTelefone}
+            onChangeText={handlePhoneInput}
           />
           <FormInput
             label="Endereço"
