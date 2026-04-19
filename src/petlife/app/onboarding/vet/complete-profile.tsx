@@ -8,10 +8,11 @@ import {
   ScrollView,
   TouchableOpacity,
   TextInput,
+  Platform,
 } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
-import { useRouter } from 'expo-router';
+import { useRouter, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors, Spacing, Radius, Typography, IconSize } from '@/constants/theme';
 import { FormInput } from '@/components/form-input';
@@ -24,9 +25,12 @@ import {
   saveVetCompleteProfile,
 } from '@/lib/vetCompleteProfileApi';
 import { fetchVetProfileScreenData } from '@/lib/vetHomeData';
+import DateTimePicker from '@react-native-community/datetimepicker';
 
 export default function ProfileVetScreen() {
   const router = useRouter();
+  const params = useLocalSearchParams();
+  const isEditing = params.isEditing === 'true';
   const { user, setUser } = useContext(UserContext);
 
   const [nome, setNome] = useState('');
@@ -35,10 +39,14 @@ export default function ProfileVetScreen() {
   const [cnpj, setCnpj] = useState('');
   const [logradouro, setLogradouro] = useState('');
   const [enderecoId, setEnderecoId] = useState<string | null>(null);
+  const [telefone, setTelefone] = useState('');
 
   const [initialLoading, setInitialLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [notificationCount, setNotificationCount] = useState(0);
+
+  const [showDatePicker, setShowDatePicker] = useState(false);
+  const [dateObj, setDateObj] = useState(new Date());
 
   const load = useCallback(async () => {
     if (!user?.id || user.perfil !== 'veterinario') {
@@ -58,6 +66,7 @@ export default function ProfileVetScreen() {
       setLogradouro(form.logradouro);
       setEnderecoId(form.enderecoId);
       setNotificationCount(profile.notificationCount);
+      setTelefone(form.telefone || '');
     } catch {
       Alert.alert(
         'Erro',
@@ -89,6 +98,11 @@ export default function ProfileVetScreen() {
       return 'Data inválida. Use o formato dd/mm/aaaa.';
     }
     if (!crmv.trim()) return 'Informe o CRMV.';
+    
+    const numerosCrmv = crmv.replace(/[^0-9]/g, '');
+    if (numerosCrmv.length < 4) {
+      return 'O CRMV deve ter pelo menos 4 dígitos numéricos (Ex: MG-0001).';
+    }
     if (!logradouro.trim()) return 'Informe o endereço de trabalho.';
     return null;
   };
@@ -112,6 +126,7 @@ export default function ProfileVetScreen() {
             crmv,
             cnpj,
             logradouro,
+            telefone,
           },
           enderecoId,
         );
@@ -132,9 +147,27 @@ export default function ProfileVetScreen() {
           password: String(u.password ?? prev.password),
         } as User;
       });
-      Alert.alert('Perfil atualizado', 'Seus dados foram salvos.', [
-        { text: 'OK', onPress: () => router.replace('/vet') },
-      ]);
+      if (Platform.OS === 'web') {
+        window.alert('Perfil atualizado! Seus dados foram salvos.');
+        if (isEditing) {
+          router.replace('/(tabs)/vet/profile');
+        } else {
+          router.replace('/(tabs)/vet');
+        }
+      } else {
+        Alert.alert('Perfil atualizado', 'Seus dados foram salvos.', [
+          {
+            text: 'OK',
+            onPress: () => {
+              if (isEditing) {
+                router.replace('/(tabs)/vet/profile');
+              } else {
+                router.replace('/(tabs)/vet');
+              }
+            },
+          },
+        ]);
+      }
     } catch {
       Alert.alert(
         'Erro',
@@ -143,6 +176,85 @@ export default function ProfileVetScreen() {
     } finally {
       setSaving(false);
     }
+  };
+
+  const handleDateChange = (event: any, selectedDate?: Date) => {
+    if (Platform.OS === 'android') {
+      setShowDatePicker(false);
+    }
+    
+    if (selectedDate && event.type !== 'dismissed') {
+      setDateObj(selectedDate);
+      const dia = String(selectedDate.getDate()).padStart(2, '0');
+      const mes = String(selectedDate.getMonth() + 1).padStart(2, '0');
+      const ano = selectedDate.getFullYear();
+      setBirthDateBr(`${dia}/${mes}/${ano}`);
+    } else {
+      if(Platform.OS === 'ios' && event.type === 'dismissed') {
+        setShowDatePicker(false);
+      }
+    }
+  };
+
+const handlePhoneInput = (text: string) => {
+    const cleaned = text.replace(/\D/g, '').slice(0, 11);
+    let formatted = cleaned;
+
+    if (cleaned.length > 2) {
+      formatted = `(${cleaned.slice(0, 2)}) ${cleaned.slice(2)}`;
+    }
+    
+    if (cleaned.length > 6) {
+      if (cleaned.length < 11) {
+        formatted = `(${cleaned.slice(0, 2)}) ${cleaned.slice(2, 6)}-${cleaned.slice(6, 10)}`;
+      } else {
+        formatted = `(${cleaned.slice(0, 2)}) ${cleaned.slice(2, 7)}-${cleaned.slice(7, 11)}`;
+      }
+    }
+    setTelefone(formatted);
+  };
+
+  
+  const handleCNPJInput = (text: string) => {
+    
+    const cleaned = text.replace(/\D/g, '').slice(0, 14);
+    let formatted = cleaned;
+
+    
+    if (cleaned.length > 2) {
+      formatted = `${cleaned.slice(0, 2)}.${cleaned.slice(2)}`;
+    }
+    if (cleaned.length > 5) {
+      formatted = `${cleaned.slice(0, 2)}.${cleaned.slice(2, 5)}.${cleaned.slice(5)}`;
+    }
+    if (cleaned.length > 8) {
+      formatted = `${cleaned.slice(0, 2)}.${cleaned.slice(2, 5)}.${cleaned.slice(5, 8)}/${cleaned.slice(8)}`;
+    }
+    if (cleaned.length > 12) {
+      formatted = `${cleaned.slice(0, 2)}.${cleaned.slice(2, 5)}.${cleaned.slice(5, 8)}/${cleaned.slice(8, 12)}-${cleaned.slice(12, 14)}`;
+    }
+
+    setCnpj(formatted);
+  };
+
+  
+  const handleCRMVInput = (text: string) => {
+    
+    const cleaned = text.replace(/[^a-zA-Z0-9]/g, '');
+
+    
+    const letras = cleaned.replace(/[^a-zA-Z]/g, '').slice(0, 2).toUpperCase();
+    const numeros = cleaned.replace(/[^0-9]/g, '').slice(0, 8); 
+
+    
+    let formatted = letras;
+    
+    if (letras.length === 2 && numeros.length > 0) {
+      formatted = `${letras}-${numeros}`;
+    }
+
+    
+    setCrmv(formatted);
   };
 
   if (user?.perfil !== 'veterinario') {
@@ -168,10 +280,12 @@ export default function ProfileVetScreen() {
           contentContainerStyle={styles.scrollContent}
         >
           <HomeHeader notificationCount={notificationCount} />
-          <Text style={styles.headerTitle}>Complete seu Perfil</Text>
+          <Text style={styles.headerTitle}>{isEditing ? 'Editar Perfil' : 'Complete seu Perfil'}</Text>
           <View style={styles.alertCard}>
             <Text style={styles.alertText}>
-              Complete seus dados obrigatórios para começar a usar o Pet Life
+              {isEditing 
+                ? 'Atualize suas informações profissionais.'
+                : 'Complete seus dados obrigatórios para começar a usar o Pet Life'}
             </Text>
           </View>
 
@@ -208,15 +322,31 @@ export default function ProfileVetScreen() {
                 keyboardType="numbers-and-punctuation"
                 maxLength={10}
               />
-              <Feather name="calendar" size={IconSize.md} color={Colors.textLight} />
+              {Platform.OS !== 'web' && (
+                <TouchableOpacity onPress={() => setShowDatePicker(true)}>
+                  <Feather name="calendar" size={IconSize.md} color={Colors.textLight} />
+                </TouchableOpacity>
+              )}
             </View>
           </View>
+
+          
+          {showDatePicker && Platform.OS !== 'web' && (
+            <DateTimePicker
+              value={dateObj}
+              mode="date"
+              display={Platform.OS === 'ios' ? 'spinner' : 'default'}
+              onChange={handleDateChange}
+              maximumDate={new Date()} 
+            />
+          )}
 
           <FormInput
             label="CRMV"
             placeholder="SP-12345"
             value={crmv}
-            onChangeText={setCrmv}
+            onChangeText={handleCRMVInput}
+            keyboardType="default"
           />
 
           <View style={styles.inputGroup}>
@@ -246,14 +376,24 @@ export default function ProfileVetScreen() {
             placeholder="00.000.000/0000-00"
             keyboardType="numeric"
             value={cnpj}
-            onChangeText={setCnpj}
+            onChangeText={handleCNPJInput}
           />
+
+          <FormInput
+            label="Telefone"
+            placeholder="(00) 00000-0000"
+            keyboardType="numeric"
+            value={telefone}
+            onChangeText={handlePhoneInput}
+          />
+
           <FormInput
             label="Endereço de Trabalho"
             placeholder="Rua, número, bairro, cidade, estado"
             value={logradouro}
             onChangeText={setLogradouro}
           />
+          
 
           <Button
             title={saving ? 'Salvando…' : 'Salvar'}

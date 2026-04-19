@@ -1,6 +1,7 @@
 import { getJsonServerBaseUrl } from "@/lib/jsonServerBaseUrl";
 import { loadVetEnderecoTrabalho } from "@/lib/vetCompleteProfileApi";
 import type { ImageSource } from "expo-image";
+import { formatIsoDateToBr } from "@/lib/tutorCompleteProfileApi";
 
 type JsonCompartilhamento = {
   id: string | number;
@@ -184,7 +185,7 @@ export async function fetchVetProfileScreenData(
 
   return {
     displayName,
-    birthDate: formatBirthPtBr(user.data_nascimento ?? undefined),
+    birthDate: formatIsoDateToBr(user.data_nascimento ?? undefined),
     crmv: user.crmv != null ? dashText(user.crmv) : "—",
     cnpj: dashText(user.cnpj),
     workAddress,
