@@ -336,6 +336,14 @@
       "recorrente": false,
       "intervalo_dias": null,
       "id": "vX9DsDXLqnU"
+    },
+    {
+      "pet_id": "eIuEyzGxl2M",
+      "servico": "Banho e tosa",
+      "data_hora": "2026-03-19T15:50:00.000Z",
+      "recorrente": true,
+      "intervalo_dias": 7,
+      "id": "Yn8azarTiTM"
     }
   ],
   "contatos_referencia": [

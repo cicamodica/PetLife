@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import {
   View,
   StyleSheet,
@@ -11,6 +11,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { HomeHeader } from '@/components/home-header';
+import { UserContext } from '@/contexts/userContext';
 
 const BASE_URL = 'http://10.0.2.2:3000';
 
@@ -21,6 +22,7 @@ type Pet = { id: string; nome: string; especie: string };
 
 const AddCalendarioScreen = () => {
   const router = useRouter();
+  const { user } = useContext(UserContext);
 
   const [titulo, setTitulo] = useState('');
   const [data, setData] = useState('');
@@ -39,8 +41,9 @@ const AddCalendarioScreen = () => {
 
   useEffect(() => {
     const buscarPets = async () => {
+      if (!user?.id) return;
       try {
-        const res = await fetch(`${BASE_URL}/pets`);
+        const res = await fetch(`${BASE_URL}/pets?tutor_id=${user.id}`);
         const dados = await res.json();
         setPets(dados);
       } catch {
@@ -48,7 +51,7 @@ const AddCalendarioScreen = () => {
       }
     };
     buscarPets();
-  }, []);
+  }, [user?.id]);
 
   const canSubmit = titulo.trim().length > 0 && data.trim().length > 0;
 
@@ -64,7 +67,8 @@ const AddCalendarioScreen = () => {
       return;
     }
 
-    const dataFormatada = data.replace(/\//g, '-');
+    const [dia, mes, ano] = data.split('/');
+    const dataFormatada = `${ano}-${mes}-${dia}`;
 
     const novoEvento = {
       pet_id: petSelecionado ? petSelecionado.id : null,
@@ -154,13 +158,16 @@ const AddCalendarioScreen = () => {
             </View>
           </TouchableOpacity>
           {showPetDropdown && (
-            <View style={styles.dropdown}>
+            <ScrollView style={styles.dropdown} nestedScrollEnabled>
               <TouchableOpacity
                 style={styles.dropdownItem}
                 onPress={() => { setPetSelecionado(null); setShowPetDropdown(false); }}
               >
                 <Text style={styles.placeholder}>Nenhum pet</Text>
               </TouchableOpacity>
+              {pets.length === 0 && (
+                <Text style={[styles.placeholder, { padding: 16 }]}>Nenhum pet encontrado</Text>
+              )}
               {pets.map((item) => (
                 <TouchableOpacity
                   key={item.id}
@@ -171,7 +178,7 @@ const AddCalendarioScreen = () => {
                   {petSelecionado?.id === item.id && <Text style={styles.check}>✓</Text>}
                 </TouchableOpacity>
               ))}
-            </View>
+            </ScrollView>
           )}
 
           {/* Data e Hora */}
@@ -179,11 +186,21 @@ const AddCalendarioScreen = () => {
             <View style={{ flex: 1 }}>
               <Text style={styles.label}>Data</Text>
               <TextInput
-                placeholder="aaaa-mm-dd"
+                placeholder="dd/mm/aaaa"
                 style={styles.input}
                 value={data}
-                onChangeText={setData}
+                onChangeText={(text) => {
+                  const numeros = text.replace(/\D/g, '');
+                  let formatado = numeros;
+                  if (numeros.length >= 3 && numeros.length <= 4) {
+                    formatado = `${numeros.slice(0, 2)}/${numeros.slice(2)}`;
+                  } else if (numeros.length >= 5) {
+                    formatado = `${numeros.slice(0, 2)}/${numeros.slice(2, 4)}/${numeros.slice(4, 8)}`;
+                  }
+                  setData(formatado);
+                }}
                 keyboardType="numeric"
+                maxLength={10}
               />
             </View>
             <View style={{ flex: 1, marginLeft: 10 }}>
@@ -192,8 +209,16 @@ const AddCalendarioScreen = () => {
                 placeholder="hh:mm"
                 style={styles.input}
                 value={hora}
-                onChangeText={setHora}
+                onChangeText={(text) => {
+                  const numeros = text.replace(/\D/g, '');
+                  let formatado = numeros;
+                  if (numeros.length >= 3) {
+                    formatado = `${numeros.slice(0, 2)}:${numeros.slice(2, 4)}`;
+                  }
+                  setHora(formatado);
+                }}
                 keyboardType="numeric"
+                maxLength={5}
               />
             </View>
           </View>
@@ -214,7 +239,7 @@ const AddCalendarioScreen = () => {
             </View>
           </TouchableOpacity>
           {showTipoDropdown && (
-            <View style={styles.dropdown}>
+            <ScrollView style={styles.dropdown} nestedScrollEnabled>
               {TIPOS.map((item) => (
                 <TouchableOpacity
                   key={item}
@@ -225,7 +250,7 @@ const AddCalendarioScreen = () => {
                   {tipo === item && <Text style={styles.check}>✓</Text>}
                 </TouchableOpacity>
               ))}
-            </View>
+            </ScrollView>
           )}
 
           {/* Recorrência */}
@@ -244,7 +269,7 @@ const AddCalendarioScreen = () => {
             </View>
           </TouchableOpacity>
           {showRecorrenciaDropdown && (
-            <View style={styles.dropdown}>
+            <ScrollView style={styles.dropdown} nestedScrollEnabled>
               {RECORRENCIAS.map((item) => (
                 <TouchableOpacity
                   key={item}
@@ -255,7 +280,7 @@ const AddCalendarioScreen = () => {
                   {recorrencia === item && <Text style={styles.check}>✓</Text>}
                 </TouchableOpacity>
               ))}
-            </View>
+            </ScrollView>
           )}
 
           {/* Botões */}
@@ -306,7 +331,7 @@ const styles = StyleSheet.create({
   dropdown: {
     backgroundColor: '#FFF', borderRadius: 12,
     borderWidth: 1, borderColor: '#E5E7EB',
-    marginTop: 4, overflow: 'hidden',
+    marginTop: 4, maxHeight: 180,
   },
   dropdownItem: {
     padding: 16, borderBottomWidth: 1, borderBottomColor: '#F3F4F6',
