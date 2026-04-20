@@ -2,6 +2,7 @@ import { Colors, FontFamily } from '@/constants/theme';
 import { Bell, } from '@/lib/lucide';//removi Heart
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Logo from '@/components/ui/logo'; //  Importei o componente de logo
+import { useRouter } from 'expo-router';
 
 type HomeHeaderProps = Readonly<{
   notificationCount?: number;
@@ -10,8 +11,10 @@ type HomeHeaderProps = Readonly<{
 
 export function HomeHeader({
   notificationCount = 0,
-  onPressNotifications,
 }: HomeHeaderProps) {
+
+     const router = useRouter();
+
   return (
     <View style={styles.header}>
       <View style={styles.logoRow}>
@@ -26,7 +29,7 @@ export function HomeHeader({
       <Pressable
         style={styles.bellWrap}
         hitSlop={12}
-        onPress={onPressNotifications}
+        onPress={() => router.push('/notifications')}
         accessibilityRole="button"
         accessibilityLabel="Notificações"
       >

@@ -162,7 +162,12 @@ export default function TabLayout() {
               href: null,
               title: 'Adicionar Evento',
             }}/>
-
+                <Tabs.Screen
+                name="notifications"
+                options={{
+                    href: null,
+                    title: 'Notificações'
+                    }}/>
 
     </Tabs>
   );
