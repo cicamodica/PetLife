@@ -1,10 +1,12 @@
-import React from 'react';
-import { FlatList, StyleSheet, View, Text, TouchableOpacity, Pressable } from 'react-native'; 
+import React, { useState, useCallback } from 'react';
+import { FlatList, StyleSheet, View, Text, TouchableOpacity, Pressable, ActivityIndicator, Alert } from 'react-native'; 
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';//
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter, Stack, useLocalSearchParams } from 'expo-router';
 import { Heart, Bell } from '@/lib/lucide';
-import { Colors, Spacing, Radius, Typography, Shadows, IconSize} from '@/constants/theme'; 
+import { Colors, Spacing, Radius, Typography, Shadows, IconSize} from '@/constants/theme';
+import { useFocusEffect } from '@react-navigation/native'; // ou de 'expo-router'
+import { getTreatmentsByPet } from '@/lib/treatmentsApi'; 
 
 import { MedicationCard, Medication } from '../../../../../components/medicationCard';
 
@@ -13,16 +15,94 @@ export default function TreatmentsScreen() { //ferramenta para descobrir o taman
   const router = useRouter();
   const { petId } = useLocalSearchParams<{ petId: string }>();
 
-  const mockData: Medication[] = [  //simulação de dados para a lista de medicamentos, depois isso virá da API
-    { 
-      id: '1', name: 'Antibiótico (Amoxicilina)', dosage: '500mg', 
-      frequency: '12/12h', type: 'Tratamento', endDate: '2026-02-25' 
-    },
-    { 
-      id: '2', name: 'Cefalexina', dosage: '25mg', 
-      frequency: '8/8h', type: 'Tratamento', endDate: '2026-04-03' 
-    },
-  ];
+  const [treatments, setTreatments] = useState<Medication[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  
+  // Busca os dados toda vez que a tela é focada (aberta)
+  useFocusEffect(
+    useCallback(() => {
+      async function loadData() {
+        if (!petId) return;
+        setLoading(true);
+        try {
+          const data = await getTreatmentsByPet(String(petId));
+          
+          const hoje = new Date();
+          hoje.setHours(0, 0, 0, 0);
+
+          const formatted = data.map((item: any) => {
+            
+            // === O CÉREBRO BLINDADO DE DATAS ===
+            const safeParseDate = (dateStr: any) => {
+              if (!dateStr) return { dObj: null, strBr: '' };
+
+              let cleanStr = String(dateStr).substring(0, 10);
+              cleanStr = cleanStr.replace(/,/g, '-').replace(/\//g, '-');
+
+              const p = cleanStr.split('-');
+              if (p.length !== 3) return { dObj: null, strBr: '' };
+
+              let year: string, month: string, day: string;
+
+              // Formato: YYYY-MM-DD
+              if (p[0].length === 4) {
+                 [year, month, day] = p;
+              }
+             // Formato: DD-MM-YYYY
+             else if (p[2].length === 4) {
+               [day, month, year] = p;
+            } else {
+              return { dObj: null, strBr: '' };
+            }
+
+            return {
+              dObj: new Date(`${year}-${month}-${day}T00:00:00`),
+              strBr: `${day}/${month}/${year}`,
+            };
+           };
+
+            const inicio = safeParseDate(item.data_inicio);
+            const fim = safeParseDate(item.data_fim);
+
+            // === A LÓGICA DAS 3 FASES ===
+            let tagStatus = 'Em andamento';
+            let textoData = 'Sem data informada';
+
+            if (inicio.dObj && hoje < inicio.dObj) {
+              tagStatus = 'A iniciar';
+              textoData = `Começar em ${inicio.strBr}`;
+            } else if (fim.dObj && hoje > fim.dObj) {
+              tagStatus = 'Encerrado';
+              textoData = `Encerrado em ${fim.strBr}`;
+            } else if (fim.dObj) {
+              tagStatus = 'Em andamento';
+              textoData = `Até ${fim.strBr}`;
+            } else if (inicio.dObj) {
+              tagStatus = 'Em andamento';
+              textoData = 'Uso contínuo';
+            }
+
+            return {
+              id: String(item.id),
+              name: item.medicamento,
+              dosage: item.dose,
+              frequency: String(item.frequencia_horas),
+              type: tagStatus, 
+              endDate: textoData, 
+            };
+          });
+
+          setTreatments(formatted);
+        } catch (error) {
+          Alert.alert('Erro', 'Não foi possível carregar os medicamentos.');
+        } finally {
+          setLoading(false);
+        }
+      }
+      loadData();
+    }, [petId])
+  );
 
   //interface Medication (visual)
   return (
@@ -81,13 +161,22 @@ export default function TreatmentsScreen() { //ferramenta para descobrir o taman
 
 
       {/* === LISTA MEDICAMENTOS === */}
+      {loading ? (
+        <ActivityIndicator size="large" color={Colors.pinkMedium} style={{ marginTop: Spacing.xxl }} />
+      ) : (
       <FlatList
-        data={mockData}
+        data={treatments}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => <MedicationCard data={item} />}
         contentContainerStyle={styles.listContainer}
         showsVerticalScrollIndicator={false}
-      />
+      ListEmptyComponent={
+            <Text style={{ textAlign: 'center', color: Colors.textMuted, marginTop: 40 }}>
+              Nenhum medicamento registrado ainda.
+            </Text>
+          }
+        />
+      )}
     </View>
     </>
   );

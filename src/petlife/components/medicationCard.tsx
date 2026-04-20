@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Feather } from '@expo/vector-icons';
-import { Colors, Spacing, IconSize } from '@/constants/theme'; 
+import { Colors, Spacing, Radius, Typography, Shadows, IconSize } from '@/constants/theme'; 
 import { Card, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 
@@ -14,7 +14,25 @@ export interface Medication {
   endDate: string;
 }
 
-export function MedicationCard({ data }: { data: Medication }) {
+interface Props {
+  data: Medication;
+}
+
+export function MedicationCard({ data }: Props) {
+
+  // Escolhe as cores dependendo da tag
+  const getTagColors = (status: string) => {
+    switch (status) {
+      case 'A iniciar':
+        return { bg: '#E8F5E9', text: '#2E7D32' }; 
+      case 'Encerrado':
+        return { bg: '#FFEBEE', text: '#C62828' }; 
+      default:
+        return { bg: '#E3F2FD', text: '#1565C0' }; 
+    }
+  };
+
+  const colors = getTagColors(data.type);
   return (
     <Card style={styles.cardContainer}>
       
@@ -24,7 +42,11 @@ export function MedicationCard({ data }: { data: Medication }) {
           <CardTitle style={styles.title}>{data.name}</CardTitle>
           
           {/* Variante 'info' que  herda a cor azul padrão do tema */}
-          <Badge label={data.type} variant="info" />
+          <View style={{ backgroundColor: colors.bg, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 16 }}>
+           <Text style={{ color: colors.text, fontSize: 12, fontWeight: 'bold' }}>
+                 {data.type}
+           </Text>
+         </View>
         </View>
         
         {/* CardDescription já vem com a cor textMuted e o tamanho correto */}
@@ -36,7 +58,7 @@ export function MedicationCard({ data }: { data: Medication }) {
       {/* Rodapé do Card: Já vem com flexDirection='row' e gap configurados no Design System */}
       <CardFooter>
         <Feather name="clock" size={14} color={Colors.textMuted} />
-        <CardDescription>Até {data.endDate}</CardDescription>
+        <Text>{data.endDate}</Text>
       </CardFooter>
 
     </Card>

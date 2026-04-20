@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useContext } from 'react';
 import { 
   View, 
   Text, 
@@ -6,33 +6,122 @@ import {
   TouchableOpacity,  
   ScrollView, 
   Switch,
-  Pressable 
+  Pressable,
+  Alert,
+  TextInput,
+  Platform,
 } from 'react-native';
 
 import { useSafeAreaInsets } from 'react-native-safe-area-context'; 
 import { Feather } from '@expo/vector-icons';
-import { useRouter, Stack } from 'expo-router';
+import { useRouter, Stack, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { Heart, Bell } from '@/lib/lucide';
 import { Colors , Spacing, Radius, Typography, Shadows, IconSize} from '@/constants/theme';
 import { FormInput } from '@/components/form-input'; 
 import { Button } from '@/components/ui/button';
+import { UserContext } from '@/contexts/userContext';
+import { createTreatment } from '@/lib/treatmentsApi';
+import DateTimePicker from '@react-native-community/datetimepicker';
 
 export default function AddTreatmentScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
+  const { petId } = useLocalSearchParams<{ petId: string }>();
+  const { user } = useContext(UserContext);
   
   const [name, setName] = useState('');
   const [dosage, setDosage] = useState('');
   const [frequency, setFrequency] = useState('');
   const [duration, setDuration] = useState('');
-  const [startDate, setStartDate] = useState('dd/mm/aaaa');
-  const [endDate, setEndDate] = useState('dd/mm/aaaa');
+  const [startDate, setStartDate] = useState('');
+  const [endDate, setEndDate] = useState('');
   const [isRecurrent, setIsRecurrent] = useState(false);
 
-  const handleSave = () => {
-    console.log("Salvando:", { name, dosage, frequency, duration, startDate, endDate, isRecurrent });
-    router.back();
+  const [showPicker, setShowPicker] = useState(false);
+  const [pickerTarget, setPickerTarget] = useState<'start' | 'end'>('start');
+
+  
+  const formatToIso = (dateBr: string) => {
+    const parts = dateBr.split('/');
+    if (parts.length === 3) {
+      
+      return `${parts}-${parts}-${parts}`;
+    }
+    return null;
+  };
+
+  
+  const openPicker = (target: 'start' | 'end') => {
+    if (target === 'end' && isRecurrent) return; // Bloqueia se for contínuo
+    setPickerTarget(target);
+    setShowPicker(true);
+  };
+
+  // Captura a data escolhida no calendário
+  const handleDateChange = (event: any, selectedDate?: Date) => {
+    if (Platform.OS === 'android') setShowPicker(false);
+
+    if (selectedDate && event.type !== 'dismissed') {
+      const dia = String(selectedDate.getDate()).padStart(2, '0');
+      const mes = String(selectedDate.getMonth() + 1).padStart(2, '0');
+      const ano = selectedDate.getFullYear();
+      const formatted = `${dia}/${mes}/${ano}`;
+
+      if (pickerTarget === 'start') setStartDate(formatted);
+      else setEndDate(formatted);
+    } else if (Platform.OS === 'ios' && event.type === 'dismissed') {
+      setShowPicker(false);
+    }
+  };
+
+  const handleDateInput = (text: string, setDateFunction: (val: string) => void) => {
+    
+    const cleaned = text.replace(/\D/g, '');
+    let formatted = cleaned;
+    
+    
+    if (cleaned.length > 2) formatted = `${cleaned.slice(0, 2)}/${cleaned.slice(2)}`;
+    if (cleaned.length > 4) formatted = `${cleaned.slice(0, 2)}/${cleaned.slice(2, 4)}/${cleaned.slice(4, 8)}`;
+    
+    
+    setDateFunction(formatted);
+  };
+
+  const handleSave = async () => {
+    if (!name || !dosage || !startDate) {
+      Alert.alert("Atenção", "Preencha pelo menos o Nome, Dosagem e Data de Início.");
+      return;
+    }
+
+    try {
+      
+      let dataInicioFinal = formatToIso(startDate);
+      if (!dataInicioFinal) {
+        
+        dataInicioFinal = new Date().toISOString().substring(0, 10); 
+      }
+
+      // 2. Resolve a Data de Fim
+      const dataFimFinal = (!isRecurrent && endDate.length === 10) ? formatToIso(endDate) : null;
+
+      
+      await createTreatment({
+        pet_id: String(petId), // Força a ser string
+        veterinario_id: user?.perfil === 'veterinario' && user?.id ? user.id : null, // Evita 'undefined'
+        medicamento: name,
+        dose: dosage,
+        frequencia_horas: frequency, 
+        data_inicio: dataInicioFinal, // Usa a nossa string blindada
+        data_fim: dataFimFinal,
+        ativo: true, 
+      });
+
+      Alert.alert("Sucesso", "Medicamento adicionado com sucesso!");
+      router.back();
+    } catch (error) {
+      Alert.alert("Erro", "Não foi possível salvar o medicamento.");
+    }
   };
 
   return (
@@ -116,22 +205,62 @@ export default function AddTreatmentScreen() {
         </View>
 
         <View style={styles.row}>
+          {/* === DATA DE INÍCIO === */}
           <View style={[styles.flex1, { marginRight: Spacing.md }]}>
             <Text style={styles.label}>Data de Início</Text>
-            <TouchableOpacity style={styles.dateInput}>
-              <Text style={styles.dateText}>{startDate}</Text>
-              <Feather name="calendar" size={IconSize.md} color={Colors.textMuted} />
-            </TouchableOpacity>
+            <View style={styles.dateInput}>
+              <TextInput 
+                style={[styles.dateTextInput, { outlineStyle: 'none' } as any]}
+                placeholder="DD/MM/AAAA"
+                placeholderTextColor={Colors.textMuted}
+                value={startDate}
+                onChangeText={(t) => handleDateInput(t, setStartDate)}
+                keyboardType="numeric"
+                maxLength={10}
+                selectTextOnFocus={true}
+              />
+              <TouchableOpacity onPress={() => openPicker('start')} hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}>
+                <Feather name="calendar" size={IconSize.md} color={Colors.textMuted} />
+              </TouchableOpacity>
+            </View>
           </View>
 
+          {/* === DATA DE TÉRMINO === */}
           <View style={styles.flex1}>
             <Text style={styles.label}>Data de Término</Text>
-            <TouchableOpacity style={styles.dateInput}>
-              <Text style={styles.dateText}>{endDate}</Text>
-              <Feather name="calendar" size={IconSize.md} color={Colors.textMuted} />
-            </TouchableOpacity>
+            <View style={[styles.dateInput, isRecurrent && { opacity: 0.5 }]}>
+             <TextInput 
+                style={[styles.dateTextInput, { outlineStyle: 'none' } as any]}
+                placeholder="DD/MM/AAAA"
+                placeholderTextColor={Colors.textMuted}
+                value={endDate}
+                onChangeText={(t) => handleDateInput(t, setEndDate)}
+                keyboardType="numeric"
+                maxLength={10}
+                editable={!isRecurrent}
+                selectTextOnFocus={true} 
+              />
+              <TouchableOpacity 
+                onPress={() => openPicker('end')} 
+                disabled={isRecurrent}
+                hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}
+              >
+                <Feather name="calendar" size={IconSize.md} color={Colors.textMuted} />
+              </TouchableOpacity>
+            </View>
           </View>
         </View>
+
+        {/* 👇 Componente Invisível do Calendário 👇 */}
+        {showPicker && Platform.OS !== 'web' && (
+          <DateTimePicker
+            value={new Date()}
+            mode="date"
+            display={Platform.OS === 'ios' ? 'spinner' : 'default'}
+            onChange={handleDateChange}
+          />
+        )}
+       
 
         <View style={styles.toggleGroup}>
           <View style={styles.toggleTextCol}>
@@ -247,10 +376,17 @@ const styles = StyleSheet.create({
   dateInput: { 
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', 
     minHeight: 48, borderRadius: Radius.md, borderWidth: 1, 
-    borderColor: Colors.borderStrong, backgroundColor: Colors.border, 
+    borderColor: Colors.borderStrong, 
+    backgroundColor: Colors.border, 
     paddingHorizontal: Spacing.lg 
   },
-  dateText: { fontSize: Typography.md, color: Colors.black },
+  dateTextInput: { 
+    flex: 1, 
+    fontSize: Typography.md, 
+    color: Colors.black, 
+    paddingVertical: 12,
+    backgroundColor: 'transparent', 
+  },
   toggleGroup: { 
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', 
     backgroundColor: Colors.white, borderRadius: Radius.lg, 
