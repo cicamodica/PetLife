@@ -177,7 +177,10 @@ export default function ProfileVetScreen() {
                 icon="pencil"
                 colors={["#0CBBA0", "#1D64F2"]}
                 onPress={() =>
-                  router.push("/onboarding/vet/complete-profile" as any)
+                  router.push({
+                    pathname: "/onboarding/vet/complete-profile",
+                    params: { isEditing: "true" }
+                  })
                 }
               />
 

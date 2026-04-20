@@ -187,7 +187,10 @@ export default function ProfileScreen() {
                 icon="pencil"
                 colors={["#FF8A04", "#F642B3"]}
                 onPress={() =>
-                  router.push("/onboarding/tutor/complete-profile" as any)
+                  router.push({
+                    pathname: "/onboarding/tutor/complete-profile",
+                    params: { isEditing: "true" }
+                  })
                 }
               />
 
