@@ -2,7 +2,8 @@ import { User, UserContext } from "@/contexts/userContext";
 import { getJsonServerBaseUrl } from "@/lib/jsonServerBaseUrl";
 import { useRouter } from "expo-router";
 import { useContext, useEffect, useState } from "react";
-import { View, Text } from "react-native";
+import { View, StyleSheet } from "react-native";
+import Logo from "./ui/logo";
 
 interface AuthHandler {
   children: React.ReactNode;
@@ -42,12 +43,21 @@ const AuthHandler = ({ children }: AuthHandler) => {
 
   if (loading)
     return (
-      <View>
-        <Text>Carregando...</Text>
+      <View style={styles.authHandler}>
+        <Logo />
       </View>
     );
 
   return children;
 };
+
+const styles = StyleSheet.create({
+  authHandler: {
+    position: "absolute",
+    top: "40%",
+    left: "50%",
+    transform: [{ translateX: "-50%" }],
+  },
+});
 
 export default AuthHandler;
