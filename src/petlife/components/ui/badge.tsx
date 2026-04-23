@@ -4,7 +4,7 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Colors, FontFamily, Radius, Spacing, Typography } from '@/constants/theme';
 
-type BadgeVariant = 'default' | 'success' | 'warning' | 'danger' | 'info';
+type BadgeVariant = 'default' | 'success' | 'warning' | 'danger' | 'info' | 'neutral' | 'blue' ;
 
 type BadgeProps = {
   label: string;
@@ -28,7 +28,6 @@ const styles = StyleSheet.create({
   },
   text: {
     fontSize: Typography.xs,
-    fontWeight: '700',
     fontFamily: FontFamily.primary,
   },
 });
@@ -49,6 +48,13 @@ const badgeStyles = StyleSheet.create({ //estilos da caixa do badge em si
   info: {
     backgroundColor: Colors.infoSoft,
   },
+  neutral: {
+    backgroundColor: Colors.textLight,
+  },
+  blue: {
+    backgroundColor: Colors.infoSoft,
+  }
+
 });
 
 const textStyles = StyleSheet.create({ //estilos do texto do badge
@@ -67,4 +73,10 @@ const textStyles = StyleSheet.create({ //estilos do texto do badge
   info: {
     color: Colors.info,
   },
+  neutral: {
+    color: Colors.white,
+  },
+  blue: {
+    color: Colors.white,
+  }
 });

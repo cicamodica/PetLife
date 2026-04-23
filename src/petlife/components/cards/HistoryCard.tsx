@@ -1,26 +1,38 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Card, CardContent } from '@/components/ui/card';
 import { Colors, Radius, Spacing, Typography } from '@/constants/theme';
 import { FontFamily } from '@/constants/theme'
+import { EyeIcon, PencilIcon, TrashIcon } from '@/components/icons/index';
+import { Badge } from '@/components/ui/badge';
 
 type HistoryCardProps = {
   icon: React.ReactNode;
   accentColor: string;
   type: string;
-  title: string;
   date: string;
   description?: string;
+   authorLabel: string;
+  canEditOrDelete: boolean;
+  onRead: () => void;
+  onEdit: () => void;
+  onDelete: () => void;
 };
 
 export function HistoryCard({
   icon,
   accentColor,
   type,
-  title,
   date,
   description,
+  authorLabel,
+  canEditOrDelete,
+  onRead,
+  onEdit,
+  onDelete,
 }: HistoryCardProps) {
+  const isTutor = authorLabel === 'Tutor';
+
   return (
     <Card style={styles.eventCard}>
       <CardContent style={styles.eventCardContent}>
@@ -28,13 +40,38 @@ export function HistoryCard({
           <View style={styles.iconBox}>{icon}</View>
 
           <View style={styles.eventInfo}>
-            <Text style={[styles.eventType, { color: accentColor }]}>{type}</Text>
-            <Text style={styles.eventTitle}>{title}</Text>
+
+            <View style={styles.titleRow}>
+              <Text style={[styles.eventType, { color: accentColor }]}>{type}</Text>
+              <Badge
+                label={authorLabel}
+                variant={isTutor ? 'neutral' : 'blue'}
+              />
+            </View>
+
             <Text style={styles.eventDate}>{date}</Text>
 
             {!!description && (
               <Text style={styles.eventDescription}>{description}</Text>
             )}
+
+            <View style={styles.actionsRow}>
+              <Pressable onPress={onRead} style={styles.actionButton}>
+                <EyeIcon size={18} color={Colors.textMuted} />
+              </Pressable>
+
+              {canEditOrDelete && (
+                <>
+                  <Pressable onPress={onEdit} style={styles.actionButton}>
+                    <PencilIcon size={18} color={Colors.info} />
+                  </Pressable>
+
+                  <Pressable onPress={onDelete} style={styles.actionButton}>
+                    <TrashIcon size={18} color={Colors.danger} />
+                  </Pressable>
+                </>
+              )}
+            </View>
           </View>
         </View>
       </CardContent>
@@ -71,7 +108,7 @@ const styles = StyleSheet.create({
 
   eventType: {
     fontFamily: FontFamily.primary,
-    fontSize: Typography.xs,
+    fontSize: Typography.lg,
     marginBottom: Spacing.xs,
     textTransform: 'capitalize',
   },
@@ -80,6 +117,30 @@ const styles = StyleSheet.create({
     fontFamily: FontFamily.primary,
     fontSize: Typography.md,
     color: Colors.light.text,
+  },
+
+   titleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: Spacing.lg,
+},
+
+    badgeWrapper: {
+      flexShrink: 0,
+      alignSelf: 'flex-start',
+    },
+
+  actionsRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    justifyContent: 'flex-end',
+    gap: Spacing.lg,
+    marginTop: Spacing.lg,
+  },
+
+  actionButton: {
+    
   },
 
   eventDate: {

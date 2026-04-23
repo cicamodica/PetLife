@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useContext, useEffect } from 'react';
 import {
   View,
   Text,
@@ -17,6 +17,8 @@ import { Colors, Spacing, Typography, Radius } from '@/constants/theme';
 import { Card, CardContent } from '@/components/ui/card';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { FontFamily } from '@/constants/theme'
+import { UserContext } from '@/contexts/userContext';
+import { createClinicalHistory, createClinicalDocument, getPetById } from '@/lib/clinicalHistoryApi';
 
 
 const EVENT_TYPES = [
@@ -63,6 +65,7 @@ type PickedDocument = {
 export default function AddHistoryScreen() {
   const { petId } = useLocalSearchParams<{ petId: string }>();
   const router = useRouter();
+  const { user } = useContext(UserContext);
 
   const [eventType, setEventType] = useState<EventType | ''>('');
   const [isEventTypeOpen, setIsEventTypeOpen] = useState(false);
@@ -73,6 +76,24 @@ export default function AddHistoryScreen() {
   const [time, setTime] = useState('');
   const [description, setDescription] = useState('');
   const [documents, setDocuments] = useState<PickedDocument[]>([]);
+  const [saving, setSaving] = useState(false);
+  const [petName, setPetName] = useState('Pet');
+
+  useEffect(() => {
+  async function loadPet() {
+    if (!petId) return;
+
+    try {
+      const petData = await getPetById(String(petId));
+      setPetName(petData?.nome ?? 'Pet');
+    } catch (error) {
+      console.error('Erro ao carregar pet:', error);
+      setPetName('Pet');
+    }
+  }
+
+    loadPet();
+  }, [petId]);
 
   const handlePickDocuments = async () => {
     const result = await DocumentPicker.getDocumentAsync({
@@ -96,58 +117,119 @@ export default function AddHistoryScreen() {
     setDocuments((prev) => prev.filter((_, i) => i !== index));
   };
 
-  const handleSubmit = () => {
-    if (!eventType || !reason || !date || !time || !description) {
-      Alert.alert('Campos obrigatórios', 'Preencha todos os campos obrigatórios.');
-      return;
+   const normalizeEventTypeMap: Record<
+  EventType,
+  'consulta' | 'exame' | 'retorno' | 'internacao' | 'cirurgia'
+> = {
+  Consulta: 'consulta',
+  Exame: 'exame',
+  Retorno: 'retorno',
+  Internação: 'internacao',
+  Cirurgia: 'cirurgia',
+};
+
+const normalizeEventType = (value: EventType) => {
+  return normalizeEventTypeMap[value];
+};
+
+  const buildDescricao = () => {
+    const lines = [
+      `Motivo: ${reason.trim()}`,
+      eventType === 'Exame' && selectedExam
+        ? `Detalhe: ${selectedExam.trim()}`
+        : null,
+      eventType === 'Cirurgia' && selectedSurgery
+        ? `Detalhe: ${selectedSurgery.trim()}`
+        : null,
+      '',
+      description.trim(),
+    ];
+
+    return lines.filter(Boolean).join('\n');
+  };
+
+  const buildDateTimeIso = () => {
+    const parsed = new Date(`${date}T${time}:00`);
+
+    if (Number.isNaN(parsed.getTime())) {
+      return null;
     }
 
-    if (eventType === 'Exame' && !selectedExam) {
-      Alert.alert('Campo obrigatório', 'Selecione o tipo de exame.');
-      return;
+    return parsed.toISOString();
+  };
+
+  const resolveDocumentType = (mimeType?: string, fileName?: string) => {
+  const mime = String(mimeType || '').toLowerCase();
+  const name = String(fileName || '').toLowerCase();
+
+  if (mime.includes('pdf') || name.endsWith('.pdf')) return 'pdf';
+  if (mime.startsWith('image/') || /\.(png|jpg|jpeg|webp)$/i.test(name)) return 'imagem';
+  return 'anexo';
+  };
+
+  const handleSubmit = async () => {
+  if (!user?.id) {
+    Alert.alert('Erro', 'Usuário não autenticado.');
+    return;
+  }
+
+  if (!petId) {
+    Alert.alert('Erro', 'Pet não identificado.');
+    return;
+  }
+
+  if (!eventType || !reason || !date || !time || !description) {
+    Alert.alert('Campos obrigatórios', 'Preencha todos os campos obrigatórios.');
+    return;
+  }
+
+  if (eventType === 'Exame' && !selectedExam) {
+    Alert.alert('Campo obrigatório', 'Selecione o tipo de exame.');
+    return;
+  }
+
+  if (eventType === 'Cirurgia' && !selectedSurgery) {
+    Alert.alert('Campo obrigatório', 'Selecione o tipo de cirurgia.');
+    return;
+  }
+
+  const dataEvento = buildDateTimeIso();
+
+  if (!dataEvento) {
+    Alert.alert('Data inválida', 'Preencha a data e hora no formato correto.');
+    return;
+  }
+
+  try {
+    setSaving(true);
+
+   const createdEvent = await createClinicalHistory({
+    pet_id: String(petId),
+    usuario_id: user.id,
+    perfil_autor: user.perfil,
+    veterinario_id:
+      user.perfil === 'veterinario' && user.id ? user.id : null,
+    tipo: normalizeEventType(eventType),
+    descricao: buildDescricao(),
+    data_evento: dataEvento,
+  });
+
+
+    if (documents.length > 0) {
+      await Promise.all(
+        documents.map((doc) =>
+          createClinicalDocument({
+            pet_id: String(petId),
+            evento_medico_id: createdEvent.id,
+            usuario_id: user.id,
+            titulo: doc.name,
+            tipo_doc: resolveDocumentType(doc.mimeType, doc.name),
+            arquivo_url: doc.uri,
+            data_upload: new Date().toISOString(),
+          }),
+        ),
+      );
     }
-
-    if (eventType === 'Cirurgia' && !selectedSurgery) {
-      Alert.alert('Campo obrigatório', 'Selecione o tipo de cirurgia.');
-      return;
-    }
-
-    const formattedDateTime = `${date} às ${time}`;
-    const documentNames = documents.map((doc) => doc.name);
-
-    let payload;
-
-    if (eventType === 'Exame') {
-      payload = {
-        entity: 'exam',
-        data: {
-          id: `exam-${Date.now()}`,
-          petId: String(petId),
-          type: selectedExam || 'Exame',
-          date: formattedDateTime,
-          notes: `${reason}\n\n${description}`,
-          documents: documentNames,
-        },
-      };
-    } else {
-      payload = {
-        entity: 'clinicalEvent',
-        data: {
-          id: `event-${Date.now()}`,
-          petId: String(petId),
-          type: eventType,
-          date: formattedDateTime,
-          description: `${reason}\n\n${description}${
-            eventType === 'Cirurgia' && selectedSurgery
-              ? `\n\nTipo: ${selectedSurgery}`
-              : ''
-          }`,
-          documents: documentNames,
-        },
-      };
-    }
-
-    console.log('Payload do formulário:', payload);
 
     Alert.alert('Sucesso', `${eventType} adicionado com sucesso!`, [
       {
@@ -155,7 +237,12 @@ export default function AddHistoryScreen() {
         onPress: () => router.back(),
       },
     ]);
-  };
+  } catch (error) {
+    Alert.alert('Erro', 'Não foi possível salvar o evento clínico.');
+  } finally {
+    setSaving(false);
+  }
+};
 
   return (
     <>
@@ -178,7 +265,7 @@ export default function AddHistoryScreen() {
                       <Text style={styles.headerTitle}>Novo Evento Clínico</Text>
                     </View>
                     
-                    <Text style={styles.headerSubtitle}>Pet ID: {String(petId)}</Text>
+                    <Text style={styles.headerSubtitle}>{petName}</Text>
                   </View>
               </View>
 
@@ -401,7 +488,7 @@ export default function AddHistoryScreen() {
 
             <View style={styles.actionItem}>
               <Button
-                title="Salvar Evento"
+                title={saving ? 'Salvando...' : 'Salvar Evento'}
                 onPress={handleSubmit}
                 variant="default"
                 size="sm"
