@@ -25,7 +25,7 @@
       "crmv": "MG-12345",
       "data_nascimento": "2000-07-12",
       "cnpj": "12.345.678/0001-99",
-      "isLoggedIn": false,
+      "isLoggedIn": true,
       "criado_at": "2026-01-08T14:30:00.000Z"
     },
     {
@@ -199,6 +199,15 @@
       "comprovante_url": null,
       "alerta_reforco": true,
       "observacoes": "Reforço anual sugerido."
+    },
+    {
+      "pet_id": "1",
+      "veterinario_id": null,
+      "nome_vacina": "1",
+      "data_aplicacao": "1",
+      "data_reforco": "1",
+      "alerta_reforco": true,
+      "id": "QdEZ09o2bbM"
     }
   ],
   "tratamentos": [
