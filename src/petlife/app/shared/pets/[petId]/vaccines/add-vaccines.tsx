@@ -1,6 +1,6 @@
 import { ThemedText } from '@/components/themed-text';
-import { useRouter, Stack } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View, TextInput, } from 'react-native';
+import { useRouter, Stack, useLocalSearchParams } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet, Text, View, TextInput, Alert } from 'react-native';
 import { ArrowLeftButton } from '@/components/icons';
 import { useState } from 'react';
 import { CancelButton } from '@/components/cancel-button';
@@ -9,18 +9,51 @@ import { HomeHeader } from '@/components/home-header';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Heart, Bell } from 'lucide-react-native';
 import { Colors, Spacing, Radius, Typography, IconSize } from '@/constants/theme';
+import { createVaccine } from '@/lib/VaccineApi';
 
 export default function AddVaccinesScreen() {
   const router = useRouter();
-
+  const { petId, veterinario_id } = useLocalSearchParams();
+  const [isSaving, setIsSaving] = useState(false);
   const [nome, setNome] = useState('');
   const [dataAplicacao, setDataAplicacao] = useState('');
   const [proximaDose, setProximaDose] = useState('');
   const [observacoes, setObservacoes] = useState('');
 
-const handleSave = () => {
-    console.log("Salvando Vacina:", { nome, dataAplicacao, proximaDose, observacoes });
-    router.back();
+  const handleSave = async () => {
+    
+    if (!nome.trim() || !dataAplicacao.trim()) {
+      Alert.alert("Atenção", "Preencha o nome e a data da aplicação.");
+      console.warn("Campos obrigatórios ausentes: nome ou data de aplicação.");
+      return;
+    }
+
+    if (!petId) {
+      Alert.alert("Erro", "ID do Pet não encontrado.");
+      console.error("ID do Pet ausente nos parâmetros de navegação.");
+      return;
+      
+    }
+
+    try {
+      console.log("Iniciando processo de salvamento da vacina...");
+      setIsSaving(true);
+      await createVaccine({
+        pet_id: String(petId),
+        veterinario_id: veterinario_id ? String(veterinario_id) : null,
+        nome_vacina: nome,
+        data_aplicacao: dataAplicacao,
+        data_reforco: proximaDose || null,
+        alerta_reforco: proximaDose.length > 0,
+      });
+
+      Alert.alert("Sucesso!", "Vacina salva com sucesso.");
+      router.back();
+    } catch (error) {
+      Alert.alert("Erro", "Não foi possível salvar a vacina.");
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   return (
@@ -71,6 +104,7 @@ const handleSave = () => {
             placeholderTextColor="#A0AEC0"
             value={nome}
             onChangeText={setNome}
+            editable={!isSaving}
            />
         </View>
         <View style={styles.inputGroup}>
@@ -81,6 +115,7 @@ const handleSave = () => {
             placeholderTextColor="#A0AEC0"
             value={dataAplicacao}
             onChangeText={setDataAplicacao}
+            editable={!isSaving}
            />
         </View>
         <View style={styles.inputGroup}>
@@ -91,6 +126,7 @@ const handleSave = () => {
             placeholderTextColor="#A0AEC0"
             value={proximaDose}
             onChangeText={setProximaDose}
+            editable={!isSaving}
            />
         </View>
         <View style={styles.inputGroup}>
@@ -101,6 +137,7 @@ const handleSave = () => {
             placeholderTextColor="#A0AEC0"
             value={observacoes}
             onChangeText={setObservacoes}
+            editable={!isSaving}
            />
         </View>
 
