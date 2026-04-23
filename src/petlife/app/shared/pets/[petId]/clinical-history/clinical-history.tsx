@@ -1,6 +1,7 @@
-import React from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import React, { useCallback, useState, useContext} from 'react';
+import { View, Text, StyleSheet, ScrollView, ActivityIndicator, Alert } from 'react-native';
 import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
+import { useFocusEffect } from '@react-navigation/native';
 import {
   ArrowLeft,
   Plus,
@@ -16,92 +17,92 @@ import { Colors, Spacing, Typography } from '@/constants/theme';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { HistoryCard } from '@/components/cards/HistoryCard';
 import { FontFamily } from '@/constants/theme'
+import {
+  getClinicalHistoryByPet,
+  getPetById,
+} from '@/lib/clinicalHistoryApi';
+import { UserContext } from '@/contexts/userContext';
 
-type Pet = {
-  id: string;
-  name: string;
-};
-
-type Exam = {
-  id: string;
-  petId: string;
-  type: string;
-  date: string;
-  notes?: string;
-};
-
-type ClinicalEvent = {
-  id: string;
-  petId: string;
-  type: string;
-  date: string;
-  description?: string;
-};
-
-type UnifiedEvent = {
+type HistoryItem = {
   id: string;
   type: string;
   title: string;
   date: string;
   description?: string;
-  originalType: 'exam' | 'event';
+  originalType: 'event';
+  perfilAutor: 'tutor' | 'veterinario' | 'desconhecido';
+  usuarioId?: string;
 };
 
 export default function ClinicalHistoryScreen() {
   const { petId } = useLocalSearchParams<{ petId: string }>();
+  const { user } = useContext(UserContext);
   const router = useRouter();
 
-  const pets: Pet[] = [{ id: String(petId), name: 'Mel' }];
+  const [petName, setPetName] = useState('Pet');
+  const [events, setEvents] = useState<HistoryItem[]>([]);
+  const [loading, setLoading] = useState(true);
+  
 
-  const exams: Exam[] = [
-    {
-      id: '1',
-      petId: String(petId),
-      type: 'Hemograma',
-      date: '20/03/2026',
-      notes: 'Exame dentro da normalidade',
-    },
-  ];
+  useFocusEffect(
+    useCallback(() => {
+      async function loadData() {
+        if (!petId) return;
 
-  const clinicalEvents: ClinicalEvent[] = [
-    {
-      id: '2',
-      petId: String(petId),
-      type: 'Consulta',
-      date: '18/03/2026',
-      description: 'Consulta de rotina para avaliação geral',
-    },
-    {
-      id: '3',
-      petId: String(petId),
-      type: 'Cirurgia',
-      date: '10/02/2026',
-      description: 'Procedimento realizado sem intercorrências',
-    },
-  ];
+        setLoading(true);
 
-  const pet = pets.find((p) => p.id === String(petId));
-  const petExams = exams.filter((e) => e.petId === String(petId));
-  const petEvents = clinicalEvents.filter((event) => event.petId === String(petId));
+        try {
+          const [petData, historyData] = await Promise.all([
+            getPetById(String(petId)),
+            getClinicalHistoryByPet(String(petId)),
+          ]);
 
-  const allEvents: UnifiedEvent[] = [
-    ...petExams.map((exam) => ({
-      id: exam.id,
-      type: 'Exame',
-      title: exam.type,
-      date: exam.date,
-      description: exam.notes,
-      originalType: 'exam' as const,
-    })),
-    ...petEvents.map((event) => ({
-      id: event.id,
-      type: event.type,
-      title: event.type,
-      date: event.date,
-      description: event.description,
-      originalType: 'event' as const,
-    })),
-  ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+          setPetName(petData?.nome ?? 'Pet');
+
+          const formatted = (historyData || [])
+            .map((item: any) => {
+              const tipoFormatado = formatType(item.tipo);
+              const detalhe = extractField(item.descricao, 'Detalhe');
+
+              return {
+                id: String(item.id),
+                type: tipoFormatado,
+                title:
+                  tipoFormatado === 'Exame'
+                    ? detalhe || 'Exame'
+                    : tipoFormatado === 'Cirurgia'
+                      ? detalhe || 'Cirurgia'
+                      : tipoFormatado,
+                date: formatDate(item.data_evento),
+                description: item.descricao || undefined,
+                originalType: 'event' as const,
+                perfilAutor: 
+                  item.perfil_autor === 'tutor' || item.perfil_autor === 'veterinario'
+                  ? item.perfil_autor
+                  : 'desconhecido',
+                usuarioId: item.usuario_id ? String(item.usuario_id) : undefined,
+              };
+            })
+            .sort(
+              (a: HistoryItem, b: HistoryItem) =>
+                parseDateToTime(b.date) - parseDateToTime(a.date),
+            );
+
+          setEvents(formatted);
+        } catch (error) {
+        console.error('Erro ao carregar histórico clínico:', error);
+        Alert.alert(
+          'Erro',
+          error instanceof Error ? error.message : 'Não foi possível carregar o histórico clínico.',
+        );
+      } finally {
+        setLoading(false);
+      }
+    }
+
+      loadData();
+    }, [petId]),
+  );
 
   const getEventMeta = (type: string) => {
     const lowerType = type.toLowerCase();
@@ -187,31 +188,116 @@ export default function ClinicalHistoryScreen() {
               <FileText size={22} color={Colors.white} />
               <Text style={styles.title}>Histórico Clínico</Text>
             </View>
-            <Text style={styles.subtitle}>{pet?.name ?? 'Pet'}</Text>
+
+            <Text style={styles.subtitle}>{petName}</Text>
           </View>
 
-          <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-            {allEvents.map((event) => {
-              const meta = getEventMeta(event.type);
+          {loading ? (
+            <ActivityIndicator
+              size="large"
+              color={Colors.greenMedium}
+              style={{ marginTop: Spacing.xxl }}
+            />
+          ) : (
+            <ScrollView
+              contentContainerStyle={styles.content}
+              showsVerticalScrollIndicator={false}
+            >
+              {events.length === 0 ? (
+                <Text style={styles.emptyText}>
+                  Nenhum evento clínico registrado ainda.
+                </Text>
+              ) : (
+                events.map((event) => {
+                  const meta = getEventMeta(event.type);
 
-              return (
-                <HistoryCard
-                  key={`${event.originalType}-${event.id}`}
-                  icon={meta.icon}
-                  accentColor={meta.accentColor}
-                  type={event.type}
-                  title={event.title}
-                  date={event.date}
-                  description={event.description}
-                />
-              );
-            })}
-          </ScrollView>
+                  return (
+                    <HistoryCard
+                      key={`${event.originalType}-${event.id}`}
+                      icon={meta.icon}
+                      accentColor={meta.accentColor}
+                      type={event.type}
+                      date={event.date}
+                      description={event.description}
+                      authorLabel={getAuthorLabel(event.perfilAutor)}
+                      canEditOrDelete={
+                        !!user?.id &&
+                        !!event.usuarioId &&
+                        String(event.usuarioId) === String(user.id)
+                      }
+                      onRead={() => {
+                        console.log('READ', event.id);
+                      }}
+                      onEdit={() => {
+                        console.log('UPDATE', event.id);
+                      }}
+                      onDelete={() => {
+                        console.log('DELETE', event.id);
+                      }}
+                    />
+                  );
+                })
+              )}
+            </ScrollView>
+          )}
         </View>
       </SafeAreaView>
     </>
   );
 }
+
+function getAuthorLabel(perfilAutor: 'tutor' | 'veterinario' | 'desconhecido') {
+  if (perfilAutor === 'tutor') return 'Tutor';
+  if (perfilAutor === 'veterinario') return 'Veterinário';
+  return 'Autor desconhecido';
+  }
+
+function formatType(tipo: string) {
+  const value = String(tipo || '').trim().toLowerCase();
+
+  if (value === 'consulta') return 'Consulta';
+  if (value === 'exame') return 'Exame';
+  if (value === 'retorno') return 'Retorno';
+  if (value === 'internacao' || value === 'internação') return 'Internação';
+  if (value === 'cirurgia') return 'Cirurgia';
+
+  return tipo;
+}
+
+function extractField(text: string, label: string) {
+  if (!text) return null;
+
+  const regex = new RegExp(`^${label}:\\s*(.+)$`, 'mi');
+  const match = text.match(regex);
+
+  return match?.[1]?.trim() || null;
+}
+
+function formatDate(dateStr: string) {
+  if (!dateStr) return '';
+
+  const date = new Date(dateStr);
+
+  if (Number.isNaN(date.getTime())) {
+    return dateStr;
+  }
+
+  return new Intl.DateTimeFormat('pt-BR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  }).format(date);
+}
+
+function parseDateToTime(dateBr: string) {
+  const parts = String(dateBr).split('/');
+
+  if (parts.length !== 3) return 0;
+
+  const [day, month, year] = parts;
+  return new Date(`${year}-${month}-${day}T00:00:00`).getTime();
+}
+
 
 const styles = StyleSheet.create({
   safeArea: {
@@ -261,6 +347,12 @@ const styles = StyleSheet.create({
     fontSize: Typography.sm,
     color: Colors.white,
     opacity: 0.88,
+  },
+
+  emptyText: {
+    fontFamily: FontFamily.secondary,
+    color: Colors.textMuted,
+    fontSize: Typography.sm,
   },
 
   content: {
