@@ -36,6 +36,17 @@ export async function getClinicalHistoryByPet(petId: string) {
   );
 }
 
+export async function getClinicalHistoryById(eventId: string) {
+  const base = getJsonServerBaseUrl();
+
+  const response = await fetch(`${base}/eventos_medicos/${encodeURIComponent(eventId)}`);
+
+  if (!response.ok) {
+    throw new Error(`HTTP_${response.status}`);
+  }
+
+  return response.json();
+}
 
 export async function getPetById(petId: string) {
   const base = getJsonServerBaseUrl();
@@ -63,6 +74,39 @@ export async function createClinicalHistory(data: ClinicalHistoryPayload) {
   }
 
   return response.json();
+}
+
+export async function updateClinicalHistory(
+  eventId: string,
+  data: ClinicalHistoryPayload,
+) {
+  const base = getJsonServerBaseUrl();
+
+  const response = await fetch(`${base}/eventos_medicos/${encodeURIComponent(eventId)}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+
+  if (!response.ok) {
+    throw new Error(`HTTP_${response.status}`);
+  }
+
+  return response.json();
+}
+
+export async function deleteClinicalHistory(eventId: string) {
+  const base = getJsonServerBaseUrl();
+
+  const response = await fetch(`${base}/eventos_medicos/${encodeURIComponent(eventId)}`, {
+    method: 'DELETE',
+  });
+
+  if (!response.ok) {
+    throw new Error(`HTTP_${response.status}`);
+  }
+
+  return true;
 }
 
 export async function createClinicalDocument(data: ClinicalDocumentPayload) {
@@ -93,4 +137,27 @@ export async function getDocumentsByEvent(eventId: string) {
   }
 
   return response.json();
+}
+
+export async function deleteDocumentsByEvent(eventId: string) {
+  const base = getJsonServerBaseUrl();
+
+  const docs = await getDocumentsByEvent(eventId);
+
+  await Promise.all(
+    (Array.isArray(docs) ? docs : []).map(async (doc) => {
+      const response = await fetch(
+        `${base}/documentos/${encodeURIComponent(String(doc.id))}`,
+        {
+          method: 'DELETE',
+        },
+      );
+
+      if (!response.ok) {
+        throw new Error(`HTTP_${response.status}`);
+      }
+    }),
+  );
+
+  return true;
 }

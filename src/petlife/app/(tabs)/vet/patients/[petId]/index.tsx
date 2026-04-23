@@ -150,9 +150,13 @@ export default function VetPetProfileScreen() {
     },
     {
       id: 'exams',
-      label: 'Exames',
+      label: 'Histórico',
       icon: <FileText size={22} color={QUICK_TEAL} strokeWidth={2} />,
-      onPress: () => Alert.alert('Exames', 'Lista de exames em breve.'),
+       onPress: () =>
+        router.push({
+          pathname: '/shared/pets/[petId]/clinical-history/clinical-history',
+          params: { petId: petIdParam },
+        }),
     },
     {
       id: 'diary',
