@@ -1,15 +1,44 @@
 # Programação de Funcionalidades
 
-<span style="color:red">Pré-requisitos: <a href="2-Especificação do Projeto.md"> Especificação do Projeto</a></span>, <a href="3-Projeto de Interface.md"> Projeto de Interface</a>, <a href="4-Metodologia.md"> Metodologia</a>, <a href="3-Projeto de Interface.md"> Projeto de Interface</a>, <a href="5-Arquitetura da Solução.md"> Arquitetura da Solução</a>
+Nesta seção, é essencial relacionar os requisitos atendidos com os artefatos criados (código fonte) e com o(s) responsável(is) pelo desenvolvimento de cada artefato a cada etapa.
 
-Implementação do sistema descritas por meio dos requisitos funcionais e/ou não funcionais. Deve relacionar os requisitos atendidos os artefatos criados (código fonte) além das estruturas de dados utilizadas e as instruções para acesso e verificação da implementação que deve estar funcional no ambiente de hospedagem.
+**Ferramentas utilizadas para desenvolvimento da aplicação:**
 
-Para cada requisito funcional, pode ser entregue um artefato desse tipo
+- Visual Studio Code
+- GitHub
+- React Native
+- Expo
+- TypeScript
+- JavaScript
+- Node.js
+- npm
+- JSON Server
+- SQL
+- MySQL/MariaDB
+- React Navigation
+- Expo Router
+- React Native Paper
+- Lucide React Native
+- HTML e CSS
+- Figma
 
-> **Links Úteis**:
->
-> - [Trabalhando com HTML5 Local Storage e JSON](https://www.devmedia.com.br/trabalhando-com-html5-local-storage-e-json/29045)
-> - [JSON Tutorial](https://www.w3resource.com/JSON)
-> - [JSON Data Set Sample](https://opensource.adobe.com/Spry/samples/data_region/JSONDataSetSample.html)
-> - [JSON - Introduction (W3Schools)](https://www.w3schools.com/js/js_json_intro.asp)
-> - [JSON Tutorial (TutorialsPoint)](https://www.tutorialspoint.com/json/index.htm)
+## Artefatos produzidos
+
+|ID    | Descrição do Requisito  | Artefatos produzidos | Aluno(a) responsável |
+|------|-----------------------------------------|----|----|
+|RF-01| O sistema deve permitir ao Tutor cadastrar e editar os dados completos e fotos de múltiplos pets, liberando o acesso apenas para leitura ao Veterinário| Páginas Adicionar Pet, Perfil do Pet, Perfil do paciente | Lucas de Miranda Costa |
+|RF-02| O sistema deve permitir ao Veterinário registrar vacinas e comprovantes. O sistema calculará automaticamente as datas de reforço e enviará notificações ao Tutor | Páginas Vacinas, Adicionar Vacina, Notificações,   | Matheus Feliciano Andrade Bernades e Lara Paula Silva |
+|RF-03| O sistema deve permitir ao Veterinário prescrever tratamentos (inalteráveis pelo Tutor) e permitir ao Tutor apenas marcar o "check" das doses, enviando notificações de lembrete | Páginas Medicamentos, Adicionar Medicamentos, Notificações | Mariana Turibio Gressi e Lara Paula Silva |
+|RF-04| O sistema deve gerar uma linha do tempo cronológica de eventos médicos e permitir a ambos (Tutor e Veterinário) o upload e a categorização de exames | Páginas Histórico Clínico e Adicionar Histórico  | Maria Cecilia Caruzzo Modica |
+|RF-05| O sistema deve permitir ao Tutor registrar sintomas e ocorrências diárias de saúde com data e hora, permitindo ao Veterinário apenas a leitura | Páginas Diário do Pet, Adicionar Anotação | Márcia Maria dos Reis Marques |
+|RF-06| O sistema deve autenticar os usuários (login/cadastro) e permitir que o Tutor conceda ou revogue o acesso do prontuário para Veterinários específicos | Páginas Login, Cadastro, Compartilhamento de Perfil | Erison Guimarães dos Santos e Maria Cecilia Caruzzo Modica |
+
+OBS (Cecilia): Requisitos 05 e 06 estavam repetidos. Faltaram requisitos paras as páginas: Inicial, choose-profile, cmplete seu perfil tutor, complete seu perfil veterinário, página inicial tutor, página inicial veterinário, perfil do tutor, perfil do veterinário, calendário, buscar.
+
+# Instruções de acesso
+
+Não deixe de informar o link onde a aplicação estiver disponível para acesso (por exemplo: https://adota-pet.herokuapp.com/src/index.html).
+
+Se houver usuário de teste, o login e a senha também deverão ser informados aqui (por exemplo: usuário - admin / senha - admin).
+
+O link e o usuário/senha descritos acima são apenas exemplos de como tais informações deverão ser apresentadas.
