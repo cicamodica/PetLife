@@ -7,10 +7,12 @@ import {
   TextInput,
   Alert,
   ScrollView,
+  Platform,
 } from 'react-native';
 import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
-import { ArrowLeft, FileText, Upload } from '@/lib/lucide';
+import { ArrowLeft, FileText, Upload, Calendar } from '@/lib/lucide';
 import * as DocumentPicker from 'expo-document-picker';
+import DateTimePicker from '@react-native-community/datetimepicker';
 import { HomeHeader } from '@/components/home-header';
 import { Button } from '@/components/ui/button';
 import { Colors, Spacing, Typography, Radius } from '@/constants/theme';
@@ -78,17 +80,23 @@ export default function AddHistoryScreen() {
 
   const isEditMode = mode === 'edit' && !!eventId;
 
+  const initialDate = formatDateBrInput(new Date());
+  const initialTime = formatTimeInput(new Date());
+
   const [eventType, setEventType] = useState<EventType | ''>('');
   const [isEventTypeOpen, setIsEventTypeOpen] = useState(false);
   const [selectedExam, setSelectedExam] = useState('');
   const [selectedSurgery, setSelectedSurgery] = useState('');
   const [reason, setReason] = useState('');
-  const [date, setDate] = useState('');
-  const [time, setTime] = useState('');
+  const [date, setDate] = useState(initialDate);
+  const [time, setTime] = useState(initialTime);
+  const [dateTouched, setDateTouched] = useState(false);
+  const [timeTouched, setTimeTouched] = useState(false);
   const [description, setDescription] = useState('');
   const [documents, setDocuments] = useState<PickedDocument[]>([]);
   const [saving, setSaving] = useState(false);
   const [petName, setPetName] = useState('Pet');
+  const [showDatePicker, setShowDatePicker] = useState(false);
 
   useEffect(() => {
   async function loadPet() {
@@ -140,9 +148,10 @@ export default function AddHistoryScreen() {
         setDescription(descricaoSemCabecalho);
 
         const parsedDate = new Date(eventData.data_evento);
-
-        setDate(formatDateInput(parsedDate));
+        setDate(formatDateBrInput(parsedDate));
         setTime(formatTimeInput(parsedDate));
+        setDateTouched(true);
+        setTimeTouched(true);
       } catch (error) {
         console.error('Erro ao carregar evento para edição:', error);
         Alert.alert('Erro', 'Não foi possível carregar o histórico para edição.');
@@ -206,14 +215,8 @@ const normalizeEventType = (value: EventType) => {
   };
 
   const buildDateTimeIso = () => {
-    const parsed = new Date(`${date}T${time}:00`);
-
-    if (Number.isNaN(parsed.getTime())) {
-      return null;
-    }
-
-    return parsed.toISOString();
-  };
+  return parseBrDateTimeToIso(date, time);
+};
 
   const resolveDocumentType = (mimeType?: string, fileName?: string) => {
   const mime = String(mimeType || '').toLowerCase();
@@ -341,17 +344,19 @@ const normalizeEventType = (value: EventType) => {
                   <View>
                     <View style={styles.titleRow}>
                       <FileText size={22} color={Colors.white} />
-                      <Text style={styles.headerTitle}>Novo Evento Clínico</Text>
+                      <Text style={styles.headerTitle}>
+                        {isEditMode ? 'Editar Evento Clínico' : 'Novo Evento Clínico'}
+                      </Text>
                     </View>
                     
                     <Text style={styles.headerSubtitle}>{petName}</Text>
                   </View>
               </View>
 
-  <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+          <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
             <Card>
               <CardContent style={styles.sectionContent}>
-                <Text style={styles.label}>Tipo de Evento *</Text>
+                <Text style={styles.label}>Tipo de Evento</Text>
                 <View style={styles.selectWrapper}>
                   <Pressable
                     style={styles.selectField}
@@ -378,6 +383,8 @@ const normalizeEventType = (value: EventType) => {
                             key={item}
                             onPress={() => {
                               setEventType(item);
+                              setSelectedExam('');
+                              setSelectedSurgery('');
                               setIsEventTypeOpen(false);
                             }}
                             style={[
@@ -405,7 +412,7 @@ const normalizeEventType = (value: EventType) => {
             {eventType === 'Exame' && (
               <Card>
                 <CardContent style={styles.sectionContent}>
-                  <Text style={styles.label}>Tipo de Exame *</Text>
+                  <Text style={styles.label}>Tipo de Exame</Text>
 
                   <View style={styles.optionList}>
                     {EXAM_TYPES.map((exam) => {
@@ -439,7 +446,7 @@ const normalizeEventType = (value: EventType) => {
             {eventType === 'Cirurgia' && (
               <Card>
                 <CardContent style={styles.sectionContent}>
-                  <Text style={styles.label}>Tipo de Cirurgia *</Text>
+                  <Text style={styles.label}>Tipo de Cirurgia</Text>
 
                   <View style={styles.optionList}>
                     {SURGERY_TYPES.map((surgery) => {
@@ -472,13 +479,17 @@ const normalizeEventType = (value: EventType) => {
 
             <Card>
               <CardContent style={styles.sectionContent}>
-                <Text style={styles.label}>Motivo *</Text>
+                <Text style={styles.label}>Motivo</Text>
                 <TextInput
                   value={reason}
                   onChangeText={setReason}
                   placeholder="Ex: Check-up anual, suspeita de alergia..."
                   placeholderTextColor={Colors.textLight}
                   style={styles.input}
+                  autoCapitalize="sentences"
+                  autoCorrect={true}
+                  spellCheck={true}
+                  keyboardType="default"
                 />
               </CardContent>
             </Card>
@@ -486,26 +497,53 @@ const normalizeEventType = (value: EventType) => {
             <View style={styles.row}>
               <Card style={styles.halfCard}>
                 <CardContent style={styles.sectionContent}>
-                  <Text style={styles.label}>Data *</Text>
-                  <TextInput
-                    value={date}
-                    onChangeText={setDate}
-                    placeholder="AAAA-MM-DD"
-                    placeholderTextColor={Colors.textLight}
-                    style={styles.input}
-                  />
+                  <Text style={styles.label}>Data</Text>
+                 <View style={styles.inputWithIcon}>
+                    <TextInput
+                      value={date}
+                      onChangeText={(value) => {
+                        setDateTouched(true);
+                        setDate(formatDateMask(value));
+                      }}
+                      onFocus={() => setDateTouched(true)}
+                      placeholder="DD/MM/AAAA"
+                      placeholderTextColor={Colors.textLight}
+                      style={[
+                        styles.inputWithIconField,
+                        !dateTouched && date === initialDate && styles.prefilledPlaceholderText,
+                      ]}
+                      keyboardType="numeric"
+                      maxLength={10}
+                    />
+
+                    <Pressable
+                      onPress={() => setShowDatePicker(true)}
+                      style={styles.inputIconButton}
+                    >
+                      <Calendar size={18} color={Colors.textMuted} />
+                    </Pressable>
+                  </View>
                 </CardContent>
               </Card>
 
               <Card style={styles.halfCard}>
                 <CardContent style={styles.sectionContent}>
-                  <Text style={styles.label}>Hora *</Text>
+                  <Text style={styles.label}>Hora</Text>
                   <TextInput
                     value={time}
-                    onChangeText={setTime}
+                    onChangeText={(value) => {
+                      setTimeTouched(true);
+                      setTime(formatTimeMask(value));
+                    }}
+                    onFocus={() => setTimeTouched(true)}
                     placeholder="HH:mm"
                     placeholderTextColor={Colors.textLight}
-                    style={styles.input}
+                     style={[
+                      styles.input,
+                      !timeTouched && time === initialTime && styles.prefilledPlaceholderText,
+                    ]}
+                    keyboardType="numeric"
+                    maxLength={5}
                   />
                 </CardContent>
               </Card>
@@ -513,7 +551,7 @@ const normalizeEventType = (value: EventType) => {
 
             <Card>
               <CardContent style={styles.sectionContent}>
-                <Text style={styles.label}>Descrição Detalhada *</Text>
+                <Text style={styles.label}>Descrição Detalhada</Text>
                 <TextInput
                   value={description}
                   onChangeText={setDescription}
@@ -522,6 +560,9 @@ const normalizeEventType = (value: EventType) => {
                   style={[styles.input, styles.textarea]}
                   multiline
                   textAlignVertical="top"
+                  autoCorrect={true}
+                  spellCheck={true}
+                  keyboardType="default"
                 />
               </CardContent>
             </Card>
@@ -580,6 +621,17 @@ const normalizeEventType = (value: EventType) => {
             </View>
           </View>
           </ScrollView>
+          {showDatePicker && Platform.OS !== 'web' && (
+           <DateTimePicker
+              value={getDatePickerValue(date)}
+              mode="date"
+              display="calendar"
+              design="material"
+              onChange={(event, selectedDate) =>
+                handleDatePickerChange(event, selectedDate, setDate, setShowDatePicker)
+              }
+            />
+          )}
         </View>
       </SafeAreaView>
     </>
@@ -614,19 +666,98 @@ function formatType(tipo: string) {
   return 'Consulta';
 }
 
-function formatDateInput(date: Date) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-
-  return `${year}-${month}-${day}`;
-}
-
 function formatTimeInput(date: Date) {
   const hour = String(date.getHours()).padStart(2, '0');
   const minute = String(date.getMinutes()).padStart(2, '0');
 
   return `${hour}:${minute}`;
+}
+
+function formatDateBrInput(date: Date) {
+  const day = String(date.getDate()).padStart(2, '0');
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const year = date.getFullYear();
+
+  return `${day}/${month}/${year}`;
+}
+
+function parseBrDateTimeToIso(dateBr: string, timeValue: string) {
+  const dateParts = String(dateBr).split('/');
+  const timeParts = String(timeValue).split(':');
+
+  if (dateParts.length !== 3 || timeParts.length !== 2) {
+    return null;
+  }
+
+  const [day, month, year] = dateParts;
+  const [hour, minute] = timeParts;
+
+  if (
+    day.length !== 2 ||
+    month.length !== 2 ||
+    year.length !== 4 ||
+    hour.length !== 2 ||
+    minute.length !== 2
+  ) {
+    return null;
+  }
+
+  const parsed = new Date(`${year}-${month}-${day}T${hour}:${minute}:00`);
+
+  if (Number.isNaN(parsed.getTime())) {
+    return null;
+  }
+
+  return parsed.toISOString();
+}
+
+function formatDateMask(value: string) {
+  const digits = value.replace(/\D/g, '').slice(0, 8);
+
+  if (digits.length <= 2) return digits;
+  if (digits.length <= 4) return `${digits.slice(0, 2)}/${digits.slice(2)}`;
+
+  return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4, 8)}`;
+}
+
+function formatTimeMask(value: string) {
+  const digits = value.replace(/\D/g, '').slice(0, 4);
+
+  if (digits.length <= 2) return digits;
+
+  return `${digits.slice(0, 2)}:${digits.slice(2, 4)}`;
+}
+
+function handleDatePickerChange(
+  event: any,
+  selectedDate: Date | undefined,
+  setDate: (value: string) => void,
+  setShowDatePicker: (value: boolean) => void,
+) {
+  if (Platform.OS === 'android') {
+    setShowDatePicker(false);
+  }
+
+  if (!selectedDate) {
+    return;
+  }
+
+  setDate(formatDateBrInput(selectedDate));
+}
+
+function getDatePickerValue(dateValue: string) {
+  const parts = String(dateValue).split('/');
+
+  if (parts.length === 3) {
+    const [day, month, year] = parts;
+    const parsed = new Date(`${year}-${month}-${day}T00:00:00`);
+
+    if (!Number.isNaN(parsed.getTime())) {
+      return parsed;
+    }
+  }
+
+  return new Date();
 }
 
 const styles = StyleSheet.create({
@@ -730,6 +861,10 @@ selectPlaceholderText: {
   color: Colors.textLight,
 },
 
+prefilledPlaceholderText: {
+  color: Colors.textLight,
+},
+
 selectArrow: {
   fontSize: Typography.sm,
   color: Colors.textMuted,
@@ -816,6 +951,31 @@ dropdownItemTextSelected: {
     fontSize: Typography.sm,
     color: Colors.light.text,
   },
+
+  inputWithIcon: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  borderWidth: 1,
+  borderColor: Colors.border,
+  borderRadius: Radius.md,
+  backgroundColor: Colors.white,
+  minHeight: 48,
+},
+
+inputWithIconField: {
+  flex: 1,
+  fontFamily: FontFamily.secondary,
+  fontSize: Typography.sm,
+  color: Colors.light.text,
+  paddingHorizontal: Spacing.md + 2,
+  paddingVertical: Spacing.md,
+},
+
+inputIconButton: {
+  paddingHorizontal: Spacing.md,
+  justifyContent: 'center',
+  alignItems: 'center',
+},
 
   textarea: {
     fontFamily: FontFamily.secondary,

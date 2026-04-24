@@ -52,8 +52,14 @@ export function HistoryCard({
             <Text style={styles.eventDate}>{date}</Text>
 
             {!!description && (
-              <Text style={styles.eventDescription}>{description}</Text>
-            )}
+                <Text
+                  style={styles.eventDescription}
+                  numberOfLines={2}
+                  ellipsizeMode="tail"
+                >
+                  {truncateText(description, 90)}
+                </Text>
+              )}
 
             <View style={styles.actionsRow} >
               <Pressable onPress={onRead} style={styles.actionButton} >
@@ -77,6 +83,14 @@ export function HistoryCard({
       </CardContent>
     </Card>
   );
+}
+
+function truncateText(text: string, maxLength: number) {
+  if (text.length <= maxLength) {
+    return text;
+  }
+
+  return `${text.slice(0, maxLength).trim()}...`;
 }
 
 const styles = StyleSheet.create({
