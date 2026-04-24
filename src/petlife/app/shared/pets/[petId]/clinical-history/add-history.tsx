@@ -18,7 +18,11 @@ import { Card, CardContent } from '@/components/ui/card';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { FontFamily } from '@/constants/theme'
 import { UserContext } from '@/contexts/userContext';
-import { createClinicalHistory, createClinicalDocument, getPetById } from '@/lib/clinicalHistoryApi';
+import { createClinicalDocument,
+  createClinicalHistory,
+  getClinicalHistoryById,
+  getPetById,
+  updateClinicalHistory } from '@/lib/clinicalHistoryApi';
 
 
 const EVENT_TYPES = [
@@ -63,9 +67,16 @@ type PickedDocument = {
 };
 
 export default function AddHistoryScreen() {
-  const { petId } = useLocalSearchParams<{ petId: string }>();
+  const { petId, eventId, mode } = useLocalSearchParams<{ 
+    petId: string; 
+    eventId?: string;
+    mode?: 'create' | 'edit'; 
+  }>();
+
   const router = useRouter();
   const { user } = useContext(UserContext);
+
+  const isEditMode = mode === 'edit' && !!eventId;
 
   const [eventType, setEventType] = useState<EventType | ''>('');
   const [isEventTypeOpen, setIsEventTypeOpen] = useState(false);
@@ -94,6 +105,52 @@ export default function AddHistoryScreen() {
 
     loadPet();
   }, [petId]);
+
+  useEffect(() => {
+    async function loadEventForEdit() {
+      if (!isEditMode || !eventId) return;
+
+      try {
+        const eventData = await getClinicalHistoryById(String(eventId));
+
+        const tipoFormatado = formatType(eventData.tipo);
+        const motivo = extractField(eventData.descricao, 'Motivo') || '';
+        const detalhe = extractField(eventData.descricao, 'Detalhe') || '';
+        const descricaoSemCabecalho = removeStructuredFields(eventData.descricao);
+
+        setEventType(
+          tipoFormatado === 'Consulta' ||
+            tipoFormatado === 'Exame' ||
+            tipoFormatado === 'Retorno' ||
+            tipoFormatado === 'Internação' ||
+            tipoFormatado === 'Cirurgia'
+            ? tipoFormatado
+            : 'Consulta',
+        );
+
+        if (tipoFormatado === 'Exame') {
+          setSelectedExam(detalhe);
+        }
+
+        if (tipoFormatado === 'Cirurgia') {
+          setSelectedSurgery(detalhe);
+        }
+
+        setReason(motivo);
+        setDescription(descricaoSemCabecalho);
+
+        const parsedDate = new Date(eventData.data_evento);
+
+        setDate(formatDateInput(parsedDate));
+        setTime(formatTimeInput(parsedDate));
+      } catch (error) {
+        console.error('Erro ao carregar evento para edição:', error);
+        Alert.alert('Erro', 'Não foi possível carregar o histórico para edição.');
+      }
+    }
+
+      loadEventForEdit();
+  }, [isEditMode, eventId]);
 
   const handlePickDocuments = async () => {
     const result = await DocumentPicker.getDocumentAsync({
@@ -202,6 +259,28 @@ const normalizeEventType = (value: EventType) => {
 
   try {
     setSaving(true);
+
+     if (isEditMode && eventId) {
+        await updateClinicalHistory(String(eventId), {
+          pet_id: String(petId),
+          usuario_id: user.id,
+          perfil_autor: user.perfil,
+          veterinario_id:
+            user.perfil === 'veterinario' && user.id ? user.id : null,
+          tipo: normalizeEventType(eventType),
+          descricao: buildDescricao(),
+          data_evento: dataEvento,
+        });
+
+        Alert.alert('Sucesso', 'Evento clínico atualizado com sucesso!', [
+          {
+            text: 'OK',
+            onPress: () => router.back(),
+          },
+        ]);
+
+        return;
+      }
 
    const createdEvent = await createClinicalHistory({
     pet_id: String(petId),
@@ -447,6 +526,7 @@ const normalizeEventType = (value: EventType) => {
               </CardContent>
             </Card>
 
+            {!isEditMode && (
             <Card>
               <CardContent style={styles.sectionContent}>
                 <Text style={styles.label}>Documentos</Text>
@@ -475,6 +555,7 @@ const normalizeEventType = (value: EventType) => {
                 )}
               </CardContent>
             </Card>
+            )}
 
            <View style={styles.actions}>
             <View style={styles.actionItem}>
@@ -503,6 +584,49 @@ const normalizeEventType = (value: EventType) => {
       </SafeAreaView>
     </>
   );
+}
+
+function extractField(text: string, label: string) {
+  if (!text) return null;
+
+  const regex = new RegExp(`^${label}:\\s*(.+)$`, 'mi');
+  const match = text.match(regex);
+
+  return match?.[1]?.trim() || null;
+}
+
+function removeStructuredFields(text: string) {
+  return String(text || '')
+    .replace(/^Motivo:\s*.*$/gim, '')
+    .replace(/^Detalhe:\s*.*$/gim, '')
+    .trim();
+}
+
+function formatType(tipo: string) {
+  const value = String(tipo || '').trim().toLowerCase();
+
+  if (value === 'consulta') return 'Consulta';
+  if (value === 'exame') return 'Exame';
+  if (value === 'retorno') return 'Retorno';
+  if (value === 'internacao' || value === 'internação') return 'Internação';
+  if (value === 'cirurgia') return 'Cirurgia';
+
+  return 'Consulta';
+}
+
+function formatDateInput(date: Date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+
+  return `${year}-${month}-${day}`;
+}
+
+function formatTimeInput(date: Date) {
+  const hour = String(date.getHours()).padStart(2, '0');
+  const minute = String(date.getMinutes()).padStart(2, '0');
+
+  return `${hour}:${minute}`;
 }
 
 const styles = StyleSheet.create({
@@ -765,5 +889,4 @@ dropdownItemTextSelected: {
     gap: Spacing.md,
     marginTop: Spacing.xs,
   },
-
 });

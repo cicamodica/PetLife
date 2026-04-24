@@ -12,7 +12,7 @@ type HistoryCardProps = {
   type: string;
   date: string;
   description?: string;
-   authorLabel: string;
+  authorLabel: string;
   canEditOrDelete: boolean;
   onRead: () => void;
   onEdit: () => void;
@@ -55,8 +55,8 @@ export function HistoryCard({
               <Text style={styles.eventDescription}>{description}</Text>
             )}
 
-            <View style={styles.actionsRow}>
-              <Pressable onPress={onRead} style={styles.actionButton}>
+            <View style={styles.actionsRow} >
+              <Pressable onPress={onRead} style={styles.actionButton} >
                 <EyeIcon size={18} color={Colors.textMuted} />
               </Pressable>
 

@@ -1,5 +1,5 @@
 import React, { useCallback, useState, useContext} from 'react';
-import { View, Text, StyleSheet, ScrollView, ActivityIndicator, Alert } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, ActivityIndicator, Alert, Modal } from 'react-native';
 import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
 import { useFocusEffect } from '@react-navigation/native';
 import {
@@ -13,12 +13,15 @@ import {
 }  from '@/lib/lucide';
 import { HomeHeader } from '@/components/home-header';
 import { Button } from '@/components/ui/button';
-import { Colors, Spacing, Typography } from '@/constants/theme';
+import { Colors, Spacing, Typography, Radius } from '@/constants/theme';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { HistoryCard } from '@/components/cards/HistoryCard';
 import { FontFamily } from '@/constants/theme'
 import {
+  deleteClinicalHistory,
+  deleteDocumentsByEvent,
   getClinicalHistoryByPet,
+  getDocumentsByEvent,
   getPetById,
 } from '@/lib/clinicalHistoryApi';
 import { UserContext } from '@/contexts/userContext';
@@ -32,6 +35,9 @@ type HistoryItem = {
   originalType: 'event';
   perfilAutor: 'tutor' | 'veterinario' | 'desconhecido';
   usuarioId?: string;
+  dataEventoIso: string;
+  motivo?: string;
+  detalhe?: string;
 };
 
 export default function ClinicalHistoryScreen() {
@@ -42,7 +48,10 @@ export default function ClinicalHistoryScreen() {
   const [petName, setPetName] = useState('Pet');
   const [events, setEvents] = useState<HistoryItem[]>([]);
   const [loading, setLoading] = useState(true);
-  
+
+  const [selectedEvent, setSelectedEvent] = useState<HistoryItem | null>(null);
+  const [selectedDocuments, setSelectedDocuments] = useState<any[]>([]);
+  const [readLoading, setReadLoading] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -60,6 +69,7 @@ export default function ClinicalHistoryScreen() {
           setPetName(petData?.nome ?? 'Pet');
 
           const formatted = (historyData || [])
+          
             .map((item: any) => {
               const tipoFormatado = formatType(item.tipo);
               const detalhe = extractField(item.descricao, 'Detalhe');
@@ -81,6 +91,9 @@ export default function ClinicalHistoryScreen() {
                   ? item.perfil_autor
                   : 'desconhecido',
                 usuarioId: item.usuario_id ? String(item.usuario_id) : undefined,
+                dataEventoIso: item.data_evento,
+                motivo: extractField(item.descricao, 'Motivo') || undefined,
+                detalhe: extractField(item.descricao, 'Detalhe') || undefined,
               };
             })
             .sort(
@@ -103,6 +116,62 @@ export default function ClinicalHistoryScreen() {
       loadData();
     }, [petId]),
   );
+
+    const handleRead = async (event: HistoryItem) => {
+    try {
+      setReadLoading(true);
+      setSelectedEvent(event);
+
+      const docs = await getDocumentsByEvent(event.id);
+      setSelectedDocuments(Array.isArray(docs) ? docs : []);
+    } catch (error) {
+      console.error('Erro ao carregar documentos do evento:', error);
+      Alert.alert('Erro', 'Não foi possível carregar os detalhes do histórico.');
+    } finally {
+      setReadLoading(false);
+    }
+  };
+
+  const handleEdit = (event: HistoryItem) => {
+    router.push({
+      pathname: '/shared/pets/[petId]/clinical-history/add-history',
+      params: {
+        petId: String(petId),
+        eventId: event.id,
+        mode: 'edit',
+      },
+    });
+  };
+
+  const handleDelete = (event: HistoryItem) => {
+    Alert.alert(
+      'Excluir histórico',
+      'Deseja realmente excluir este histórico clínico?',
+      [
+        {
+          text: 'Cancelar',
+          style: 'cancel',
+        },
+        {
+          text: 'Excluir',
+          style: 'destructive',
+          onPress: async () => {
+            try {
+              await deleteDocumentsByEvent(event.id);
+              await deleteClinicalHistory(event.id);
+
+              setEvents((prev) => prev.filter((item) => item.id !== event.id));
+
+              Alert.alert('Sucesso', 'Histórico clínico excluído com sucesso.');
+            } catch (error) {
+              console.error('Erro ao excluir histórico clínico:', error);
+              Alert.alert('Erro', 'Não foi possível excluir o histórico clínico.');
+            }
+          },
+        },
+      ],
+    );
+  };
 
   const getEventMeta = (type: string) => {
     const lowerType = type.toLowerCase();
@@ -147,6 +216,7 @@ export default function ClinicalHistoryScreen() {
       accentColor: Colors.textMuted,
     };
   };
+
 
   return (
     <>
@@ -225,15 +295,9 @@ export default function ClinicalHistoryScreen() {
                         !!event.usuarioId &&
                         String(event.usuarioId) === String(user.id)
                       }
-                      onRead={() => {
-                        console.log('READ', event.id);
-                      }}
-                      onEdit={() => {
-                        console.log('UPDATE', event.id);
-                      }}
-                      onDelete={() => {
-                        console.log('DELETE', event.id);
-                      }}
+                      onRead={() => handleRead(event)}
+                      onEdit={() => handleEdit(event)}
+                      onDelete={() => handleDelete(event)}
                     />
                   );
                 })
@@ -242,6 +306,87 @@ export default function ClinicalHistoryScreen() {
           )}
         </View>
       </SafeAreaView>
+
+      <Modal
+        visible={!!selectedEvent}
+        transparent
+        animationType="fade"
+        onRequestClose={() => {
+          setSelectedEvent(null);
+          setSelectedDocuments([]);
+        }}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalCard}>
+            {selectedEvent && (
+              <>
+                <Text style={styles.modalTitle}>Detalhes do histórico</Text>
+
+                <Text style={styles.modalLabel}>Tipo do evento</Text>
+                <Text style={styles.modalValue}>{selectedEvent.type}</Text>
+
+                <Text style={styles.modalLabel}>Data</Text>
+                <Text style={styles.modalValue}>{selectedEvent.date}</Text>
+
+                <Text style={styles.modalLabel}>Hora</Text>
+                <Text style={styles.modalValue}>
+                  {formatType(selectedEvent.dataEventoIso)}
+                </Text>
+
+                <Text style={styles.modalLabel}>Autor</Text>
+                <Text style={styles.modalValue}>
+                  {getAuthorLabel(selectedEvent.perfilAutor)}
+                </Text>
+
+                {!!selectedEvent.motivo && (
+                  <>
+                    <Text style={styles.modalLabel}>Motivo</Text>
+                    <Text style={styles.modalValue}>{selectedEvent.motivo}</Text>
+                  </>
+                )}
+
+                {!!selectedEvent.description && (
+                  <>
+                    <Text style={styles.modalLabel}>Descrição</Text>
+                    <Text style={styles.modalValue}>{selectedEvent.description}</Text>
+                  </>
+                )}
+
+                {readLoading ? (
+                  <ActivityIndicator color={Colors.greenMedium} />
+                ) : selectedDocuments.length > 0 ? (
+                  <>
+                    <Text style={styles.modalLabel}>Documentos anexados</Text>
+                    {selectedDocuments.map((doc) => (
+                      <Text key={String(doc.id)} style={styles.modalValue}>
+                        • {doc.titulo}
+                      </Text>
+                    ))}
+                  </>
+                ) : (
+                  <>
+                    <Text style={styles.modalLabel}>Documentos anexados</Text>
+                    <Text style={styles.modalValue}>Nenhum documento anexado.</Text>
+                  </>
+                )}
+
+                <View style={styles.modalActions}>
+                  <Button
+                    title="Fechar"
+                    onPress={() => {
+                      setSelectedEvent(null);
+                      setSelectedDocuments([]);
+                    }}
+                    variant="outline"
+                    size="sm"
+                  />
+                </View>
+              </>
+            )}
+          </View>
+        </View>
+      </Modal>
+
     </>
   );
 }
@@ -359,5 +504,43 @@ const styles = StyleSheet.create({
     padding: Spacing.lg,
     gap: Spacing.md,
   },
+
+  modalOverlay: {
+  flex: 1,
+  backgroundColor: 'rgba(0,0,0,0.35)',
+  justifyContent: 'center',
+  padding: Spacing.xl,
+},
+
+modalCard: {
+  backgroundColor: Colors.white,
+  borderRadius: Radius.xl,
+  padding: Spacing.xl,
+},
+
+modalTitle: {
+  fontFamily: FontFamily.primary,
+  fontSize: Typography.lg,
+  color: Colors.light.text,
+  marginBottom: Spacing.lg,
+},
+
+modalLabel: {
+  fontFamily: FontFamily.primary,
+  fontSize: Typography.xs + 1,
+  color: Colors.textMuted,
+  marginTop: Spacing.sm,
+},
+
+modalValue: {
+  fontFamily: FontFamily.secondary,
+  fontSize: Typography.sm,
+  color: Colors.light.text,
+  marginTop: Spacing.xs,
+},
+
+modalActions: {
+  marginTop: Spacing.xl,
+},
 
 });
