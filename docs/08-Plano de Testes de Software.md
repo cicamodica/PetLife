@@ -1,31 +1,40 @@
 # Plano de Testes de Software
 
-<span style="color:red">Pré-requisitos: <a href="2-Especificação do Projeto.md"> Especificação do Projeto</a></span>, <a href="3-Projeto de Interface.md"> Projeto de Interface</a>
-
-Apresente os cenários de testes utilizados na realização dos testes da sua aplicação. Escolha cenários de testes que demonstrem os requisitos sendo satisfeitos.
-
-Não deixe de enumerar os casos de teste de forma sequencial e de garantir que o(s) requisito(s) associado(s) a cada um deles está(ão) correto(s) - de acordo com o que foi definido na seção "2 - Especificação do Projeto". 
-
-Por exemplo:
+Os testes funcionais a serem realizados na aplicação são descritos a seguir:
  
-| **Caso de Teste** 	| **CT01 – Cadastrar perfil** 	|
+| **Caso de Teste** 	| **CT01 –** 	|
 |:---:	|:---:	|
-|	Requisito Associado 	| RF-00X - A aplicação deve apresentar, na página principal, a funcionalidade de cadastro de usuários para que esses consigam criar e gerenciar seu perfil. |
-| Objetivo do Teste 	| Verificar se o usuário consegue se cadastrar na aplicação. |
-| Passos 	| - Acessar o navegador <br> - Informar o endereço do site https://adota-pet.herokuapp.com/src/index.html<br> - Clicar em "Criar conta" <br> - Preencher os campos obrigatórios (e-mail, nome, sobrenome, celular, CPF, senha, confirmação de senha) <br> - Aceitar os termos de uso <br> - Clicar em "Registrar" |
-|Critério de Êxito | - O cadastro foi realizado com sucesso. |
+|	Requisito Associado 	| RF-01 - O sistema deve permitir ao Tutor cadastrar e editar os dados completos e fotos de múltiplos pets, liberando o acesso apenas para leitura ao Veterinário.  |
+| Objetivo do Teste 	| - |
+| Passos 	| - |
+|Critério de Êxito | - |
 |  	|  	|
-| Caso de Teste 	| CT02 – Efetuar login	|
-|Requisito Associado | RF-00Y	- A aplicação deve possuir opção de fazer login, sendo o login o endereço de e-mail. |
-| Objetivo do Teste 	| Verificar se o usuário consegue realizar login. |
-| Passos 	| - Acessar o navegador <br> - Informar o endereço do site https://adota-pet.herokuapp.com/src/index.html<br> - Clicar no botão "Entrar" <br> - Preencher o campo de e-mail <br> - Preencher o campo da senha <br> - Clicar em "Login" |
-|Critério de Êxito | - O login foi realizado com sucesso. |
-
- 
-> **Links Úteis**:
-> - [IBM - Criação e Geração de Planos de Teste](https://www.ibm.com/developerworks/br/local/rational/criacao_geracao_planos_testes_software/index.html)
-> - [Práticas e Técnicas de Testes Ágeis](http://assiste.serpro.gov.br/serproagil/Apresenta/slides.pdf)
-> -  [Teste de Software: Conceitos e tipos de testes](https://blog.onedaytesting.com.br/teste-de-software/)
-> - [Criação e Geração de Planos de Teste de Software](https://www.ibm.com/developerworks/br/local/rational/criacao_geracao_planos_testes_software/index.html)
-> - [Ferramentas de Test para Java Script](https://geekflare.com/javascript-unit-testing/)
-> - [UX Tools](https://uxdesign.cc/ux-user-research-and-user-testing-tools-2d339d379dc7)
+| **Caso de Teste** 	| **CT02 –**	|
+|Requisito Associado | RF-02	- O sistema deve permitir ao Veterinário registrar vacinas e comprovantes. O sistema calculará automaticamente as datas de reforço e enviará notificações ao Tutor. |
+| Objetivo do Teste 	| - |
+| Passos 	| - |
+|Critério de Êxito | - |
+|  	|  	|
+| **Caso de Teste** 	| **CT03 –**	|
+|Requisito Associado | RF-03	- O sistema deve permitir ao Veterinário prescrever tratamentos (inalteráveis pelo Tutor) e permitir ao Tutor apenas marcar o "check" das doses, enviando notificações de lembrete. |
+| Objetivo do Teste 	| - |
+| Passos 	| - |
+|Critério de Êxito | - |
+|  	|  	|
+| **Caso de Teste** 	| **CT04 – Gerar Histórico Clínico**	|
+|Requisito Associado | RF-04	- O sistema deve gerar uma linha do tempo cronológica de eventos médicos e permitir a ambos (Tutor e Veterinário) o upload e a categorização de exames. |
+| Objetivo do Teste 	| Verificar se o usuário consegue visualizar, adicionar, editar ou deletar um evento de histórico clínico. |
+| Passos 	| - Acessar o aplicativo <br> - Realizar login ou cadastro <br> - A partir da tela inicial do aplicativo, acessar o perfil de determinado pet/paciente <br> - Acessar a Quick Action 'Histórico' <br> - Visualizar e acessar dados completos de Históricos adicionados anteriormente <br> - Clicar em 'Adicionar' <br> - Preencher dados solicitados e salvar <br> - Verificar se a página de Histórico Clínico foi atualizada com o novo evento adicionado <br> - Editar os eventos já existentes <br> - Verificar se as informações foram atualizadas <br> - Deletar um evento adicionado anteriormente <br> - Verificar a atualização da página sem o evento deletado. |
+|Critério de Êxito | - O Histórico Clínico foi visualizado, adicionado, editado ou deletado com sucesso |
+|  	|  	|
+| **Caso de Teste** 	| **CT05 –**	|
+|Requisito Associado | RF-05	- O sistema deve permitir ao Tutor registrar sintomas e ocorrências diárias de saúde com data e hora, permitindo ao Veterinário apenas a leitura. |
+| Objetivo do Teste 	| - |
+| Passos 	| - |
+|Critério de Êxito | - |
+|  	|  	|
+| **Caso de Teste** 	| **CT06 -**	|
+|Requisito Associado | RF-06	- O sistema deve autenticar os usuários (login/cadastro) e permitir que o Tutor conceda ou revogue o acesso do prontuário para Veterinários específicos. |
+| Objetivo do Teste 	| - |
+| Passos 	| - |
+|Critério de Êxito | - |
