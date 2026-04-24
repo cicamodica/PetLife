@@ -11,7 +11,7 @@
       "crmv": null,
       "cpf": "123.456.789-00",
       "data_nascimento": "1992-03-22",
-      "isLoggedIn": false,
+      "isLoggedIn": true,
       "criado_at": "2026-01-10T10:00:00.000Z"
     },
     {
@@ -25,7 +25,7 @@
       "crmv": "MG-12345",
       "data_nascimento": "2000-07-12",
       "cnpj": "12.345.678/0001-99",
-      "isLoggedIn": true,
+      "isLoggedIn": false,
       "criado_at": "2026-01-08T14:30:00.000Z"
     },
     {
@@ -276,28 +276,24 @@
   ],
   "eventos_medicos": [
     {
-      "id": "1",
-      "pet_id": 1,
-      "veterinario_id": 2,
-      "tipo": "consulta",
-      "descricao": "Consulta de rotina; peso estável. Orientações sobre dieta.",
-      "data_evento": "2026-01-18T14:00:00.000Z"
-    },
-    {
-      "id": "2",
-      "pet_id": 2,
-      "veterinario_id": 2,
-      "tipo": "consulta",
-      "descricao": "Avaliação dental; agendar profilaxia na próxima visita.",
-      "data_evento": "2026-02-02T09:30:00.000Z"
-    },
-    {
-      "id": "3",
-      "pet_id": 1,
+      "pet_id": "1",
+      "usuario_id": "1",
+      "perfil_autor": "tutor",
       "veterinario_id": null,
-      "tipo": "outro",
-      "descricao": "Registro enviado pelo tutor: pet mais ativo pela manhã.",
-      "data_evento": "2026-03-10T07:00:00.000Z"
+      "tipo": "consulta",
+      "descricao": "Motivo: Meu pet estava sem comer a 2 dias e apatico\nLevei meu pet ao consultorio pois ele estava sem comer",
+      "data_evento": "2026-04-10T13:30:00.000Z",
+      "id": "1eudRIUtmpE"
+    },
+    {
+      "pet_id": "1",
+      "usuario_id": "2",
+      "perfil_autor": "veterinario",
+      "veterinario_id": "2",
+      "tipo": "exame",
+      "descricao": "Motivo: Tutor informou que paciente estava apatico\nDetalhe: Hemograma Completo\nAo confirmar que o paciente estava apatico e nao estava ingerindo alimentos a mais de 2 dias, soliciting um exame de sangue completo para investigar as possiveis causas",
+      "data_evento": "2026-04-14T14:30:00.000Z",
+      "id": "DTEOx0VTloc"
     }
   ],
   "diario_pet": [
@@ -370,6 +366,6 @@
       "telefone": "(31) 96666-4444",
       "clinica_vinculada": "Pet Care Sul"
     }
-  ]
-  
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

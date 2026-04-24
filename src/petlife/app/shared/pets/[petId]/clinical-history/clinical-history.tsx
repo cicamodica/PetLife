@@ -84,7 +84,7 @@ export default function ClinicalHistoryScreen() {
                       ? detalhe || 'Cirurgia'
                       : tipoFormatado,
                 date: formatDate(item.data_evento),
-                description: item.descricao || undefined,
+                description: getDetailedDescription(item.descricao) || undefined,
                 originalType: 'event' as const,
                 perfilAutor: 
                   item.perfil_autor === 'tutor' || item.perfil_autor === 'veterinario'
@@ -443,6 +443,12 @@ function parseDateToTime(dateBr: string) {
   return new Date(`${year}-${month}-${day}T00:00:00`).getTime();
 }
 
+function getDetailedDescription(text: string) {
+  return String(text || '')
+    .replace(/^Motivo:\s*.*$/gim, '')
+    .replace(/^Detalhe:\s*.*$/gim, '')
+    .trim();
+}
 
 const styles = StyleSheet.create({
   safeArea: {
