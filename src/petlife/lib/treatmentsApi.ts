@@ -1,31 +1,61 @@
 
-const BASE_URL = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3000';
+import { getJsonServerBaseUrl } from "@/lib/jsonServerBaseUrl";
+const BASE_URL = getJsonServerBaseUrl();
+console.log(" BASE_URL:", BASE_URL);
 
 export interface TreatmentPayload {
   pet_id: string | number;
   veterinario_id: string | number | null;
   medicamento: string;
   dose: string;
-  frequencia_horas: string; 
+  frequencia_horas: number | null;
   data_inicio: string; 
   data_fim: string | null;
   ativo: boolean;
 }
 
-
-export async function getTreatmentsByPet(petId: string) {
-  const response = await fetch(`${BASE_URL}/tratamentos?pet_id=${petId}`);
-  if (!response.ok) throw new Error('Erro ao buscar tratamentos');
-  return response.json();
+export interface Treatment extends TreatmentPayload {
+  id: number;
 }
 
 
-export async function createTreatment(data: TreatmentPayload) {
+export async function getTreatmentsByPet(petId: string) {
+  const response = await fetch(`${BASE_URL}/tratamentos`);
+  const data = await response.json();
+
+  return data.filter(
+    (item: any) => String(item.pet_id) === String(petId)
+  );
+}
+
+export async function createTreatment(data: TreatmentPayload): Promise<Treatment> {
+  console.log("ENVIANDO TRATAMENTO:", data);
+
   const response = await fetch(`${BASE_URL}/tratamentos`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data),
   });
-  if (!response.ok) throw new Error('Erro ao salvar tratamento');
+  console.log(" STATUS:", response.status);
+
+  if (!response.ok) {
+    const errorText = await response.text();
+    console.log(" ERRO DETALHADO:", errorText);
+    throw new Error('Erro ao salvar tratamento');
+  }
+
+  const result = await response.json();
+  console.log(" SALVO:", result);
+
+  return result;
+}
+
+export async function updateTreatment(id: string | number, data: TreatmentPayload) {
+  const response = await fetch(`${BASE_URL}/tratamentos/${id}`, {
+    method: 'PUT', // ou 'PATCH' se quiser atualizar apenas alguns campos
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+  if (!response.ok) throw new Error('Erro ao atualizar tratamento');
   return response.json();
 }

@@ -95,6 +95,9 @@ export default function TreatmentsScreen() { //ferramenta para descobrir o taman
 
           setTreatments(formatted);
         } catch (error) {
+          // 👇 COLOQUE O LOG AQUI 👇
+          console.log("🔥 ERRO AO CARREGAR LISTA:", error);
+          
           Alert.alert('Erro', 'Não foi possível carregar os medicamentos.');
         } finally {
           setLoading(false);
@@ -167,7 +170,19 @@ export default function TreatmentsScreen() { //ferramenta para descobrir o taman
       <FlatList
         data={treatments}
         keyExtractor={(item) => item.id}
-        renderItem={({ item }) => <MedicationCard data={item} />}
+        renderItem={({ item }) => <MedicationCard 
+      data={item} 
+      onEdit={() => {
+        router.push({
+          pathname: '/shared/pets/[petId]/treatments/add-treatment',
+          params: { 
+            petId: String(petId),
+            treatmentId: item.id, // Passa o ID para a tela saber que é edição
+            initialData: JSON.stringify(item) // Passa os dados atuais
+          },
+        });
+      }}
+    />}
         contentContainerStyle={styles.listContainer}
         showsVerticalScrollIndicator={false}
       ListEmptyComponent={

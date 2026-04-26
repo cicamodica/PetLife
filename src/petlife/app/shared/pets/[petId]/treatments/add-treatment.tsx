@@ -1,4 +1,4 @@
-import React, { useState, useContext } from 'react';
+import React, { useState, useContext, useEffect } from 'react';
 import { 
   View, 
   Text, 
@@ -21,13 +21,14 @@ import { Colors , Spacing, Radius, Typography, Shadows, IconSize} from '@/consta
 import { FormInput } from '@/components/form-input'; 
 import { Button } from '@/components/ui/button';
 import { UserContext } from '@/contexts/userContext';
-import { createTreatment } from '@/lib/treatmentsApi';
+import { createTreatment, updateTreatment } from '@/lib/treatmentsApi';
 import DateTimePicker from '@react-native-community/datetimepicker';
 
 export default function AddTreatmentScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { petId } = useLocalSearchParams<{ petId: string }>();
+  const { petId, treatmentId, initialData } = useLocalSearchParams<{ petId: string; treatmentId: string }>();
+  const isEditing = !!treatmentId;
   const { user } = useContext(UserContext);
   
   const [name, setName] = useState('');
@@ -42,14 +43,40 @@ export default function AddTreatmentScreen() {
   const [pickerTarget, setPickerTarget] = useState<'start' | 'end'>('start');
 
   
-  const formatToIso = (dateBr: string) => {
-    const parts = dateBr.split('/');
-    if (parts.length === 3) {
-      
-      return `${parts}-${parts}-${parts}`;
+  useEffect(() => {
+    if (isEditing && initialData) {
+      try{
+      const data = JSON.parse(initialData);
+      setName(data.medicamento || '');
+      setDosage(data.dose || '');
+      setFrequency(String(data.frequencia_horas || ''));
+      // Formatar as datas de ISO para BR (YYYY-MM-DD -> DD/MM/AAAA)
+      if (data.data_inicio) {
+        const [ano, mes, dia] = data.data_inicio.split('-');
+        setStartDate(`${dia}/${mes}/${ano}`);
+      }
+      if (data.data_fim) {
+        const [ano, mes, dia] = data.data_fim.split('-');
+        setEndDate(`${dia}/${mes}/${ano}`);
+        setIsRecurrent(false);
+      } else {
+        setEndDate('');
+        setIsRecurrent(true);
+      }
+    } catch (error) {
+      console.log("Erro ao carregar dados iniciais:", error);
     }
-    return null;
-  };
+  }
+}, [isEditing, initialData]);
+  
+ const formatToIso = (dateBr: string): string => {
+  const parts = dateBr.split('/');
+  if (parts.length === 3) {
+    const [dia, mes, ano] = parts;
+    return `${ano}-${mes}-${dia}`; // formato ISO correto
+  }
+  throw new Error('Invalid date format');
+};
 
   
   const openPicker = (target: 'start' | 'end') => {
@@ -96,33 +123,33 @@ export default function AddTreatmentScreen() {
 
     try {
       
-      let dataInicioFinal = formatToIso(startDate);
-      if (!dataInicioFinal) {
-        
-        dataInicioFinal = new Date().toISOString().substring(0, 10); 
-      }
+      const dataInicioFinal = formatToIso(startDate);
+    const dataFimFinal = (!isRecurrent && endDate.length === 10) ? formatToIso(endDate) : null;
 
-      // 2. Resolve a Data de Fim
-      const dataFimFinal = (!isRecurrent && endDate.length === 10) ? formatToIso(endDate) : null;
+    const payload = {
+      pet_id: String(petId),
+      veterinario_id: user?.id || null,
+      medicamento: name,
+      dose: dosage,
+      frequencia_horas: frequency ? Number(frequency) : null,
+      data_inicio: dataInicioFinal,
+      data_fim: dataFimFinal,
+      ativo: true,
+    };
 
-      
-      await createTreatment({
-        pet_id: String(petId), // Força a ser string
-        veterinario_id: user?.perfil === 'veterinario' && user?.id ? user.id : null, // Evita 'undefined'
-        medicamento: name,
-        dose: dosage,
-        frequencia_horas: frequency, 
-        data_inicio: dataInicioFinal, // Usa a nossa string blindada
-        data_fim: dataFimFinal,
-        ativo: true, 
-      });
-
+     if (isEditing) {
+      await updateTreatment(treatmentId, payload);
+      Alert.alert("Sucesso", "Medicamento atualizado com sucesso!");
+      } else {     
+       await createTreatment(payload);
       Alert.alert("Sucesso", "Medicamento adicionado com sucesso!");
-      router.back();
+        }
     } catch (error) {
-      Alert.alert("Erro", "Não foi possível salvar o medicamento.");
+      Alert.alert('Erro', 'Não foi possível salvar o medicamento.');
     }
   };
+    
+  
 
   return (
     
@@ -159,7 +186,9 @@ export default function AddTreatmentScreen() {
         <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
           <Feather name="arrow-left" size={IconSize.xl} color={Colors.black} />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Novo Medicamento</Text>
+        <Text style={styles.headerTitle}>
+             {isEditing ? 'Editar Medicamento' : 'Novo Medicamento'}
+        </Text>
         <View style={styles.placeholder} />
       </View>
 
@@ -251,14 +280,35 @@ export default function AddTreatmentScreen() {
           </View>
         </View>
 
-        {/* 👇 Componente Invisível do Calendário 👇 */}
         {showPicker && Platform.OS !== 'web' && (
-          <DateTimePicker
-            value={new Date()}
-            mode="date"
-            display={Platform.OS === 'ios' ? 'spinner' : 'default'}
-            onChange={handleDateChange}
-          />
+          <View style={{ backgroundColor: 'white', borderRadius: 10, padding: 10, marginBottom: 20 }}>
+            <DateTimePicker
+              value={new Date()}
+              mode="date"
+              display={Platform.OS === 'ios' ? 'inline' : 'default'}
+              onChange={handleDateChange}
+              themeVariant="light"
+              textColor="#000000"
+            />
+            
+            {/* Botão de confirmar exclusivo para o iOS fechar o calendário */}
+            {Platform.OS === 'ios' && (
+              <TouchableOpacity 
+                onPress={() => setShowPicker(false)}
+                style={{ 
+                  marginTop: 10, 
+                  alignItems: 'center', 
+                  paddingVertical: 12, 
+                  backgroundColor: Colors.border, 
+                  borderRadius: Radius.md 
+                }}
+              >
+                <Text style={{ color: Colors.black, fontWeight: 'bold', fontSize: Typography.md }}>
+                  Confirmar Data
+                </Text>
+              </TouchableOpacity>
+            )}
+          </View>
         )}
        
 
@@ -289,6 +339,7 @@ export default function AddTreatmentScreen() {
               title="Salvar" 
               variant="secondary" 
               onPress={handleSave} 
+              
             />
           </View>
         </View>
