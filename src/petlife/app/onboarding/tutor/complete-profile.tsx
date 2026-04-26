@@ -327,7 +327,16 @@ export default function ProfileTutorScreen() {
                 keyboardType="numeric"
               />
               
-              <TouchableOpacity onPress={() => setShowDatePicker(true)}>
+              <TouchableOpacity onPress={() => {
+                const parsed = parseBirthBrToIso(birthDateBr);
+                if (parsed) {
+                  const [ano, mes, dia] = parsed.split('-');
+                  setDateObj(new Date(Number(ano), Number(mes) - 1, Number(dia)));
+                } else {
+                  setDateObj(new Date());
+                }
+                setShowDatePicker(true);
+              }}>
                 <Feather name="calendar" size={IconSize.md} color={Colors.black} />
               </TouchableOpacity>
             </View>
@@ -335,13 +344,26 @@ export default function ProfileTutorScreen() {
 
           {/* O Calendário que aparece quando clica no ícone */}
           {showDatePicker && (
-            <DateTimePicker
+            <View style={{ backgroundColor: Colors.white, marginTop: 10, borderRadius: Radius.md, padding: Spacing.sm }}>
+              <DateTimePicker
               value={dateObj}
               mode="date"
-              display={Platform.OS === 'ios' ? 'spinner' : 'default'}
+              display={Platform.OS === 'ios' ? 'inline' : 'default'}
               onChange={handleDateChange}
               maximumDate={new Date()} 
+              themeVariant="light"
+              textColor='black'
             />
+          {/* Botão de fechar exclusivo para iOS, já que o 'inline' não fecha sozinho */}
+              {Platform.OS === 'ios' && (
+                <TouchableOpacity 
+                  onPress={() => setShowDatePicker(false)}
+                  style={{ backgroundColor: Colors.border, padding: 12, borderRadius: Radius.md, alignItems: 'center', marginTop: 8 }}
+                >
+                  <Text style={{ fontWeight: 'bold', color: Colors.black }}>Confirmar Data</Text>
+                </TouchableOpacity>
+              )}
+            </View>
           )}
 
           <FormInput

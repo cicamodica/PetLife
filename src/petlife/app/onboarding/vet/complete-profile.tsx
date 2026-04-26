@@ -331,14 +331,37 @@ const handlePhoneInput = (text: string) => {
           </View>
 
           
+          {/* Calendário atualizado para suportar o iOS corretamente */}
           {showDatePicker && Platform.OS !== 'web' && (
-            <DateTimePicker
-              value={dateObj}
-              mode="date"
-              display={Platform.OS === 'ios' ? 'spinner' : 'default'}
-              onChange={handleDateChange}
-              maximumDate={new Date()} 
-            />
+            <View style={{ backgroundColor: 'white', borderRadius: 10, padding: 10, marginBottom: 20 }}>
+              <DateTimePicker
+                value={dateObj}
+                mode="date"
+                display={Platform.OS === 'ios' ? 'inline' : 'default'}
+                onChange={handleDateChange}
+                maximumDate={new Date()}
+                themeVariant="light"
+                textColor="#000000"
+              />
+              
+              {/* Botão de confirmar exclusivo para o iOS fechar o calendário */}
+              {Platform.OS === 'ios' && (
+                <TouchableOpacity 
+                  onPress={() => setShowDatePicker(false)}
+                  style={{ 
+                    marginTop: 10, 
+                    alignItems: 'center', 
+                    paddingVertical: 12, 
+                    backgroundColor: Colors.border, 
+                    borderRadius: Radius.md 
+                  }}
+                >
+                  <Text style={{ color: Colors.black, fontWeight: 'bold', fontSize: Typography.md }}>
+                    Confirmar Data
+                  </Text>
+                </TouchableOpacity>
+              )}
+            </View>
           )}
 
           <FormInput
