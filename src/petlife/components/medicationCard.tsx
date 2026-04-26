@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet,TouchableOpacity } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { Colors, Spacing, Radius, Typography, Shadows, IconSize } from '@/constants/theme'; 
 import { Card, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
@@ -7,18 +7,23 @@ import { Badge } from '@/components/ui/badge';
 
 export interface Medication {
   id: string;
-  name: string;
-  dosage: string;
-  frequency: string;
-  type: string;
-  endDate: string;
+  medicamento: string;      // Nome vindo do banco
+  name?: string;           // Fallback para nomes antigos se houver
+  dose: string;             // vindo do banco
+  dosage?: string;          // Fallback
+  frequencia_horas: string | number; // vindo do banco
+  frequency?: string;       // Fallback
+  type?: string;
+  data_fim?: string | null; // vindo do banco
+  endDate?: string;         // Fallback
 }
 
 interface Props {
   data: Medication;
+  onEdit: () => void; // Avisando que o card agora recebe uma função de clique
 }
 
-export function MedicationCard({ data }: Props) {
+export function MedicationCard({ data, onEdit }: Props) {
 
   // Escolhe as cores dependendo da tag
   const getTagColors = (status: string) => {
@@ -32,7 +37,7 @@ export function MedicationCard({ data }: Props) {
     }
   };
 
-  const colors = getTagColors(data.type);
+const colors = getTagColors(data.type ?? 'Ativo');
   return (
     <Card style={styles.cardContainer}>
       
@@ -41,24 +46,32 @@ export function MedicationCard({ data }: Props) {
         <View style={styles.headerRow}>
           <CardTitle style={styles.title}>{data.name}</CardTitle>
           
-          {/* Variante 'info' que  herda a cor azul padrão do tema */}
-          <View style={{ backgroundColor: colors.bg, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 16 }}>
-           <Text style={{ color: colors.text, fontSize: 12, fontWeight: 'bold' }}>
-                 {data.type}
-           </Text>
-         </View>
+          <View style={styles.rightActions}>
+            <View style={{ backgroundColor: colors.bg, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 16, marginRight: 8 }}>
+              <Text style={{ color: colors.text, fontSize: 12, fontWeight: 'bold' }}>
+                {data.type || 'Ativo'}
+              </Text>
+            </View>
+
+            {/* BOTÃO DE EDITAR (LÁPIS) */}
+            <TouchableOpacity onPress={onEdit} hitSlop={15}>
+              <Feather name="edit-2" size={18} color={Colors.info} />
+            </TouchableOpacity>
+          </View>
         </View>
         
         {/* CardDescription já vem com a cor textMuted e o tamanho correto */}
         <CardDescription>
-          {data.dosage} • {data.frequency}
+          {data.dose || data.dosage} • {data.frequencia_horas || data.frequency}
         </CardDescription>
       </CardHeader>
 
       {/* Rodapé do Card: Já vem com flexDirection='row' e gap configurados no Design System */}
       <CardFooter>
         <Feather name="clock" size={14} color={Colors.textMuted} />
-        <Text>{data.endDate}</Text>
+        <Text style={{ marginLeft: 6, color: Colors.textMuted }}>
+          {data.data_fim || data.endDate || 'Uso Contínuo'}
+        </Text>
       </CardFooter>
 
     </Card>
@@ -77,5 +90,9 @@ const styles = StyleSheet.create({
   title: {
     flex: 1,
     marginRight: Spacing.md, 
+  },
+  rightActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
   },
 });
