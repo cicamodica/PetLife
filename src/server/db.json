@@ -333,19 +333,43 @@
       "id": "1",
       "pet_id": 1,
       "Registro": "Passeio de 30 minutos; apetite normal.",
-      "data_registro": "2026-04-01T07:30:00.000Z"
+      "data_registro": "2026-04-01T07:30:00.000Z",
+      "tags": [
+        "passeio",
+        "apetite normal"
+      ],
+      "suspeita": ""
     },
     {
-      "id": "2",
-      "pet_id": 1,
+      "pet_id": "1",
+      "data_registro": "2026-04-02T00:00:00.000Z",
+      "tags": [
+        "alimentação",
+        "rotina"
+      ],
       "Registro": "Refeições às 8h e 19h conforme orientação.",
-      "data_registro": "2026-04-02T20:00:00.000Z"
+      "suspeita": "Falta de apetite",
+      "id": "2"
     },
     {
       "id": "3",
       "pet_id": 2,
       "Registro": "Brincadeira leve à tarde; uso do arranhador.",
-      "data_registro": "2026-04-03T18:00:00.000Z"
+      "data_registro": "2026-04-03T18:00:00.000Z",
+      "tags": [
+        "brincadeira",
+        "arranhador"
+      ],
+      "suspeita": ""
+    },
+    {
+      "pet_id": "1",
+      "data_registro": "2026-04-03T00:00:00.000Z",
+      "tags": [
+        "brincadeira"
+      ],
+      "Registro": "Brincadeira leve à tarde.",
+      "id": "4"
     }
   ],
   "eventos_rotina": [
@@ -398,5 +422,6 @@
       "telefone": "(31) 96666-4444",
       "clinica_vinculada": "Pet Care Sul"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

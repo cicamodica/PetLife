@@ -33,6 +33,7 @@ export {
   Trash2,
   Upload,
   User,
+  X,
 } from 'lucide-react-native';
 
 /* 
