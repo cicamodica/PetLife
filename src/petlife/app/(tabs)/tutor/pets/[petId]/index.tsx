@@ -176,7 +176,7 @@ export default function TutorPetProfileScreen() {
       icon: <BookOpen size={22} color={QUICK_PURPLE} strokeWidth={2} />,
       onPress: () =>
         router.push({
-          pathname: '/tutor/pets/[petId]/diary/pet-diary',
+          pathname: '/shared/pets/[petId]/pet-diary/pet-diary',
           params: { petId: petIdParam },
         }),
     },
