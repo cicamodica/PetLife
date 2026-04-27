@@ -16,6 +16,17 @@ export type SharingRecord = {
   tutor_id?: string | number;
   veterinario_id: string | number;
   data_compartilhamento: string;
+  origin?: 'direct' | 'share_code';
+};
+
+export type ShareCodeRecord = {
+  id: string;
+  code: string;
+  pet_id: string;
+  tutor_id: string;
+  expires_at: string;
+  used: boolean;
+  created_at: string;
 };
 
 export type AddressRecord = {
@@ -102,6 +113,7 @@ export async function createSharing(input: {
   pet_id: string | number;
   tutor_id?: string | number;
   veterinario_id: string | number;
+  origin?: 'direct' | 'share_code';
 }) {
   const base = getJsonServerBaseUrl();
 
@@ -113,6 +125,7 @@ export async function createSharing(input: {
       tutor_id: input.tutor_id ? String(input.tutor_id) : undefined,
       veterinario_id: String(input.veterinario_id),
       data_compartilhamento: new Date().toISOString(),
+      origin: input.origin ?? 'direct',
     }),
   });
 
@@ -120,7 +133,7 @@ export async function createSharing(input: {
     throw new Error(`HTTP_${response.status}`);
   }
 
-  return response.json();
+  return response.json() as Promise<SharingRecord>;
 }
 
 export async function deleteSharing(sharingId: string) {
@@ -166,4 +179,136 @@ export async function getPetsByTutor(tutorId: string) {
   return (Array.isArray(data) ? data : []).filter(
     (item) => String(item.tutor_id) === String(tutorId),
   );
+}
+
+function createLocalId(prefix: string) {
+  return `${prefix}-${Date.now()}-${Math.random()
+    .toString(36)
+    .substring(2, 8)}`;
+}
+
+function generateShareCode() {
+  const random = Math.random().toString(36).substring(2, 7).toUpperCase();
+
+  return `PET-${random}`;
+}
+
+export async function createShareCode(input: {
+  pet_id: string | number;
+  tutor_id: string | number;
+}) {
+  const base = getJsonServerBaseUrl();
+
+  const expiresAt = new Date();
+  expiresAt.setHours(expiresAt.getHours() + 24);
+
+  const payload: ShareCodeRecord = {
+    id: createLocalId('share-code'),
+    code: generateShareCode(),
+    pet_id: String(input.pet_id),
+    tutor_id: String(input.tutor_id),
+    expires_at: expiresAt.toISOString(),
+    used: false,
+    created_at: new Date().toISOString(),
+  };
+
+  const response = await fetch(`${base}/share_codes`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+
+  if (!response.ok) {
+    throw new Error(`HTTP_${response.status}`);
+  }
+
+  return response.json() as Promise<ShareCodeRecord>;
+}
+
+export async function getShareCodeByCode(code: string) {
+  const base = getJsonServerBaseUrl();
+
+  const normalizedCode = code.trim().toUpperCase();
+
+  const response = await fetch(
+    `${base}/share_codes?code=${encodeURIComponent(normalizedCode)}`,
+  );
+
+  if (!response.ok) {
+    throw new Error(`HTTP_${response.status}`);
+  }
+
+  const data = (await response.json()) as ShareCodeRecord[];
+
+  return (Array.isArray(data) ? data : [])[0] ?? null;
+}
+
+export async function markShareCodeAsUsed(shareCodeId: string) {
+  const base = getJsonServerBaseUrl();
+
+  const response = await fetch(
+    `${base}/share_codes/${encodeURIComponent(shareCodeId)}`,
+    {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        used: true,
+      }),
+    },
+  );
+
+  if (!response.ok) {
+    throw new Error(`HTTP_${response.status}`);
+  }
+
+  return true;
+}
+
+export async function redeemShareCode(input: {
+  code: string;
+  veterinario_id: string | number;
+}) {
+  const shareCode = await getShareCodeByCode(input.code);
+
+  if (!shareCode) {
+    throw new Error('Código inválido.');
+  }
+
+  if (shareCode.used) {
+    throw new Error('Esse código já foi utilizado.');
+  }
+
+  const isExpired = new Date(shareCode.expires_at) < new Date();
+
+  if (isExpired) {
+    throw new Error('Esse código expirou.');
+  }
+
+  const existingSharing = await getSharingByPetAndVet(
+    String(shareCode.pet_id),
+    String(input.veterinario_id),
+  );
+
+  if (existingSharing) {
+    await markShareCodeAsUsed(shareCode.id);
+
+    return {
+      status: 'already_shared' as const,
+      sharing: existingSharing,
+    };
+  }
+
+  const createdSharing = await createSharing({
+    pet_id: shareCode.pet_id,
+    tutor_id: shareCode.tutor_id,
+    veterinario_id: input.veterinario_id,
+    origin: 'share_code',
+  });
+
+  await markShareCodeAsUsed(shareCode.id);
+
+  return {
+    status: 'created' as const,
+    sharing: createdSharing,
+  };
 }

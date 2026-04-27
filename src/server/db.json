@@ -53,6 +53,20 @@
       "telefone": "37998661839",
       "cpf": "74868757695",
       "data_nascimento": "2000-01-01"
+    },
+    {
+      "nome": "Marina Soares",
+      "name": "Marina Soares",
+      "email": "marina.soares@gmail.com",
+      "password": "123456",
+      "perfil": "veterinario",
+      "isLoggedIn": true,
+      "criado_at": "2026-04-27T18:29:38.132Z",
+      "id": "tqics_r6-54",
+      "crmv": "SP-12345",
+      "data_nascimento": "1983-04-27",
+      "telefone": "(11) 99644-9949",
+      "cnpj": "15.483.745/0001-26"
     }
   ],
   "enderecos": [
@@ -79,6 +93,12 @@
       "tipo": "residencial",
       "logradouro": "Rua das flores",
       "id": "Uj4RmTCfyrM"
+    },
+    {
+      "usuario_id": "tqics_r6-54",
+      "tipo": "trabalho",
+      "logradouro": "Avenida Professor Jose Maria Alckmin, 256",
+      "id": "TeYZY314TSM"
     }
   ],
   "pets": [
@@ -152,18 +172,30 @@
       "id": "eIuEyzGxl2M"
     }
   ],
-  "compartilhamentos": [
+  "share_codes": [
     {
-      "id": "1",
-      "pet_id": 1,
-      "veterinario_id": 2,
-      "data_compartilhamento": "2026-01-15T11:00:00.000Z"
-    },
+      "id": "r9EvhuPxQOc",
+      "code": "PET-ZEJTM",
+      "pet_id": "1",
+      "tutor_id": "1",
+      "expires_at": "2026-04-28T19:43:31.897Z",
+      "used": false,
+      "created_at": "2026-04-27T19:43:31.897Z"
+    }
+  ],
+  "compartilhamentos": [
     {
       "id": "2",
       "pet_id": 2,
       "veterinario_id": 2,
       "data_compartilhamento": "2026-01-15T11:05:00.000Z"
+    },
+    {
+      "pet_id": "1",
+      "tutor_id": "1",
+      "veterinario_id": "2",
+      "data_compartilhamento": "2026-04-27T18:28:50.364Z",
+      "id": "9B9BLmJ1HpM"
     }
   ],
   "vacinas": [
@@ -366,6 +398,5 @@
       "telefone": "(31) 96666-4444",
       "clinica_vinculada": "Pet Care Sul"
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }
