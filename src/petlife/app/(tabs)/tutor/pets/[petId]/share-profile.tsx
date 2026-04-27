@@ -29,6 +29,7 @@ import {
   getVeterinarians,
 } from '@/lib/sharingApi';
 
+
 type ShareVetItem = {
   id: string;
   name: string;
@@ -45,7 +46,6 @@ export default function ShareProfileScreen() {
   const { user } = useContext(UserContext);
 
   const petIdRaw = Array.isArray(petId) ? petId[0] : petId;
-  const pet = petIdRaw ? getPetById(petIdRaw) : undefined;
 
   const [petName, setPetName] = useState('Pet');
   const [vets, setVets] = useState<ShareVetItem[]>([]);
@@ -150,6 +150,7 @@ export default function ShareProfileScreen() {
         pet_id: String(petId),
         tutor_id: String(user.id),
         veterinario_id: String(vet.id),
+        origin: 'direct',
       });
 
       setVets((current) =>
@@ -183,21 +184,19 @@ export default function ShareProfileScreen() {
           </View>
           <View style={styles.headerTitles}>
             <Text style={styles.headerTitle}>Compartilhamento</Text>
-            {pet ? (
+            {petIdRaw ? (
               <Text style={styles.headerSubtitle}>{petName}</Text>
             ) : null}
           </View>
         </View>
 
+      {petIdRaw && user?.id ? (
         <ShareCard
-           petName={petName}
-           onGenerateQrCode={() => {
-            Alert.alert(
-              'QR Code',
-              'O QR Code será implementado posteriormente',
-            );
-          }}
+          petId={String(petIdRaw)}
+          tutorId={String(user.id)}
+          petName={petName}
         />
+      ) : null}
 
         <Text style={styles.sectionTitle}>Veterinários Próximos</Text>
 

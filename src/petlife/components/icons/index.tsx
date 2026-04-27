@@ -1,5 +1,5 @@
 import { Colors } from '@/constants/theme';
-import { Activity, ArrowLeft, Bell, Calendar, Check, Heart, Info, MapPin, QrCode, Shield, Stethoscope, Plus, Eye, Pencil, Trash} from 'lucide-react-native';
+import { Activity, ArrowLeft, Bell, Calendar, Check, Heart, Info, MapPin, QrCode, Shield, Stethoscope, Plus, Eye, Pencil, Trash, Hash} from 'lucide-react-native';
 import React from 'react';
 import { StyleSheet, TouchableOpacity } from 'react-native';
 
@@ -103,4 +103,8 @@ export function PencilIcon ({size = 20, color = Colors.textMuted}: IconProps) {
 
 export function TrashIcon ({size = 20, color = Colors.textMuted}: IconProps) {
   return <Trash size={size} color={color} />
+}
+
+export function HashIcon ({size = 64, color = Colors.blueDark}: IconProps) {
+  return <Hash size={size} color={color} />
 }
