@@ -199,13 +199,14 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 
 | ID | Descrição | Prioridade |
 | :--- | :--- | :---: |
-| **RF-01** | O sistema deve permitir que os tutores cadastrem seus pets, incluindo informações como nome, espécie, raça, idade e histórico médico simplificado. | ALTA |
-| **RF-02** | O sistema deve permitir o registro de vacinas aplicadas e agendadas, enviando notificações automáticas para os tutores sobre datas de reforço. | BAIXA |
-| **RF-03** | O sistema deve permitir o registro de prescrições de tratamentos contínuos, permitindo que o tutor marque quando cada dose foi administrada. | BAIXA |
-| **RF-04** | O sistema deve oferecer uma linha do tempo de saúde do pet, onde os tutores podem fazer upload de resultados de exames e fotos de laudos médicos. | MÉDIA |
-| **RF-05** | O sistema deve permitir que os tutores registrem sintomas diários ou ocorrências anormais, criando um diário de saúde exportável para consultas. | MÉDIA |
-| **RF-06** | O sistema deve permitir que os tutores registrem sintomas diários ou ocorrências anormais, criando um diário de saúde exportável para consultas veterinárias. | ALTA |
+| **RF-01** | O sistema deve permitir que os tutores cadastrem, edite e delete seus pets, incluindo informações como nome, espécie, raça, idade e histórico médico simplificado. | ALTA |
+| **RF-02** | O sistema deve permitir o registro, edição e exclusão de vacinas aplicadas e agendadas, incluindo informações como tipo de vacina, data de aplicação e próximas doses. Deve também possibilitar o acompanhamento do histórico vacinal e o controle de vacinas futuras. | BAIXA |
+| **RF-03** | O sistema deve permitir o registro, edição e exclusão de prescrições de tratamentos contínuos, incluindo informações como medicamento, dosagem e frequência. Além disso, o tutor deve poder registrar a administração de cada dose, possibilitando o acompanhamento do cumprimento do tratamento ao longo do tempo. | BAIXA |
+| **RF-04** |O sistema deve oferecer uma linha do tempo de saúde do pet, onde os tutores podem registrar e acompanhar eventos clínicos, incluindo upload de resultados de exames, imagens e laudos médicos. Cada registro poderá ser criado, visualizado, editado e excluído, permitindo ao tutor manter as informações sempre atualizadas e organizadas ao longo do tempo. | MÉDIA |
+| **RF-05** | O sistema deve permitir que os tutores registrem, editem e excluam sintomas diários ou ocorrências anormais do pet, possibilitando a criação de um diário de saúde organizado cronologicamente. | MÉDIA |
+| **RF-06** | O sistema deve permitir que o tutor compartilhe o perfil do seu pet com um veterinário, concedendo acesso às informações clínicas (histórico, medicamentos e vacinas), com possibilidade de revogação do acesso a qualquer momento. | ALTA |
 | **RF-07** | O sistema deve gerenciar autenticação de usuários e permissões de acesso aos dados dos pets. | ALTA |
+| **RF-08** | O sistema deve oferecer uma agenda em formato de calendário, permitindo que o tutor registre e organize os compromissos do pet, como vacinas, consultas, exames, banho e tosa (petshop), entre outros. A agenda deve permitir o gerenciamento completo dos compromissos, possibilitando criar, visualizar, editar e excluir eventos, garantindo organização e acompanhamento das rotinas do pet. |BAIXA|
 
 
 ### Requisitos não Funcionais
