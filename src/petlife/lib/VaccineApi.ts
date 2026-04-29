@@ -34,3 +34,28 @@ export async function createVaccine(data: JsonVacinaPayload): Promise<JsonVacina
   
   return res.json() as Promise<JsonVacinaResponse>;
 }
+export async function deleteVaccine(vaccineId: string) {
+  const base = getJsonServerBaseUrl();
+
+  const response = await fetch(`${base}/vacinas/${encodeURIComponent(vaccineId)}`, {
+    method: 'DELETE',
+  });
+
+  if (!response.ok) {
+    throw new Error(`HTTP_${response.status}`);
+  }
+
+  return true;
+}
+export async function getVaccinesByPet(petId: string) {
+  const base = getJsonServerBaseUrl();
+
+ 
+  const response = await fetch(`${base}/vacinas?pet_id=${encodeURIComponent(petId)}`);
+
+  if (!response.ok) {
+    throw new Error(`HTTP_${response.status}`);
+  }
+
+  return response.json();
+}

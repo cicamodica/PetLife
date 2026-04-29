@@ -1,25 +1,42 @@
-import { View, Text, StyleSheet }   from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity }   from "react-native";
 import {Ionicons } from '@expo/vector-icons';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardAction, CardFooter } from '@/components/ui/card';
 import { ShieldIcon } from '@/components/icons';
 import { Spacing, Radius } from '@/constants/theme';
 
-export default function VaccineCard() {
+interface VaccineCardProps {
+  data: any;
+  onDelete: () => void;
+}
+
+export default function VaccineCard({ data, onDelete }: VaccineCardProps) {
+  console.log("O que tem no data do Card?", data);
     return (
 
       
     <Card style={styles.cardMargin}>
         <CardHeader style={styles.headerRow}>
         <View style={styles.headerTexts}>
-                 <CardTitle>V10</CardTitle>
-                  <CardDescription>Aplicada em 29/08/2023</CardDescription>
-                  </View>
+           <CardTitle>{data?.tipo  || 'Vacina sem nome'}</CardTitle>
+           <CardDescription>Aplicada em {data?.data_aplicacao || 'Data não informada'}</CardDescription>
+       </View>
 
-             <CardAction>
-          <View style={styles.iconContainer}>
-            <ShieldIcon size={22} color="#3B5BDB" />
-          </View>
-        </CardAction>
+           <CardAction>
+       <View style={styles.actionsContainer}>
+         
+    <View style={styles.iconContainer}>
+      <ShieldIcon size={22} color="#3B5BDB" />
+    </View>
+    
+    {/* O novo botão de lixeira */}
+    <TouchableOpacity 
+      onPress={onDelete} 
+      hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+    >
+      <Ionicons name="trash-outline" size={24} color="#E53E3E" />
+    </TouchableOpacity>
+  </View>
+</CardAction>
       </CardHeader>
 
 <CardContent style={{ paddingTop: Spacing.sm }}>
@@ -78,5 +95,10 @@ nextDoseLabel: {
     fontSize: 14,
     fontWeight: 'bold',
     color: '#E07B39',
+  },
+  actionsContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12, 
   },
 });

@@ -27,7 +27,7 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 export default function AddTreatmentScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { petId, treatmentId, initialData } = useLocalSearchParams<{ petId: string; treatmentId: string }>();
+  const { petId, treatmentId, initialData } = useLocalSearchParams<{ petId: string; treatmentId: string; initialData: string }>();
   const isEditing = !!treatmentId;
   const { user } = useContext(UserContext);
   
