@@ -2,19 +2,19 @@
 
 Os testes funcionais a serem realizados na aplicação são descritos a seguir:
  
-| **Caso de Teste** 	| **CT01 –** 	|
+| **Caso de Teste**  | **CT01 –** Gerencimento de pet |
 |:---:	|:---:	|
 |	Requisito Associado 	| RF-01 - O sistema deve permitir que os tutores cadastrem, edite e delete seus pets, incluindo informações como nome, espécie, raça, idade e histórico médico simplificado.  |
-| Objetivo do Teste 	| - |
-| Passos 	| - |
-|Critério de Êxito | - |
-|  	|  	|
+| Objetivo do Teste  | - Validar o funcionamento do gerenciamento de Pet no app |
+| Passos  | - Acessar o aplicativo <br> - Realizar login ou cadastro <br> - A partir da tela inicial do aplicativo, na seção Meus pets clicar no botão de novo <br> - Cadastrar informações do pet e clicar em adicionar <br> - Para deletar ou editar o usuário deve entrar no perfil do pet na home page <br>
+|Critério de Êxito | - O usuário consegue criar, deletar e editar um pet.|
+|   |   |
 | **Caso de Teste** 	| **CT02 –**	|
 |Requisito Associado | RF-02	- O sistema deve permitir o registro, edição e exclusão de vacinas aplicadas e agendadas, incluindo informações como tipo de vacina, data de aplicação e próximas doses. Deve também possibilitar o acompanhamento do histórico vacinal e o controle de vacinas futuras. |
 | Objetivo do Teste 	| - |
 | Passos 	| - |
 |Critério de Êxito | - |
-|  	|  	|
+|   |   |
 | **Caso de Teste** 	| **CT03 –**	|
 |Requisito Associado | RF-03	- O sistema deve permitir o registro, edição e exclusão de prescrições de tratamentos contínuos, incluindo informações como medicamento, dosagem e frequência. Além disso, o tutor deve poder registrar a administração de cada dose, possibilitando o acompanhamento do cumprimento do tratamento ao longo do tempo. |
 | Objetivo do Teste 	| - |
@@ -26,23 +26,25 @@ Os testes funcionais a serem realizados na aplicação são descritos a seguir:
 | Objetivo do Teste 	| Verificar se o usuário consegue visualizar, adicionar, editar ou deletar um evento de histórico clínico. |
 | Passos 	| - Acessar o aplicativo <br> - Realizar login ou cadastro <br> - A partir da tela inicial do aplicativo, acessar o perfil de determinado pet/paciente <br> - Acessar a Quick Action 'Histórico' <br> - Visualizar e acessar dados completos de Históricos adicionados anteriormente <br> - Clicar em 'Adicionar' <br> - Preencher dados solicitados e salvar <br> - Verificar se a página de Histórico Clínico foi atualizada com o novo evento adicionado <br> - Editar os eventos já existentes <br> - Verificar se as informações foram atualizadas <br> - Deletar um evento adicionado anteriormente <br> - Verificar a atualização da página sem o evento deletado. |
 |Critério de Êxito | - O Histórico Clínico foi visualizado, adicionado, editado ou deletado com sucesso |
-|  	|  	|
+|   |   |
 | **Caso de Teste** 	| **CT05 –**	|
 |Requisito Associado | RF-05	- O sistema deve permitir que os tutores registrem, editem e excluam sintomas diários ou ocorrências anormais do pet, possibilitando a criação de um diário de saúde organizado cronologicamente. |
 | Objetivo do Teste 	| - |
 | Passos 	| - |
 |Critério de Êxito | - |
-|  	|  	|
+|   |   |
 | **Caso de Teste** 	| **CT06 -**	|
 |Requisito Associado | RF-06	- O sistema deve permitir que o tutor compartilhe o perfil do seu pet com um veterinário, concedendo acesso às informações clínicas (histórico, medicamentos e vacinas), com possibilidade de revogação do acesso a qualquer momento. |
 | Objetivo do Teste 	| - |
 | Passos 	| - |
 |Critério de Êxito | - |
+|   |   |
 | **Caso de Teste** 	| **CT07 -**	|
 |Requisito Associado | RF-07	- O sistema deve gerenciar autenticação de usuários e permissões de acesso aos dados dos pets. |
 | Objetivo do Teste 	| - |
 | Passos 	| - |
 |Critério de Êxito | - |
+|   |   |
 | **Caso de Teste** 	| **CT08 -**	|
 |Requisito Associado | RF-08	-O sistema deve oferecer uma agenda em formato de calendário, permitindo que o tutor registre e organize os compromissos do pet, como vacinas, consultas, exames, banho e tosa (petshop), entre outros. A agenda deve permitir o gerenciamento completo dos compromissos, possibilitando criar, visualizar, editar e excluir eventos, garantindo organização e acompanhamento das rotinas do pet. |
 | Objetivo do Teste 	| - |
