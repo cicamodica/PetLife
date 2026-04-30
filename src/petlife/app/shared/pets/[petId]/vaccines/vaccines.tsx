@@ -1,19 +1,93 @@
 import { ThemedText } from '@/components/themed-text';
+import React, { useState , useCallback } from 'react';
 import NewVaccineButton from '@/components/new-vaccine-button';
 import VaccineCard from '@/components/vaccine-card';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter, Stack, useLocalSearchParams } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View, Alert, ActivityIndicator, Platform} from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { HomeHeader } from '@/components/home-header';
 import { Colors, Spacing, Radius, Typography, IconSize } from '@/constants/theme';
 import { Heart, Bell } from 'lucide-react-native';
 import { ShieldIcon } from '@/components/icons';
+import { deleteVaccine, getVaccinesByPet } from '@/lib/VaccineApi';
+import { useFocusEffect } from '@react-navigation/native';
+
 
 export default function VaccinesScreen() { 
   const router = useRouter();
   const { petId } = useLocalSearchParams<{ petId: string }>();
   const insets = useSafeAreaInsets();
+
+  const [vaccines, setVaccines] = useState<any[]>([]);
+
+  // Essa gaveta controla se está carregando  ou não
+  const [loading, setLoading] = useState(true);
+
+  // Esse bloco roda toda vez que a tela é aberta 
+  useFocusEffect(
+    useCallback(() => {
+      async function loadData() {
+        if (!petId) return;
+        setLoading(true);
+
+        try {
+          // Busca as vacinas usando a função que você acabou de criar na API
+          const data = await getVaccinesByPet(String(petId));
+          
+          // Guarda o resultado na gaveta de vacinas
+          setVaccines(data || []);
+        } catch (error) {
+          console.error('Erro ao carregar vacinas:', error);
+          Alert.alert('Erro', 'Não foi possível carregar as vacinas.');
+        } finally {
+          
+          setLoading(false);
+        }
+      }
+
+      loadData();
+    }, [petId])
+  );
+
+ const handleDelete = (id: string) => {
+    const confirmarExclusao = async () => {
+      try {
+        await deleteVaccine(id);
+        setVaccines((prev) => prev.filter((item) => item.id !== id));
+        
+        if (Platform.OS === 'web') {
+          window.alert('Vacina excluída com sucesso.');
+        } else {
+          Alert.alert('Sucesso', 'Vacina excluída com sucesso.');
+        }
+      } catch (error) {
+        console.error('Erro ao excluir vacina:', error);
+        if (Platform.OS === 'web') {
+          window.alert('Não foi possível excluir a vacina.');
+        } else {
+          Alert.alert('Erro', 'Não foi possível excluir a vacina.');
+        }
+      }
+    };
+
+    // Verificamos onde o app está rodando (Web ou Celular)
+    if (Platform.OS === 'web') {
+      const confirmou = window.confirm('Deseja realmente excluir este registro de vacina?');
+      if (confirmou) {
+        confirmarExclusao();
+      }
+    } else {
+      Alert.alert(
+        'Excluir Vacina',
+        'Deseja realmente excluir este registro de vacina?',
+        [
+          { text: 'Cancelar', style: 'cancel' },
+          { text: 'Excluir', style: 'destructive', onPress: confirmarExclusao },
+        ]
+      );
+    }
+  };
 
   return (
     <>
@@ -69,11 +143,24 @@ export default function VaccinesScreen() {
         
       </View>
 
-      <ScrollView style={{ padding: 20 }}>
-        <VaccineCard />
-        <VaccineCard />
-        <VaccineCard />
-      </ScrollView>
+   <ScrollView style={{ padding: 20 }}>
+        {loading ? (
+          <ActivityIndicator size="large" color="#4A8AE6" style={{ marginTop: 40 }} />
+        ) : vaccines.length === 0 ? (
+          <Text style={{ textAlign: 'center', color: '#A0AEC0', marginTop: 40 }}>
+            Nenhuma vacina registrada ainda.
+          </Text>
+        ) : (
+          vaccines.map((item) => (
+            <VaccineCard 
+              key={item.id} 
+              data={item} 
+              onDelete={() => handleDelete(item.id)} 
+            />
+          ))
+        )}
+      </ScrollView> 
+
     </View>
     </SafeAreaView>
   </>

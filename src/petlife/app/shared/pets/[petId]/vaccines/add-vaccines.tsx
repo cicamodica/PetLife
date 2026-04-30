@@ -39,12 +39,13 @@ export default function AddVaccinesScreen() {
       console.log("Iniciando processo de salvamento da vacina...");
       setIsSaving(true);
       await createVaccine({
-        pet_id: String(petId),
+        pet_id: Number(petId),
         veterinario_id: veterinario_id ? String(veterinario_id) : null,
-        nome_vacina: nome,
+        tipo: nome,
         data_aplicacao: dataAplicacao,
         data_reforco: proximaDose || null,
         alerta_reforco: proximaDose.length > 0,
+        observacao: observacoes || null,
       });
 
       Alert.alert("Sucesso!", "Vacina salva com sucesso.");

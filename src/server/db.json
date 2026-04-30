@@ -200,17 +200,6 @@
   ],
   "vacinas": [
     {
-      "id": "1",
-      "pet_id": 1,
-      "veterinario_id": 2,
-      "tipo": "V10 (múltipla canina)",
-      "data_aplicacao": "2025-06-10",
-      "data_proxima_dose": "2026-01-15",
-      "comprovante_url": null,
-      "alerta_reforco": true,
-      "observacoes": "Pet em boas condições após aplicação."
-    },
-    {
       "id": "2",
       "pet_id": 1,
       "veterinario_id": 2,
@@ -240,6 +229,35 @@
       "data_reforco": "1",
       "alerta_reforco": true,
       "id": "QdEZ09o2bbM"
+    },
+    {
+      "pet_id": "1",
+      "veterinario_id": null,
+      "nome_vacina": "teste",
+      "data_aplicacao": "12",
+      "data_reforco": "12",
+      "alerta_reforco": true,
+      "id": "-nuGftbwMxc"
+    },
+    {
+      "pet_id": "1",
+      "veterinario_id": null,
+      "nome_vacina": "w23",
+      "data_aplicacao": "23",
+      "data_reforco": "24",
+      "alerta_reforco": true,
+      "observacao": "pet sonolento",
+      "id": "eCrBe_bcK1Y"
+    },
+    {
+      "pet_id": 1,
+      "veterinario_id": null,
+      "tipo": "rec",
+      "data_aplicacao": "23",
+      "data_reforco": "34",
+      "alerta_reforco": true,
+      "observacao": "realiy",
+      "id": "9RpQXVFH-S8"
     }
   ],
   "tratamentos": [
