@@ -3,10 +3,11 @@ import { getJsonServerBaseUrl } from "@/lib/jsonServerBaseUrl";
 export type JsonVacinaPayload = {
   pet_id: string | number;
   veterinario_id?: string | number | null;
-  nome_vacina: string;
+  tipo: string;
   data_aplicacao: string; 
   data_reforco?: string | null;
   alerta_reforco?: boolean;
+  observacao?: string | null;
 };
 
 export type JsonVacinaResponse = JsonVacinaPayload & {

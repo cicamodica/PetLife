@@ -4,7 +4,7 @@ import NewVaccineButton from '@/components/new-vaccine-button';
 import VaccineCard from '@/components/vaccine-card';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter, Stack, useLocalSearchParams } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View, Alert, ActivityIndicator } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View, Alert, ActivityIndicator, Platform} from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { HomeHeader } from '@/components/home-header';
 import { Colors, Spacing, Radius, Typography, IconSize } from '@/constants/theme';
@@ -12,6 +12,7 @@ import { Heart, Bell } from 'lucide-react-native';
 import { ShieldIcon } from '@/components/icons';
 import { deleteVaccine, getVaccinesByPet } from '@/lib/VaccineApi';
 import { useFocusEffect } from '@react-navigation/native';
+
 
 export default function VaccinesScreen() { 
   const router = useRouter();
@@ -40,7 +41,7 @@ export default function VaccinesScreen() {
           console.error('Erro ao carregar vacinas:', error);
           Alert.alert('Erro', 'Não foi possível carregar as vacinas.');
         } finally {
-          // Para a bolinha de carregar, dando erro ou não
+          
           setLoading(false);
         }
       }
@@ -49,35 +50,43 @@ export default function VaccinesScreen() {
     }, [petId])
   );
 
-  const handleDelete = (id: string) => {
-    Alert.alert(
-      'Excluir Vacina',
-      'Deseja realmente excluir este registro de vacina?',
-      [
-        {
-          text: 'Cancelar',
-          style: 'cancel',
-        },
-        {
-          text: 'Excluir',
-          style: 'destructive',
-          onPress: async () => {
-            try {
-              // 1. Manda a API apagar no banco de dados
-              await deleteVaccine(id);
-              
-              // 2. Atualiza a lista na tela removendo o item apagado
-              setVaccines((prev) => prev.filter((item) => item.id !== id));
-              
-              Alert.alert('Sucesso', 'Vacina excluída com sucesso.');
-            } catch (error) {
-              console.error('Erro ao excluir vacina:', error);
-              Alert.alert('Erro', 'Não foi possível excluir a vacina.');
-            }
-          },
-        },
-      ]
-    );
+ const handleDelete = (id: string) => {
+    const confirmarExclusao = async () => {
+      try {
+        await deleteVaccine(id);
+        setVaccines((prev) => prev.filter((item) => item.id !== id));
+        
+        if (Platform.OS === 'web') {
+          window.alert('Vacina excluída com sucesso.');
+        } else {
+          Alert.alert('Sucesso', 'Vacina excluída com sucesso.');
+        }
+      } catch (error) {
+        console.error('Erro ao excluir vacina:', error);
+        if (Platform.OS === 'web') {
+          window.alert('Não foi possível excluir a vacina.');
+        } else {
+          Alert.alert('Erro', 'Não foi possível excluir a vacina.');
+        }
+      }
+    };
+
+    // Verificamos onde o app está rodando (Web ou Celular)
+    if (Platform.OS === 'web') {
+      const confirmou = window.confirm('Deseja realmente excluir este registro de vacina?');
+      if (confirmou) {
+        confirmarExclusao();
+      }
+    } else {
+      Alert.alert(
+        'Excluir Vacina',
+        'Deseja realmente excluir este registro de vacina?',
+        [
+          { text: 'Cancelar', style: 'cancel' },
+          { text: 'Excluir', style: 'destructive', onPress: confirmarExclusao },
+        ]
+      );
+    }
   };
 
   return (
