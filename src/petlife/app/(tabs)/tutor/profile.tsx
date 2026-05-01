@@ -189,11 +189,19 @@ export default function ProfileScreen() {
                 onPress={() =>
                   router.push({
                     pathname: "/onboarding/tutor/complete-profile",
-                    params: { isEditing: "true" }
+                    params: { isEditing: "true" },
                   })
                 }
               />
-
+              <ActionButton
+                title="Alterar senha"
+                icon="trash"
+                variant="outline"
+                iconColor={Colors.danger}
+                onPress={() =>
+                  router.navigate("/shared/account/change-password")
+                }
+              />
               <ActionButton
                 title="Excluir Conta"
                 icon="trash"
