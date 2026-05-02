@@ -40,7 +40,15 @@
           }
         }
       ],
-      "@react-native-community/datetimepicker"
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Permita que o PetLife acesse sua câmera para ler códigos QR.",
+          "barcodeScannerEnabled": true
+        }
+      ],
+      "@react-native-community/datetimepicker",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,

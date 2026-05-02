@@ -25,7 +25,7 @@
       "crmv": "MG-12345",
       "data_nascimento": "2000-07-12",
       "cnpj": "12.345.678/0001-99",
-      "isLoggedIn": false,
+      "isLoggedIn": true,
       "criado_at": "2026-01-08T14:30:00.000Z"
     },
     {
@@ -47,7 +47,7 @@
       "email": "larasilva@gmail.com",
       "password": "123456",
       "perfil": "tutor",
-      "isLoggedIn": true,
+      "isLoggedIn": false,
       "criado_at": "2026-04-15T00:02:08.552Z",
       "id": "KOWt08WIpAs",
       "telefone": "37998661839",
@@ -60,7 +60,7 @@
       "email": "marina.soares@gmail.com",
       "password": "123456",
       "perfil": "veterinario",
-      "isLoggedIn": true,
+      "isLoggedIn": false,
       "criado_at": "2026-04-27T18:29:38.132Z",
       "id": "tqics_r6-54",
       "crmv": "SP-12345",
@@ -172,30 +172,15 @@
       "id": "eIuEyzGxl2M"
     }
   ],
-  "share_codes": [
-    {
-      "id": "r9EvhuPxQOc",
-      "code": "PET-ZEJTM",
-      "pet_id": "1",
-      "tutor_id": "1",
-      "expires_at": "2026-04-28T19:43:31.897Z",
-      "used": false,
-      "created_at": "2026-04-27T19:43:31.897Z"
-    }
-  ],
+  "share_codes": [],
   "compartilhamentos": [
-    {
-      "id": "2",
-      "pet_id": 2,
-      "veterinario_id": 2,
-      "data_compartilhamento": "2026-01-15T11:05:00.000Z"
-    },
     {
       "pet_id": "1",
       "tutor_id": "1",
       "veterinario_id": "2",
-      "data_compartilhamento": "2026-04-27T18:28:50.364Z",
-      "id": "9B9BLmJ1HpM"
+      "data_compartilhamento": "2026-05-02T00:02:59.262Z",
+      "origin": "share_code",
+      "id": "bRvAHakzI6s"
     }
   ],
   "vacinas": [
@@ -258,6 +243,25 @@
       "alerta_reforco": true,
       "observacao": "realiy",
       "id": "9RpQXVFH-S8"
+    },
+    {
+      "pet_id": "1",
+      "veterinario_id": null,
+      "nome_vacina": "V10",
+      "data_aplicacao": "01/01/2023",
+      "data_reforco": "01/01/2023",
+      "alerta_reforco": true,
+      "id": "HY2h2qe8CIk"
+    },
+    {
+      "pet_id": 1,
+      "veterinario_id": null,
+      "tipo": "V10",
+      "data_aplicacao": "01/01/2023",
+      "data_reforco": "01/01/2023",
+      "alerta_reforco": true,
+      "observacao": "reacao",
+      "id": "ONuL8VPFDZA"
     }
   ],
   "tratamentos": [
@@ -440,6 +444,5 @@
       "telefone": "(31) 96666-4444",
       "clinica_vinculada": "Pet Care Sul"
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }
