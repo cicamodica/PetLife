@@ -135,8 +135,6 @@ const variantStyles = StyleSheet.create({ //Variações no visual do botão depe
   },
   whiteOutline: {
   backgroundColor: Colors.white,
-  borderWidth: 1,
-  borderColor: Colors.white,
   },
 
 });
@@ -164,6 +162,6 @@ const textStyles = StyleSheet.create({ // Estilos de texto dos botões
     color: Colors.success,
   },
   whiteOutline: {
-  color: Colors.greenMedium,
+  color: Colors.orangeMedium,
   },
 });
