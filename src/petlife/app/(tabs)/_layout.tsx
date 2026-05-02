@@ -1,7 +1,7 @@
 import { HapticTab } from '@/components/haptic-tab';
 import { Colors, FontFamily } from '@/constants/theme';
 import { Tabs, useSegments } from "expo-router";
-import { Calendar, Home, Search, User } from '@/lib/lucide';
+import { Calendar, Home, Search, User, Plus } from '@/lib/lucide';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function TabLayout() {
@@ -85,6 +85,7 @@ export default function TabLayout() {
           ),
         }}
       />
+
       {/* Vet */}
       <Tabs.Screen
         name="vet/index"
@@ -96,6 +97,18 @@ export default function TabLayout() {
           ),
         }}
       />
+
+      <Tabs.Screen
+        name="vet/add-patient"
+        options={{
+          href: isVetView ? "/vet/add-patient" : null,
+          title: "Adicionar",
+          tabBarIcon: ({ color, focused }) => (
+            <Plus size={24} color={color} strokeWidth={focused ? 2.5 : 2} />
+          ),
+        }}
+      />
+
       <Tabs.Screen
         name="vet/profile"
         options={{
