@@ -338,20 +338,20 @@ const normalizeEventType = (value: EventType) => {
             <View style={styles.container}>
                 <View style={styles.header}>
                   <Pressable style={styles.backButton} onPress={() => router.back()}>
-                    <ArrowLeft size={20} color="#ffffff" />
+                    <ArrowLeft size={20} color="black" />
                   </Pressable>
 
-                  <View>
-                    <View style={styles.titleRow}>
-                      <FileText size={22} color={Colors.white} />
-                      <Text style={styles.headerTitle}>
+                
+                    <View style={styles.headerTextContent}>
+                      <Text style={styles.headerTitle}
+                            numberOfLines={2}>
                         {isEditMode ? 'Editar Evento Clínico' : 'Novo Evento Clínico'}
                       </Text>
-                    </View>
+                   
                     
-                    <Text style={styles.headerSubtitle}>{petName}</Text>
-                  </View>
-              </View>
+                      <Text style={styles.headerSubtitle}>{petName}</Text>
+                    </View>
+            </View>
 
           <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
             <Card>
@@ -583,7 +583,7 @@ const normalizeEventType = (value: EventType) => {
                     {documents.map((doc, index) => (
                       <View key={`${doc.uri}-${index}`} style={styles.documentItem}>
                         <View style={styles.documentInfo}>
-                          <FileText size={16} color={Colors.greenMedium} />
+                          <FileText size={16} color={Colors.black} />
                           <Text style={styles.documentName}>{doc.name}</Text>
                         </View>
 
@@ -610,12 +610,12 @@ const normalizeEventType = (value: EventType) => {
 
             <View style={styles.actionItem}>
               <Button
-                title={saving ? 'Salvando...' : 'Salvar Evento'}
+                title={saving ? 'Salvando...' : 'Salvar'}
                 onPress={handleSubmit}
                 variant="default"
                 size="sm"
                 fullWidth={false}
-                style={{ backgroundColor: Colors.greenMedium }}
+                style={{ backgroundColor: Colors.blueMedium}}
                 textStyle={{ color: Colors.white }}
 />
             </View>
@@ -776,11 +776,11 @@ const styles = StyleSheet.create({
     },
 
   header: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    paddingHorizontal: Spacing.lg,
     paddingTop: Spacing.lg,
-    paddingHorizontal: Spacing.xl,
     paddingBottom: Spacing.lg,
-    backgroundColor: Colors.greenMedium,
-    gap: Spacing.lg,
   },
 
   actionItem: {
@@ -796,23 +796,32 @@ const styles = StyleSheet.create({
   backButton: {
     width: 40,
     height: 40,
-    borderRadius: Radius.pill,
+    borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: Spacing.xs,
+    marginRight: Spacing.md,
+    backgroundColor: Colors.white,
+  },
+
+  headerTextContent: {
+  flex: 1,
+  minWidth: 0,
+  justifyContent: 'center',
   },
 
   headerTitle: {
-    fontFamily: FontFamily.primary,
-    fontSize: Typography.xxl,
-    color: Colors.white,
+  fontFamily: FontFamily.primary,
+  fontSize: Typography.xl + 2,
+  lineHeight: Typography.xl + 10,
+  color: Colors.black,
+  flexShrink: 1,
   },
 
   headerSubtitle: {
     fontFamily: FontFamily.secondary,
     fontSize: Typography.sm,
-    color: Colors.white,
-    marginTop: 2,
+    lineHeight: Typography.sm + 6,
+    color: Colors.textMuted,
     opacity: 0.88,
   },
 
@@ -887,7 +896,7 @@ dropdownItem: {
 },
 
 dropdownItemSelected: {
-  backgroundColor: Colors.greenMedium,
+  backgroundColor: Colors.blueMedium,
 },
 
 dropdownItemText: {
@@ -915,8 +924,8 @@ dropdownItemTextSelected: {
   },
 
   optionButtonSelected: {
-    backgroundColor: Colors.greenMedium,
-    borderColor: Colors.greenMedium,
+    backgroundColor: Colors.blueMedium,
+    borderColor: Colors.blueMedium,
   },
 
   optionButtonText: {

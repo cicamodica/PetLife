@@ -1,5 +1,6 @@
 import React, { useCallback, useState, useContext} from 'react';
 import { View, Text, StyleSheet, ScrollView, ActivityIndicator, Alert, Modal } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
 import { useFocusEffect } from '@react-navigation/native';
 import {
@@ -178,22 +179,22 @@ export default function ClinicalHistoryScreen() {
 
     if (lowerType === 'exame') {
       return {
-        icon: <FileText size={20} color={Colors.greenMedium} />,
-        accentColor: Colors.greenMedium,
+        icon: <FileText size={20} color={Colors.orangeMedium} />,
+        accentColor: Colors.orangeMedium,
       };
     }
 
     if (lowerType === 'consulta') {
       return {
-        icon: <Stethoscope size={20} color={Colors.info} />,
-        accentColor: Colors.info,
+        icon: <Stethoscope size={20} color={Colors.orangeMedium} />,
+        accentColor: Colors.orangeMedium,
       };
     }
 
     if (lowerType === 'retorno') {
       return {
-        icon: <Activity size={20} color={Colors.purpleMedium} />,
-        accentColor: Colors.purpleMedium,
+        icon: <Activity size={20} color={Colors.orangeMedium} />,
+        accentColor: Colors.orangeMedium,
       };
     }
 
@@ -206,8 +207,8 @@ export default function ClinicalHistoryScreen() {
 
     if (lowerType === 'cirurgia') {
       return {
-        icon: <Scissors size={20} color={Colors.danger} />,
-        accentColor: Colors.danger,
+        icon: <Scissors size={20} color={Colors.orangeMedium} />,
+        accentColor: Colors.orangeMedium,
       };
     }
 
@@ -228,7 +229,16 @@ export default function ClinicalHistoryScreen() {
         </View>
 
         <View style={styles.container}>
-          <View style={styles.header}>
+          <LinearGradient
+              colors={[
+                Colors.orangeMedium,
+                Colors.pinkMedium,
+                Colors.blueMedium,
+              ]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={styles.header}
+            >
             <View style={styles.headerTopRow}>
               <Button
                 title=""
@@ -249,7 +259,7 @@ export default function ClinicalHistoryScreen() {
                 }
                 variant="whiteOutline"
                 size="sm"
-                leftIcon={<Plus size={16} color={Colors.greenMedium} />}
+                leftIcon={<Plus size={16} color={Colors.orangeMedium} />}
                 fullWidth={false}
               />
             </View>
@@ -260,12 +270,12 @@ export default function ClinicalHistoryScreen() {
             </View>
 
             <Text style={styles.subtitle}>{petName}</Text>
-          </View>
+          </LinearGradient>
 
           {loading ? (
             <ActivityIndicator
               size="large"
-              color={Colors.greenMedium}
+              color={Colors.orangeMedium}
               style={{ marginTop: Spacing.xxl }}
             />
           ) : (
@@ -353,7 +363,7 @@ export default function ClinicalHistoryScreen() {
                 )}
 
                 {readLoading ? (
-                  <ActivityIndicator color={Colors.greenMedium} />
+                  <ActivityIndicator color={Colors.orangeMedium} />
                 ) : selectedDocuments.length > 0 ? (
                   <>
                     <Text style={styles.modalLabel}>Documentos anexados</Text>
@@ -466,7 +476,6 @@ const styles = StyleSheet.create({
   },
 
   header: {
-    backgroundColor: Colors.greenMedium,
     paddingHorizontal: Spacing.xl,
     paddingTop: Spacing.xl,
     paddingBottom: Spacing.xl,
@@ -495,6 +504,7 @@ const styles = StyleSheet.create({
   subtitle: {
     fontFamily: FontFamily.secondary,
     marginTop: Spacing.xs,
+    marginLeft: 38,
     fontSize: Typography.sm,
     color: Colors.white,
     opacity: 0.88,
