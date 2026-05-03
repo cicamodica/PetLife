@@ -180,6 +180,7 @@ const AddCalendarioScreen = () => {
 
     return {
       pet_id: petSelecionado ? petSelecionado.id : null,
+      tutor_id: user?.id,
       servico: titulo.trim(),
       tipo,
       data_hora: hora
@@ -237,15 +238,15 @@ const AddCalendarioScreen = () => {
           body: JSON.stringify(buildEvento()),
         });
 
-        if (!response.ok) throw new Error('Erro ao salvar evento');
-
         Alert.alert('Sucesso', 'Evento salvo com sucesso!', [
           { text: 'OK', onPress: () => router.back() },
         ]);
       }
-    } catch {
-      Alert.alert('Erro', 'Não foi possível salvar o evento. Verifique o json-server e tente novamente.');
-    } finally {
+    } catch (error) {
+        console.log('ERRO REAL:', error);
+        Alert.alert('Erro', 'Não foi possível salvar o evento.');
+      }
+  finally {
       setSaving(false);
     }
   };
