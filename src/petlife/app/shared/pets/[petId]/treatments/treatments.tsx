@@ -6,9 +6,12 @@ import { useRouter, Stack, useLocalSearchParams } from 'expo-router';
 import { Heart, Bell } from '@/lib/lucide';
 import { Colors, Spacing, Radius, Typography, IconSize} from '@/constants/theme';
 import { useFocusEffect } from '@react-navigation/native'; 
-import { getTreatmentsByPet,updateTreatment } from '@/lib/treatmentsApi'; 
+import { getTreatmentsByPet,updateTreatment, deleteTreatment } from '@/lib/treatmentsApi'; 
 import { MedicationCard, Medication } from '../../../../../components/medicationCard';
 import DateTimePicker from '@react-native-community/datetimepicker';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Button } from '@/components/ui/button';
+
 
 export default function TreatmentsScreen() {
   const insets = useSafeAreaInsets(); 
@@ -165,22 +168,37 @@ useFocusEffect(
   const handleOpenModal = (cardData: any) => {
     setSelectedCard(cardData);
     
-    // Puxa o histórico do banco ou cria um array vazio
-    const history = cardData.rawTreatment.historico_doses?.[`ciclo_${cardData.cycleIndex}`] || [];
+    // 1. Identifica se é uso contínuo
+    const isContinuous = !cardData.rawTreatment.data_fim;
     
-    // Gera as caixinhas na hora
+    // 2. Define a chave do histórico e a quantidade de doses
+    // Se for contínuo, usamos uma chave fixa 'ciclo_1' e mostramos 7 dias
+    const historyKey = isContinuous ? 'ciclo_1' : `ciclo_${cardData.cycleIndex}`;
+    
+    // Se for contínuo, calculamos as doses para 7 dias baseado na frequência
+    // Ex: Se for a cada 12h, são 2 doses por dia * 7 dias = 14 doses.
+    let totalDosesToShow = cardData.totalDoses;
+    
+    if (isContinuous) {
+      const dosesPorDia = 24 / (cardData.rawTreatment.frequencia_horas || 24);
+      totalDosesToShow = Math.ceil(dosesPorDia * 7); 
+    }
+
+    const history = cardData.rawTreatment.historico_doses?.[historyKey] || [];
+    
+    // 3. Gera as caixinhas
     const generatedDoses = [];
-    for (let i = 0; i < cardData.totalDoses; i++) {
+    for (let i = 0; i < totalDosesToShow; i++) {
       generatedDoses.push({
         index: i,
         taken: history[i]?.taken || false,
         time: history[i]?.time || null,
       });
     }
+
     setDosesList(generatedDoses);
     setModalVisible(true);
   };
-
   // Função limpa para enviar ao banco
   const saveDosesToDb = async (newDoses: any[]) => {
     try {
@@ -268,7 +286,29 @@ useFocusEffect(
     openPicker();
   };
 
-  // 
+  const handleDeleteTreatment = (id: string | number) => {
+    Alert.alert(
+      "Excluir Medicamento",
+      "Tem certeza que deseja excluir este tratamento? Todo o histórico de doses será perdido e isso não pode ser desfeito.",
+      [
+        { text: "Cancelar", style: "cancel" },
+        {
+          text: "Excluir",
+          style: "destructive", // No iOS deixa o texto vermelho
+          onPress: async () => {
+            try {
+              await deleteTreatment(id);
+              loadData(); // Recarrega a lista para o card sumir da tela
+            } catch (error) {
+              console.log("Erro ao excluir:", error);
+              Alert.alert("Erro", "Não foi possível excluir o medicamento.");
+            }
+          }
+        }
+      ]
+    );
+  };
+
   const handleToggleDose = (index: number) => {
     // Bloqueia se tentar clicar na dose 0 sem definir o horário primeiro
     if (index === 0 && !dosesList[0].time) return;
@@ -277,9 +317,22 @@ useFocusEffect(
     const isNowTaken = !newDoses[index].taken;
     newDoses[index].taken = isNowTaken;
     
-    if (isNowTaken) newDoses[index].time = new Date().toISOString();
-    else newDoses[index].time = null;
+    if (isNowTaken) {
+      newDoses[index].time = new Date().toISOString();
+    } else {
+      newDoses[index].time = null; // Desmarcou a dose atual
+      
+      // Limpa os horários projetados das próximas se desmarcar a Dose 1
+      if (index === 0) {
+        for (let i = 1; i < newDoses.length; i++) {
+          if (!newDoses[i].taken) {
+            newDoses[i].time = null;
+          }
+        }
+      }
+    }
 
+    // Agora essas duas linhas estão dentro da função corretamente!
     setDosesList(newDoses);
     saveDosesToDb(newDoses);
   };
@@ -339,25 +392,31 @@ useFocusEffect(
       </View>
 
 
-      {/* === CABEÇALHO ROSA === */}
-      <View style={styles.pinkHeader}>
+      {/* === CABEÇALHO DEGRADÊ === */}
+      <LinearGradient 
+        colors={['#FF7A00', '#E52E71', '#5B51D8']} // Do Laranja para Rosa para Azul
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 0 }}
+        style={styles.gradientHeader}
+      >
         <View style={styles.headerTopRow}>
           <TouchableOpacity onPress={() => router.back()}>
             <Feather name="arrow-left" size={IconSize.lg} color={Colors.white}/>
           </TouchableOpacity>
           
-          <TouchableOpacity 
-            style={styles.newButton} 
+          <Button
+            title="Adicionar"
             onPress={() =>
-    router.push({
-      pathname: '/shared/pets/[petId]/treatments/add-treatment',
-      params: { petId: String(petId) },
-    })
-  }
-          >
-            <Feather name="plus" size={IconSize.sm} color={Colors.pinkMedium} />
-            <Text style={styles.newButtonText}>Novo</Text>
-          </TouchableOpacity>
+              router.push({
+                pathname: '/shared/pets/[petId]/treatments/add-treatment',
+                params: { petId: String(petId) },
+              })
+            }
+            variant="whiteOutline"
+            size="sm"
+            leftIcon={<Feather name="plus" size={16} color={Colors.orangeMedium} />}
+            fullWidth={false}
+          />
         </View>
 
         <View style={styles.headerTitleRow}>
@@ -365,7 +424,7 @@ useFocusEffect(
           <Text style={styles.headerTitle}>Medicamentos</Text>
         </View>
         <Text style={styles.headerSubtitle}>Luna</Text>
-      </View>
+      </LinearGradient>
 
 
       {/* === LISTA MEDICAMENTOS === */}
@@ -383,11 +442,13 @@ useFocusEffect(
           pathname: '/shared/pets/[petId]/treatments/add-treatment',
           params: { 
             petId: String(petId),
-            treatmentId: item.id, 
+            treatmentId: String(item.rawTreatment.id), 
             initialData: JSON.stringify(item) 
           },
         });
       }}
+      onDelete={() => handleDeleteTreatment(item.rawTreatment.id)}
+     
     />}
         contentContainerStyle={styles.listContainer}
         showsVerticalScrollIndicator={false}
@@ -404,9 +465,9 @@ useFocusEffect(
           <View style={{ backgroundColor: Colors.white, padding: 20, borderTopLeftRadius: 24, borderTopRightRadius: 24, maxHeight: '80%' }}>
             
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-              <Text style={{ fontSize: Typography.lg, fontWeight: 'bold', color: Colors.black }}>
-                {selectedCard?.medicamento} - Ciclo {selectedCard?.cycleIndex}
-              </Text>
+              <Text style={styles.modalTitle}>
+  {selectedCard?.medicamento} {!selectedCard?.rawTreatment?.data_fim ? '(Semanal)' : `- Ciclo ${selectedCard?.cycleIndex}`}
+</Text>
               <TouchableOpacity onPress={() => { setModalVisible(false); loadData(); }} hitSlop={15}>
                 <Feather name="x" size={24} color={Colors.textMuted} />
               </TouchableOpacity>
@@ -569,8 +630,7 @@ const styles = StyleSheet.create({
   badgeText: { color: Colors.white, fontSize: 11, fontWeight: '700' },
 
   // Estilos da Barra Rosa
-  pinkHeader: { 
-    backgroundColor: Colors.pinkMedium, 
+  gradientHeader: { 
     paddingHorizontal: Spacing.xl, 
     paddingTop: Spacing.xl, 
     paddingBottom: Spacing.xl 
@@ -585,4 +645,10 @@ const styles = StyleSheet.create({
   
   // Estilos da Lista
   listContainer: { padding: Spacing.xl },
+modalTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: Colors.black, 
+    flex: 1,
+  },
 });
