@@ -42,31 +42,31 @@
       "data_nascimento": "1997-01-16"
     },
     {
-      "nome": "Lara Silva",
-      "name": "Lara Silva",
-      "email": "larasilva@gmail.com",
-      "password": "123456",
-      "perfil": "tutor",
-      "isLoggedIn": true,
-      "criado_at": "2026-04-15T00:02:08.552Z",
-      "id": "KOWt08WIpAs",
-      "telefone": "37998661839",
-      "cpf": "74868757695",
-      "data_nascimento": "2000-01-01"
-    },
-    {
       "nome": "Marina Soares",
       "name": "Marina Soares",
       "email": "marina.soares@gmail.com",
       "password": "123456",
       "perfil": "veterinario",
-      "isLoggedIn": true,
+      "isLoggedIn": false,
       "criado_at": "2026-04-27T18:29:38.132Z",
       "id": "tqics_r6-54",
       "crmv": "SP-12345",
       "data_nascimento": "1983-04-27",
       "telefone": "(11) 99644-9949",
       "cnpj": "15.483.745/0001-26"
+    },
+    {
+      "nome": "lara",
+      "name": "lara",
+      "email": "larapslv11@gmail.com",
+      "password": "123456",
+      "perfil": "tutor",
+      "isLoggedIn": true,
+      "criado_at": "2026-05-03T13:38:08.666Z",
+      "id": "aO7fht2aNHI",
+      "telefone": "(31) 00000-0000",
+      "cpf": "152.436.259-23",
+      "data_nascimento": "2000-01-01"
     }
   ],
   "enderecos": [
@@ -89,16 +89,16 @@
       "id": "yhUH-CRpIl0"
     },
     {
-      "usuario_id": "KOWt08WIpAs",
-      "tipo": "residencial",
-      "logradouro": "Rua das flores",
-      "id": "Uj4RmTCfyrM"
-    },
-    {
       "usuario_id": "tqics_r6-54",
       "tipo": "trabalho",
       "logradouro": "Avenida Professor Jose Maria Alckmin, 256",
       "id": "TeYZY314TSM"
+    },
+    {
+      "usuario_id": "aO7fht2aNHI",
+      "tipo": "residencial",
+      "logradouro": "rua teste dos teste",
+      "id": "xu0D0s4lAoE"
     }
   ],
   "pets": [
@@ -160,16 +160,14 @@
       "id": "QmPw3KY_wKM"
     },
     {
-      "nome": "Nala",
-      "tutor_id": "KOWt08WIpAs",
-      "especie": "Cao",
-      "raca": "Golden",
+      "nome": "aurora",
+      "tutor_id": "aO7fht2aNHI",
+      "especie": "gata",
+      "raca": "vira-lata",
       "foto_url": null,
-      "criado_at": "2026-04-18T22:44:54.642Z",
-      "peso_kg": 25,
-      "data_nascimento": "2025-04-18",
-      "microchip": "982000987654325",
-      "id": "eIuEyzGxl2M"
+      "criado_at": "2026-05-03T13:39:27.450Z",
+      "peso_kg": 5,
+      "id": "gusWHqOvlPE"
     }
   ],
   "share_codes": [
@@ -240,6 +238,15 @@
       "data_reforco": "1",
       "alerta_reforco": true,
       "id": "QdEZ09o2bbM"
+    },
+    {
+      "pet_id": "gusWHqOvlPE",
+      "veterinario_id": null,
+      "nome_vacina": "v15",
+      "data_aplicacao": "01/01/2026",
+      "data_reforco": "01/05/2026",
+      "alerta_reforco": true,
+      "id": "kSj0grundLM"
     }
   ],
   "tratamentos": [
@@ -326,6 +333,16 @@
       "descricao": "Motivo: Tutor informou que paciente estava apatico\nDetalhe: Hemograma Completo\nAo confirmar que o paciente estava apatico e nao estava ingerindo alimentos a mais de 2 dias, soliciting um exame de sangue completo para investigar as possiveis causas",
       "data_evento": "2026-04-14T14:30:00.000Z",
       "id": "DTEOx0VTloc"
+    },
+    {
+      "pet_id": "eIuEyzGxl2M",
+      "usuario_id": "KOWt08WIpAs",
+      "perfil_autor": "tutor",
+      "veterinario_id": null,
+      "tipo": "consulta",
+      "descricao": "Motivo: c\nerg",
+      "data_evento": "2026-05-03T13:31:00.000Z",
+      "id": "1w6bhjpHm38"
     }
   ],
   "diario_pet": [
@@ -399,12 +416,49 @@
       "id": "vX9DsDXLqnU"
     },
     {
-      "pet_id": "eIuEyzGxl2M",
-      "servico": "Banho e tosa",
-      "data_hora": "2026-03-19T15:50:00.000Z",
+      "pet_id": "gusWHqOvlPE",
+      "servico": "banho",
+      "tipo": "Banho",
+      "data_hora": "2026-02-10T10:00:00.000Z",
       "recorrente": true,
-      "intervalo_dias": 7,
-      "id": "Yn8azarTiTM"
+      "intervalo_dias": 30,
+      "id": "_p-1NQOpmzI"
+    },
+    {
+      "pet_id": "gusWHqOvlPE",
+      "servico": "banho",
+      "tipo": "Banho",
+      "data_hora": "2026-02-10T10:00:00.000Z",
+      "recorrente": true,
+      "intervalo_dias": 30,
+      "id": "sYsV8vXTN7Q"
+    },
+    {
+      "pet_id": "gusWHqOvlPE",
+      "servico": "banho",
+      "tipo": "Banho",
+      "data_hora": "2026-02-10T10:00:00.000Z",
+      "recorrente": true,
+      "intervalo_dias": 30,
+      "id": "4QtD7VtcIv4"
+    },
+    {
+      "pet_id": "gusWHqOvlPE",
+      "servico": "banho",
+      "tipo": "Banho",
+      "data_hora": "2026-02-10T10:00:00.000Z",
+      "recorrente": true,
+      "intervalo_dias": 30,
+      "id": "MzNunbzzXeo"
+    },
+    {
+      "pet_id": "gusWHqOvlPE",
+      "servico": "TESTE LARA",
+      "tipo": "Lembrete",
+      "data_hora": "2026-01-01T01:01:00.000Z",
+      "recorrente": false,
+      "intervalo_dias": null,
+      "id": "H41W_a0WkNs"
     }
   ],
   "contatos_referencia": [
