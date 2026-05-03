@@ -1,18 +1,5 @@
 import React, { useState, useContext, useEffect } from 'react';
-import { 
-  View, 
-  Text, 
-  StyleSheet, 
-  TouchableOpacity,  
-  ScrollView, 
-  Switch,
-  Pressable,
-  Alert,
-  TextInput,
-  Platform,
-  Modal,
-} from 'react-native';
-
+import { View, Text, StyleSheet, TouchableOpacity,  ScrollView, Switch,Pressable,Alert,TextInput,Platform,Modal,} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context'; 
 import { Feather } from '@expo/vector-icons';
 import { useRouter, Stack, useLocalSearchParams } from 'expo-router';
@@ -80,39 +67,70 @@ const openModal = (title: string, items: string[], setFunction: (val: string) =>
   useEffect(() => {
     if (isEditing && initialData) {
       try{
-      const data = JSON.parse(initialData);
-      setName(data.medicamento || '');
-      const doseParts = splitValueAndUnit(data.dose, 'mg');
-      setDosageAmount(doseParts.amount);
-      setDosageUnit(doseParts.unit);
-      if (data.frequencia_horas) {
-        const horas = Number(data.frequencia_horas);
-        if (horas >= 24 && horas % 24 === 0) {
-          setFrequencyAmount(String(horas / 24));
-          setFrequencyUnit('dias');
-        } else {
-          setFrequencyAmount(String(horas));
-          setFrequencyUnit('horas');
+      const parsedData = JSON.parse(initialData);
+      const data = parsedData.rawTreatment || parsedData;
+      setName(data.medicamento || data.name || '');
+      if (data.dose || data.dosage) {
+          const doseParts = splitValueAndUnit(data.dose || data.dosage, 'mg');
+          setDosageAmount(doseParts.amount);
+          setDosageUnit(doseParts.unit);
         }
+      const freq = data.frequencia_horas || data.frequency;
+        if (freq) {
+          const horas = Number(freq);
+          if (horas >= 168 && horas % 168 === 0) {
+            setFrequencyAmount(String(horas / 168));
+            setFrequencyUnit('semanas');
+          } else if (horas >= 24 && horas % 24 === 0) {
+            setFrequencyAmount(String(horas / 24));
+            setFrequencyUnit('dias');
+          } else {
+            setFrequencyAmount(String(horas));
+            setFrequencyUnit('horas');
+          }
+        }
+      if (data.duracao_uso) {
+          const durParts = splitValueAndUnit(data.duracao_uso, 'dias');
+          setDurationAmount(durParts.amount);
+          setDurationUnit(durParts.unit);
+        }
+        if (data.recorrencia) {
+          setIsRecurrent(true);
+          const recParts = splitValueAndUnit(data.recorrencia, 'meses');
+          setCycleAmount(recParts.amount);
+          setCycleUnit(recParts.unit);
+
+          // Se tiver ciclos definidos, tira do "Uso Contínuo"
+          if (data.ciclos && Number(data.ciclos) > 0) {
+            setIsContinuous(false);
+            setCycles(String(data.ciclos));
+          } else {
+            setIsContinuous(true);
+            setCycles('');
+          }
+        } else {
+          setIsRecurrent(false);
+          setIsContinuous(true);
+        }
+        const formatToBR = (dateStr: string) => {
+          if (!dateStr) return '';
+          // Pega só a data e ignora a hora, caso exista (Ex: 2026-05-03T12:00:00 -> 2026-05-03)
+          const justDate = String(dateStr).split('T')[0];
+          const parts = justDate.split('-');
+          if (parts.length === 3) {
+            return `${parts[2]}/${parts[1]}/${parts[0]}`; 
+          }
+          return '';
+        };
+
+        setStartDate(formatToBR(data.data_inicio));
+        setEndDate(formatToBR(data.data_fim));
+
+      } catch (error) {
+        console.log("Erro ao carregar dados iniciais:", error);
       }
-      // Formatar as datas de ISO para BR (YYYY-MM-DD -> DD/MM/AAAA)
-      if (data.data_inicio) {
-        const [ano, mes, dia] = data.data_inicio.split('-');
-        setStartDate(`${dia}/${mes}/${ano}`);
-      }
-      if (data.data_fim) {
-        const [ano, mes, dia] = data.data_fim.split('-');
-        setEndDate(`${dia}/${mes}/${ano}`);
-        setIsRecurrent(false);
-      } else {
-        setEndDate('');
-        setIsRecurrent(true);
-      }
-    } catch (error) {
-      console.log("Erro ao carregar dados iniciais:", error);
     }
-  }
-}, [isEditing, initialData]);
+  }, [isEditing, initialData]);
   
  const formatToIso = (dateBr: string): string => {
   const parts = dateBr.split('/');
@@ -208,10 +226,44 @@ if (isRecurrent && isContinuous) {
   };
 
   const handleSave = async () => {
-    if (!name || !dosageAmount || !startDate) {
-      Alert.alert("Atenção", "Preencha pelo menos o Nome, Dosagem e Data de Início.");
+    if (!name || !dosageAmount || !frequencyAmount  || !startDate) {
+      Alert.alert("Atenção", 
+        "Por favor, preencha todos os campos principais (Nome, Dosagem, Frequência, Duração e Data de Início).");
       return;
     }
+
+    if (!isContinuous && (!durationAmount || !durationUnit)) {
+      Alert.alert("Erro", "Por favor, informe a duração do tratamento ou marque como uso contínuo.");
+      return;
+    }
+
+    if (isRecurrent && (!cycleAmount || !cycleUnit || !cycles)) {
+      Alert.alert("Erro", "Por favor, preencha todos os dados da repetição (intervalo e ciclos).");
+      return;
+    }
+      
+      if (!isContinuous && !cycles) {
+        Alert.alert(
+          "Atenção", 
+          "Você escolheu terminar por 'Quantidade de ciclos'. Por favor, informe quantos ciclos serão."
+        );
+        return;
+      }
+
+      const hoje = new Date();
+    hoje.setHours(0, 0, 0, 0); // Zera a hora para comparar apenas o dia
+
+    const dataInicioSelecionada = new Date(startDate);
+    
+    // Se estivermos criando um novo (não é edição) e a data for no passado
+    if (!isEditing && dataInicioSelecionada < hoje) {
+      Alert.alert(
+        "Data Inválida", 
+        "Não é possível cadastrar um tratamento com data de início anterior a hoje."
+      );
+      return;
+    }
+    
 
     try {
       
@@ -232,22 +284,43 @@ if (isRecurrent && isContinuous) {
     }
     const doseFinal = `${dosageAmount} ${dosageUnit}`.trim();
     const duracaoUso = `${durationAmount} ${durationUnit}`.trim(); 
-    const recorrenciaCiclo = isRecurrent ? `${cycleAmount} ${cycleUnit}`.trim() : null;
-    const numeroCiclos = isRecurrent && !isContinuous && cycles ? Number(cycles) : null; 
+    const recorrenciaCiclo = isRecurrent ? `${cycleAmount} ${cycleUnit}`.trim() : ""; 
+    const numeroCiclos = isRecurrent && !isContinuous && cycles ? Number(cycles) : 0; 
+    let duracaoEmDiasCalculada = 0;
+    if (!isContinuous && durationAmount && durationUnit) {
+      const durNum = Number(durationAmount);
+      const dUnit = durationUnit.toLowerCase();
+      if (dUnit.startsWith('dia')) duracaoEmDiasCalculada = durNum;
+      else if (dUnit.startsWith('semana')) duracaoEmDiasCalculada = durNum * 7;
+      else if (dUnit.startsWith('mes') || dUnit.startsWith('mês')) duracaoEmDiasCalculada = durNum * 30; // Aproximação
+    }
+    const duracaoUsoDb = isContinuous ? null : `${durationAmount} ${durationUnit}`.trim();
+    const dataFimDb = isContinuous ? null : dataFimFinal;
+    const diasParaGerar = isContinuous ? 7 : duracaoEmDiasCalculada;
 
-    const payload = {
+    let payload = {
       pet_id: String(petId),
       veterinario_id: user?.id || null,
       medicamento: name,
       dose: doseFinal,
       frequencia_horas: frequenciaFinal,
-      duracao_uso: duracaoUso, 
+      duracao_uso: duracaoUsoDb, 
       recorrencia: recorrenciaCiclo,
       ciclos: numeroCiclos,
       data_inicio: dataInicioFinal,
-      data_fim: dataFimFinal,
+      data_fim: dataFimDb,
       ativo: true,
+      historico_doses: undefined,
     };
+    if (isEditing && initialData) {
+      try {
+        const parsed = JSON.parse(initialData);
+        const original = parsed.rawTreatment || parsed;
+        payload = { ...original, ...payload };
+      } catch (e) {
+        console.log("Erro ao mesclar histórico:", e);
+      }
+    }
 
      if (isEditing) {
       await updateTreatment(treatmentId, payload);
@@ -313,7 +386,7 @@ if (isRecurrent && isContinuous) {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.inputSpacing}>
+        <View style={styles.cardBox}>
           <FormInput 
             label="Nome do Medicamento" 
             placeholder="Ex: Antibiótico" 
@@ -322,37 +395,24 @@ if (isRecurrent && isContinuous) {
           />
         </View>
 
-       <View style={[styles.row, styles.inputSpacing]}>
-  <View style={[styles.flex1, { marginRight: Spacing.sm }]}>
-    <FormInput 
-      label="Dosagem" 
-      placeholder="Ex: 500" 
-      value={dosageAmount} 
-      onChangeText={setDosageAmount} 
-      keyboardType="numeric"
-    />
-  </View>
-  <View style={styles.flex1}>
-    <Pressable onPress={() => openModal('Unidade', ['mg', 'g', 'cp', 'amp', 'seringa', 'ml', 'l', 'caneta'], setDosageUnit)}>
-      <View pointerEvents="none">
-        <FormInput label="Unidade" value={dosageUnit} editable={false} placeholder="Selecione" />
-      </View>
-    </Pressable>
-  </View>
-</View>
-
-      {/* === FREQUÊNCIA DA DOSE  */}
-        <View style={[styles.row, styles.inputSpacing]}>
-          <View style={[styles.flex1, { marginRight: Spacing.sm }]}>
-            <FormInput 
-              label="Frequência" 
-              placeholder="Ex: 12" 
-              value={frequencyAmount} 
-              onChangeText={setFrequencyAmount} 
-              keyboardType="numeric"
-            />
+       <View style={styles.row}>
+          <View style={[styles.cardBox, styles.flex1, { marginRight: Spacing.md, marginBottom: 0 }]}>
+            <FormInput label="Dosagem" placeholder="Ex: 500" value={dosageAmount} onChangeText={setDosageAmount} keyboardType="numeric" />
           </View>
-          <View style={styles.flex1}>
+          <View style={[styles.cardBox, styles.flex1, { marginBottom: 0 }]}>
+            <Pressable onPress={() => openModal('Unidade', ['mg', 'g', 'cp', 'amp', 'seringa', 'ml', 'l', 'caneta'], setDosageUnit)}>
+              <View pointerEvents="none">
+                <FormInput label="Unidade" value={dosageUnit} editable={false} placeholder="Selecione" />
+              </View>
+            </Pressable>
+          </View>
+        </View>
+      {/* === FREQUÊNCIA DA DOSE  */}
+        <View style={styles.row}>
+          <View style={[styles.cardBox, styles.flex1, { marginRight: Spacing.md, marginBottom: 0 }]}>
+            <FormInput label="Frequência" placeholder="Ex: 12" value={frequencyAmount} onChangeText={setFrequencyAmount} keyboardType="numeric" />
+          </View>
+          <View style={[styles.cardBox, styles.flex1, { marginBottom: 0 }]}>
             <Pressable onPress={() => openModal('Tempo', ['horas', 'dias', 'semanas'], setFrequencyUnit)}>
               <View pointerEvents="none">
                 <FormInput label="Tempo" value={frequencyUnit} editable={false} placeholder="Selecione" />
@@ -360,20 +420,45 @@ if (isRecurrent && isContinuous) {
             </Pressable>
           </View>
         </View>
+        {/* === TOGGLE USO CONTÍNUO === */}
+        <View style={[styles.toggleGroup, { marginBottom: Spacing.lg }]}>
+          <View style={styles.toggleTextCol}>
+            <Text style={styles.labelToggle}>Uso contínuo?</Text>
+            <Text style={styles.toggleSubtitle}>Tratamento sem data para acabar</Text>
+          </View>
+          <Switch 
+            trackColor={{ false: Colors.borderStrong, true: Colors.pinkMedium }} 
+            thumbColor={Colors.white} 
+            onValueChange={(val) => {
+              setIsContinuous(val);
+              if (val) {
+                
+                setDurationAmount(''); 
+                setEndDate(''); 
+                setIsRecurrent(false); 
+              }
+            }} 
+            value={isContinuous} 
+          />
+        </View>
 
         {/* === DURAÇÃO DO USO */}
-        <View style={[styles.row, styles.inputSpacing]}>
-          <View style={[styles.flex1, { marginRight: Spacing.sm }]}>
+        <View style={[styles.row, isContinuous && { opacity: 0.5 }]}>
+          <View style={[styles.cardBox, styles.flex1, { marginRight: Spacing.md, marginBottom: 0 }]}>
             <FormInput 
               label="Duração" 
               placeholder="Quantidade" 
               value={durationAmount} 
               onChangeText={setDurationAmount} 
-              keyboardType="numeric"
+              keyboardType="numeric" 
+              editable={!isContinuous} 
             />
           </View>
-          <View style={styles.flex1}>
-            <Pressable onPress={() => openModal('Período', ['dias', 'semanas', 'meses'], setDurationUnit)}>
+          <View style={[styles.cardBox, styles.flex1, { marginBottom: 0 }]}>
+            <Pressable 
+              disabled={isContinuous} 
+              onPress={() => openModal('Período', ['dias', 'semanas', 'meses'], setDurationUnit)}
+            >
               <View pointerEvents="none">
                 <FormInput label="Período" value={durationUnit} editable={false} placeholder="Selecione" />
               </View>
@@ -382,39 +467,40 @@ if (isRecurrent && isContinuous) {
         </View>
 
         {/* === TOGGLE RECORRENTE === */}
-        <View style={[styles.toggleGroup, { marginBottom: Spacing.lg }]}>
+        <View style={[styles.toggleGroup, isContinuous && { opacity: 0.5 }]}>
           <View style={styles.toggleTextCol}>
             <Text style={styles.labelToggle}>Repetir este tratamento?</Text>
             <Text style={styles.toggleSubtitle}>Ex: Repetir os 5 dias a cada 2 meses</Text>
           </View>
-          <Switch
-            trackColor={{ false: Colors.borderStrong, true: Colors.pinkMedium }}
+          <Switch 
+            trackColor={{ false: Colors.borderStrong, true: Colors.pinkMedium }} 
             thumbColor={Colors.white} 
-            onValueChange={(val) => {
-              setIsRecurrent(val);
-              if (val) setIsContinuous(true); // Se ativou, assume uso contínuo pro futuro
-            }}
-            value={isRecurrent}
+            disabled={isContinuous} 
+            onValueChange={(val) => { 
+              setIsRecurrent(val); 
+            }} 
+            value={isRecurrent} 
           />
         </View>
 
         {/* === CICLO DE REPETIÇÃO (Só aparece se o Switch estiver ligado) === */}
-        {isRecurrent && (
-          <View style={{ backgroundColor: Colors.white, padding: 15, borderRadius: Radius.md, marginBottom: 20 }}>
-            <Text style={[styles.label, { marginBottom: 10, color: Colors.pinkMedium }]}>De quanto em quanto tempo?</Text>
-            
-            <View style={[styles.row, styles.inputSpacing]}>
-              <View style={[styles.flex1, { marginRight: Spacing.sm }]}>
+        {isRecurrent && !isContinuous && (
+          <>
+            <View style={styles.row}>
+              {/* Intervalo numérico (Ex: 2) */}
+              <View style={[styles.cardBox, styles.flex1, { marginRight: Spacing.md, marginBottom: 0 }]}>
                 <FormInput 
                   label="Repetir a cada" 
                   placeholder="Ex: 2" 
                   value={cycleAmount} 
                   onChangeText={setCycleAmount} 
-                  keyboardType="numeric"
+                  keyboardType="numeric" 
                 />
               </View>
-              <View style={styles.flex1}>
-                <Pressable onPress={() => openModal('Repetir em', ['semanas', 'meses', 'anos'], setCycleUnit)}>
+
+              {/* Unidade de tempo (Ex: meses) */}
+              <View style={[styles.cardBox, styles.flex1, { marginBottom: 0 }]}>
+                <Pressable onPress={() => openModal('Repetição', ['semanas', 'meses', 'anos'], setCycleUnit)}>
                   <View pointerEvents="none">
                     <FormInput label="Período" value={cycleUnit} editable={false} placeholder="Selecione" />
                   </View>
@@ -422,77 +508,35 @@ if (isRecurrent && isContinuous) {
               </View>
             </View>
 
-            {/* === FIM DO TRATAMENTO === */}
-            <View style={styles.inputSpacing}>
-              <Pressable onPress={() => openModal('Término definitivo', ['Uso contínuo', 'Quantidade de ciclos'], (val) => setIsContinuous(val === 'Uso contínuo'))}>
-                <View pointerEvents="none">
-                  <FormInput 
-                    label="O tratamento todo termina quando?" 
-                    value={isContinuous ? "Uso contínuo (Sem fim)" : "Por quantidade de ciclos"} 
-                    editable={false} 
-                    placeholder="Selecione"
-                  />
-                </View>
-              </Pressable>
-            </View>
-
-            {/* SE O USUÁRIO ESCOLHER QUANTIDADE DE CICLOS, MOSTRA ESTE BLOCO */}
-            {!isContinuous && (
-              <View style={[styles.row, styles.inputSpacing, { marginTop: Spacing.sm, alignItems: 'center' }]}>
-                <View style={[styles.flex1, { marginRight: Spacing.md }]}>
-                  <FormInput 
-                    label="Quantos ciclos?" 
-                    placeholder="Ex: 3" 
-                    value={cycles} 
-                    onChangeText={setCycles} 
-                    keyboardType="numeric"
-                  />
-                </View>
-          </View>
-            )}
-            </View>
-        )}       
-        <View style={styles.row}>
-          {/* === DATA DE INÍCIO === */}
-          <View style={[styles.flex1, { marginRight: Spacing.md }]}>
-            <Text style={styles.label}>Data de Início</Text>
-            <View style={styles.dateInput}>
-              <TextInput 
-                style={[styles.dateTextInput, { outlineStyle: 'none' } as any]}
-                placeholder="DD/MM/AAAA"
-                placeholderTextColor={Colors.textMuted}
-                value={startDate}
-                onChangeText={(t) => handleDateInput(t, setStartDate)}
-                keyboardType="numeric"
-                maxLength={10}
-                selectTextOnFocus={true}
+            {/* Número exato de ciclos */}
+            <View style={[styles.cardBox, { marginTop: Spacing.md }]}>
+              <FormInput 
+                label="Número total de ciclos" 
+                placeholder="Ex: 3" 
+                value={cycles} 
+                onChangeText={setCycles} 
+                keyboardType="numeric" 
               />
+            </View>
+          </>
+        )}
+          {/* === DATA DE INÍCIO === */}
+          <View style={styles.row}>
+          <View style={[styles.cardBox, styles.flex1, { marginRight: Spacing.md, marginBottom: 0 }]}>
+            <Text style={styles.label}>Data de Início</Text>
+            <View style={[styles.dateInput, { borderWidth: 0, paddingHorizontal: 0, backgroundColor: 'transparent' }]}>
+              <TextInput style={[styles.dateTextInput, { outlineStyle: 'none' } as any]} placeholder="DD/MM/AAAA" placeholderTextColor={Colors.textMuted} value={startDate} onChangeText={(t) => handleDateInput(t, setStartDate)} keyboardType="numeric" maxLength={10} selectTextOnFocus={true} />
               <TouchableOpacity onPress={() => openPicker('start')} hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}>
                 <Feather name="calendar" size={IconSize.md} color={Colors.textMuted} />
               </TouchableOpacity>
             </View>
           </View>
 
-          {/* === DATA DE TÉRMINO === */}
-          <View style={styles.flex1}>
+          <View style={[styles.cardBox, styles.flex1, { marginBottom: 0 }, isRecurrent && { opacity: 0.5 }]}>
             <Text style={styles.label}>Data de Término</Text>
-            <View style={[styles.dateInput, isRecurrent && { opacity: 0.5 }]}>
-             <TextInput 
-                style={[styles.dateTextInput, { outlineStyle: 'none' } as any]}
-                placeholder="DD/MM/AAAA"
-                placeholderTextColor={Colors.textMuted}
-                value={endDate}
-                onChangeText={(t) => handleDateInput(t, setEndDate)}
-                keyboardType="numeric"
-                maxLength={10}
-                editable={!isRecurrent}
-                selectTextOnFocus={true} 
-              />
-              <TouchableOpacity 
-                onPress={() => openPicker('end')} 
-                disabled={isRecurrent}
-                hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}
-              >
+            <View style={[styles.dateInput, { borderWidth: 0, paddingHorizontal: 0, backgroundColor: 'transparent' }]}>
+              <TextInput style={[styles.dateTextInput, { outlineStyle: 'none' } as any]} placeholder="DD/MM/AAAA" placeholderTextColor={Colors.textMuted} value={endDate} onChangeText={(t) => handleDateInput(t, setEndDate)} keyboardType="numeric" maxLength={10} editable={!isRecurrent} selectTextOnFocus={true} />
+              <TouchableOpacity onPress={() => openPicker('end')} disabled={isRecurrent} hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}>
                 <Feather name="calendar" size={IconSize.md} color={Colors.textMuted} />
               </TouchableOpacity>
             </View>
@@ -508,6 +552,7 @@ if (isRecurrent && isContinuous) {
               onChange={handleDateChange}
               themeVariant="light"
               textColor="#000000"
+              minimumDate={new Date()}
             />
             
             {/* Botão de confirmar exclusivo para o iOS fechar o calendário */}
@@ -533,19 +578,15 @@ if (isRecurrent && isContinuous) {
 
        <View style={styles.buttonGroup}>
           <View style={styles.flex1}>
-            <Button 
-              title="Cancelar" 
-              variant="outline" 
-              onPress={() => router.back()} 
-            />
+            <Button title="Cancelar" variant="outline" onPress={() => router.back()} />
           </View>
           <View style={{ width: Spacing.md }} />
           <View style={styles.flex1}>
             <Button 
               title="Salvar" 
-              variant="secondary" 
               onPress={handleSave} 
-              
+              style={{ backgroundColor: Colors.blueMedium, borderColor: Colors.blueMedium }} 
+              textStyle={{ color: Colors.white }} 
             />
           </View>
         </View>
@@ -689,5 +730,23 @@ const styles = StyleSheet.create({
   buttonGroup: { 
     flexDirection: 'row', justifyContent: 'space-between', 
     paddingBottom: Spacing.xl 
+  },
+  // Adicione isso junto com os outros estilos
+  cardBox: {
+    backgroundColor: Colors.white,
+    borderRadius: Radius.lg,
+    padding: Spacing.lg,
+    marginBottom: Spacing.lg,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 4,
+    elevation: 2,
+    borderWidth: 1,
+    borderColor: 'rgba(0,0,0,0.03)'
+  },
+  rowNoMargin: { 
+    flexDirection: 'row', 
+    justifyContent: 'space-between' 
   },
 });

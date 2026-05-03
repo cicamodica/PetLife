@@ -12,10 +12,13 @@ export interface TreatmentPayload {
   data_inicio: string; 
   data_fim: string | null;
   ativo: boolean;
+  recorrencia?: string | null;
+  ciclos?: number | null;
+  historico_doses?: any;
 }
 
 export interface Treatment extends TreatmentPayload {
-  id: number;
+ id: string | number;
 }
 
 
@@ -57,5 +60,14 @@ export async function updateTreatment(id: string | number, data: TreatmentPayloa
     body: JSON.stringify(data),
   });
   if (!response.ok) throw new Error('Erro ao atualizar tratamento');
+  return response.json();
+}
+
+export async function deleteTreatment(id: string | number) {
+  const response = await fetch(`${BASE_URL}/tratamentos/${id}`, {
+    method: 'DELETE',
+  });
+  
+  if (!response.ok) throw new Error('Erro ao deletar tratamento');
   return response.json();
 }

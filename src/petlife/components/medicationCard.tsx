@@ -3,6 +3,8 @@ import { View, Text, StyleSheet,TouchableOpacity } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { Colors, Spacing } from '@/constants/theme'; 
 import { Card, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
+import { TrashIcon } from './icons';
+
 
 
 export interface Medication {
@@ -27,20 +29,16 @@ interface Props {
   data: Medication;
   onEdit: () => void; 
   onPress: () => void;
+  onDelete: () => void;
 }
 
-export function MedicationCard({ data, onEdit, onPress }: Props) {
-
+export function MedicationCard({ data, onEdit, onPress, onDelete}: Props) {
+   const isContinuousTreatment = !data.data_fim;
+   
   // Escolhe as cores dependendo da tag
   const getTagColors = (status: string) => {
-    switch (status) {
-      case 'A iniciar':
-        return { bg: '#E8F5E9', text: '#2E7D32' }; 
-      case 'Encerrado':
-        return { bg: '#FFEBEE', text: '#C62828' }; 
-      default:
-        return { bg: '#E3F2FD', text: '#1565C0' }; 
-    }
+    if (status === 'Encerrado') return { bg: '#FFEBEE', text: '#C62828' }; 
+    return { bg: '#7091F5', text: '#FFFFFF' }; 
   };
 
 const colors = getTagColors(data.type ?? 'Ativo');
@@ -56,9 +54,8 @@ const colors = getTagColors(data.type ?? 'Ativo');
         <CardHeader>
           <View style={styles.headerRow}>
             <View style={{ flex: 1 }}>
-              <CardTitle style={styles.title}>{data.medicamento || data.name}</CardTitle>
-              {/* Mostra o indicador de ciclo se houver mais de 1 */}
-              {data.totalCycles && data.totalCycles > 1 && (
+              <CardTitle style={[styles.title, { color: Colors.pinkMedium }]}>{data.medicamento || data.name}</CardTitle>
+              {!isContinuousTreatment && data.totalCycles && data.totalCycles > 1 && (
                 <Text style={{ fontSize: 12, color: Colors.pinkMedium, fontWeight: 'bold', marginTop: 2 }}>
                   Ciclo {data.cycleIndex} de {data.totalCycles}
                 </Text>
@@ -66,12 +63,16 @@ const colors = getTagColors(data.type ?? 'Ativo');
             </View>
             
             <View style={styles.rightActions}>
-              <View style={{ backgroundColor: colors.bg, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 16, marginRight: 8 }}>
-                <Text style={{ color: colors.text, fontSize: 12, fontWeight: 'bold' }}>{data.type || 'Ativo'}</Text>
+              <View style={{ backgroundColor: getTagColors(data.type).bg, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 16, marginRight: 8 }}>
+                <Text style={{ color: getTagColors(data.type).text, fontSize: 12, fontWeight: 'bold' }}>{data.type || 'Ativo'}</Text>
               </View>
 
-              <TouchableOpacity onPress={onEdit} hitSlop={15}>
+              <TouchableOpacity onPress={onEdit} hitSlop={15} style={{ marginRight: 16 }}>
                 <Feather name="edit-2" size={18} color={Colors.info} />
+              </TouchableOpacity>
+
+              <TouchableOpacity onPress={onDelete} hitSlop={15}>
+                <Feather name="trash-2" size={18} color={Colors.danger} />
               </TouchableOpacity>
             </View>
           </View>
@@ -84,21 +85,21 @@ const colors = getTagColors(data.type ?? 'Ativo');
         <CardFooter style={{ flexDirection: 'column', alignItems: 'stretch', gap: 10 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <Feather name="clock" size={14} color={Colors.textMuted} />
+            
+            
             <Text style={{ marginLeft: 6, color: Colors.textMuted }}>
-              {data.data_fim || data.endDate || 'Uso Contínuo'}
+              {isContinuousTreatment ? 'Uso Contínuo' : (data.data_fim || data.endDate)}
             </Text>
           </View>
 
-          {/* === BARRA DE PROGRESSO === */}
-          {!!data.totalDoses && (
+          
+          {!isContinuousTreatment && !!data.totalDoses && (
             <View style={{ marginTop: 8 }}>
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 }}>
                 <Text style={{ fontSize: 12, color: Colors.textMuted }}>Progresso do ciclo</Text>
                 <Text style={{ fontSize: 12, color: Colors.pinkMedium, fontWeight: 'bold' }}>{progressPercent}%</Text>
               </View>
-              
               <View style={{ height: 6, backgroundColor: Colors.border, borderRadius: 3, overflow: 'hidden' }}>
-                
                 <View style={{ width: `${progressPercent}%`, height: '100%', backgroundColor: Colors.pinkMedium }} />
               </View>
             </View>
