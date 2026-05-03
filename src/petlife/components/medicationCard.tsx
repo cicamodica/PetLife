@@ -1,29 +1,35 @@
 import React from 'react';
 import { View, Text, StyleSheet,TouchableOpacity } from 'react-native';
 import { Feather } from '@expo/vector-icons';
-import { Colors, Spacing, Radius, Typography, Shadows, IconSize } from '@/constants/theme'; 
+import { Colors, Spacing } from '@/constants/theme'; 
 import { Card, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+
 
 export interface Medication {
   id: string;
-  medicamento: string;      // Nome vindo do banco
-  name?: string;           // Fallback para nomes antigos se houver
-  dose: string;             // vindo do banco
-  dosage?: string;          // Fallback
-  frequencia_horas: string | number; // vindo do banco
-  frequency?: string;       // Fallback
+  medicamento: string;     
+  name?: string;           
+  dose: string;             
+  dosage?: string;          
+  frequencia_horas: string | number; 
+  frequency?: string;       
   type?: string;
-  data_fim?: string | null; // vindo do banco
-  endDate?: string;         // Fallback
+  data_fim?: string | null; 
+  endDate?: string;         
+  cycleIndex?: number; 
+  totalCycles?: number;
+  totalDoses?: number; 
+  dosesTaken?: number; 
+  rawTreatment?: any;  
 }
 
 interface Props {
   data: Medication;
-  onEdit: () => void; // Avisando que o card agora recebe uma função de clique
+  onEdit: () => void; 
+  onPress: () => void;
 }
 
-export function MedicationCard({ data, onEdit }: Props) {
+export function MedicationCard({ data, onEdit, onPress }: Props) {
 
   // Escolhe as cores dependendo da tag
   const getTagColors = (status: string) => {
@@ -38,43 +44,69 @@ export function MedicationCard({ data, onEdit }: Props) {
   };
 
 const colors = getTagColors(data.type ?? 'Ativo');
+// Calcula a porcentagem da barra de progresso
+  const progressPercent = data.totalDoses 
+    ? Math.min(100, Math.round(((data.dosesTaken || 0) / data.totalDoses) * 100)) 
+    : 0;
+
   return (
-    <Card style={styles.cardContainer}>
-      
-      {/* Cabeçalho do Card: Agrupa o Título, o Badge e a Descrição (dosagem) */}
-      <CardHeader>
-        <View style={styles.headerRow}>
-          <CardTitle style={styles.title}>{data.name}</CardTitle>
-          
-          <View style={styles.rightActions}>
-            <View style={{ backgroundColor: colors.bg, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 16, marginRight: 8 }}>
-              <Text style={{ color: colors.text, fontSize: 12, fontWeight: 'bold' }}>
-                {data.type || 'Ativo'}
-              </Text>
-            </View>
-
-            {/* BOTÃO DE EDITAR (LÁPIS) */}
-            <TouchableOpacity onPress={onEdit} hitSlop={15}>
-              <Feather name="edit-2" size={18} color={Colors.info} />
-            </TouchableOpacity>
-          </View>
-        </View>
+    <TouchableOpacity onPress={onPress} activeOpacity={0.8}>
+      <Card style={styles.cardContainer}>
         
-        {/* CardDescription já vem com a cor textMuted e o tamanho correto */}
-        <CardDescription>
-          {data.dose || data.dosage} • {data.frequencia_horas || data.frequency}
-        </CardDescription>
-      </CardHeader>
+        <CardHeader>
+          <View style={styles.headerRow}>
+            <View style={{ flex: 1 }}>
+              <CardTitle style={styles.title}>{data.medicamento || data.name}</CardTitle>
+              {/* Mostra o indicador de ciclo se houver mais de 1 */}
+              {data.totalCycles && data.totalCycles > 1 && (
+                <Text style={{ fontSize: 12, color: Colors.pinkMedium, fontWeight: 'bold', marginTop: 2 }}>
+                  Ciclo {data.cycleIndex} de {data.totalCycles}
+                </Text>
+              )}
+            </View>
+            
+            <View style={styles.rightActions}>
+              <View style={{ backgroundColor: colors.bg, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 16, marginRight: 8 }}>
+                <Text style={{ color: colors.text, fontSize: 12, fontWeight: 'bold' }}>{data.type || 'Ativo'}</Text>
+              </View>
 
-      {/* Rodapé do Card: Já vem com flexDirection='row' e gap configurados no Design System */}
-      <CardFooter>
-        <Feather name="clock" size={14} color={Colors.textMuted} />
-        <Text style={{ marginLeft: 6, color: Colors.textMuted }}>
-          {data.data_fim || data.endDate || 'Uso Contínuo'}
-        </Text>
-      </CardFooter>
+              <TouchableOpacity onPress={onEdit} hitSlop={15}>
+                <Feather name="edit-2" size={18} color={Colors.info} />
+              </TouchableOpacity>
+            </View>
+          </View>
+          
+          <CardDescription>
+            {data.dose || data.dosage} • a cada {data.frequencia_horas || data.frequency}h
+          </CardDescription>
+        </CardHeader>
 
-    </Card>
+        <CardFooter style={{ flexDirection: 'column', alignItems: 'stretch', gap: 10 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <Feather name="clock" size={14} color={Colors.textMuted} />
+            <Text style={{ marginLeft: 6, color: Colors.textMuted }}>
+              {data.data_fim || data.endDate || 'Uso Contínuo'}
+            </Text>
+          </View>
+
+          {/* === BARRA DE PROGRESSO === */}
+          {!!data.totalDoses && (
+            <View style={{ marginTop: 8 }}>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 }}>
+                <Text style={{ fontSize: 12, color: Colors.textMuted }}>Progresso do ciclo</Text>
+                <Text style={{ fontSize: 12, color: Colors.pinkMedium, fontWeight: 'bold' }}>{progressPercent}%</Text>
+              </View>
+              
+              <View style={{ height: 6, backgroundColor: Colors.border, borderRadius: 3, overflow: 'hidden' }}>
+                
+                <View style={{ width: `${progressPercent}%`, height: '100%', backgroundColor: Colors.pinkMedium }} />
+              </View>
+            </View>
+          )}
+        </CardFooter>
+
+      </Card>
+    </TouchableOpacity>
   );
 }
 
