@@ -1,15 +1,15 @@
 import { View, Text, StyleSheet, TouchableOpacity, Pressable }   from "react-native";
-import {Ionicons } from '@expo/vector-icons';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardAction, CardFooter } from '@/components/ui/card';
-import { ShieldIcon } from '@/components/icons';
+import { ShieldIcon, PencilIcon, TrashIcon } from '@/components/icons';
 import { Spacing, Radius } from '@/constants/theme';
 
 interface VaccineCardProps {
   data: any;
   onDelete: () => void;
+  onEdit: () => void;
 }
 
-export default function VaccineCard({ data, onDelete }: VaccineCardProps) {
+export default function VaccineCard({ data, onDelete, onEdit }: VaccineCardProps) {
   console.log("O que tem no data do Card?", data);
     return (
 
@@ -62,17 +62,30 @@ export default function VaccineCard({ data, onDelete }: VaccineCardProps) {
     <CardDescription>1 Dose - Aplicada</CardDescription>
   </View>
 
-  {/* Trocamos para Pressable e colocamos um console.log para testar */}
-  <Pressable 
-    onPress={() => {
-      console.log("CLICOU NA LIXEIRA DA VACINA:", data?.id);
-      onDelete();
-    }} 
-    hitSlop={15}
-    style={{ padding: 5, zIndex: 10 }} // O zIndex garante que ele fique por cima
-  >
-    <Ionicons name="trash-outline" size={24} color="#E53E3E" />
-  </Pressable>
+   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+          
+          {/* Botão de Editar */}
+          <Pressable 
+            onPress={onEdit} 
+            hitSlop={15}
+            style={{ padding: 8 }} 
+          >
+            <PencilIcon size={20} color="#3182CE" />
+          </Pressable>
+
+          {/* Botão de Excluir */}
+          <Pressable 
+            onPress={() => {
+              console.log("CLICOU NA LIXEIRA DA VACINA:", data?.id);
+              onDelete();
+            }} 
+            hitSlop={15}
+            style={{ padding: 8 }}
+          >
+            <TrashIcon size={20} color="#E53E3E" />
+          </Pressable>
+
+        </View>
 </CardFooter>
 
      
