@@ -1,10 +1,20 @@
 import { FormInput } from "@/components/form-input";
 import GradientButton from "@/components/gradient-button";
+import {
+  Colors,
+  FontFamily,
+  Spacing,
+  Typography,
+  Radius,
+} from "@/constants/theme";
 import { UserContext } from "@/contexts/userContext";
 import { ChangePassword } from "@/lib/changePasswordApi";
 import { useRouter } from "expo-router";
 import { Dispatch, SetStateAction, useContext, useState } from "react";
-import { Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
+import { AsteriskIcon } from "@/components/icons";
+import GoBackButton from "@/components/go-back-button";
 
 const MIN_PASSWORD_LEN = 5;
 
@@ -56,25 +66,27 @@ const ChangePasswordScreen = () => {
     ChangePassword(user?.id, newPassword, updateUserContext);
   };
 
-  if (loading) return <Text>...</Text>;
-
-  if (done === true) {
-    return (
-      <View>
-        <Text>Senha redefinida com sucesso!</Text>
-        <GradientButton
-          text="Retornar para o perfil"
-          handlePress={() => router.navigate(navigateUrl)}
-        />
-      </View>
-    );
-  }
+  if (loading) return <Text style={styles.loading}>...</Text>;
 
   return (
-    <View>
-      <Text>Redefinição de senha</Text>
-      <Text>Preencha os campos abaixo com sua nova senha</Text>
-      {error && <Text>{error}</Text>}
+    <View style={styles.changePassword}>
+      <GoBackButton style={{ position: "absolute", top: "5%" }} />
+      <LinearGradient
+        style={styles.gradientIcon}
+        colors={[Colors.orangeMedium, Colors.pinkMedium]}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1.5, y: 2 }}
+        locations={[0.01, 0.5]}
+      >
+        <AsteriskIcon />
+      </LinearGradient>
+      <Text style={styles.title}>Redefinição de senha</Text>
+      <Text style={done ? styles.subtitleDone : styles.subtitle}>
+        {done
+          ? "Senha redefinida com sucesso!"
+          : "Preencha os campos abaixo com sua nova senha"}
+      </Text>
+      {error && <Text style={styles.error}>{error}</Text>}
       <ChangePasswordForm
         requireCurrent
         currentPassword={currentPassword}
@@ -83,7 +95,9 @@ const ChangePasswordScreen = () => {
         setCurrentPassword={setCurrentPassword}
         setnewPassword={setnewPassword}
         setnewPasswordConfirmation={setnewPasswordConfirmation}
-        handleSubmit={handleSubmit}
+        handleSubmit={done ? () => router.navigate(navigateUrl) : handleSubmit}
+        buttonText={done ? "Retornar para o perfil" : "Redefinir"}
+        hideInputs={done}
       />
     </View>
   );
@@ -95,11 +109,13 @@ interface ChangePasswordForm {
   requireCurrent: boolean;
   currentPassword?: string;
   newPassword: string;
+  buttonText: string;
   newPasswordConfirmation: string;
   setCurrentPassword?: Dispatch<SetStateAction<string>>;
   setnewPassword: Dispatch<SetStateAction<string>>;
   setnewPasswordConfirmation: Dispatch<SetStateAction<string>>;
   handleSubmit: () => void;
+  hideInputs?: boolean;
 }
 
 const ChangePasswordForm = ({
@@ -111,30 +127,94 @@ const ChangePasswordForm = ({
   setnewPassword,
   setnewPasswordConfirmation,
   handleSubmit,
+  buttonText,
+  hideInputs = false,
 }: ChangePasswordForm) => {
   return (
     <View>
-      {requireCurrent && (
+      {requireCurrent && !hideInputs && (
         <FormInput
-          placeholder=""
+          placeholder="******"
           label="Senha atual"
           value={currentPassword}
           onChangeText={setCurrentPassword}
+          secureTextEntry={true}
         />
       )}
-      <FormInput
-        placeholder=""
-        label="Nova senha"
-        value={newPassword}
-        onChangeText={setnewPassword}
-      />
-      <FormInput
-        placeholder=""
-        label="Confirmar nova senha"
-        value={newPasswordConfirmation}
-        onChangeText={setnewPasswordConfirmation}
-      />
-      <GradientButton text="Redefinir" handlePress={handleSubmit} />
+      {!hideInputs && (
+        <>
+          <FormInput
+            placeholder="******"
+            label="Nova senha"
+            value={newPassword}
+            onChangeText={setnewPassword}
+            secureTextEntry={true}
+          />
+          <FormInput
+            secureTextEntry={true}
+            placeholder="******"
+            label="Confirmação"
+            value={newPasswordConfirmation}
+            onChangeText={setnewPasswordConfirmation}
+          />
+        </>
+      )}
+      <View style={styles.submitButtonWrapper}>
+        <GradientButton text={buttonText} handlePress={handleSubmit} />
+      </View>
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  loading: {
+    position: "absolute",
+    top: "50%",
+    left: "50%",
+  },
+  goBack: {
+    width: 20,
+    height: 20,
+    backgroundColor: "red",
+    zIndex: 1,
+    position: "absolute",
+    top: "2%",
+  },
+  changePassword: {
+    margin: Spacing.xxl,
+    flex: 1,
+    justifyContent: "center",
+  },
+  title: {
+    fontSize: Typography.xxl,
+    fontFamily: FontFamily.primary,
+    textAlign: "center",
+    marginBottom: Spacing.xl,
+  },
+  subtitle: {
+    textAlign: "center",
+    marginBottom: Spacing.xxl,
+  },
+  subtitleDone: {
+    textAlign: "center",
+    marginBottom: Spacing.xxl,
+    color: Colors.success,
+  },
+  submitButtonWrapper: {
+    marginTop: Spacing.xl,
+  },
+  error: {
+    color: Colors.danger,
+  },
+  gradientIcon: {
+    width: 65,
+    borderRadius: Radius.lg,
+    marginBottom: Spacing.md,
+    left: "50%",
+    transform: [
+      {
+        translateX: "-50%",
+      },
+    ],
+  },
+});
