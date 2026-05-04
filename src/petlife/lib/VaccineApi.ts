@@ -1,4 +1,5 @@
 import { getJsonServerBaseUrl } from "@/lib/jsonServerBaseUrl";
+import { Server } from "lucide-react-native";
 
 export type JsonVacinaPayload = {
   pet_id: string | number;
@@ -60,3 +61,28 @@ export async function getVaccinesByPet(petId: string) {
 
   return response.json();
 }
+
+
+export const updateVaccine = async (id: string | number, data: any) => {
+  try {
+    
+    const base = getJsonServerBaseUrl();
+    
+    const response = await fetch(`${base}/vacinas/${id}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(data),
+    });
+
+    if (!response.ok) {
+      throw new Error('Falha ao atualizar a vacina');
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.error("Erro na API ao atualizar vacina:", error);
+    throw error;
+  }
+};

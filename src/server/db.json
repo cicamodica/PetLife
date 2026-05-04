@@ -185,15 +185,14 @@
   ],
   "vacinas": [
     {
-      "id": "2",
       "pet_id": 1,
-      "veterinario_id": 2,
-      "tipo": "Antirrábica",
+      "veterinario_id": null,
+      "tipo": "A",
       "data_aplicacao": "2025-06-10",
-      "data_proxima_dose": "2026-06-10",
-      "comprovante_url": null,
-      "alerta_reforco": true,
-      "observacoes": null
+      "data_reforco": null,
+      "alerta_reforco": false,
+      "observacao": null,
+      "id": "2"
     },
     {
       "id": "3",
@@ -444,5 +443,6 @@
       "telefone": "(31) 96666-4444",
       "clinica_vinculada": "Pet Care Sul"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
