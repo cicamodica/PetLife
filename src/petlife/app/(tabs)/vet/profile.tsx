@@ -179,11 +179,19 @@ export default function ProfileVetScreen() {
                 onPress={() =>
                   router.push({
                     pathname: "/onboarding/vet/complete-profile",
-                    params: { isEditing: "true" }
+                    params: { isEditing: "true" },
                   })
                 }
               />
-
+              <ActionButton
+                title="Alterar senha"
+                icon="trash"
+                variant="outline"
+                iconColor={Colors.danger}
+                onPress={() =>
+                  router.navigate("/shared/account/change-password")
+                }
+              />
               <ActionButton
                 title="Excluir Conta"
                 icon="trash"
@@ -211,7 +219,7 @@ export default function ProfileVetScreen() {
         confirmVariant="destructive"
         onCancel={() => setShowDeleteModal(false)}
         onConfirm={() => {
-          deleteUser(handleLogout, user?.id)
+          deleteUser(handleLogout, user?.id);
         }}
       />
 
@@ -223,7 +231,7 @@ export default function ProfileVetScreen() {
         confirmVariant="default"
         onCancel={() => setShowLogoutModal(false)}
         onConfirm={() => {
-          logout(handleLogout, user?.id,)
+          logout(handleLogout, user?.id);
         }}
       />
     </>
