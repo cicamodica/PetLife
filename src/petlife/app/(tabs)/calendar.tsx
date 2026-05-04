@@ -128,6 +128,7 @@ const CalendarioScreen = () => {
               data={formatarData(evento.data_hora)}
               hora={formatarHora(evento.data_hora)}
               tipo={formatarTipo(evento)}
+               onDelete={buscarEventos}
             />
           ))}
 

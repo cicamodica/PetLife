@@ -1,46 +1,119 @@
 import React from "react";
-import { StyleSheet, Text, View } from "react-native";
-import { Calendar } from '@/lib/lucide';
-import { Colors, Spacing, Typography, FontFamily } from "@/constants/theme";
-import { Clock } from 'lucide-react-native';
+import {
+  StyleSheet,
+  Text,
+  View,
+  Pressable,
+  Alert,
+  Platform,
+} from "react-native";
+import { useRouter } from "expo-router";
+import { Calendar } from "@/lib/lucide";
+import { Clock } from "lucide-react-native";
+import {
+  Colors,
+  Spacing,
+  Typography,
+  FontFamily,
+} from "@/constants/theme";
+import { PencilIcon, TrashIcon } from "@/components/icons";
 
-const getTipoMeta = (tipo) => {
+const BASE_URL =
+  Platform.OS === "android"
+    ? "http://10.0.2.2:3000"
+    : "http://localhost:3000";
+
+const getTipoMeta = (tipo: string) => {
   switch (tipo?.toLowerCase()) {
-    case 'mensal':
-      return { accentColor: Colors.purpleMedium, iconBg: '#F3E8FF' };
-    case 'semanal':
-      return { accentColor: Colors.purpleMedium, iconBg: '#F3E8FF' };
+    case "mensal":
+    case "semanal":
+      return { accentColor: Colors.purpleMedium, iconBg: "#F3E8FF" };
     default:
-      return { accentColor: Colors.textMuted, iconBg: '#F3F4F6' };
+      return { accentColor: Colors.textMuted, iconBg: "#F3F4F6" };
   }
 };
 
-const CalendarioCard = ({ titulo, pet, data, hora, tipo }) => {
+type Props = {
+  eventoId: string;
+  titulo: string;
+  pet: string;
+  data: string;
+  hora: string;
+  tipo: string;
+  onDelete?: () => void;
+};
+
+const CalendarioCard = ({
+  eventoId,
+  titulo,
+  pet,
+  data,
+  hora,
+  tipo,
+  onDelete,
+}: Props) => {
+  const router = useRouter();
   const { accentColor, iconBg } = getTipoMeta(tipo);
+
+  const handleEdit = () => {
+    router.push(`/add-evento?eventoId=${eventoId}`);
+  };
+
+  const handleDelete = () => {
+    Alert.alert("Excluir evento", "Tem certeza que deseja excluir?", [
+      { text: "Cancelar", style: "cancel" },
+      {
+        text: "Excluir",
+        style: "destructive",
+        onPress: async () => {
+          try {
+            const response = await fetch(
+              `${BASE_URL}/eventos_rotina/${eventoId}`,
+              { method: "DELETE" }
+            );
+
+            if (!response.ok) throw new Error("Erro ao deletar");
+
+            await onDelete?.();
+          } catch (e) {
+            Alert.alert("Erro", "Não foi possível excluir o evento.");
+          }
+        },
+      },
+    ]);
+  };
 
   return (
     <View style={styles.card}>
-      {/* Ícone quadrado com cantos arredondados */}
       <View style={[styles.iconWrapper, { backgroundColor: iconBg }]}>
         <Calendar size={18} color={accentColor} />
       </View>
 
-      {/* Conteúdo */}
       <View style={styles.content}>
         <Text style={styles.titulo}>{titulo}</Text>
         <Text style={styles.pet}>{pet}</Text>
 
-        {/* Data + hora com ícone de relógio */}
         <View style={styles.dateTimeRow}>
           <Text style={styles.dateTime}>{data}</Text>
           <Clock size={12} color={Colors.textMuted} style={styles.clockIcon} />
           <Text style={styles.dateTime}>{hora}</Text>
         </View>
 
-        {/* Badge do tipo embaixo */}
         <View style={[styles.badge, { backgroundColor: iconBg }]}>
-          <Text style={[styles.badgeText, { color: accentColor }]}>{tipo}</Text>
+          <Text style={[styles.badgeText, { color: accentColor }]}>
+            {tipo}
+          </Text>
         </View>
+      </View>
+
+      <View style={styles.actions}>
+        <Pressable onPress={handleEdit} style={styles.actionButton}>
+          <PencilIcon size={18} color={Colors.info} />
+        </Pressable>
+
+        <Pressable onPress={handleDelete} style={styles.actionButton}>
+          <TrashIcon size={18} color={Colors.danger} />
+        </Pressable>
       </View>
     </View>
   );
@@ -48,69 +121,92 @@ const CalendarioCard = ({ titulo, pet, data, hora, tipo }) => {
 
 const styles = StyleSheet.create({
   card: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
+    flexDirection: "row",
+    alignItems: "center",
     backgroundColor: Colors.white,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#E5E7EB',
+    borderColor: "#E5E7EB",
     marginBottom: Spacing.md,
     padding: Spacing.md,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.06,
     shadowRadius: 4,
     elevation: 1,
+    position: "relative",
   },
+
   iconWrapper: {
     width: 36,
     height: 36,
-    borderRadius: 8,          // quadrado com cantos arredondados
-    justifyContent: 'center',
-    alignItems: 'center',
+    borderRadius: 20,
+    justifyContent: "center",
+    alignItems: "center",
     marginRight: Spacing.md,
-    marginTop: 2,
+    marginTop: Spacing.lg,
   },
+
   content: {
     flex: 1,
     gap: 3,
   },
+
   titulo: {
     fontFamily: FontFamily.primary,
     fontSize: Typography.md,
-    fontWeight: '600',
+    fontWeight: "600",
     color: Colors.light.text,
   },
+
   pet: {
     fontFamily: FontFamily.secondary,
     fontSize: Typography.sm,
     color: Colors.textMuted,
   },
+
   dateTimeRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 4,
     marginTop: 2,
   },
+
   clockIcon: {
     marginHorizontal: 2,
   },
+
   dateTime: {
     fontFamily: FontFamily.secondary,
     fontSize: Typography.sm,
     color: Colors.textMuted,
   },
+
   badge: {
-    alignSelf: 'flex-start',
+    alignSelf: "flex-start",
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 6,
     marginTop: 4,
   },
+
   badgeText: {
     fontFamily: FontFamily.secondary,
     fontSize: Typography.xs,
-    fontWeight: '500',
+    fontWeight: "500",
+  },
+
+  actions: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    marginLeft: 8,
+  },
+
+  actionButton: {
+    padding: 8,
+    borderRadius: 20,
+    backgroundColor: "#F3F4F6",
   },
 });
 
