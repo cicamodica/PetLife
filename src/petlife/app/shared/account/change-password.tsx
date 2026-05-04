@@ -172,14 +172,6 @@ const styles = StyleSheet.create({
     top: "50%",
     left: "50%",
   },
-  goBack: {
-    width: 20,
-    height: 20,
-    backgroundColor: "red",
-    zIndex: 1,
-    position: "absolute",
-    top: "2%",
-  },
   changePassword: {
     margin: Spacing.xxl,
     flex: 1,
