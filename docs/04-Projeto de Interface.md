@@ -79,7 +79,7 @@ Figura 08 - Tela de cadastro de medicamentos
 
 ### Tela de Acompanhamento de Posologia
 
-Tela onde o usuário tutor pode acompanhar a prescrição de medicamentos receitados pelo veterinário. O fluxo completo se inicia na página inicial do tutor dentro do aplicativo, onde ele pode visualizar e acessar diretamente as notificações de 'Alertas e Lembretes' ou ele seleciona o pet desejado, no perfil do pet ele consegue acessar a tela para acompanhar a posologia dos medicamentos prescritos pelo veterinário.
+Tela onde o usuário tutor pode acompanhar a prescrição de medicamentos receitados pelo veterinário. O fluxo completo se inicia na página inicial do tutor dentro do aplicativo, onde ele pode visualizar e acessar diretamente as notificações de ' Alertas e Lembretes' ou ele seleciona o pet desejado, no perfil do pet ele consegue acessar a tela para acompanhar a posologia dos medicamentos prescritos pelo veterinário.
 
 Requisitos associados: RF-03: O sistema deve permitir ao Veterinário prescrever tratamentos (inalteráveis pelo Tutor) e permitir ao Tutor apenas marcar o "check" das doses, enviando notificações de lembrete. 
 

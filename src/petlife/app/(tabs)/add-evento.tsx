@@ -1,31 +1,117 @@
 import React, { useState, useEffect, useContext } from 'react';
-import {View, StyleSheet, ScrollView, Text, TextInput, TouchableOpacity, ActivityIndicator } from 'react-native';
+import {
+  View,
+  StyleSheet,
+  ScrollView,
+  Text,
+  TextInput,
+  Pressable,
+  Alert,
+  Platform,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import { useRouter, useLocalSearchParams, Stack } from 'expo-router';
+import DateTimePicker from '@react-native-community/datetimepicker';
 import { HomeHeader } from '@/components/home-header';
 import { UserContext } from '@/contexts/userContext';
-import { ArrowLeftButton } from '@/components/icons';
-import { Colors, Radius, Spacing, Typography } from '@/constants/theme';
-import { FontFamily } from '@/constants/theme';
+import { ArrowLeft, Calendar as CalendarIcon, Trash2 } from '@/lib/lucide';
+import { Colors, Radius, Spacing, Typography, FontFamily } from '@/constants/theme';
+import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 
-const BASE_URL = 'http://10.0.2.2:3000';
+const BASE_URL = Platform.OS === 'android' ? 'http://10.0.2.2:3000' : 'http://localhost:3000';
 
-const TIPOS = ['Lembrete', 'Banho', 'Tosa', 'Consulta', 'Vacina', 'Medicamento'];
+const TIPOS = ['Lembrete', 'Cuidado', 'Banho', 'Tosa', 'Medicamento'];
 const RECORRENCIAS = ['Sem recorrência', 'Diário', 'Semanal', 'Quinzenal', 'Mensal'];
 
+const PURPLE_LIGHT = '#F3EEFF';
+const PURPLE_MEDIUM = '#7C3AED';
+const PURPLE_BORDER = '#DDD6FE';
+
 type Pet = { id: string; nome: string; especie: string };
+
+type Evento = {
+  id?: string;
+  pet_id: string | null;
+  servico: string;
+  tipo: string;
+  data_hora: string;
+  recorrente: boolean;
+  intervalo_dias: number | null;
+};
+
+// CORREÇÃO #5: Usa UTC consistentemente (era getDate/getMonth local)
+function formatDateBrInput(date: Date) {
+  const day = String(date.getUTCDate()).padStart(2, '0');
+  const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+  const year = date.getUTCFullYear();
+  return `${day}/${month}/${year}`;
+}
+
+function formatDateMask(value: string) {
+  const digits = value.replace(/\D/g, '').slice(0, 8);
+  if (digits.length <= 2) return digits;
+  if (digits.length <= 4) return `${digits.slice(0, 2)}/${digits.slice(2)}`;
+  return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4, 8)}`;
+}
+
+function formatTimeMask(value: string) {
+  const digits = value.replace(/\D/g, '').slice(0, 4);
+  if (digits.length <= 2) return digits;
+  return `${digits.slice(0, 2)}:${digits.slice(2, 4)}`;
+}
+
+function getDatePickerValue(dateValue: string) {
+  const parts = String(dateValue).split('/');
+  if (parts.length === 3) {
+    const [day, month, year] = parts;
+    const parsed = new Date(`${year}-${month}-${day}T00:00:00Z`);
+    if (!Number.isNaN(parsed.getTime())) return parsed;
+  }
+  return new Date();
+}
+
+// CORREÇÃO #5: Usa getUTCDate/getUTCMonth para ser consistente com extractTimeFromIso
+function extractDateFromIso(iso: string) {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return '';
+  const day = String(date.getUTCDate()).padStart(2, '0');
+  const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+  const year = date.getUTCFullYear();
+  return `${day}/${month}/${year}`;
+}
+
+function extractTimeFromIso(iso: string) {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return '';
+  const h = String(date.getUTCHours()).padStart(2, '0');
+  const m = String(date.getUTCMinutes()).padStart(2, '0');
+  return `${h}:${m}`;
+}
+
+function extractRecorrencia(recorrente: boolean, intervalo: number | null) {
+  if (!recorrente || !intervalo) return 'Sem recorrência';
+  if (intervalo === 1) return 'Diário';
+  if (intervalo === 7) return 'Semanal';
+  if (intervalo === 15) return 'Quinzenal';
+  if (intervalo === 30) return 'Mensal';
+  return 'Sem recorrência';
+}
 
 const AddCalendarioScreen = () => {
   const router = useRouter();
   const { user } = useContext(UserContext);
+  const { eventoId } = useLocalSearchParams<{ eventoId?: string }>();
+
+  const isEditMode = !!eventoId;
 
   const [titulo, setTitulo] = useState('');
   const [data, setData] = useState('');
   const [hora, setHora] = useState('');
   const [tipo, setTipo] = useState('Lembrete');
   const [recorrencia, setRecorrencia] = useState('Sem recorrência');
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   const [pets, setPets] = useState<Pet[]>([]);
   const [petSelecionado, setPetSelecionado] = useState<Pet | null>(null);
@@ -33,6 +119,8 @@ const AddCalendarioScreen = () => {
   const [showPetDropdown, setShowPetDropdown] = useState(false);
   const [showTipoDropdown, setShowTipoDropdown] = useState(false);
   const [showRecorrenciaDropdown, setShowRecorrenciaDropdown] = useState(false);
+  const [showDatePicker, setShowDatePicker] = useState(false);
+  const [dateTouched, setDateTouched] = useState(false);
 
   useEffect(() => {
     const buscarPets = async () => {
@@ -48,26 +136,53 @@ const AddCalendarioScreen = () => {
     buscarPets();
   }, [user?.id]);
 
-  const canSubmit = titulo.trim().length > 0 && data.trim().length > 0;
+  useEffect(() => {
+    if (!isEditMode) return;
 
-  const handleSave = async () => {
-    setError(null);
+    const carregarEvento = async () => {
+      try {
+        const res = await fetch(`${BASE_URL}/eventos_rotina/${eventoId}`);
+        const evento: Evento = await res.json();
 
-    if (!titulo.trim()) {
-      setError('Informe um título para o evento.');
-      return;
-    }
-    if (!data.trim()) {
-      setError('Informe a data do evento.');
-      return;
-    }
+        setTitulo(evento.servico ?? '');
+        setTipo(evento.tipo ?? 'Lembrete');
+        setData(extractDateFromIso(evento.data_hora));
+        setHora(extractTimeFromIso(evento.data_hora));
+        setRecorrencia(extractRecorrencia(evento.recorrente, evento.intervalo_dias));
+        setDateTouched(true);
 
-    const [dia, mes, ano] = data.split('/');
+        if (evento.pet_id) {
+          const resPet = await fetch(`${BASE_URL}/pets/${evento.pet_id}`);
+          const petData = await resPet.json();
+          setPetSelecionado(petData ?? null);
+        }
+      } catch {
+        Alert.alert('Erro', 'Não foi possível carregar o evento para edição.');
+      }
+    };
+
+    carregarEvento();
+  }, [isEditMode, eventoId]);
+
+  // CORREÇÃO #6: canSubmit agora também verifica se o título tem conteúdo real
+  const canSubmit = titulo.trim().length > 0 && data.trim().length >= 10;
+
+  const closeAllDropdowns = () => {
+    setShowPetDropdown(false);
+    setShowTipoDropdown(false);
+    setShowRecorrenciaDropdown(false);
+  };
+
+  const buildEvento = () => {
+    const parts = data.split('/');
+    const [dia, mes, ano] = parts;
     const dataFormatada = `${ano}-${mes}-${dia}`;
 
-    const novoEvento = {
+    return {
       pet_id: petSelecionado ? petSelecionado.id : null,
+      tutor_id: user?.id,
       servico: titulo.trim(),
+      tipo,
       data_hora: hora
         ? `${dataFormatada}T${hora}:00.000Z`
         : `${dataFormatada}T00:00:00.000Z`,
@@ -79,274 +194,547 @@ const AddCalendarioScreen = () => {
         : recorrencia === 'Mensal' ? 30
         : null,
     };
+  };
 
-    console.log('Enviando:', JSON.stringify(novoEvento));
+  const handleSave = async () => {
+    if (!titulo.trim()) {
+      Alert.alert('Campo obrigatório', 'Informe um título para o evento.');
+      return;
+    }
+    if (!data.trim()) {
+      Alert.alert('Campo obrigatório', 'Informe a data do evento.');
+      return;
+    }
+
+    const parts = data.split('/');
+    if (parts.length !== 3 || parts[2].length !== 4) {
+      Alert.alert('Data inválida', 'Preencha a data no formato DD/MM/AAAA.');
+      return;
+    }
 
     try {
-      setLoading(true);
-      const response = await fetch(`${BASE_URL}/eventos_rotina`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(novoEvento),
-      });
+      setSaving(true);
 
-      console.log('Status:', response.status);
+          const evento = buildEvento();
 
-      if (!response.ok) throw new Error('Erro ao salvar evento');
+            // 🔥 LOG PRINCIPAL
+            console.log('EVENTO ENVIADO:', evento);
+      if (isEditMode) {
+        const response = await fetch(`${BASE_URL}/eventos_rotina/${eventoId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(buildEvento()),
+        });
 
-      router.back();
-    } catch (e) {
-      setError('Não foi possível salvar o evento. Verifique o json-server e tente novamente.');
-    } finally {
-      setLoading(false);
+        if (!response.ok) throw new Error('Erro ao atualizar evento');
+
+        Alert.alert('Sucesso', 'Evento atualizado com sucesso!', [
+          { text: 'OK', onPress: () => router.back() },
+        ]);
+      } else {
+        const response = await fetch(`${BASE_URL}/eventos_rotina`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(buildEvento()),
+        });
+
+        Alert.alert('Sucesso', 'Evento salvo com sucesso!', [
+          { text: 'OK', onPress: () => router.back() },
+        ]);
+      }
+    } catch (error) {
+        console.log('ERRO REAL:', error);
+        Alert.alert('Erro', 'Não foi possível salvar o evento.');
+      }
+  finally {
+      setSaving(false);
     }
   };
 
-  if (loading) {
-    return (
-      <View style={[styles.safeArea, styles.centered]}>
-        <ActivityIndicator size="large" color="#4F46E5" />
-        <Text style={styles.loadingText}>Salvando evento…</Text>
-      </View>
+  const handleDelete = () => {
+    Alert.alert(
+      'Excluir evento',
+      'Tem certeza que deseja excluir este evento? Esta ação não pode ser desfeita.',
+      [
+        { text: 'Cancelar', style: 'cancel' },
+        {
+          text: 'Excluir',
+          style: 'destructive',
+          onPress: async () => {
+            try {
+              setDeleting(true);
+              const response = await fetch(`${BASE_URL}/eventos_rotina/${eventoId}`, {
+                method: 'DELETE',
+              });
+
+              if (!response.ok) throw new Error('Erro ao excluir');
+
+              Alert.alert('Sucesso', 'Evento excluído com sucesso!', [
+                { text: 'OK', onPress: () => router.back() },
+              ]);
+            } catch {
+              Alert.alert('Erro', 'Não foi possível excluir o evento.');
+            } finally {
+              setDeleting(false);
+            }
+          },
+        },
+      ],
     );
-  }
+  };
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <View style={{ paddingHorizontal: 20, paddingTop: 4 }}>
-        <HomeHeader />
-      </View>
+    <>
+      <Stack.Screen options={{ headerShown: false }} />
 
-      <ScrollView contentContainerStyle={styles.scrollContent}>
-        <View style={styles.container}>
-
-          <View style={styles.headerRow}>
-         <ArrowLeftButton onPress={() => router.replace('/(tabs)/calendar')} color='black' />
-            <Text style={styles.title}>Novo Evento</Text>
-          </View>
-
-          {error ? <Text style={styles.errorText}>{error}</Text> : null}
-
-          {/* Título */}
-          <Text style={styles.label}>Título</Text>
-          <TextInput
-            placeholder="Ex: Banho e Tosa"
-            style={styles.input}
-            value={titulo}
-            onChangeText={setTitulo}
-          />
-
-          {/* Pet */}
-          <Text style={styles.label}>Pet (opcional)</Text>
-          <TouchableOpacity
-            style={styles.input}
-            onPress={() => {
-              setShowPetDropdown(!showPetDropdown);
-              setShowTipoDropdown(false);
-              setShowRecorrenciaDropdown(false);
-            }}
-          >
-            <View style={styles.row2}>
-              <Text style={petSelecionado ? styles.inputText : styles.placeholder}>
-                {petSelecionado ? `${petSelecionado.nome} • ${petSelecionado.especie}` : 'Selecione um pet'}
-              </Text>
-              <Text style={styles.arrow}>⌄</Text>
-            </View>
-          </TouchableOpacity>
-          {showPetDropdown && (
-            <ScrollView style={styles.dropdown} nestedScrollEnabled>
-              <TouchableOpacity
-                style={styles.dropdownItem}
-                onPress={() => { setPetSelecionado(null); setShowPetDropdown(false); }}
-              >
-                <Text style={styles.placeholder}>Nenhum pet</Text>
-              </TouchableOpacity>
-              {pets.length === 0 && (
-                <Text style={[styles.placeholder, { padding: 16 }]}>Nenhum pet encontrado</Text>
-              )}
-              {pets.map((item) => (
-                <TouchableOpacity
-                  key={item.id}
-                  style={[styles.dropdownItem, petSelecionado?.id === item.id && styles.dropdownItemSelected]}
-                  onPress={() => { setPetSelecionado(item); setShowPetDropdown(false); }}
-                >
-                  <Text style={styles.inputText}>{item.nome} • {item.especie}</Text>
-                  {petSelecionado?.id === item.id && <Text style={styles.check}>✓</Text>}
-                </TouchableOpacity>
-              ))}
-            </ScrollView>
-          )}
-
-          {/* Data e Hora */}
-          <View style={styles.row}>
-            <View style={{ flex: 1 }}>
-              <Text style={styles.label}>Data</Text>
-              <TextInput
-                placeholder="dd/mm/aaaa"
-                style={styles.input}
-                value={data}
-                onChangeText={(text) => {
-                  const numeros = text.replace(/\D/g, '');
-                  let formatado = numeros;
-                  if (numeros.length >= 3 && numeros.length <= 4) {
-                    formatado = `${numeros.slice(0, 2)}/${numeros.slice(2)}`;
-                  } else if (numeros.length >= 5) {
-                    formatado = `${numeros.slice(0, 2)}/${numeros.slice(2, 4)}/${numeros.slice(4, 8)}`;
-                  }
-                  setData(formatado);
-                }}
-                keyboardType="numeric"
-                maxLength={10}
-              />
-            </View>
-            <View style={{ flex: 1, marginLeft: 10 }}>
-              <Text style={styles.label}>Horário</Text>
-              <TextInput
-                placeholder="hh:mm"
-                style={styles.input}
-                value={hora}
-                onChangeText={(text) => {
-                  const numeros = text.replace(/\D/g, '');
-                  let formatado = numeros;
-                  if (numeros.length >= 3) {
-                    formatado = `${numeros.slice(0, 2)}:${numeros.slice(2, 4)}`;
-                  }
-                  setHora(formatado);
-                }}
-                keyboardType="numeric"
-                maxLength={5}
-              />
-            </View>
-          </View>
-
-          {/* Tipo */}
-          <Text style={styles.label}>Tipo</Text>
-          <TouchableOpacity
-            style={styles.input}
-            onPress={() => {
-              setShowTipoDropdown(!showTipoDropdown);
-              setShowPetDropdown(false);
-              setShowRecorrenciaDropdown(false);
-            }}
-          >
-            <View style={styles.row2}>
-              <Text style={styles.inputText}>{tipo}</Text>
-              <Text style={styles.arrow}>⌄</Text>
-            </View>
-          </TouchableOpacity>
-          {showTipoDropdown && (
-            <ScrollView style={styles.dropdown} nestedScrollEnabled>
-              {TIPOS.map((item) => (
-                <TouchableOpacity
-                  key={item}
-                  style={[styles.dropdownItem, tipo === item && styles.dropdownItemSelected]}
-                  onPress={() => { setTipo(item); setShowTipoDropdown(false); }}
-                >
-                  <Text style={styles.inputText}>{item}</Text>
-                  {tipo === item && <Text style={styles.check}>✓</Text>}
-                </TouchableOpacity>
-              ))}
-            </ScrollView>
-          )}
-
-          {/* Recorrência */}
-          <Text style={styles.label}>Recorrência (opcional)</Text>
-          <TouchableOpacity
-            style={styles.input}
-            onPress={() => {
-              setShowRecorrenciaDropdown(!showRecorrenciaDropdown);
-              setShowPetDropdown(false);
-              setShowTipoDropdown(false);
-            }}
-          >
-            <View style={styles.row2}>
-              <Text style={styles.inputText}>{recorrencia}</Text>
-              <Text style={styles.arrow}>⌄</Text>
-            </View>
-          </TouchableOpacity>
-          {showRecorrenciaDropdown && (
-            <ScrollView style={styles.dropdown} nestedScrollEnabled>
-              {RECORRENCIAS.map((item) => (
-                <TouchableOpacity
-                  key={item}
-                  style={[styles.dropdownItem, recorrencia === item && styles.dropdownItemSelected]}
-                  onPress={() => { setRecorrencia(item); setShowRecorrenciaDropdown(false); }}
-                >
-                  <Text style={styles.inputText}>{item}</Text>
-                  {recorrencia === item && <Text style={styles.check}>✓</Text>}
-                </TouchableOpacity>
-              ))}
-            </ScrollView>
-          )}
-
-          {/* Botões */}
-          <View style={styles.buttonRow}>
-            <TouchableOpacity style={styles.cancel} onPress={() => router.back()}>
-              <Text style={styles.cancelText}>Cancelar</Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={[styles.save, !canSubmit && { opacity: 0.5 }]}
-              onPress={handleSave}
-              disabled={!canSubmit}
-            >
-              <Text style={styles.saveText}>Salvar</Text>
-            </TouchableOpacity>
-          </View>
-
+      <SafeAreaView style={styles.safeArea} edges={['top']}>
+        <View style={styles.homeHeaderWrapper}>
+          <HomeHeader notificationCount={4} />
         </View>
-      </ScrollView>
-    </SafeAreaView>
+
+        <View style={styles.container}>
+          <View style={styles.header}>
+            <View style={styles.headerTop}>
+              <Pressable style={styles.backButton} onPress={() => router.back()}>
+                <ArrowLeft size={20} color={PURPLE_MEDIUM} />
+              </Pressable>
+
+              {isEditMode && (
+                <Pressable
+                  style={styles.deleteButton}
+                  onPress={handleDelete}
+                  disabled={deleting}
+                >
+                  <Trash2 size={20} color={Colors.danger} />
+                </Pressable>
+              )}
+            </View>
+
+            <View>
+              <View style={styles.titleRow}>
+                <CalendarIcon size={22} color={PURPLE_MEDIUM} />
+                <Text style={styles.headerTitle}>
+                  {isEditMode ? 'Editar Evento' : 'Novo Evento'}
+                </Text>
+              </View>
+              <Text style={styles.headerSubtitle}>Calendário de rotina</Text>
+            </View>
+          </View>
+
+          <ScrollView
+            contentContainerStyle={styles.content}
+            showsVerticalScrollIndicator={false}
+          >
+            {/* Título */}
+            <Card>
+              <CardContent style={styles.sectionContent}>
+                <Text style={styles.label}>Título</Text>
+                <TextInput
+                  placeholder="Ex: Banho e Tosa"
+                  placeholderTextColor={Colors.textLight}
+                  style={styles.input}
+                  value={titulo}
+                  onChangeText={setTitulo}
+                  autoCapitalize="sentences"
+                />
+              </CardContent>
+            </Card>
+
+            {/* Pet */}
+            <Card>
+              <CardContent style={styles.sectionContent}>
+                <Text style={styles.label}>Pet (opcional)</Text>
+                <View style={styles.selectWrapper}>
+                  <Pressable
+                    style={styles.selectField}
+                    onPress={() => { closeAllDropdowns(); setShowPetDropdown((p) => !p); }}
+                  >
+                    <Text style={[styles.selectFieldText, !petSelecionado && styles.selectPlaceholderText]}>
+                      {petSelecionado ? `${petSelecionado.nome} • ${petSelecionado.especie}` : 'Selecione um pet'}
+                    </Text>
+                    <Text style={styles.selectArrow}>{showPetDropdown ? '▲' : '▼'}</Text>
+                  </Pressable>
+
+                  {showPetDropdown && (
+                    <View style={styles.dropdown}>
+                      <Pressable
+                        style={styles.dropdownItem}
+                        onPress={() => { setPetSelecionado(null); setShowPetDropdown(false); }}
+                      >
+                        <Text style={styles.selectPlaceholderText}>Nenhum pet</Text>
+                      </Pressable>
+
+                      {pets.length === 0 && (
+                        <Text style={[styles.selectPlaceholderText, { padding: Spacing.md }]}>
+                          Nenhum pet encontrado
+                        </Text>
+                      )}
+
+                      {pets.map((item) => {
+                        const selected = petSelecionado?.id === item.id;
+                        return (
+                          <Pressable
+                            key={item.id}
+                            style={[styles.dropdownItem, selected && styles.dropdownItemSelected]}
+                            onPress={() => { setPetSelecionado(item); setShowPetDropdown(false); }}
+                          >
+                            <Text style={[styles.dropdownItemText, selected && styles.dropdownItemTextSelected]}>
+                              {item.nome} • {item.especie}
+                            </Text>
+                            {selected && <Text style={styles.checkMark}>✓</Text>}
+                          </Pressable>
+                        );
+                      })}
+                    </View>
+                  )}
+                </View>
+              </CardContent>
+            </Card>
+
+            {/* Data e Hora */}
+            <View style={styles.row}>
+              <Card style={styles.halfCard}>
+                <CardContent style={styles.sectionContent}>
+                  <Text style={styles.label}>Data</Text>
+                  <View style={styles.inputWithIcon}>
+                    <TextInput
+                      placeholder="DD/MM/AAAA"
+                      placeholderTextColor={Colors.textLight}
+                      style={styles.inputWithIconField}
+                      value={data}
+                      onChangeText={(text) => { setDateTouched(true); setData(formatDateMask(text)); }}
+                      onFocus={() => setDateTouched(true)}
+                      keyboardType="numeric"
+                      maxLength={10}
+                    />
+                    <Pressable onPress={() => setShowDatePicker(true)} style={styles.inputIconButton}>
+                      <CalendarIcon size={18} color={PURPLE_MEDIUM} />
+                    </Pressable>
+                  </View>
+                </CardContent>
+              </Card>
+
+              <Card style={styles.halfCard}>
+                <CardContent style={styles.sectionContent}>
+                  <Text style={styles.label}>Horário</Text>
+                  <TextInput
+                    placeholder="HH:mm"
+                    placeholderTextColor={Colors.textLight}
+                    style={styles.input}
+                    value={hora}
+                    onChangeText={(text) => setHora(formatTimeMask(text))}
+                    keyboardType="numeric"
+                    maxLength={5}
+                  />
+                </CardContent>
+              </Card>
+            </View>
+
+            {/* Tipo */}
+            <Card>
+              <CardContent style={styles.sectionContent}>
+                <Text style={styles.label}>Tipo</Text>
+                <View style={styles.selectWrapper}>
+                  <Pressable
+                    style={styles.selectField}
+                    onPress={() => { closeAllDropdowns(); setShowTipoDropdown((p) => !p); }}
+                  >
+                    <Text style={styles.selectFieldText}>{tipo}</Text>
+                    <Text style={styles.selectArrow}>{showTipoDropdown ? '▲' : '▼'}</Text>
+                  </Pressable>
+
+                  {showTipoDropdown && (
+                    <View style={styles.dropdown}>
+                      {TIPOS.map((item) => {
+                        const selected = tipo === item;
+                        return (
+                          <Pressable
+                            key={item}
+                            style={[styles.dropdownItem, selected && styles.dropdownItemSelected]}
+                            onPress={() => { setTipo(item); setShowTipoDropdown(false); }}
+                          >
+                            <Text style={[styles.dropdownItemText, selected && styles.dropdownItemTextSelected]}>
+                              {item}
+                            </Text>
+                            {selected && <Text style={styles.checkMark}>✓</Text>}
+                          </Pressable>
+                        );
+                      })}
+                    </View>
+                  )}
+                </View>
+              </CardContent>
+            </Card>
+
+            {/* Recorrência */}
+            <Card>
+              <CardContent style={styles.sectionContent}>
+                <Text style={styles.label}>Recorrência (opcional)</Text>
+                <View style={styles.selectWrapper}>
+                  <Pressable
+                    style={styles.selectField}
+                    onPress={() => { closeAllDropdowns(); setShowRecorrenciaDropdown((p) => !p); }}
+                  >
+                    <Text style={styles.selectFieldText}>{recorrencia}</Text>
+                    <Text style={styles.selectArrow}>{showRecorrenciaDropdown ? '▲' : '▼'}</Text>
+                  </Pressable>
+
+                  {showRecorrenciaDropdown && (
+                    <View style={styles.dropdown}>
+                      {RECORRENCIAS.map((item) => {
+                        const selected = recorrencia === item;
+                        return (
+                          <Pressable
+                            key={item}
+                            style={[styles.dropdownItem, selected && styles.dropdownItemSelected]}
+                            onPress={() => { setRecorrencia(item); setShowRecorrenciaDropdown(false); }}
+                          >
+                            <Text style={[styles.dropdownItemText, selected && styles.dropdownItemTextSelected]}>
+                              {item}
+                            </Text>
+                            {selected && <Text style={styles.checkMark}>✓</Text>}
+                          </Pressable>
+                        );
+                      })}
+                    </View>
+                  )}
+                </View>
+              </CardContent>
+            </Card>
+
+            {/* Botões */}
+            <View style={styles.actions}>
+              <View style={styles.actionItem}>
+                <Button
+                  title="Cancelar"
+                  onPress={() => router.back()}
+                  variant="outline"
+                  size="sm"
+                />
+              </View>
+
+              <View style={styles.actionItem}>
+                {/* CORREÇÃO #6: Adicionado disabled para bloquear clique quando canSubmit=false */}
+                <Button
+                  title={saving ? 'Salvando...' : isEditMode ? 'Atualizar' : 'Salvar Evento'}
+                  onPress={handleSave}
+                  variant="default"
+                  size="sm"
+                  fullWidth={false}
+                  disabled={!canSubmit || saving}
+                  style={{ backgroundColor: canSubmit ? PURPLE_MEDIUM : Colors.border }}
+                  textStyle={{ color: Colors.white }}
+                />
+              </View>
+            </View>
+          </ScrollView>
+        </View>
+
+        {showDatePicker && Platform.OS !== 'web' && (
+          <DateTimePicker
+            value={getDatePickerValue(data)}
+            mode="date"
+            display="calendar"
+            onChange={(event, selectedDate) => {
+              if (Platform.OS === 'android') setShowDatePicker(false);
+              if (selectedDate) {
+                setData(formatDateBrInput(selectedDate));
+                setDateTouched(true);
+              }
+            }}
+          />
+        )}
+      </SafeAreaView>
+    </>
   );
 };
 
 export default AddCalendarioScreen;
 
 const styles = StyleSheet.create({
-  safeArea: { flex: 1, backgroundColor: '#white' },
-  centered: { justifyContent: 'center', alignItems: 'center' },
-  loadingText: { marginTop: 12, fontSize: 15, color: '#333' },
-  errorText: { color: '#b91c1c', marginHorizontal: 20, marginBottom: 8, fontSize: 14 },
-  scrollContent: { flexGrow: 1 },
-  container: { flex: 1, padding: 20 },
-headerRow: {
-  flexDirection: 'row',
-  alignItems: 'center',
-  marginBottom: 20,
-  marginTop: 10,
-},
-  title: { fontSize: 26, fontWeight: 'bold' },
-  label: { marginTop: 10, marginBottom: 5 },
-  input: {
-    backgroundColor: '#FFF', borderRadius: 12,
-    padding: 14, borderWidth: 1, borderColor: '#E5E7EB',
-    justifyContent: 'center',
+  safeArea: {
+    flex: 1,
+    backgroundColor: PURPLE_LIGHT,
   },
-  inputText: { color: '#111827' },
-  placeholder: { color: '#9CA3AF' },
-  row: { flexDirection: 'row', marginTop: 10 },
-  row2: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  arrow: { color: '#9CA3AF', fontSize: 16 },
+  homeHeaderWrapper: {
+    marginHorizontal: Spacing.lg,
+  },
+  container: {
+    flex: 1,
+    backgroundColor: Colors.white,
+  },
+  header: {
+    paddingTop: Spacing.lg,
+    paddingHorizontal: Spacing.xl,
+    paddingBottom: Spacing.lg,
+    backgroundColor: PURPLE_LIGHT,
+    gap: Spacing.sm,
+    borderBottomWidth: 1,
+    borderBottomColor: PURPLE_BORDER,
+  },
+  headerTop: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  titleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.sm,
+  },
+  backButton: {
+    width: 40,
+    height: 40,
+    borderRadius: Radius.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: Colors.white,
+    borderWidth: 1,
+    borderColor: PURPLE_BORDER,
+  },
+  deleteButton: {
+    width: 40,
+    height: 40,
+    borderRadius: Radius.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: Colors.white,
+    borderWidth: 1,
+    borderColor: Colors.danger,
+  },
+  headerTitle: {
+    fontFamily: FontFamily.primary,
+    fontSize: Typography.xxl,
+    color: PURPLE_MEDIUM,
+  },
+  headerSubtitle: {
+    fontFamily: FontFamily.secondary,
+    fontSize: Typography.sm,
+    color: Colors.textMuted,
+    marginTop: 2,
+  },
+  content: {
+    padding: Spacing.lg,
+    paddingBottom: Spacing.xxxl,
+    gap: Spacing.md,
+  },
+  sectionContent: {
+    paddingTop: Spacing.lg,
+  },
+  label: {
+    fontFamily: FontFamily.primary,
+    fontSize: Typography.sm,
+    color: Colors.light.text,
+    marginBottom: Spacing.md - 2,
+  },
+  input: {
+    fontFamily: FontFamily.secondary,
+    minHeight: 48,
+    borderRadius: Radius.md,
+    borderWidth: 1,
+    borderColor: PURPLE_BORDER,
+    backgroundColor: Colors.white,
+    paddingHorizontal: Spacing.md + 2,
+    paddingVertical: Spacing.md,
+    fontSize: Typography.sm,
+    color: Colors.light.text,
+  },
+  inputWithIcon: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: PURPLE_BORDER,
+    borderRadius: Radius.md,
+    backgroundColor: Colors.white,
+    minHeight: 48,
+  },
+  inputWithIconField: {
+    flex: 1,
+    fontFamily: FontFamily.secondary,
+    fontSize: Typography.sm,
+    color: Colors.light.text,
+    paddingHorizontal: Spacing.md + 2,
+    paddingVertical: Spacing.md,
+  },
+  inputIconButton: {
+    paddingHorizontal: Spacing.md,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  selectWrapper: {
+    position: 'relative',
+  },
+  selectField: {
+    minHeight: 48,
+    borderRadius: Radius.md,
+    borderWidth: 1,
+    borderColor: PURPLE_BORDER,
+    backgroundColor: Colors.white,
+    paddingHorizontal: Spacing.md + 2,
+    paddingVertical: Spacing.md,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  selectFieldText: {
+    fontFamily: FontFamily.secondary,
+    fontSize: Typography.sm,
+    color: Colors.light.text,
+  },
+  selectPlaceholderText: {
+    fontFamily: FontFamily.secondary,
+    color: Colors.textLight,
+  },
+  selectArrow: {
+    fontSize: Typography.sm,
+    color: PURPLE_MEDIUM,
+  },
   dropdown: {
-    backgroundColor: '#FFF', borderRadius: 12,
-    borderWidth: 1, borderColor: '#E5E7EB',
-    marginTop: 4, maxHeight: 180,
+    marginTop: Spacing.sm,
+    borderRadius: Radius.md,
+    borderWidth: 1,
+    borderColor: PURPLE_BORDER,
+    backgroundColor: Colors.white,
+    overflow: 'hidden',
   },
   dropdownItem: {
-    padding: 16, borderBottomWidth: 1, borderBottomColor: '#F3F4F6',
-    flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
+    paddingHorizontal: Spacing.md + 2,
+    paddingVertical: Spacing.md,
+    borderBottomWidth: 1,
+    borderBottomColor: PURPLE_BORDER,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
-  dropdownItemSelected: { backgroundColor: '#F5F3FF' },
-  check: { color: '#4F46E5', fontWeight: 'bold' },
-  buttonRow: { flexDirection: 'row', marginTop: 30 },
-  cancel: {
-    flex: 1, padding: 15, marginRight: 10, borderRadius: 12,
-    alignItems: 'center', backgroundColor: '#FFF',
-    borderWidth: 1, borderColor: '#E5E7EB',
+  dropdownItemSelected: {
+    backgroundColor: PURPLE_MEDIUM,
   },
-  cancelText: { color: '#000' },
-  save: {
-    flex: 1, backgroundColor: '#4F46E5',
-    padding: 15, borderRadius: 12, alignItems: 'center',
+  dropdownItemText: {
+    fontFamily: FontFamily.secondary,
+    fontSize: Typography.sm,
+    color: Colors.light.text,
   },
-  saveText: { color: '#FFF', fontWeight: 'bold' },
+  dropdownItemTextSelected: {
+    fontFamily: FontFamily.secondary,
+    color: Colors.white,
+  },
+  checkMark: {
+    color: Colors.white,
+    fontWeight: 'bold',
+  },
+  row: {
+    flexDirection: 'row',
+    gap: Spacing.md,
+  },
+  halfCard: {
+    flex: 1,
+  },
+  actions: {
+    flexDirection: 'row',
+    gap: Spacing.md,
+    marginTop: Spacing.xs,
+  },
+  actionItem: {
+    flex: 1,
+  },
 });
