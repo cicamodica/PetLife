@@ -5,7 +5,7 @@ import { getJsonServerBaseUrl } from "@/lib/jsonServerBaseUrl";
 import { loadTutorEnderecoResidencial } from "@/lib/tutorCompleteProfileApi";
 import { formatIsoDateToBr } from "@/lib/tutorCompleteProfileApi";
 
-type JsonPet = {
+export type JsonPet = {
   id: string | number;
   tutor_id: string | number;
   nome: string;
@@ -15,6 +15,17 @@ type JsonPet = {
   raca?: string | null;
   foto_url?: string | null;
   microchip?: string | null;
+};
+
+/** Campos editáveis enviados no PATCH de /pets/:id (sem tutor_id / criado_at). */
+export type TutorPetUpdateBody = {
+  nome: string;
+  especie: string;
+  raca: string | null;
+  peso_kg: number | null;
+  data_nascimento: string | null;
+  microchip: string | null;
+  foto_url: string | null;
 };
 
 type JsonVacina = {
@@ -134,6 +145,12 @@ function ageLabelFromBirth(iso: string | null | undefined): string {
 
 function petImageForIndex(index: number): ImageSource {
   return PLACEHOLDER_IMAGES[index % PLACEHOLDER_IMAGES.length];
+}
+
+function petImage(p: JsonPet, index: number): ImageSource {
+  const url = p.foto_url?.trim();
+  if (url) return { uri: url };
+  return petImageForIndex(index);
 }
 
 function truncate(s: string, max: number): string {
@@ -290,7 +307,7 @@ export async function fetchTutorPetsList(
       age: age.length > 0 ? age : "—",
       weight:
         peso != null && !Number.isNaN(peso) ? `${peso}kg` : "—",
-      photo: petImageForIndex(i),
+      photo: petImage(p, i),
     };
   });
 }
@@ -343,7 +360,7 @@ function mapPetToMyItem(p: JsonPet, index: number): MyPetItem {
     name: p.nome,
     breedAge,
     weightLabel,
-    image: petImageForIndex(index) as ImageSourcePropType,
+    image: petImage(p, index) as ImageSourcePropType,
   };
 }
 
@@ -369,7 +386,7 @@ function buildFeatured(
     name: pet.nome,
     breedAge,
     weightLabel,
-    image: petImageForIndex(index),
+    image: petImage(pet, index),
     nextVaccineLine: nextVaccineLineForPet(id, vacinas),
     medicationLine: medicationLineForPet(id, tratamentos),
   };
@@ -683,7 +700,7 @@ async function assemblePetProfileFromJson(
     ageLabel: age.length > 0 ? age : "—",
     breedAge,
     weightLabel,
-    image: petImageForIndex(imgIdx) as ImageSourcePropType,
+    image: petImage(p, imgIdx) as ImageSourcePropType,
     microchip: chip,
     vetName,
     vaccineCount: vacinas.length,
@@ -698,6 +715,64 @@ async function assemblePetProfileFromJson(
     vaccineReminderCount,
     diaryEntryCount,
   };
+}
+
+/** Linha bruta do pet no JSON Server (valida tutor_id). */
+export async function fetchTutorPetRow(
+  petId: string,
+  tutorId: string,
+): Promise<JsonPet | null> {
+  const pid = nid(petId);
+  const tid = nid(tutorId);
+  const base = getJsonServerBaseUrl();
+  const res = await fetch(`${base}/pets/${encodeURIComponent(pid)}`);
+  if (!res.ok) {
+    return null;
+  }
+  const p = (await res.json()) as JsonPet;
+  if (String(p.tutor_id) !== tid) {
+    return null;
+  }
+  return p;
+}
+
+/** Atualiza pet do tutor (confere tutor_id antes do PATCH). */
+export async function updateTutorPet(
+  petId: string,
+  tutorId: string,
+  body: TutorPetUpdateBody,
+): Promise<void> {
+  const pid = nid(petId);
+  const tid = nid(tutorId);
+  const base = getJsonServerBaseUrl();
+
+  const petRes = await fetch(`${base}/pets/${encodeURIComponent(pid)}`);
+  if (!petRes.ok) {
+    throw new Error(`HTTP ${petRes.status}`);
+  }
+  const existing = (await petRes.json()) as JsonPet;
+  if (String(existing.tutor_id) !== tid) {
+    throw new Error("FORBIDDEN");
+  }
+
+  const patch: Record<string, unknown> = {
+    nome: body.nome,
+    especie: body.especie,
+    raca: body.raca,
+    peso_kg: body.peso_kg,
+    data_nascimento: body.data_nascimento,
+    microchip: body.microchip,
+    foto_url: body.foto_url,
+  };
+
+  const res = await fetch(`${base}/pets/${encodeURIComponent(pid)}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(patch),
+  });
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status}`);
+  }
 }
 
 /** Perfil completo de um pet a partir do JSON Server (valida tutor_id). */

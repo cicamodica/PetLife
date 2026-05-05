@@ -204,7 +204,11 @@ export default function TutorPetProfileScreen() {
             {
               id: 'edit',
               icon: <SquarePen size={22} color="#fff" strokeWidth={2} />,
-              onPress: () => Alert.alert('Editar', 'Funcionalidade em breve.'),
+              onPress: () =>
+                router.push({
+                  pathname: '/tutor/pets/[petId]/edit',
+                  params: { petId: petIdParam },
+                }),
               accessibilityLabel: 'Editar pet',
             },
             {
