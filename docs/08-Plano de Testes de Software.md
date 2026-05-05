@@ -41,9 +41,9 @@ Os testes funcionais a serem realizados na aplicação são descritos a seguir:
 |   |   |
 | **Caso de Teste** 	| **CT07 -**	|
 |Requisito Associado | RF-07	- O sistema deve gerenciar autenticação de usuários e permissões de acesso aos dados dos pets. |
-| Objetivo do Teste 	| - |
-| Passos 	| - |
-|Critério de Êxito | - |
+| Objetivo do Teste 	| Verificar se o usuário consegue se cadastrar, logar, editar perfil, alterar senha e excluir a conta. |
+| Passos 	| - Cadastrar uma conta <br> - Realizar login <br> - Escolher se a conta será de veterinário ou tutor <br> - Preencher perfil <br> - Editar perfil <br> - Alterar senha <br> - Excluir conta |
+|Critério de Êxito | - Usuário consegue se cadastrar, realizar login, preencher e editar seu perfil, alterar senha e excluir a conta com sucesso. |
 |   |   |
 | **Caso de Teste** 	| **CT08 -**	|
 |Requisito Associado | RF-08	-O sistema deve oferecer uma agenda em formato de calendário, permitindo que o tutor registre e organize os compromissos do pet, como vacinas, consultas, exames, banho e tosa (petshop), entre outros. A agenda deve permitir o gerenciamento completo dos compromissos, possibilitando criar, visualizar, editar e excluir eventos, garantindo organização e acompanhamento das rotinas do pet. |
