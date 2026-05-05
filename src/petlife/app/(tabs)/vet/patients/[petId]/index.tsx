@@ -18,7 +18,6 @@ import { BookOpen, FileText, Pill, Syringe } from '@/lib/lucide';
 import { useCallback, useContext, useState } from 'react';
 import {
   ActivityIndicator,
-  Alert,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -40,6 +39,7 @@ const QUICK_ORANGE = '#f97316';
 
 export default function VetPetProfileScreen() {
   const router = useRouter();
+  const goToVetHome = () => router.replace('/vet');
   const { user } = useContext(UserContext);
   const { petId } = useLocalSearchParams<{ petId: string }>();
   const resolvedPetId = Array.isArray(petId) ? petId[0] : petId;
@@ -93,7 +93,7 @@ export default function VetPetProfileScreen() {
       <SafeAreaView style={styles.safe} edges={['top']}>
         <View style={styles.missingWrap}>
           <Text style={styles.missingTitle}>Pet não encontrado</Text>
-          <Pressable style={styles.missingButton} onPress={() => router.back()}>
+          <Pressable style={styles.missingButton} onPress={goToVetHome}>
             <Text style={styles.missingButtonText}>Voltar</Text>
           </Pressable>
         </View>
@@ -189,7 +189,7 @@ export default function VetPetProfileScreen() {
             petBreedAge={pet.breedAge}
             petWeight={pet.weightLabel}
             microchip={pet.microchip}
-            onBack={() => router.back()}
+            onBack={goToVetHome}
           />
 
           <PetQuickActions items={quickActions} />
