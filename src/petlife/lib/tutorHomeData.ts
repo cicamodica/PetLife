@@ -538,6 +538,7 @@ type JsonTutorUserProfile = {
   cpf?: string | null;
   data_nascimento?: string | null;
   endereco?: string | null;
+  foto_url?: string | null;
 };
 
 function dashTutorProfileField(s: string | null | undefined): string {
@@ -552,6 +553,8 @@ export type TutorProfileScreenData = {
   email: string;
   phone: string;
   address: string;
+  /** URL da foto de perfil (Cloudinary), se existir. */
+  fotoUrl: string | null;
   /** Mesma lógica dos alertas da home do tutor. */
   notificationCount: number;
 };
@@ -578,6 +581,11 @@ export async function fetchTutorProfileScreenData(
       ? formatIsoDateToBr(String(birthRaw))
       : "—";
 
+  const fotoUrl =
+    user.foto_url != null && String(user.foto_url).trim() !== ""
+      ? String(user.foto_url).trim()
+      : null;
+
   return {
     displayName,
     cpf: dashTutorProfileField(user.cpf),
@@ -587,6 +595,7 @@ export async function fetchTutorProfileScreenData(
     address: dashTutorProfileField(
       endRes.logradouro || user.endereco,
     ),
+    fotoUrl,
     notificationCount: home.alerts.length,
   };
 }

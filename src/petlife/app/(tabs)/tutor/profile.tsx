@@ -9,6 +9,7 @@ import {
   Pressable,
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
+import { Image } from "expo-image";
 import { StatusBar } from "expo-status-bar";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
@@ -44,6 +45,7 @@ const EMPTY_PROFILE: TutorProfileScreenData = {
   email: "—",
   phone: "—",
   address: "—",
+  fotoUrl: null,
   notificationCount: 0,
 };
 
@@ -156,11 +158,19 @@ export default function ProfileScreen() {
               style={styles.userCard}
             >
               <View style={styles.userIconCircle}>
-                <IconSymbol
-                  name="person.fill"
-                  size={IconSize.xl * 1.5}
-                  color={Colors.textLight}
-                />
+                {profile.fotoUrl ? (
+                  <Image
+                    source={{ uri: profile.fotoUrl }}
+                    style={styles.userAvatarImage}
+                    contentFit="cover"
+                  />
+                ) : (
+                  <IconSymbol
+                    name="person.fill"
+                    size={IconSize.xl * 1.5}
+                    color={Colors.textLight}
+                  />
+                )}
               </View>
               <Text style={styles.userName} numberOfLines={2}>
                 {profile.displayName}
@@ -374,6 +384,12 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.defaultSoft,
     alignItems: "center",
     justifyContent: "center",
+    overflow: "hidden",
+  },
+  userAvatarImage: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
   },
   userName: {
     flex: 1,

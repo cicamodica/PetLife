@@ -33,9 +33,6 @@ export async function uploadImageToCloudinary(
         'EXPO_PUBLIC_CLOUDINARY_API_KEY e EXPO_PUBLIC_CLOUDINARY_API_SECRET no .env.',
     );
   }
-  console.log('cloud', cloud);
-  console.log('apiKey', apiKey);
-  console.log('apiSecret', apiSecret);
 
   // Build params to sign: all params except file, cloud_name, resource_type,
   // api_key and signature itself. Sort alphabetically before signing.
@@ -74,10 +71,8 @@ export async function uploadImageToCloudinary(
     { method: 'POST', body: form },
   );
 
-  console.log('res', res);
   if (!res.ok) {
     const text = await res.text().catch(() => '');
-    console.log('text', text);
     throw new Error(
       `Cloudinary upload falhou (HTTP ${res.status}): ${text}`,
     );
