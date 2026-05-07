@@ -148,16 +148,20 @@ export default function VetPetProfileScreen() {
           params: { petId: petIdParam },
         }),
     },
-    {
-      id: 'exams',
-      label: 'Histórico',
-      icon: <FileText size={22} color={QUICK_TEAL} strokeWidth={2} />,
-       onPress: () =>
-        router.push({
-          pathname: '/shared/pets/[petId]/clinical-history/clinical-history',
-          params: { petId: petIdParam },
-        }),
-    },
+     {
+        id: 'history',
+        label: 'Histórico',
+        icon: (
+              <View style={styles.historyIconBadge}>
+                <FileText size={20} color={Colors.white} strokeWidth={2} />
+              </View>
+              ),
+        onPress: () =>
+          router.push({
+            pathname: '/shared/pets/[petId]/clinical-history/clinical-history',
+            params: { petId: petIdParam },
+          }),
+      },
     {
       id: 'diary',
       label: 'Diário',
@@ -362,4 +366,12 @@ const styles = StyleSheet.create({
     color: '#111827',
     fontWeight: '500',
   },
+   historyIconBadge: {
+  width: 38,
+  height: 38,
+  borderRadius: 13,
+  backgroundColor: Colors.orangeMedium,
+  alignItems: 'center',
+  justifyContent: 'center',
+}
 });
