@@ -14,7 +14,7 @@ import { useRouter, useLocalSearchParams, Stack } from 'expo-router';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { HomeHeader } from '@/components/home-header';
 import { UserContext } from '@/contexts/userContext';
-import { ArrowLeft, Calendar as CalendarIcon, Trash2 } from '@/lib/lucide';
+import { ArrowLeft,Trash2 } from '@/lib/lucide';
 import { Colors, Radius, Spacing, Typography, FontFamily } from '@/constants/theme';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -23,10 +23,6 @@ const BASE_URL = Platform.OS === 'android' ? 'http://10.0.2.2:3000' : 'http://lo
 
 const TIPOS = ['Lembrete', 'Cuidado', 'Banho', 'Tosa', 'Medicamento'];
 const RECORRENCIAS = ['Sem recorrência', 'Diário', 'Semanal', 'Quinzenal', 'Mensal'];
-
-const PURPLE_LIGHT = '#F3EEFF';
-const PURPLE_MEDIUM = '#7C3AED';
-const PURPLE_BORDER = '#DDD6FE';
 
 type Pet = { id: string; nome: string; especie: string };
 
@@ -40,7 +36,6 @@ type Evento = {
   intervalo_dias: number | null;
 };
 
-// CORREÇÃO #5: Usa UTC consistentemente (era getDate/getMonth local)
 function formatDateBrInput(date: Date) {
   const day = String(date.getUTCDate()).padStart(2, '0');
   const month = String(date.getUTCMonth() + 1).padStart(2, '0');
@@ -71,7 +66,6 @@ function getDatePickerValue(dateValue: string) {
   return new Date();
 }
 
-// CORREÇÃO #5: Usa getUTCDate/getUTCMonth para ser consistente com extractTimeFromIso
 function extractDateFromIso(iso: string) {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return '';
@@ -164,7 +158,6 @@ const AddCalendarioScreen = () => {
     carregarEvento();
   }, [isEditMode, eventoId]);
 
-  // CORREÇÃO #6: canSubmit agora também verifica se o título tem conteúdo real
   const canSubmit = titulo.trim().length > 0 && data.trim().length >= 10;
 
   const closeAllDropdowns = () => {
@@ -217,7 +210,6 @@ const AddCalendarioScreen = () => {
 
           const evento = buildEvento();
 
-            // 🔥 LOG PRINCIPAL
             console.log('EVENTO ENVIADO:', evento);
       if (isEditMode) {
         const response = await fetch(`${BASE_URL}/eventos_rotina/${eventoId}`, {
@@ -229,7 +221,7 @@ const AddCalendarioScreen = () => {
         if (!response.ok) throw new Error('Erro ao atualizar evento');
 
         Alert.alert('Sucesso', 'Evento atualizado com sucesso!', [
-          { text: 'OK', onPress: () => router.back() },
+          { text: 'OK', onPress: () => router.push('/(tabs)/calendar') },
         ]);
       } else {
         const response = await fetch(`${BASE_URL}/eventos_rotina`, {
@@ -239,7 +231,7 @@ const AddCalendarioScreen = () => {
         });
 
         Alert.alert('Sucesso', 'Evento salvo com sucesso!', [
-          { text: 'OK', onPress: () => router.back() },
+          { text: 'OK', onPress: () => router.push('/(tabs)/calendar') },
         ]);
       }
     } catch (error) {
@@ -270,7 +262,7 @@ const AddCalendarioScreen = () => {
               if (!response.ok) throw new Error('Erro ao excluir');
 
               Alert.alert('Sucesso', 'Evento excluído com sucesso!', [
-                { text: 'OK', onPress: () => router.back() },
+                { text: 'OK', onPress: () => router.push('/(tabs)/calendar') },
               ]);
             } catch {
               Alert.alert('Erro', 'Não foi possível excluir o evento.');
@@ -287,16 +279,15 @@ const AddCalendarioScreen = () => {
     <>
       <Stack.Screen options={{ headerShown: false }} />
 
-      <SafeAreaView style={styles.safeArea} edges={['top']}>
-        <View style={styles.homeHeaderWrapper}>
-          <HomeHeader notificationCount={4} />
-        </View>
-
+    <SafeAreaView style={styles.safeArea} edges={['top']}>
+          <View style={{ paddingHorizontal: 20, paddingTop: 4 }}>
+            <HomeHeader />
+          </View>
         <View style={styles.container}>
           <View style={styles.header}>
             <View style={styles.headerTop}>
-              <Pressable style={styles.backButton} onPress={() => router.back()}>
-                <ArrowLeft size={20} color={PURPLE_MEDIUM} />
+              <Pressable style={styles.backButton} onPress={() => router.push('/(tabs)/calendar')}>
+                <ArrowLeft size={20} color="black" />
               </Pressable>
 
               {isEditMode && (
@@ -312,7 +303,6 @@ const AddCalendarioScreen = () => {
 
             <View>
               <View style={styles.titleRow}>
-                <CalendarIcon size={22} color={PURPLE_MEDIUM} />
                 <Text style={styles.headerTitle}>
                   {isEditMode ? 'Editar Evento' : 'Novo Evento'}
                 </Text>
@@ -381,7 +371,6 @@ const AddCalendarioScreen = () => {
                             <Text style={[styles.dropdownItemText, selected && styles.dropdownItemTextSelected]}>
                               {item.nome} • {item.especie}
                             </Text>
-                            {selected && <Text style={styles.checkMark}>✓</Text>}
                           </Pressable>
                         );
                       })}
@@ -408,7 +397,6 @@ const AddCalendarioScreen = () => {
                       maxLength={10}
                     />
                     <Pressable onPress={() => setShowDatePicker(true)} style={styles.inputIconButton}>
-                      <CalendarIcon size={18} color={PURPLE_MEDIUM} />
                     </Pressable>
                   </View>
                 </CardContent>
@@ -456,7 +444,6 @@ const AddCalendarioScreen = () => {
                             <Text style={[styles.dropdownItemText, selected && styles.dropdownItemTextSelected]}>
                               {item}
                             </Text>
-                            {selected && <Text style={styles.checkMark}>✓</Text>}
                           </Pressable>
                         );
                       })}
@@ -489,11 +476,10 @@ const AddCalendarioScreen = () => {
                             style={[styles.dropdownItem, selected && styles.dropdownItemSelected]}
                             onPress={() => { setRecorrencia(item); setShowRecorrenciaDropdown(false); }}
                           >
-                            <Text style={[styles.dropdownItemText, selected && styles.dropdownItemTextSelected]}>
-                              {item}
-                            </Text>
-                            {selected && <Text style={styles.checkMark}>✓</Text>}
-                          </Pressable>
+                           <Text style={[styles.dropdownItemText, selected && styles.dropdownItemTextSelected]}>
+                             {item}
+                           </Text>
+                           </Pressable>
                         );
                       })}
                     </View>
@@ -507,14 +493,13 @@ const AddCalendarioScreen = () => {
               <View style={styles.actionItem}>
                 <Button
                   title="Cancelar"
-                  onPress={() => router.back()}
+                  onPress={() => router.push('/(tabs)/calendar')}
                   variant="outline"
                   size="sm"
                 />
               </View>
 
               <View style={styles.actionItem}>
-                {/* CORREÇÃO #6: Adicionado disabled para bloquear clique quando canSubmit=false */}
                 <Button
                   title={saving ? 'Salvando...' : isEditMode ? 'Atualizar' : 'Salvar Evento'}
                   onPress={handleSave}
@@ -522,7 +507,7 @@ const AddCalendarioScreen = () => {
                   size="sm"
                   fullWidth={false}
                   disabled={!canSubmit || saving}
-                  style={{ backgroundColor: canSubmit ? PURPLE_MEDIUM : Colors.border }}
+                  style={{ backgroundColor: Colors.blueMedium}}
                   textStyle={{ color: Colors.white }}
                 />
               </View>
@@ -554,7 +539,7 @@ export default AddCalendarioScreen;
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: PURPLE_LIGHT,
+    backgroundColor: Colors.light.background,
   },
   homeHeaderWrapper: {
     marginHorizontal: Spacing.lg,
@@ -564,13 +549,11 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
   },
   header: {
-    paddingTop: Spacing.lg,
-    paddingHorizontal: Spacing.xl,
-    paddingBottom: Spacing.lg,
-    backgroundColor: PURPLE_LIGHT,
-    gap: Spacing.sm,
-    borderBottomWidth: 1,
-    borderBottomColor: PURPLE_BORDER,
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      paddingHorizontal: Spacing.lg,
+      paddingTop: Spacing.lg,
+      paddingBottom: Spacing.lg,
   },
   headerTop: {
     flexDirection: 'row',
@@ -580,17 +563,16 @@ const styles = StyleSheet.create({
   titleRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.sm,
+    gap: Spacing.lg,
   },
   backButton: {
-    width: 40,
     height: 40,
-    borderRadius: Radius.pill,
+    width: 40,
+    borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
+    marginRight: Spacing.md,
     backgroundColor: Colors.white,
-    borderWidth: 1,
-    borderColor: PURPLE_BORDER,
   },
   deleteButton: {
     width: 40,
@@ -604,14 +586,17 @@ const styles = StyleSheet.create({
   },
   headerTitle: {
     fontFamily: FontFamily.primary,
-    fontSize: Typography.xxl,
-    color: PURPLE_MEDIUM,
+    fontSize: Typography.xl + 2,
+    lineHeight: Typography.xl + 10,
+    color: Colors.black,
+    flexShrink: 1,
   },
   headerSubtitle: {
     fontFamily: FontFamily.secondary,
     fontSize: Typography.sm,
+    lineHeight: Typography.sm + 6,
     color: Colors.textMuted,
-    marginTop: 2,
+    opacity: 0.88,
   },
   content: {
     padding: Spacing.lg,
@@ -632,7 +617,7 @@ const styles = StyleSheet.create({
     minHeight: 48,
     borderRadius: Radius.md,
     borderWidth: 1,
-    borderColor: PURPLE_BORDER,
+    borderColor: Colors.border,
     backgroundColor: Colors.white,
     paddingHorizontal: Spacing.md + 2,
     paddingVertical: Spacing.md,
@@ -643,7 +628,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: PURPLE_BORDER,
+    borderColor: Colors.border,
     borderRadius: Radius.md,
     backgroundColor: Colors.white,
     minHeight: 48,
@@ -668,7 +653,7 @@ const styles = StyleSheet.create({
     minHeight: 48,
     borderRadius: Radius.md,
     borderWidth: 1,
-    borderColor: PURPLE_BORDER,
+    borderColor: Colors.border,
     backgroundColor: Colors.white,
     paddingHorizontal: Spacing.md + 2,
     paddingVertical: Spacing.md,
@@ -687,13 +672,13 @@ const styles = StyleSheet.create({
   },
   selectArrow: {
     fontSize: Typography.sm,
-    color: PURPLE_MEDIUM,
+    color: Colors.textMuted,
   },
   dropdown: {
     marginTop: Spacing.sm,
     borderRadius: Radius.md,
     borderWidth: 1,
-    borderColor: PURPLE_BORDER,
+    borderColor: Colors.border,
     backgroundColor: Colors.white,
     overflow: 'hidden',
   },
@@ -701,13 +686,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.md + 2,
     paddingVertical: Spacing.md,
     borderBottomWidth: 1,
-    borderBottomColor: PURPLE_BORDER,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    borderBottomColor: Colors.border,
   },
   dropdownItemSelected: {
-    backgroundColor: PURPLE_MEDIUM,
+    backgroundColor: Colors.white,
   },
   dropdownItemText: {
     fontFamily: FontFamily.secondary,
@@ -717,10 +699,6 @@ const styles = StyleSheet.create({
   dropdownItemTextSelected: {
     fontFamily: FontFamily.secondary,
     color: Colors.white,
-  },
-  checkMark: {
-    color: Colors.white,
-    fontWeight: 'bold',
   },
   row: {
     flexDirection: 'row',

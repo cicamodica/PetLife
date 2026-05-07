@@ -43,7 +43,7 @@ export interface CalendarEventPayload {
 }
 
 export async function getCalendarEventsByPet(petId: string) {
-  const base = getJsonServerBaseUrl(); // CORREÇÃO #2: agora definida acima
+  const base = getJsonServerBaseUrl();
   const response = await fetch(`${base}/eventos_rotina?pet_id=${encodeURIComponent(petId)}`);
 
   if (!response.ok) {
@@ -70,7 +70,7 @@ export async function getCalendarEventsByTutor(tutorId: string) {
 
 
 export async function getCalendarEventById(eventId: string) {
-  const base = getJsonServerBaseUrl(); // CORREÇÃO #2
+  const base = getJsonServerBaseUrl();
   const response = await fetch(`${base}/eventos_rotina/${encodeURIComponent(eventId)}`);
 
   if (!response.ok) {
@@ -81,7 +81,7 @@ export async function getCalendarEventById(eventId: string) {
 }
 
 export async function createCalendarEvent(data: CalendarEventPayload) {
-  const base = getJsonServerBaseUrl(); // CORREÇÃO #2
+  const base = getJsonServerBaseUrl();
   const response = await fetch(`${base}/eventos_rotina`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
