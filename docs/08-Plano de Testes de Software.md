@@ -15,7 +15,7 @@ Os testes funcionais a serem realizados na aplicação são descritos a seguir:
 | Passos 	| -1. Acessar o módulo de Vacinas/Histórico Vacinal.2. (Registro) Adicionar uma nova vacina preenchendo tipo, data, status (aplicada/agendada) e próxima dose, e salvar.3. (Visualização) Verificar se a vacina aparece corretamente na listagem do histórico e de doses futuras.4. (Edição) Selecionar a vacina recém-criada, editar uma informação (ex: alterar de agendada para aplicada) e salvar.5. (Exclusão) Clicar para excluir a vacina e confirmar a exclusão no sistema. |
 |Critério de Êxito | - O sistema executa todas as ações sem erros, exibindo mensagens de confirmação em cada etapa (criação, edição e exclusão). As informações salvas ou alteradas refletem imediatamente na listagem, e, após a exclusão, o registro desaparece permanentemente do histórico do paciente.|
 |   |   |
-| **Caso de Teste** 	| **CT03 –**  Gestão de Medicamentos	|
+| **Caso de Teste** 	| **CT03 –  Gestão de Medicamentos**	|
 |Requisito Associado | RF-03	- O sistema deve permitir o registro, edição e exclusão de prescrições de tratamentos contínuos, incluindo informações como medicamento, dosagem e frequência. Além disso, o tutor deve poder registrar a administração de cada dose, possibilitando o acompanhamento do cumprimento do tratamento ao longo do tempo. |
 | Objetivo do Teste 	| Validar se o sistema permite realizar o CRUD completo de um medicamento e calcular/registrar as doses corretamente em uma única jornada. |
 | Passos 	| 1.Acesse a tela "Novo Medicamento". 2.Preencha os campos: Nome (ex: *Dipirona*), Dosagem (ex: *10 ml*), Frequência (ex: *12 horas*) e Duração (ex: *5 dias*).3.Defina a "Data de Início" para hoje. 3.Salve o registro. 4.Localize o card do medicamento recém-criado na listagem. 5.Clique no ícone de edição (lápis). 6.Altere o campo "Dosagem" para *15 ml* e salve. 7.Clique sobre o card na lista para abrir o modal de histórico de doses. 8. Na "Dose 1", clique no botão "Definir Primeiro Horário". 9. Selecione a hora atual no componente de relógio e confirme. 10.Feche o modal de doses. 11.Clique no ícone de lixeira do respectivo card e confirme a exclusão no modal de alerta. |
@@ -27,11 +27,11 @@ Os testes funcionais a serem realizados na aplicação são descritos a seguir:
 | Passos 	| - Acessar o aplicativo <br> - Realizar login ou cadastro <br> - A partir da tela inicial do aplicativo, acessar o perfil de determinado pet/paciente <br> - Acessar a Quick Action 'Histórico' <br> - Visualizar e acessar dados completos de Históricos adicionados anteriormente <br> - Clicar em 'Adicionar' <br> - Preencher dados solicitados e salvar <br> - Verificar se a página de Histórico Clínico foi atualizada com o novo evento adicionado <br> - Editar os eventos já existentes <br> - Verificar se as informações foram atualizadas <br> - Deletar um evento adicionado anteriormente <br> - Verificar a atualização da página sem o evento deletado. |
 |Critério de Êxito | - O Histórico Clínico foi visualizado, adicionado, editado ou deletado com sucesso. |
 |   |   |
-| **Caso de Teste** 	| **CT05 –**	|
-|Requisito Associado | RF-05	- O sistema deve permitir que os tutores registrem, editem e excluam sintomas diários ou ocorrências anormais do pet, possibilitando a criação de um diário de saúde organizado cronologicamente. |
-| Objetivo do Teste 	| - |
-| Passos 	| - |
-|Critério de Êxito | - |
+| **Caso de Teste** 	| **CT05 – Gestão dos Registros do Diário do Pet**	|
+|Requisito Associado | RF-05	- O sistema deve permitir que os tutores registrem, visualizem,editem e excluam sintomas diários ou ocorrências anormais do pet, possibilitando a criação de um diário de saúde organizado cronologicamente. |
+| Objetivo do Teste 	| Verificar se o usuário consegue adicionar, visualizar, editar e excluir um registro. |
+| Passos 	| Tutor: <br> - Acessar o aplicativo <br> - Realizar login ou cadastro <br> - A partir da tela inicial do aplicativo, acessar o perfil de determinado pet/paciente <br> - Clicar no ícone "Diário" <br> - Clicar em "+ Novo Registro" <br> - Preencher os campos obrigatórios e salvar <br> - Verificar se a página Diário do Pet foi atualizada com o novo registro do diário <br> - Clicar no ícone "olhinho" para visualizar as informações do Registro do Diário do Pet adicionado <br> - Editar os registros existentes <br> - Verificar se as informações foram atualizadas <br> - Excluir um registro do diário do Pet adicionado anteriormente <br> - Verificar a atualização da página sem o evento excluído.|
+|Critério de Êxito | - O Diário do Pet foi visualizado, adicionado, editado e excluído com sucesso. |
 |   |   |
 | **Caso de Teste** 	| **CT06 - Tela de compartilhamento**	|
 |Requisito Associado | RF-06	- O sistema deve permitir que o tutor compartilhe o perfil do seu pet com um veterinário, concedendo acesso às informações clínicas (histórico, medicamentos e vacinas), com possibilidade de revogação do acesso a qualquer momento. |
