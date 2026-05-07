@@ -10,7 +10,7 @@ import {
   Platform,
 } from "react-native";
 import { useLocalSearchParams, useRouter, Stack } from "expo-router";
-import { ArrowLeft, BookOpen, Calendar, X } from "@/lib/lucide";
+import { ArrowLeft, Calendar, X } from "@/lib/lucide";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { HomeHeader } from "@/components/home-header";
 import { Button } from "@/components/ui/button";
@@ -112,6 +112,11 @@ export default function AddDiaryScreen() {
       return;
     }
 
+    if (tags.length === 0) {
+      Alert.alert("Campo obrigatório", "Adicione ao menos uma Tag.");
+      return;
+    }
+
     const dataRegistro = parseBrDateToIso(date);
 
     if (!dataRegistro) {
@@ -161,14 +166,13 @@ export default function AddDiaryScreen() {
         <View style={styles.container}>
           <View style={styles.header}>
             <Pressable style={styles.backButton} onPress={() => router.back()}>
-              <ArrowLeft size={20} color={Colors.white} />
+              <ArrowLeft size={20} color={Colors.black} />
             </Pressable>
 
-            <View>
-              <View style={styles.titleRow}>
-                <BookOpen size={22} color={Colors.white} />
-                <Text style={styles.headerTitle}>Novo Registro</Text>
-              </View>
+            <View style={styles.headerTextContent}>
+              <Text style={styles.headerTitle} numberOfLines={2}>
+                {isEditMode ? 'Editar Registro' : 'Novo Registro'}
+              </Text>
               <Text style={styles.headerSubtitle}>{petName}</Text>
             </View>
           </View>
@@ -180,7 +184,7 @@ export default function AddDiaryScreen() {
             {/* Data */}
             <Card>
               <CardContent style={styles.sectionContent}>
-                <Text style={styles.label}>Data</Text>
+                <Text style={styles.label}>Data *</Text>
                 <View style={styles.inputWithIcon}>
                   <TextInput
                     value={date}
@@ -213,7 +217,7 @@ export default function AddDiaryScreen() {
             {/* Tags */}
             <Card>
               <CardContent style={styles.sectionContent}>
-                <Text style={styles.label}>Tags</Text>
+                <Text style={styles.label}>Tags *</Text>
                 <View style={styles.tagInputRow}>
                   <TextInput
                     value={tagInput}
@@ -239,7 +243,7 @@ export default function AddDiaryScreen() {
                           onPress={() => handleRemoveTag(tag)}
                           style={styles.tagRemoveBtn}
                         >
-                          <X size={12} color={Colors.purpleMedium} />
+                          <X size={12} color={Colors.blueMedium} />
                         </Pressable>
                       </View>
                     ))}
@@ -251,7 +255,7 @@ export default function AddDiaryScreen() {
             {/* Descrição */}
             <Card>
               <CardContent style={styles.sectionContent}>
-                <Text style={styles.label}>Descrição</Text>
+                <Text style={styles.label}>Descrição *</Text>
                 <TextInput
                   value={description}
                   onChangeText={setDescription}
@@ -304,7 +308,7 @@ export default function AddDiaryScreen() {
                   variant="default"
                   size="sm"
                   fullWidth={false}
-                  style={{ backgroundColor: Colors.purpleMedium }}
+                  style={{ backgroundColor: Colors.blueMedium }}
                   textStyle={{ color: Colors.white }}
                 />
               </View>
@@ -393,39 +397,42 @@ const styles = StyleSheet.create({
   },
 
   header: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    paddingHorizontal: Spacing.lg,
     paddingTop: Spacing.lg,
-    paddingHorizontal: Spacing.xl,
     paddingBottom: Spacing.lg,
-    backgroundColor: Colors.purpleMedium,
-    gap: Spacing.lg,
   },
 
   backButton: {
     width: 40,
     height: 40,
-    borderRadius: Radius.pill,
+    borderRadius: 20,
     alignItems: "center",
     justifyContent: "center",
-    marginBottom: Spacing.xs,
+    marginRight: Spacing.md,
+    backgroundColor: Colors.white,
   },
 
-  titleRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: Spacing.lg,
+  headerTextContent: {
+    flex: 1,
+    minWidth: 0,
+    justifyContent: "center",
   },
 
   headerTitle: {
     fontFamily: FontFamily.primary,
-    fontSize: Typography.xxl,
-    color: Colors.white,
+    fontSize: Typography.xl + 2,
+    lineHeight: Typography.xl + 10,
+    color: Colors.black,
+    flexShrink: 1,
   },
 
   headerSubtitle: {
     fontFamily: FontFamily.secondary,
     fontSize: Typography.sm,
-    color: Colors.white,
-    marginTop: 2,
+    lineHeight: Typography.sm + 6,
+    color: Colors.textMuted,
     opacity: 0.88,
   },
 
@@ -505,7 +512,7 @@ const styles = StyleSheet.create({
     height: 48,
     paddingHorizontal: Spacing.md + 2,
     borderRadius: Radius.md,
-    backgroundColor: Colors.purpleMedium,
+    backgroundColor: Colors.blueMedium,
     justifyContent: "center",
     alignItems: "center",
   },
@@ -526,7 +533,7 @@ const styles = StyleSheet.create({
   tagPill: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#e9d5ff",
+    backgroundColor: "#dbeafe",
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.xs + 2,
     borderRadius: Radius.pill,
@@ -536,7 +543,7 @@ const styles = StyleSheet.create({
   tagPillText: {
     fontFamily: FontFamily.secondary,
     fontSize: Typography.xs,
-    color: Colors.purpleMedium,
+    color: Colors.blueMedium,
   },
 
   tagRemoveBtn: {
