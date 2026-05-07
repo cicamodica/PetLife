@@ -1,7 +1,9 @@
 import React, { useCallback, useState } from "react";
 import { useLocalSearchParams, useRouter, Stack } from "expo-router";
-import { ArrowLeft, Plus, BookOpen, SquarePen, Trash2 } from "@/lib/lucide";
-import { View, Text, ScrollView, StyleSheet, ActivityIndicator, Alert, Pressable } from "react-native";
+import { ArrowLeft, Plus, BookOpen } from "@/lib/lucide";
+import { EyeIcon, PencilIcon, TrashIcon } from "@/components/icons/index";
+import { View, Text, ScrollView, StyleSheet, ActivityIndicator, Alert, Pressable, Modal } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useFocusEffect } from "@react-navigation/native";
 import { HomeHeader } from "@/components/home-header";
@@ -18,6 +20,7 @@ export default function PetDiary() {
   const [petName, setPetName] = useState("Pet");
   const [entries, setEntries] = useState<DiaryEntry[]>([]);
   const [loading, setLoading] = useState(true);
+  const [selectedEntry, setSelectedEntry] = useState<DiaryEntry | null>(null);
 
   const handleDelete = (entry: DiaryEntry) => {
     Alert.alert(
@@ -91,7 +94,12 @@ export default function PetDiary() {
         </View>
 
         <View style={styles.container}>
-          <View style={styles.header}>
+          <LinearGradient
+            colors={[Colors.orangeMedium, Colors.pinkMedium, Colors.blueMedium]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={styles.header}
+          >
             <View style={styles.headerTopRow}>
               <Button
                 title=""
@@ -107,9 +115,8 @@ export default function PetDiary() {
                 onPress={() => router.push({ pathname: '/shared/pets/[petId]/pet-diary/add-diary', params: { petId: String(petId) } })}
                 variant="whiteOutline"
                 size="sm"
-                leftIcon={<Plus size={16} color={Colors.purpleMedium} />}
+                leftIcon={<Plus size={16} color={Colors.orangeMedium} />}
                 fullWidth={false}
-                textStyle={{ color: Colors.purpleMedium }}
               />
             </View>
 
@@ -119,12 +126,12 @@ export default function PetDiary() {
             </View>
 
             <Text style={styles.subtitle}>{petName}</Text>
-          </View>
+          </LinearGradient>
 
           {loading ? (
             <ActivityIndicator
               size="large"
-              color={Colors.purpleMedium}
+              color={Colors.orangeMedium}
               style={{ marginTop: Spacing.xxl }}
             />
           ) : (
@@ -139,30 +146,9 @@ export default function PetDiary() {
               ) : (
                 entries.map((entry) => (
                   <View key={entry.id} style={styles.card}>
-                    <View style={styles.cardHeader}>
-                      <Text style={styles.date}>
-                        {formatDate(entry.data_registro)}
-                      </Text>
-                      <View style={styles.cardActions}>
-                        <Pressable
-                          onPress={() =>
-                            router.push({
-                              pathname: '/shared/pets/[petId]/pet-diary/add-diary',
-                              params: { petId: String(petId), entryId: String(entry.id), mode: 'edit' },
-                            })
-                          }
-                          style={styles.actionBtn}
-                        >
-                          <SquarePen size={16} color={Colors.purpleMedium} />
-                        </Pressable>
-                        <Pressable
-                          onPress={() => handleDelete(entry)}
-                          style={styles.actionBtn}
-                        >
-                          <Trash2 size={16} color={Colors.danger} />
-                        </Pressable>
-                      </View>
-                    </View>
+                    <Text style={styles.date}>
+                      {formatDate(entry.data_registro)}
+                    </Text>
 
                     {entry.tags && entry.tags.length > 0 && (
                       <View style={styles.tagsRow}>
@@ -182,6 +168,32 @@ export default function PetDiary() {
                         <Text style={styles.suspeitaText}>{entry.suspeita}</Text>
                       </View>
                     )}
+
+                    <View style={styles.actionsRow}>
+                      <Pressable
+                        onPress={() => setSelectedEntry(entry)}
+                        style={styles.actionBtn}
+                      >
+                        <EyeIcon size={18} color={Colors.textMuted} />
+                      </Pressable>
+                      <Pressable
+                        onPress={() =>
+                          router.push({
+                            pathname: '/shared/pets/[petId]/pet-diary/add-diary',
+                            params: { petId: String(petId), entryId: String(entry.id), mode: 'edit' },
+                          })
+                        }
+                        style={styles.actionBtn}
+                      >
+                        <PencilIcon size={18} color={Colors.info} />
+                      </Pressable>
+                      <Pressable
+                        onPress={() => handleDelete(entry)}
+                        style={styles.actionBtn}
+                      >
+                        <TrashIcon size={18} color={Colors.danger} />
+                      </Pressable>
+                    </View>
                   </View>
                 ))
               )}
@@ -189,6 +201,52 @@ export default function PetDiary() {
           )}
         </View>
       </SafeAreaView>
+
+      <Modal
+        visible={!!selectedEntry}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setSelectedEntry(null)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalCard}>
+            {selectedEntry && (
+              <>
+                <Text style={styles.modalTitle}>Detalhes do registro</Text>
+
+                <Text style={styles.modalLabel}>Data</Text>
+                <Text style={styles.modalValue}>{formatDate(selectedEntry.data_registro)}</Text>
+
+                {selectedEntry.tags && selectedEntry.tags.length > 0 && (
+                  <>
+                    <Text style={styles.modalLabel}>Tags</Text>
+                    <Text style={styles.modalValue}>{selectedEntry.tags.join(', ')}</Text>
+                  </>
+                )}
+
+                <Text style={styles.modalLabel}>Descrição</Text>
+                <Text style={styles.modalValue}>{selectedEntry.Registro}</Text>
+
+                {!!selectedEntry.suspeita && (
+                  <>
+                    <Text style={styles.modalLabel}>Suspeita/Observação</Text>
+                    <Text style={styles.modalValue}>{selectedEntry.suspeita}</Text>
+                  </>
+                )}
+
+                <View style={styles.modalActions}>
+                  <Button
+                    title="Fechar"
+                    onPress={() => setSelectedEntry(null)}
+                    variant="outline"
+                    size="sm"
+                  />
+                </View>
+              </>
+            )}
+          </View>
+        </View>
+      </Modal>
     </>
   );
 }
@@ -223,7 +281,6 @@ const styles = StyleSheet.create({
   },
 
   header: {
-    backgroundColor: Colors.purpleMedium,
     paddingHorizontal: Spacing.xl,
     paddingTop: Spacing.xl,
     paddingBottom: Spacing.xl,
@@ -251,6 +308,7 @@ const styles = StyleSheet.create({
   subtitle: {
     fontFamily: FontFamily.secondary,
     marginTop: Spacing.xs,
+    marginLeft: 38,
     fontSize: Typography.sm,
     color: Colors.white,
     opacity: 0.88,
@@ -272,7 +330,7 @@ const styles = StyleSheet.create({
     padding: Spacing.lg,
     borderRadius: Radius.lg,
     borderLeftWidth: 4,
-    borderLeftColor: Colors.purpleMedium,
+    borderLeftColor: Colors.orangeMedium,
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.08,
@@ -282,8 +340,9 @@ const styles = StyleSheet.create({
 
   date: {
     fontFamily: FontFamily.secondary,
-    fontSize: Typography.sm,
+    fontSize: Typography.xs + 1,
     color: Colors.textMuted,
+    marginTop: Spacing.xs,
     marginBottom: Spacing.sm,
   },
 
@@ -291,17 +350,20 @@ const styles = StyleSheet.create({
     fontFamily: FontFamily.secondary,
     color: Colors.light.text,
     fontSize: Typography.sm,
+    marginTop: Spacing.sm,
+    lineHeight: 20,
   },
 
   tagsRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: Spacing.xs,
+    marginTop: Spacing.sm,
     marginBottom: Spacing.sm,
   },
 
   tagPill: {
-    backgroundColor: '#e9d5ff',
+    backgroundColor: '#ffedd5',
     paddingHorizontal: Spacing.sm + 2,
     paddingVertical: Spacing.xs,
     borderRadius: Radius.pill,
@@ -310,23 +372,57 @@ const styles = StyleSheet.create({
   tagPillText: {
     fontFamily: FontFamily.secondary,
     fontSize: Typography.xs,
-    color: Colors.purpleMedium,
+    color: Colors.orangeMedium,
   },
 
-  cardHeader: {
+  actionsRow: {
     flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginBottom: Spacing.sm,
-  },
-
-  cardActions: {
-    flexDirection: 'row',
-    gap: Spacing.sm,
+    alignItems: 'flex-end',
+    justifyContent: 'flex-end',
+    gap: Spacing.lg,
+    marginTop: Spacing.lg,
   },
 
   actionBtn: {
     padding: Spacing.xs,
+  },
+
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.35)',
+    justifyContent: 'center',
+    padding: Spacing.xl,
+  },
+
+  modalCard: {
+    backgroundColor: Colors.white,
+    borderRadius: Radius.xl,
+    padding: Spacing.xl,
+  },
+
+  modalTitle: {
+    fontFamily: FontFamily.primary,
+    fontSize: Typography.lg,
+    color: Colors.light.text,
+    marginBottom: Spacing.lg,
+  },
+
+  modalLabel: {
+    fontFamily: FontFamily.primary,
+    fontSize: Typography.xs + 1,
+    color: Colors.textMuted,
+    marginTop: Spacing.sm,
+  },
+
+  modalValue: {
+    fontFamily: FontFamily.secondary,
+    fontSize: Typography.sm,
+    color: Colors.light.text,
+    marginTop: Spacing.xs,
+  },
+
+  modalActions: {
+    marginTop: Spacing.xl,
   },
 
   suspeitaContainer: {
