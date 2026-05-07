@@ -25,7 +25,7 @@ Os testes funcionais a serem realizados na aplicação são descritos a seguir:
 |Requisito Associado | RF-04	- O sistema deve oferecer uma linha do tempo de saúde do pet, onde os tutores podem registrar e acompanhar eventos clínicos, incluindo upload de resultados de exames, imagens e laudos médicos. Cada registro poderá ser criado, visualizado, editado e excluído, permitindo ao tutor manter as informações sempre atualizadas e organizadas ao longo do tempo. |
 | Objetivo do Teste 	| Verificar se o usuário consegue visualizar, adicionar, editar ou deletar um evento de histórico clínico. |
 | Passos 	| - Acessar o aplicativo <br> - Realizar login ou cadastro <br> - A partir da tela inicial do aplicativo, acessar o perfil de determinado pet/paciente <br> - Acessar a Quick Action 'Histórico' <br> - Visualizar e acessar dados completos de Históricos adicionados anteriormente <br> - Clicar em 'Adicionar' <br> - Preencher dados solicitados e salvar <br> - Verificar se a página de Histórico Clínico foi atualizada com o novo evento adicionado <br> - Editar os eventos já existentes <br> - Verificar se as informações foram atualizadas <br> - Deletar um evento adicionado anteriormente <br> - Verificar a atualização da página sem o evento deletado. |
-|Critério de Êxito | - O Histórico Clínico foi visualizado, adicionado, editado ou deletado com sucesso |
+|Critério de Êxito | - O Histórico Clínico foi visualizado, adicionado, editado ou deletado com sucesso. |
 |   |   |
 | **Caso de Teste** 	| **CT05 –**	|
 |Requisito Associado | RF-05	- O sistema deve permitir que os tutores registrem, editem e excluam sintomas diários ou ocorrências anormais do pet, possibilitando a criação de um diário de saúde organizado cronologicamente. |
@@ -33,11 +33,11 @@ Os testes funcionais a serem realizados na aplicação são descritos a seguir:
 | Passos 	| - |
 |Critério de Êxito | - |
 |   |   |
-| **Caso de Teste** 	| **CT06 -**	|
+| **Caso de Teste** 	| **CT06 - Tela de compartilhamento**	|
 |Requisito Associado | RF-06	- O sistema deve permitir que o tutor compartilhe o perfil do seu pet com um veterinário, concedendo acesso às informações clínicas (histórico, medicamentos e vacinas), com possibilidade de revogação do acesso a qualquer momento. |
-| Objetivo do Teste 	| - |
-| Passos 	| - |
-|Critério de Êxito | - |
+| Objetivo do Teste 	|  Verificar se o usuário consegue compartilhar o perfil do pet com um veterinário (a partir de um código numérico, de um QR Code ou diretamente no card do veterinário) ou revogar o compartilhamento. |
+| Passos 	| Tutor: <br> - Acessar o aplicativo <br> - Realizar login ou cadastro <br> - A partir da tela inicial de tutor, acessar o perfil de determinado pet <br> - Confirmar se o pet já não está vinculado a algum veterinário no campo 'veterinário responsável' <br> - Descer a tela e clicar no botão 'Compartilhar perfil' <br> - Na tela de compartilhamento clicar no botão 'gerar' para gerar os códigos de compartilhamento <br> - Encaminhar o código gerado para o veterinário ou permitir que ele leia o QR Code <br> - Verificar o vínculo automático ao ler o código no campo 'veterinário responsável' da página de perfil do pet ou na própria lista de veterinários que tem na página de compartilhamentos <br> - Para revogar o acesso do veterinário, na página de compartilhamento, vá ao card do veterinário vinculado ao pet, na lista de veterinários próximos e clique no botão 'revogar' <br> - Verifique se o vínculo foi automaticamente desfeito. <br> Veterinário: <br> - Acessar o aplicativo <br> - Realizar login ou cadastro <br> - A partir da tela inicial de veterinário, acessar a tab 'adicionar' <br> - Na página 'Adicionar paciente' clicar em 'validar código' para o código numérico ou 'Ler QR Code'  <br> - Verificar o vículo automatíco com o paciente. |
+|Critério de Êxito | O tutor conseguiu compartilhar ou revogar o perfil do pet com o veterinário. Veterinário conseguiu ler os códigos e ter acesso ao perfil do paciente. |
 |   |   |
 | **Caso de Teste** 	| **CT07 -**	|
 |Requisito Associado | RF-07	- O sistema deve gerenciar autenticação de usuários e permissões de acesso aos dados dos pets. |
