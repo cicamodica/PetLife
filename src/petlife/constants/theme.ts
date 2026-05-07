@@ -5,13 +5,12 @@ const tintColorDark = '#fff';
 
 export const Colors = {
   
-  orangeMedium: '#ff6900', //primary
-  pinkMedium: '#fb64b7', //secondary
-  blueMedium: '#51a2ff', //accent
-  blueDark: '#155dfc', //info
+  orangeMedium: '#ff6900', 
+  pinkMedium: '#f4359b', 
+  blueMedium: '#497dfd', 
+  blueDark: '#155dfc', 
 
-  greenMedium:'#0d9488', //clinicalHistory
-  purpleMedium: '#9333ea', //petDiary
+  purpleMedium: '#9333ea', 
 
   // gradient colors
   orangeTransparent: '#ff8a04d0',

@@ -1,25 +1,90 @@
 import { ThemedText } from '@/components/themed-text';
 import { useRouter, Stack, useLocalSearchParams } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View, TextInput, Alert } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View, TextInput, Alert, Platform, TouchableOpacity } from 'react-native';
 import { ArrowLeftButton } from '@/components/icons';
-import { useState } from 'react';
+import { useState, useEffect  } from 'react';
 import { CancelButton } from '@/components/cancel-button';
 import { SaveButton } from '@/components/SaveButton';
 import { HomeHeader } from '@/components/home-header';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Heart, Bell } from 'lucide-react-native';
 import { Colors, Spacing, Radius, Typography, IconSize } from '@/constants/theme';
-import { createVaccine } from '@/lib/VaccineApi';
+import { createVaccine, updateVaccine} from '@/lib/VaccineApi';
+import DateTimePicker from '@react-native-community/datetimepicker';
+import { Feather } from '@expo/vector-icons';
 
 export default function AddVaccinesScreen() {
   const router = useRouter();
-  const { petId, veterinario_id } = useLocalSearchParams();
+  const { petId, veterinario_id, vaccineId, initialData } = useLocalSearchParams<{ petId: string; veterinario_id: string; vaccineId: string; initialData: string }>();
+  const isEditing = !!vaccineId;
   const [isSaving, setIsSaving] = useState(false);
   const [nome, setNome] = useState('');
   const [dataAplicacao, setDataAplicacao] = useState('');
   const [proximaDose, setProximaDose] = useState('');
   const [observacoes, setObservacoes] = useState('');
+  const [showPicker, setShowPicker] = useState(false);
+  const [pickerTarget, setPickerTarget] = useState<'aplicacao' | 'reforco'>('aplicacao');
 
+
+ useEffect(() => {
+    if (isEditing && initialData) {
+      try {
+        const data = JSON.parse(initialData);
+        setNome(data.tipo || '');
+        setObservacoes(data.observacao || '');
+        
+        if (data.data_aplicacao) {
+          const [ano, mes, dia] = data.data_aplicacao.split('-');
+          setDataAplicacao(`${dia}/${mes}/${ano}`);
+        }
+        if (data.data_reforco) {
+          const [ano, mes, dia] = data.data_reforco.split('-');
+          setProximaDose(`${dia}/${mes}/${ano}`);
+        }
+      } catch (error) {
+        console.log("Erro ao carregar dados iniciais:", error);
+      }
+    }
+  }, [isEditing, initialData]);
+
+  const formatToIso = (dateBr: string) => {
+    const parts = dateBr.split('/');
+    if (parts.length === 3) {
+      const [dia, mes, ano] = parts;
+      return `${ano}-${mes}-${dia}`; 
+    }
+    return ''; 
+  };
+
+  const handleDateInput = (text: string, setDateFunction: (val: string) => void) => {
+    const cleaned = text.replace(/\D/g, '');
+    let formatted = cleaned;
+    if (cleaned.length > 2) formatted = `${cleaned.slice(0, 2)}/${cleaned.slice(2)}`;
+    if (cleaned.length > 4) formatted = `${cleaned.slice(0, 2)}/${cleaned.slice(2, 4)}/${cleaned.slice(4, 8)}`;
+    setDateFunction(formatted);
+  };
+
+  const openPicker = (target: 'aplicacao' | 'reforco') => {
+    setPickerTarget(target);
+    setShowPicker(true);
+  };
+
+  const handleDateChange = (event: any, selectedDate?: Date) => {
+    if (Platform.OS === 'android') setShowPicker(false);
+
+    if (selectedDate && event.type !== 'dismissed') {
+      const dia = String(selectedDate.getDate()).padStart(2, '0');
+      const mes = String(selectedDate.getMonth() + 1).padStart(2, '0');
+      const ano = selectedDate.getFullYear();
+      const formatted = `${dia}/${mes}/${ano}`;
+
+      if (pickerTarget === 'aplicacao') setDataAplicacao(formatted);
+      else setProximaDose(formatted);
+    } else if (Platform.OS === 'ios' && event.type === 'dismissed') {
+      setShowPicker(false);
+    }
+  };
+  
   const handleSave = async () => {
     
     if (!nome.trim() || !dataAplicacao.trim()) {
@@ -36,19 +101,29 @@ export default function AddVaccinesScreen() {
     }
 
     try {
-      console.log("Iniciando processo de salvamento da vacina...");
+     console.log("Iniciando processo de salvamento da vacina...");
       setIsSaving(true);
-      await createVaccine({
+
+      const dataAplicacaoFinal = formatToIso(dataAplicacao);
+      const dataReforcoFinal = proximaDose.length === 10 ? formatToIso(proximaDose) : null;
+
+      const payload = {
         pet_id: Number(petId),
         veterinario_id: veterinario_id ? String(veterinario_id) : null,
         tipo: nome,
-        data_aplicacao: dataAplicacao,
-        data_reforco: proximaDose || null,
+        data_aplicacao: dataAplicacaoFinal,
+        data_reforco: dataReforcoFinal,
         alerta_reforco: proximaDose.length > 0,
         observacao: observacoes || null,
-      });
+      };
 
-      Alert.alert("Sucesso!", "Vacina salva com sucesso.");
+      if (isEditing) {
+        await updateVaccine(String(vaccineId), payload);
+        Alert.alert("Sucesso!", "Vacina atualizada com sucesso.");
+      } else {
+        await createVaccine(payload);
+        Alert.alert("Sucesso!", "Vacina salva com sucesso.");
+      }
       router.back();
     } catch (error) {
       Alert.alert("Erro", "Não foi possível salvar a vacina.");
@@ -90,7 +165,11 @@ export default function AddVaccinesScreen() {
             color="#000000" 
             size={24} 
           />
-          <Text style={styles.titulo}>Nova Vacina</Text>
+
+         <Text style={styles.titulo}>
+              {isEditing ? 'Editar Vacina' : 'Nova Vacina'}
+            </Text>
+
         </View>
       </View>
 
@@ -108,27 +187,44 @@ export default function AddVaccinesScreen() {
             editable={!isSaving}
            />
         </View>
-        <View style={styles.inputGroup}>
+      <View style={styles.inputGroup}>
           <Text style={styles.label}>Data de Aplicação</Text>
-          <TextInput 
-            style={styles.input} 
-            placeholder="Ex: 01/01/2023" 
-            placeholderTextColor="#A0AEC0"
-            value={dataAplicacao}
-            onChangeText={setDataAplicacao}
-            editable={!isSaving}
-           />
+          <View style={styles.dateInput}>
+            <TextInput 
+              style={[styles.dateTextInput, { outlineStyle: 'none' } as any]}
+              placeholder="DD/MM/AAAA"
+              placeholderTextColor="#A0AEC0"
+              value={dataAplicacao}
+              onChangeText={(t) => handleDateInput(t, setDataAplicacao)}
+              keyboardType="numeric"
+              maxLength={10}
+              editable={!isSaving}
+              selectTextOnFocus={true}
+            />
+            <TouchableOpacity onPress={() => openPicker('aplicacao')} hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}>
+              <Feather name="calendar" size={IconSize.md} color={Colors.textMuted} />
+            </TouchableOpacity>
+          </View>
         </View>
+
         <View style={styles.inputGroup}>
           <Text style={styles.label}>Próxima Dose</Text>
-          <TextInput 
-            style={styles.input} 
-            placeholder="Ex: 01/01/2024" 
-            placeholderTextColor="#A0AEC0"
-            value={proximaDose}
-            onChangeText={setProximaDose}
-            editable={!isSaving}
-           />
+          <View style={styles.dateInput}>
+            <TextInput 
+              style={[styles.dateTextInput, { outlineStyle: 'none' } as any]}
+              placeholder="DD/MM/AAAA"
+              placeholderTextColor="#A0AEC0"
+              value={proximaDose}
+              onChangeText={(t) => handleDateInput(t, setProximaDose)}
+              keyboardType="numeric"
+              maxLength={10}
+              editable={!isSaving}
+              selectTextOnFocus={true}
+            />
+            <TouchableOpacity onPress={() => openPicker('reforco')} hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}>
+              <Feather name="calendar" size={IconSize.md} color={Colors.textMuted} />
+            </TouchableOpacity>
+          </View>
         </View>
         <View style={styles.inputGroup}>
           <Text style={styles.label}>Observações</Text>
@@ -153,6 +249,27 @@ export default function AddVaccinesScreen() {
       
         
     </View>
+    {/* Pop-up do Calendário */}
+      {showPicker && Platform.OS !== 'web' && (
+        <View style={{ backgroundColor: 'white', borderRadius: 10, padding: 10, marginBottom: 20, marginHorizontal: 20 }}>
+          <DateTimePicker
+            value={new Date()}
+            mode="date"
+            display={Platform.OS === 'ios' ? 'inline' : 'default'}
+            onChange={handleDateChange}
+            themeVariant="light"
+            textColor="#000000"
+          />
+          {Platform.OS === 'ios' && (
+            <TouchableOpacity 
+              onPress={() => setShowPicker(false)}
+              style={{ marginTop: 10, alignItems: 'center', paddingVertical: 12, backgroundColor: Colors.border, borderRadius: Radius.md }}
+            >
+              <Text style={{ color: Colors.black, fontWeight: 'bold', fontSize: 16 }}>Confirmar Data</Text>
+            </TouchableOpacity>
+          )}
+        </View>
+      )}
     </SafeAreaView>
     </>
   );
@@ -235,6 +352,29 @@ export default function AddVaccinesScreen() {
         alignItems: 'center', justifyContent: 'center', paddingHorizontal: Spacing.xs,
       },
       badgeText: { color: Colors.white, fontSize: 11, fontWeight: '700' },
+      dateInput: { 
+    flexDirection: 'row', 
+    alignItems: 'center', 
+    justifyContent: 'space-between', 
+    minHeight: 48, 
+    borderRadius: 12, 
+    borderWidth: 1, 
+    borderColor: '#E2E8F0', 
+    backgroundColor: '#FFFFFF', 
+    paddingHorizontal: Spacing.lg,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.05,
+    shadowRadius: 2,
+    elevation: 2,
+  },
+  dateTextInput: { 
+    flex: 1, 
+    fontSize: 16, 
+    color: '#1A202C', 
+    paddingVertical: 12,
+    backgroundColor: 'transparent', 
+  },
   
  
 });

@@ -45,7 +45,7 @@ export function HistoryCard({
               <Text style={[styles.eventType, { color: accentColor }]}>{type}</Text>
               <Badge
                 label={authorLabel}
-                variant={isTutor ? 'neutral' : 'blue'}
+                variant={'blue'}
               />
             </View>
 

@@ -156,6 +156,17 @@ export default function VaccinesScreen() {
               key={item.id} 
               data={item} 
               onDelete={() => handleDelete(item.id)} 
+
+              onEdit={() => {
+                router.push({
+                 pathname: '/shared/pets/[petId]/vaccines/add-vaccines',
+                  params: {
+                    petId: petId,
+                    vaccineId: item.id,
+                    initialData: JSON.stringify(item)
+                  }
+                });
+              }}
             />
           ))
         )}

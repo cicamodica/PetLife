@@ -290,7 +290,7 @@ export async function redeemShareCode(input: {
   );
 
   if (existingSharing) {
-    await markShareCodeAsUsed(shareCode.id);
+    await deleteShareCode(shareCode.id);
 
     return {
       status: 'already_shared' as const,
@@ -299,16 +299,33 @@ export async function redeemShareCode(input: {
   }
 
   const createdSharing = await createSharing({
-    pet_id: shareCode.pet_id,
-    tutor_id: shareCode.tutor_id,
-    veterinario_id: input.veterinario_id,
-    origin: 'share_code',
-  });
+  pet_id: shareCode.pet_id,
+  tutor_id: shareCode.tutor_id,
+  veterinario_id: input.veterinario_id,
+  origin: 'share_code',
+});
 
-  await markShareCodeAsUsed(shareCode.id);
+  await deleteShareCode(shareCode.id);
 
   return {
     status: 'created' as const,
     sharing: createdSharing,
   };
+}
+
+export async function deleteShareCode(shareCodeId: string) {
+  const base = getJsonServerBaseUrl();
+
+  const response = await fetch(
+    `${base}/share_codes/${encodeURIComponent(shareCodeId)}`,
+    {
+      method: 'DELETE',
+    },
+  );
+
+  if (!response.ok) {
+    throw new Error(`HTTP_${response.status}`);
+  }
+
+  return true;
 }

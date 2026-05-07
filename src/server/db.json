@@ -11,7 +11,7 @@
       "crmv": null,
       "cpf": "123.456.789-00",
       "data_nascimento": "1992-03-22",
-      "isLoggedIn": true,
+      "isLoggedIn": false,
       "criado_at": "2026-01-10T10:00:00.000Z"
     },
     {
@@ -34,7 +34,7 @@
       "email": "mirandacosta10@gmail.com",
       "password": "123456",
       "perfil": "tutor",
-      "isLoggedIn": false,
+      "isLoggedIn": true,
       "criado_at": "2026-04-12T19:20:10.705Z",
       "id": "pOf1ktOaxQg",
       "telefone": "31991100093",
@@ -47,7 +47,7 @@
       "email": "larasilva@gmail.com",
       "password": "123456",
       "perfil": "tutor",
-      "isLoggedIn": true,
+      "isLoggedIn": false,
       "criado_at": "2026-04-15T00:02:08.552Z",
       "id": "KOWt08WIpAs",
       "telefone": "37998661839",
@@ -60,7 +60,7 @@
       "email": "marina.soares@gmail.com",
       "password": "123456",
       "perfil": "veterinario",
-      "isLoggedIn": true,
+      "isLoggedIn": false,
       "criado_at": "2026-04-27T18:29:38.132Z",
       "id": "tqics_r6-54",
       "crmv": "SP-12345",
@@ -152,12 +152,13 @@
       "nome": "Lua Maria",
       "tutor_id": "pOf1ktOaxQg",
       "especie": "Cão",
-      "raca": "Shitzu",
+      "raca": "Shitzuu",
       "foto_url": null,
       "criado_at": "2026-04-13T15:18:17.860Z",
       "peso_kg": 4,
-      "data_nascimento": "2022-04-13",
-      "id": "QmPw3KY_wKM"
+      "data_nascimento": "2022-05-05",
+      "id": "QmPw3KY_wKM",
+      "microchip": null
     },
     {
       "nome": "Nala",
@@ -170,45 +171,78 @@
       "data_nascimento": "2025-04-18",
       "microchip": "982000987654325",
       "id": "eIuEyzGxl2M"
+    },
+    {
+      "nome": "Lindáo",
+      "tutor_id": "pOf1ktOaxQg",
+      "especie": "Caramelo",
+      "raca": "Sem Raça definida",
+      "foto_url": "https://res.cloudinary.com/dxbvqijil/image/upload/v1777941024/petlife/pets/m4r4u6zzwqoquozzjhgr.jpg",
+      "criado_at": "2026-05-05T00:08:34.683Z",
+      "peso_kg": 5,
+      "data_nascimento": "2023-05-05",
+      "microchip": "adfdsgaerhbd",
+      "id": "E9hkHnHdOeQ"
+    },
+    {
+      "nome": "Flokinho",
+      "tutor_id": "pOf1ktOaxQg",
+      "especie": "Cao",
+      "raca": "Maltes",
+      "foto_url": null,
+      "criado_at": "2026-05-07T02:15:04.448Z",
+      "peso_kg": 2.2,
+      "data_nascimento": "2021-05-07",
+      "id": "o-6FAQwH6B0"
     }
   ],
   "share_codes": [
     {
-      "id": "r9EvhuPxQOc",
-      "code": "PET-ZEJTM",
-      "pet_id": "1",
-      "tutor_id": "1",
-      "expires_at": "2026-04-28T19:43:31.897Z",
+      "id": "6as9dkjsWlk",
+      "code": "PET-M9T04",
+      "pet_id": "o-6FAQwH6B0",
+      "tutor_id": "pOf1ktOaxQg",
+      "expires_at": "2026-05-08T02:55:49.960Z",
       "used": false,
-      "created_at": "2026-04-27T19:43:31.897Z"
+      "created_at": "2026-05-07T02:55:49.960Z"
     }
   ],
   "compartilhamentos": [
     {
-      "id": "2",
-      "pet_id": 2,
-      "veterinario_id": 2,
-      "data_compartilhamento": "2026-01-15T11:05:00.000Z"
-    },
-    {
       "pet_id": "1",
       "tutor_id": "1",
       "veterinario_id": "2",
-      "data_compartilhamento": "2026-04-27T18:28:50.364Z",
-      "id": "9B9BLmJ1HpM"
+      "data_compartilhamento": "2026-05-02T00:02:59.262Z",
+      "origin": "share_code",
+      "id": "bRvAHakzI6s"
+    },
+    {
+      "pet_id": "E9hkHnHdOeQ",
+      "tutor_id": "pOf1ktOaxQg",
+      "veterinario_id": "2",
+      "data_compartilhamento": "2026-05-07T02:53:52.678Z",
+      "origin": "direct",
+      "id": "cm5ZrtHoxhc"
+    },
+    {
+      "pet_id": "o-6FAQwH6B0",
+      "tutor_id": "pOf1ktOaxQg",
+      "veterinario_id": "2",
+      "data_compartilhamento": "2026-05-07T02:54:54.092Z",
+      "origin": "direct",
+      "id": "imAB_XwD3MA"
     }
   ],
   "vacinas": [
     {
-      "id": "2",
       "pet_id": 1,
-      "veterinario_id": 2,
-      "tipo": "Antirrábica",
+      "veterinario_id": null,
+      "tipo": "A",
       "data_aplicacao": "2025-06-10",
-      "data_proxima_dose": "2026-06-10",
-      "comprovante_url": null,
-      "alerta_reforco": true,
-      "observacoes": null
+      "data_reforco": null,
+      "alerta_reforco": false,
+      "observacao": null,
+      "id": "2"
     },
     {
       "id": "3",
@@ -258,6 +292,65 @@
       "alerta_reforco": true,
       "observacao": "realiy",
       "id": "9RpQXVFH-S8"
+    },
+    {
+      "pet_id": "1",
+      "veterinario_id": null,
+      "nome_vacina": "V10",
+      "data_aplicacao": "01/01/2023",
+      "data_reforco": "01/01/2023",
+      "alerta_reforco": true,
+      "id": "HY2h2qe8CIk"
+    },
+    {
+      "pet_id": 1,
+      "veterinario_id": null,
+      "tipo": "V10",
+      "data_aplicacao": "01/01/2023",
+      "data_reforco": "01/01/2023",
+      "alerta_reforco": true,
+      "observacao": "reacao",
+      "id": "ONuL8VPFDZA"
+    },
+    {
+      "pet_id": null,
+      "veterinario_id": null,
+      "tipo": "v8",
+      "data_aplicacao": "2026-05-07",
+      "data_reforco": "2027-05-07",
+      "alerta_reforco": true,
+      "observacao": null,
+      "id": "Q-zwnDhubl8"
+    },
+    {
+      "pet_id": null,
+      "veterinario_id": null,
+      "tipo": "v10",
+      "data_aplicacao": "2026-05-06",
+      "data_reforco": "2026-05-06",
+      "alerta_reforco": true,
+      "observacao": "Nenhuma",
+      "id": "Wr4C3oo1e3E"
+    },
+    {
+      "pet_id": null,
+      "veterinario_id": null,
+      "tipo": "v10",
+      "data_aplicacao": "2026-05-05",
+      "data_reforco": "2027-05-05",
+      "alerta_reforco": true,
+      "observacao": null,
+      "id": "m8OyTYobzro"
+    },
+    {
+      "pet_id": null,
+      "veterinario_id": null,
+      "tipo": "v8",
+      "data_aplicacao": "2026-05-06",
+      "data_reforco": "2027-05-07",
+      "alerta_reforco": true,
+      "observacao": null,
+      "id": "-EZyJ0oNIXI"
     }
   ],
   "tratamentos": [
@@ -282,6 +375,34 @@
       "data_inicio": "2026-03-01",
       "data_fim": null,
       "ativo": true
+    },
+    {
+      "pet_id": "E9hkHnHdOeQ",
+      "veterinario_id": "pOf1ktOaxQg",
+      "medicamento": "Corticoide",
+      "dose": "25 mg",
+      "frequencia_horas": 8,
+      "duracao_uso": "7 dias",
+      "recorrencia": "2 meses",
+      "ciclos": 1,
+      "data_inicio": "2026-05-07",
+      "data_fim": null,
+      "ativo": true,
+      "id": "lycVF8TP94A"
+    },
+    {
+      "pet_id": "o-6FAQwH6B0",
+      "veterinario_id": "pOf1ktOaxQg",
+      "medicamento": "Corticoide",
+      "dose": "500 mg",
+      "frequencia_horas": 2,
+      "duracao_uso": null,
+      "recorrencia": "",
+      "ciclos": 0,
+      "data_inicio": "2026-05-07",
+      "data_fim": null,
+      "ativo": true,
+      "id": "nzmL6PtI7Rs"
     }
   ],
   "doses_administradas": [
@@ -344,6 +465,66 @@
       "descricao": "Motivo: Tutor informou que paciente estava apatico\nDetalhe: Hemograma Completo\nAo confirmar que o paciente estava apatico e nao estava ingerindo alimentos a mais de 2 dias, soliciting um exame de sangue completo para investigar as possiveis causas",
       "data_evento": "2026-04-14T14:30:00.000Z",
       "id": "DTEOx0VTloc"
+    },
+    {
+      "pet_id": "E9hkHnHdOeQ",
+      "usuario_id": "pOf1ktOaxQg",
+      "perfil_autor": "tutor",
+      "veterinario_id": null,
+      "tipo": "consulta",
+      "descricao": "Motivo: Alergia\nAlergia na pele",
+      "data_evento": "2026-05-07T02:01:00.000Z",
+      "id": "9cJgH-YEuGo"
+    },
+    {
+      "pet_id": "o-6FAQwH6B0",
+      "usuario_id": "pOf1ktOaxQg",
+      "perfil_autor": "tutor",
+      "veterinario_id": null,
+      "tipo": "consulta",
+      "descricao": "Motivo: Check-up anual\nConsulta de rotina. Solicitao de hemograma completo.",
+      "data_evento": "2026-05-07T20:15:00.000Z",
+      "id": "12CVQrwtd1M"
+    },
+    {
+      "pet_id": "o-6FAQwH6B0",
+      "usuario_id": "pOf1ktOaxQg",
+      "perfil_autor": "tutor",
+      "veterinario_id": null,
+      "tipo": "exame",
+      "descricao": "Motivo: Check-up\nDetalhe: Hemograma Completo\n....",
+      "data_evento": "2026-05-05T02:32:00.000Z",
+      "id": "JjkNb38FBB0"
+    },
+    {
+      "pet_id": "o-6FAQwH6B0",
+      "usuario_id": "pOf1ktOaxQg",
+      "perfil_autor": "tutor",
+      "veterinario_id": null,
+      "tipo": "retorno",
+      "descricao": "Motivo: ....\n....",
+      "data_evento": "2026-05-04T02:32:00.000Z",
+      "id": "_28GCeusjtU"
+    },
+    {
+      "pet_id": "o-6FAQwH6B0",
+      "usuario_id": "pOf1ktOaxQg",
+      "perfil_autor": "tutor",
+      "veterinario_id": null,
+      "tipo": "cirurgia",
+      "descricao": "Motivo: Tartaro\nDetalhe: Cirurgia Dentária\n....",
+      "data_evento": "2026-05-07T02:34:00.000Z",
+      "id": "GG0otvoCMOQ"
+    },
+    {
+      "pet_id": "o-6FAQwH6B0",
+      "usuario_id": "pOf1ktOaxQg",
+      "perfil_autor": "tutor",
+      "veterinario_id": null,
+      "tipo": "internacao",
+      "descricao": "Motivo: Rim\n...",
+      "data_evento": "2026-05-07T03:02:00.000Z",
+      "id": "mzUsZnRmZFQ"
     }
   ],
   "diario_pet": [
@@ -388,6 +569,36 @@
       ],
       "Registro": "Brincadeira leve à tarde.",
       "id": "4"
+    },
+    {
+      "pet_id": "E9hkHnHdOeQ",
+      "data_registro": "2026-05-07T00:00:00.000Z",
+      "tags": [
+        "consulta"
+      ],
+      "Registro": "Alergia na pele.",
+      "suspeita": "Nenhuma em especial.",
+      "id": "9bKRWzMx9eI"
+    },
+    {
+      "pet_id": "o-6FAQwH6B0",
+      "data_registro": "2026-05-06T00:00:00.000Z",
+      "tags": [
+        "consulta"
+      ],
+      "Registro": "Veterinaria foi super atenciosa ao examinar o Flokinho. Passou hemograma completo.",
+      "suspeita": "Nenhuma. Check-up anual.",
+      "id": "Uxf8V9LEFlI"
+    },
+    {
+      "pet_id": "o-6FAQwH6B0",
+      "data_registro": "2026-05-05T00:00:00.000Z",
+      "tags": [
+        "humor"
+      ],
+      "Registro": "Estava bem triste hoje pela manha.",
+      "suspeita": "Acredito que seja por conta da saida do tutor.",
+      "id": "soFsNCz0-nE"
     }
   ],
   "eventos_rotina": [

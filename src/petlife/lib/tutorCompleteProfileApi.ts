@@ -16,6 +16,7 @@ type JsonTutorUser = {
   telefone?: string;
   cpf?: string | null;
   data_nascimento?: string | null;
+  foto_url?: string | null;
   password?: string;
   perfil?: string;
   isLoggedIn?: boolean;
@@ -75,6 +76,8 @@ export type TutorCompleteProfileFormState = {
   telefone: string;
   logradouro: string;
   enderecoId: string | null;
+  /** URL da foto de perfil (Cloudinary ou null). */
+  foto_url: string | null;
 };
 
 /** Endereço residencial na coleção `enderecos` (json-server). */
@@ -108,6 +111,10 @@ export async function loadTutorCompleteProfile(
     fetchJson<JsonTutorUser>(`/users/${uid}`),
     loadTutorEnderecoResidencial(tutorId),
   ]);
+  const foto =
+    user.foto_url != null && String(user.foto_url).trim() !== ""
+      ? String(user.foto_url).trim()
+      : null;
   return {
     nome: String(user.nome ?? user.name ?? "").trim(),
     cpf: String(user.cpf ?? "").trim(),
@@ -116,6 +123,7 @@ export async function loadTutorCompleteProfile(
     telefone: String(user.telefone ?? "").trim(),
     logradouro: endRes.logradouro,
     enderecoId: endRes.enderecoId,
+    foto_url: foto,
   };
 }
 
@@ -126,6 +134,8 @@ export type SaveTutorProfilePayload = {
   email: string;
   telefone: string;
   logradouro: string;
+  /** Quando definido, atualiza a foto de perfil no usuário (URL Cloudinary). */
+  foto_url?: string | null;
 };
 
 export type SaveTutorCompleteProfileResult = {
@@ -151,7 +161,7 @@ export async function saveTutorCompleteProfile(
   const base = getJsonServerBaseUrl();
   const nomeTrim = data.nome.trim();
 
-  const userBody = {
+  const userBody: Record<string, unknown> = {
     nome: nomeTrim,
     name: nomeTrim,
     email: data.email.trim(),
@@ -159,6 +169,9 @@ export async function saveTutorCompleteProfile(
     cpf: data.cpf.trim(),
     data_nascimento: iso,
   };
+  if (data.foto_url !== undefined) {
+    userBody.foto_url = data.foto_url;
+  }
 
   const updatedUser = await fetchJson<JsonTutorUser>(`/users/${uid}`, {
     method: "PATCH",

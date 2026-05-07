@@ -13,6 +13,9 @@ import {
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { Feather } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
+import { Image } from 'expo-image';
+import * as ImagePicker from 'expo-image-picker';
+import { uploadImageToCloudinary } from '@/lib/cloudinary';
 import { FormInput } from '@/components/form-input';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -48,6 +51,10 @@ export default function ProfileTutorScreen() {
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [dateObj, setDateObj] = useState(new Date());
 
+  const [remoteFotoUrl, setRemoteFotoUrl] = useState<string | null>(null);
+  const [localPhotoUri, setLocalPhotoUri] = useState<string | null>(null);
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
+
   const load = useCallback(async () => {
     if (!user?.id || user.perfil !== 'tutor') {
       setInitialLoading(false);
@@ -66,6 +73,8 @@ export default function ProfileTutorScreen() {
       setTelefone(form.telefone);
       setLogradouro(form.logradouro);
       setEnderecoId(form.enderecoId);
+      setRemoteFotoUrl(form.foto_url);
+      setLocalPhotoUri(null);
       setNotificationCount(profile.notificationCount);
     } catch {
       Alert.alert(
@@ -104,6 +113,53 @@ export default function ProfileTutorScreen() {
     return null;
   };
 
+  const pickFromLibrary = async () => {
+    const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    if (!perm.granted) {
+      Alert.alert(
+        'Permissão',
+        'Permita o acesso às fotos nas configurações do dispositivo.',
+      );
+      return;
+    }
+    const r = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ['images'],
+      allowsEditing: true,
+      aspect: [1, 1],
+      quality: 0.85,
+    });
+    if (!r.canceled) {
+      setLocalPhotoUri(r.assets[0].uri);
+    }
+  };
+
+  const takePhoto = async () => {
+    const perm = await ImagePicker.requestCameraPermissionsAsync();
+    if (!perm.granted) {
+      Alert.alert(
+        'Permissão',
+        'Permita o acesso à câmera nas configurações do dispositivo.',
+      );
+      return;
+    }
+    const r = await ImagePicker.launchCameraAsync({
+      allowsEditing: true,
+      aspect: [1, 1],
+      quality: 0.85,
+    });
+    if (!r.canceled) {
+      setLocalPhotoUri(r.assets[0].uri);
+    }
+  };
+
+  const openPhotoChooser = () => {
+    Alert.alert('Foto de perfil', undefined, [
+      { text: 'Tirar foto', onPress: () => void takePhoto() },
+      { text: 'Escolher da galeria', onPress: () => void pickFromLibrary() },
+      { text: 'Cancelar', style: 'cancel' },
+    ]);
+  };
+
   const handleSave = async () => {
     const err = validate();
     if (err) {
@@ -111,6 +167,25 @@ export default function ProfileTutorScreen() {
       return;
     }
     if (!user?.id) return;
+
+    let fotoUrlPayload: string | null | undefined = undefined;
+    if (localPhotoUri) {
+      setUploadingPhoto(true);
+      try {
+        const { secureUrl } = await uploadImageToCloudinary(localPhotoUri, {
+          folder: 'petlife/tutor-profiles',
+        });
+        fotoUrlPayload = secureUrl;
+      } catch {
+        Alert.alert(
+          'Foto',
+          'Não foi possível enviar a foto. Verifique o Cloudinary no .env e tente novamente.',
+        );
+        setUploadingPhoto(false);
+        return;
+      }
+      setUploadingPhoto(false);
+    }
 
     setSaving(true);
     try {
@@ -124,10 +199,15 @@ export default function ProfileTutorScreen() {
             email,
             telefone,
             logradouro,
+            ...(fotoUrlPayload !== undefined && { foto_url: fotoUrlPayload }),
           },
           enderecoId,
         );
       setEnderecoId(nextEid);
+      if (fotoUrlPayload !== undefined) {
+        setRemoteFotoUrl(fotoUrlPayload);
+        setLocalPhotoUri(null);
+      }
       setUser((prev) => {
         if (prev == null) return prev;
         const u = updated as {
@@ -287,12 +367,28 @@ export default function ProfileTutorScreen() {
           </View>
 
           <View style={styles.photoContainer}>
-            <TouchableOpacity style={styles.photoCircle} activeOpacity={0.85}>
-              <Feather
-                name="camera"
-                size={IconSize.xl + 4}
-                color={Colors.textLight}
-              />
+            <TouchableOpacity
+              style={styles.photoCircle}
+              activeOpacity={0.85}
+              onPress={openPhotoChooser}
+              accessibilityRole="button"
+              accessibilityLabel="Alterar foto de perfil"
+            >
+              {localPhotoUri || remoteFotoUrl ? (
+                <Image
+                  source={{
+                    uri: localPhotoUri ?? remoteFotoUrl ?? undefined,
+                  }}
+                  style={styles.photoPreview}
+                  contentFit="cover"
+                />
+              ) : (
+                <Feather
+                  name="camera"
+                  size={IconSize.xl + 4}
+                  color={Colors.textLight}
+                />
+              )}
               <View style={styles.cameraBadge}>
                 <Feather name="camera" size={IconSize.sm} color={Colors.white} />
               </View>
@@ -390,9 +486,15 @@ export default function ProfileTutorScreen() {
 
           <View style={styles.buttonWrapper}>
             <Button
-              title={saving ? 'Salvando…' : 'Salvar'}
+              title={
+                uploadingPhoto
+                  ? 'Enviando foto…'
+                  : saving
+                    ? 'Salvando…'
+                    : 'Salvar'
+              }
               variant="secondary"
-              disabled={saving}
+              disabled={saving || uploadingPhoto}
               onPress={() => void handleSave()}
             />
           </View>
@@ -448,6 +550,12 @@ const styles = StyleSheet.create({
     position: 'relative',
     borderWidth: 1,
     borderColor: Colors.borderStrong,
+    overflow: 'hidden',
+  },
+  photoPreview: {
+    width: 120,
+    height: 120,
+    borderRadius: Radius.pill,
   },
   cameraBadge: {
     position: 'absolute',

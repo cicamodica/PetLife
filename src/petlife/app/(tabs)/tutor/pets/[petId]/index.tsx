@@ -163,7 +163,11 @@ export default function TutorPetProfileScreen() {
     {
       id: 'history',
       label: 'Histórico',
-      icon: <FileText size={22} color={QUICK_TEAL} strokeWidth={2} />,
+      icon: (
+            <View style={styles.historyIconBadge}>
+              <FileText size={20} color={Colors.white} strokeWidth={2} />
+            </View>
+            ),
       onPress: () =>
         router.push({
           pathname: '/shared/pets/[petId]/clinical-history/clinical-history',
@@ -173,7 +177,11 @@ export default function TutorPetProfileScreen() {
     {
       id: 'diary',
       label: 'Diário',
-      icon: <BookOpen size={22} color={QUICK_PURPLE} strokeWidth={2} />,
+      icon: (
+            <View style={styles.diaryIconBadge}>
+              <BookOpen size={20} color={Colors.white} strokeWidth={2} />
+            </View>
+            ),
       onPress: () =>
         router.push({
           pathname: '/shared/pets/[petId]/pet-diary/pet-diary',
@@ -200,7 +208,11 @@ export default function TutorPetProfileScreen() {
             {
               id: 'edit',
               icon: <SquarePen size={22} color="#fff" strokeWidth={2} />,
-              onPress: () => Alert.alert('Editar', 'Funcionalidade em breve.'),
+              onPress: () =>
+                router.push({
+                  pathname: '/tutor/pets/[petId]/edit',
+                  params: { petId: petIdParam },
+                }),
               accessibilityLabel: 'Editar pet',
             },
             {
@@ -328,4 +340,21 @@ const styles = StyleSheet.create({
     color: '#374151',
     lineHeight: 22,
   },
+  historyIconBadge: {
+  width: 38,
+  height: 38,
+  borderRadius: 13,
+  backgroundColor: Colors.orangeMedium,
+  alignItems: 'center',
+  justifyContent: 'center',
+},
+
+  diaryIconBadge: {
+  width: 38,
+  height: 38,
+  borderRadius: 13,
+  backgroundColor: Colors.purpleMedium,
+  alignItems: 'center',
+  justifyContent: 'center',
+},
 });
