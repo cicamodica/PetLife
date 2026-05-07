@@ -11,9 +11,9 @@ Os testes funcionais a serem realizados na aplicação são descritos a seguir:
 |   |   |
 | **Caso de Teste** 	| **CT02 –**	|
 |Requisito Associado | RF-02	- O sistema deve permitir o registro, edição e exclusão de vacinas aplicadas e agendadas, incluindo informações como tipo de vacina, data de aplicação e próximas doses. Deve também possibilitar o acompanhamento do histórico vacinal e o controle de vacinas futuras. |
-| Objetivo do Teste 	| - |
-| Passos 	| - |
-|Critério de Êxito | - |
+| Objetivo do Teste 	| - Validar o ciclo completo de controle de vacinas, garantindo que o usuário consiga registrar novas aplicações ou agendamentos, visualizar o histórico de forma clara (diferenciando vacinas aplicadas de futuras), editar dados de registros existentes e excluir vacinas quando necessário. |
+| Passos 	| -1. Acessar o módulo de Vacinas/Histórico Vacinal.2. (Registro) Adicionar uma nova vacina preenchendo tipo, data, status (aplicada/agendada) e próxima dose, e salvar.3. (Visualização) Verificar se a vacina aparece corretamente na listagem do histórico e de doses futuras.4. (Edição) Selecionar a vacina recém-criada, editar uma informação (ex: alterar de agendada para aplicada) e salvar.5. (Exclusão) Clicar para excluir a vacina e confirmar a exclusão no sistema. |
+|Critério de Êxito | - O sistema executa todas as ações sem erros, exibindo mensagens de confirmação em cada etapa (criação, edição e exclusão). As informações salvas ou alteradas refletem imediatamente na listagem, e, após a exclusão, o registro desaparece permanentemente do histórico do paciente.|
 |   |   |
 | **Caso de Teste** 	| **CT03 –**	|
 |Requisito Associado | RF-03	- O sistema deve permitir o registro, edição e exclusão de prescrições de tratamentos contínuos, incluindo informações como medicamento, dosagem e frequência. Além disso, o tutor deve poder registrar a administração de cada dose, possibilitando o acompanhamento do cumprimento do tratamento ao longo do tempo. |
