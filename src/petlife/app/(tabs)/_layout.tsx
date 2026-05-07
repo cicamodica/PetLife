@@ -197,6 +197,13 @@ export default function TabLayout() {
           title: 'Notificações'
           }}
       />
+            <Tabs.Screen
+              name="monthly-calendar"
+              options={{
+                href: null,
+                title: 'Calendario mensal'
+                }}
+            />
 
     </Tabs>
   );

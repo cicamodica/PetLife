@@ -8,10 +8,9 @@ import CalendarioCard from '@/components/CalendarioCard';
 import BotaoNovoEvento from '@/components/BotaoNovoEvento';
 import { HomeHeader } from "@/components/home-header";
 import { Colors, Spacing } from "@/constants/theme";
-// CORREÇÃO #8: Importado UserContext para filtrar eventos por usuário logado
 import { UserContext } from '@/contexts/userContext';
+import { useRouter } from 'expo-router';
 
-// CORREÇÃO #2/#8: BASE_URL centralizado e diferenciado por plataforma
 const BASE_URL = Platform.OS === 'android' ? 'http://10.0.2.2:3000' : 'http://localhost:3000';
 
 type Evento = {
@@ -24,23 +23,21 @@ type Evento = {
 };
 
 const CalendarioScreen = () => {
+
+  const router = useRouter();
   const [eventos, setEventos] = useState<Evento[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // CORREÇÃO #8: Obtém o usuário logado para filtrar eventos
   const { user } = useContext(UserContext);
 
   const buscarEventos = async () => {
-    // CORREÇÃO #8: Não busca eventos se não há usuário logado
     if (!user?.id) return;
 
     try {
       setLoading(true);
       setError(null);
 
-      // CORREÇÃO #8: Filtra por tutor_id — antes buscava TODOS os eventos do banco
-      // sem nenhum filtro, expondo dados de outros usuários
       const res = await fetch(`${BASE_URL}/eventos_rotina?tutor_id=${user.id}`);
       if (!res.ok) throw new Error();
       const dados = await res.json();
@@ -51,18 +48,12 @@ const CalendarioScreen = () => {
       setLoading(false);
     }
   };
-
-  // Recarrega toda vez que a tela recebe foco (inclusive ao voltar do add)
   useFocusEffect(
     useCallback(() => {
       buscarEventos();
-    // CORREÇÃO #8: user.id adicionado como dependência do callback
     }, [user?.id])
   );
 
-  // CORREÇÃO #4: Retorna strings consistentes com as usadas em getEventoStyleMeta
-  // Antes retornava 'diário' (com acento) mas getEventoStyleMeta testava 'diario' (sem acento)
-  // Agora ambos usam strings com acento e getEventoStyleMeta cobre as duas variantes
   const formatarTipo = (evento: Evento) => {
     if (!evento.recorrente) return 'único';
     if (evento.intervalo_dias === 1) return 'diário';
@@ -96,6 +87,7 @@ const CalendarioScreen = () => {
               mode="outlined"
               style={styles.calendarChip}
               textStyle={styles.calendarText}
+              onPress={() => router.push('/(tabs)/monthly-calendar')}
             >
               Calendário
             </Chip>
@@ -192,6 +184,7 @@ const styles = StyleSheet.create({
     marginTop: 24,
     fontSize: 15,
   },
+
 });
 
 export default CalendarioScreen;
