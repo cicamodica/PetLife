@@ -19,8 +19,7 @@ export default function LoginScreen() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const isLoginDisabled =
-    !email.length || password.length < MIN_PASSWORD_LEN;
+  const isLoginDisabled = !email.length || password.length < MIN_PASSWORD_LEN;
 
   if (loading)
     return (
@@ -154,6 +153,15 @@ export default function LoginScreen() {
           onPress={() => router.navigate("/register")}
         >
           Não tem conta? Criar agora
+        </ThemedText>
+      </View>
+      <View>
+        <ThemedText
+          style={styles.linkedText}
+          type="default"
+          onPress={() => router.navigate("/forgot-password")}
+        >
+          Esqueceu a senha?
         </ThemedText>
       </View>
     </View>
