@@ -9,7 +9,7 @@ Os testes funcionais a serem realizados na aplicação são descritos a seguir:
 | Passos  | - Acessar o aplicativo <br> - Realizar login ou cadastro <br> - A partir da tela inicial do aplicativo, na seção Meus pets clicar no botão de novo <br> - Cadastrar informações do pet e clicar em adicionar <br> - Para deletar ou editar o usuário deve entrar no perfil do pet na home page <br>
 |Critério de Êxito | - O usuário consegue criar, deletar e editar um pet.|
 |   |   |
-| **Caso de Teste** 	| **CT02 –**	|
+| **Caso de Teste** 	| **CT02 – Gereciamento de vacinas**	|
 |Requisito Associado | RF-02	- O sistema deve permitir o registro, edição e exclusão de vacinas aplicadas e agendadas, incluindo informações como tipo de vacina, data de aplicação e próximas doses. Deve também possibilitar o acompanhamento do histórico vacinal e o controle de vacinas futuras. |
 | Objetivo do Teste 	| - Validar o ciclo completo de controle de vacinas, garantindo que o usuário consiga registrar novas aplicações ou agendamentos, visualizar o histórico de forma clara (diferenciando vacinas aplicadas de futuras), editar dados de registros existentes e excluir vacinas quando necessário. |
 | Passos 	| -1. Acessar o módulo de Vacinas/Histórico Vacinal.2. (Registro) Adicionar uma nova vacina preenchendo tipo, data, status (aplicada/agendada) e próxima dose, e salvar.3. (Visualização) Verificar se a vacina aparece corretamente na listagem do histórico e de doses futuras.4. (Edição) Selecionar a vacina recém-criada, editar uma informação (ex: alterar de agendada para aplicada) e salvar.5. (Exclusão) Clicar para excluir a vacina e confirmar a exclusão no sistema. |
@@ -45,7 +45,7 @@ Os testes funcionais a serem realizados na aplicação são descritos a seguir:
 | Passos 	| - Cadastrar uma conta <br> - Realizar login <br> - Escolher se a conta será de veterinário ou tutor <br> - Preencher perfil <br> - Editar perfil <br> - Alterar senha <br> - Excluir conta |
 |Critério de Êxito | - Usuário consegue se cadastrar, realizar login, preencher e editar seu perfil, alterar senha e excluir a conta com sucesso. |
 |   |   |
-| **Caso de Teste** 	| **CT08 -**	|
+| **Caso de Teste** 	| **CT08 - Calendário**	|
 |Requisito Associado | RF-08	-O sistema deve oferecer uma agenda em formato de calendário, permitindo que o tutor registre e organize os compromissos do pet, como vacinas, consultas, exames, banho e tosa (petshop), entre outros. A agenda deve permitir o gerenciamento completo dos compromissos, possibilitando criar, visualizar, editar e excluir eventos, garantindo organização e acompanhamento das rotinas do pet. |
 | Objetivo do Teste 	| Verificar se o usuário consegue acessar o calendário, criar, visualizar, editar e excluir eventos de rotina do pet. |
 | Passos 	| - Acessar o aplicativo e realizar o login ou cadastro <br> - Navegar até a aba 'Calendário' <br> - Clicar em 'Novo Evento', preencher os dados solicitados e salvar <br> - Verificar se o novo Evento foi adicionado e está visível na página de Calendário <br> - Selecionar um Evento existente e acionar a opção 'Editar' <br> - Alterar uma informação do Evento e confirmar o salvamento <br> - Selecionar um Evento e realizar a ação de 'Excluir' <br> - Validar se o Evento foi removido e se a página do Calendário foi atualizada sem o item excluído |
