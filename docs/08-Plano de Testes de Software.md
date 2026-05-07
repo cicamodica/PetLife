@@ -47,6 +47,6 @@ Os testes funcionais a serem realizados na aplicação são descritos a seguir:
 |   |   |
 | **Caso de Teste** 	| **CT08 -**	|
 |Requisito Associado | RF-08	-O sistema deve oferecer uma agenda em formato de calendário, permitindo que o tutor registre e organize os compromissos do pet, como vacinas, consultas, exames, banho e tosa (petshop), entre outros. A agenda deve permitir o gerenciamento completo dos compromissos, possibilitando criar, visualizar, editar e excluir eventos, garantindo organização e acompanhamento das rotinas do pet. |
-| Objetivo do Teste 	| - |
-| Passos 	| - |
-|Critério de Êxito | - |
+| Objetivo do Teste 	| Verificar se o usuário consegue acessar o calendário, criar, visualizar, editar e excluir eventos de rotina do pet. |
+| Passos 	| - Acessar o aplicativo e realizar o login ou cadastro <br> - Navegar até a aba 'Calendário' <br> - Clicar em 'Novo Evento', preencher os dados solicitados e salvar <br> - Verificar se o novo Evento foi adicionado e está visível na página de Calendário <br> - Selecionar um Evento existente e acionar a opção 'Editar' <br> - Alterar uma informação do Evento e confirmar o salvamento <br> - Selecionar um Evento e realizar a ação de 'Excluir' <br> - Validar se o Evento foi removido e se a página do Calendário foi atualizada sem o item excluído |
+| Critério de Êxito | - O usuário deve conseguir acessar o calendário, criar eventos, visualizar, editar e excluir eventos corretamente, garantindo que o sistema atualize a lista sem inconsistências após cada operação.|
