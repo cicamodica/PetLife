@@ -213,6 +213,10 @@ Tela onde o veterinário pode digitar o código ou ler o QR Code gerado pelo tut
 ### Tela de Vacinas
 
 ### Tela de Medicamentos
+Tela onde o tutor ou o veterinario podem verificar, adiconar ou editar um medicamento que o pet deve tomar. 
+
+<img width="370" height="775" alt="WhatsApp Image 2026-05-08 at 11 22 09" src="https://github.com/user-attachments/assets/386a2c6c-a463-4cb1-8ef9-7f618a783d67" />
+
 
 ### Tela de Histórico Clínico
 Tela compartilhada entre tutor e veterinário, onde ambos podem visualizar, adicionar, editar ou deletar históricos clínicos do pet.
