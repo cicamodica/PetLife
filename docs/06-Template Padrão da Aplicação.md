@@ -176,6 +176,10 @@ As telas seguem o projeto de interface elaborado anteriormente, os templates cri
 ### Tela de Login
 
 ### Tela Esqueceu a senha? 
+Tela onde o usuário pode inserir o e-mail do cadastro para recuperação de senha via link.
+
+<img width="368" height="776" alt="Esqueceu a senha" src="https://github.com/user-attachments/assets/ce808a21-1486-4d57-8f6f-05f56f2ca1af" />
+
 
 ### Tela Cadastro
 
