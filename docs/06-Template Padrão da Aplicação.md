@@ -144,7 +144,89 @@ Display: none abaixo de 768px
 Nunito Semibold 600: itens 
  
 - **Elementos adaptáveis, usando tokens de cor e radius** 
-Cores, raios de borda e espaçamentos são definidos como design tokens — variáveis centralizadas que mudam automaticamente conforme o contexto (modo claro/escuro, tamanho de tela). Os tokens da paleta PetLife (#E64A92, #4A8AE6, #E6764A) e os radius do Nunito são aplicados de forma consistente em todos os dispositivos sem reescrever regras. 
+Cores, raios de borda e espaçamentos são definidos como design tokens — variáveis centralizadas que mudam automaticamente conforme o contexto (modo claro/escuro, tamanho de tela). Os tokens da paleta PetLife (#E64A92, #4A8AE6, #E6764A) e os radius do Nunito são aplicados de forma consistente em todos os dispositivos sem reescrever regras.
 
+## Estrutura de telas
+As telas seguem o projeto de interface elaborado anteriormente, os templates criados estão disponíveis aqui e são composto pelos seguintes layouts:
+
+- Tela Homepage do usuário não logado
+- Tela de Login
+- Tela Esqueceu a senha? 
+- Tela Cadastro
+- Tela de Escolha seu Perfil
+- Tela de Complete seu Perfil Tutor
+- Tela de Complete seu Perfil Veterinário
+- Tela Homepage do Tutor
+- Tela Homepage do Veterinário
+- Tela de Busca do Tutor
+- Tela de Calendário do Tutor
+- Tela de Perfil do Tutor
+- Tela de Adicionar Paciente do Veterinário
+- Tela de perfil do Veterinário
+- Tela de perfil do Pet
+- Tela de Vacinas
+- Tela de Medicamentos
+- Tela de Histórico Clínico
+- Tela de Diário do Pet
+- Tela de Compartilhar Perfil do Pet
+- Tela de Notificações
+
+### Tela Homepage do usuário não logado
+
+### Tela de Login
+
+### Tela Esqueceu a senha? 
+
+### Tela Cadastro
+
+### Tela de Escolha seu Perfil
+
+### Tela de Complete seu Perfil Tutor
+
+### Tela de Complete seu Perfil Veterinário
+
+### Tela Homepage do Tutor
+
+### Tela Homepage do Veterinário
+
+### Tela de Busca do Tutor
+Tela onde o tutor pode buscar por veterinários, baseado em nome, local de trabalho ou por proximidade e pode vincular o perfil do pet ao veterinário.
+
+<img width="368" height="774" alt="Tela de busca" src="https://github.com/user-attachments/assets/beaac9e1-e870-40c3-a6a2-023076c61168" />
+
+
+### Tela de Calendário do Tutor
+
+### Tela de Perfil do Tutor
+
+### Tela de Adicionar Paciente do Veterinário
+Tela onde o veterinário pode digitar o código ou ler o QR Code gerado pelo tutor e se vincular ao perfil de seus pacientes. 
+
+<img width="370" height="777" alt="Tela de adicionar paciente" src="https://github.com/user-attachments/assets/bf08a904-1b18-4213-b771-36dda6d8a0d0" />
+
+
+### Tela de perfil do Veterinário
+
+### Tela de perfil do Pet
+
+### Tela de Vacinas
+
+### Tela de Medicamentos
+
+### Tela de Histórico Clínico
+Tela compartilhada entre tutor e veterinário, onde ambos podem visualizar, adicionar, editar ou deletar históricos clínicos do pet.
+
+<img width="370" height="775" alt="Tela Histórico Clínico tutor" src="https://github.com/user-attachments/assets/7c9bd251-b864-4ed5-968e-8d5d6f57b22f" />
+
+
+### Tela de Diário do Pet
+
+### Tela de Compartilhar Perfil do Pet
+Tela onde o tutor pode gerar um código numérico ou um QR Code para que o veterinário digite/escaneie e tenha seu perfil vinculado ao pet. O tutor pode também vincular um perfil de veterinário diretamente nos cards da página.
+
+<img width="369" height="776" alt="Tela de compartilhar perfil tutor" src="https://github.com/user-attachments/assets/fed64ccc-8513-41a5-98f9-53514b3810f3" />
+
+
+### Tela de Notificações
  
 
