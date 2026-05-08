@@ -6,7 +6,7 @@
 A escolha tem como objetivo sintetizar visualmente a complexidade do problema que o aplicativo se propõe a resolver, traduzindo-o em uma imagem amigável, moderna e confiável. 
 
 
-![alt](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t7-g1-petlife/blob/main/src/petlife/assets/images/Logo%20Pet%20Life%20Oficial%20_Nunito.png)
+![alto](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t7-g1-petlife/blob/main/src/petlife/assets/images/logo.png)
 
 
 Observe como os elementos visuais desta marca se conectam perfeitamente com os objetivos, a justificativa e o público-alvo deste projeto: 
@@ -45,7 +45,7 @@ A sombra sutil projetada pela pata dentro do círculo adiciona uma camada de pro
 
 ### Paleta de cores
 
-![paleta de cores](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t7-g1-petlife/blob/main/src/petlife/assets/images/paleta%20de%20cores%20PetLife.png)
+![paleta de cores](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t7-g1-petlife/blob/main/src/petlife/assets/images/Cor-semantica-iconografia2.png)
 
 <br>
 
@@ -103,13 +103,10 @@ A iconografia precisa seguir o mesmo princípio da tipografia: **acolhedora na c
   
 - **Tamanho fixo:** 24×24px na interface, 48×48px em destaque. Grade de 24px garante alinhamento com a tipografia Nunito Regular 400 em 14px — eles respiram juntos.
   
-- **Cor semântica:** Rosa #E64A92 para ações do tutor (afeto, cuidado), azul #4A8AE6 para contexto clínico (dados, diagnóstico), laranja #E6764A para navegação estrutural.
+- **Cor semântica:** Rosa #F4359B para ações do tutor (afeto, cuidado), azul #497DFD para contexto clínico (dados, diagnóstico), laranja #FF6900 para navegação estrutural.
 
 <br>
 
-![cor semantica](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t7-g1-petlife/blob/main/src/petlife/assets/images/Cor-semantica-iconografia.png)
-
-<br>
 
 **Alguns padrões usados no PetLife:** 
 
@@ -222,8 +219,13 @@ Tela compartilhada entre tutor e veterinário, onde ambos podem visualizar, adic
 
 <img width="370" height="775" alt="Tela Histórico Clínico tutor" src="https://github.com/user-attachments/assets/7c9bd251-b864-4ed5-968e-8d5d6f57b22f" />
 
+<br>
 
 ### Tela de Diário do Pet
+Tela compartilhada entre tutor e veterinário, no qual ambos podem visualizar, adicionar, editar ou excluir registros no Diário do Pet.
+
+<img width="370" height="775" alt="Visão Tutor - Tela Diário do Pet" src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t7-g1-petlife/blob/main/src/petlife/assets/images/Wireframe%20-%20diario%20do%20pet%20tutor.png?raw=true"/>
+
 
 ### Tela de Compartilhar Perfil do Pet
 Tela onde o tutor pode gerar um código numérico ou um QR Code para que o veterinário digite/escaneie e tenha seu perfil vinculado ao pet. O tutor pode também vincular um perfil de veterinário diretamente nos cards da página.
