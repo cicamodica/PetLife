@@ -169,8 +169,16 @@ As telas seguem o projeto de interface elaborado anteriormente, os templates cri
 - Tela de Notificações
 
 ### Tela Homepage do usuário não logado
+Tela inicial do aplicativo.
+
+<img width="345" height="726" alt="Tela de início" src="https://github.com/user-attachments/assets/19567a6f-0d9b-44ee-9ea0-59babd730931" />
+
 
 ### Tela de Login
+Tela onde o usuário pode realizar o login com as credenciais cadastradas.
+
+<img width="348" height="729" alt="Tela de login" src="https://github.com/user-attachments/assets/4cae458e-edd3-475f-be99-4005c368fd14" />
+
 
 ### Tela Esqueceu a senha? 
 Tela onde o usuário pode inserir o e-mail do cadastro para recuperação de senha via link.
@@ -179,8 +187,16 @@ Tela onde o usuário pode inserir o e-mail do cadastro para recuperação de sen
 
 
 ### Tela Cadastro
+Tela onde o usuário pode realizar seu cadastro inicial.
+
+<img width="349" height="731" alt="Tela de cadastro" src="https://github.com/user-attachments/assets/1d19aa3c-4eaa-4b75-b26a-d0a0203d8e58" />
+
 
 ### Tela de Escolha seu Perfil
+Tela onde o usuário selecionará seu perfil (tutor ou veterinário).
+
+<img width="346" height="728" alt="Tela escolher perfil " src="https://github.com/user-attachments/assets/c0eba2b6-25ae-4c08-adab-2c37a6383c40" />
+
 
 ### Tela de Complete seu Perfil Tutor
 
@@ -239,5 +255,9 @@ Tela onde o tutor pode gerar um código numérico ou um QR Code para que o veter
 
 
 ### Tela de Notificações
+Tela onde o usuário recebe notificações relacionadas ao aplicativo.
+
+<img width="347" height="731" alt="Tela de notificações" src="https://github.com/user-attachments/assets/9af00d1b-9247-4cb7-b03c-479453c963b3" />
+
  
 
