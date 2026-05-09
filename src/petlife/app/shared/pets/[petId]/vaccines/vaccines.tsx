@@ -12,7 +12,8 @@ import { Heart, Bell } from 'lucide-react-native';
 import { ShieldIcon } from '@/components/icons';
 import { deleteVaccine, getVaccinesByPet } from '@/lib/VaccineApi';
 import { useFocusEffect } from '@react-navigation/native';
-
+import Logo from '@/components/ui/logo';
+import { LinearGradient } from 'expo-linear-gradient';
 
 export default function VaccinesScreen() { 
   const router = useRouter();
@@ -94,7 +95,7 @@ export default function VaccinesScreen() {
     <Stack.Screen options={{ headerShown: false }} />
     <SafeAreaView style={styles.safe} edges={['top']}>
       
-          <View style={[styles.whiteHeader]}>
+          <View style={[styles.whiteHeader, { paddingTop: insets.top + Spacing.md }]}>
         <View style={styles.logoRow}>
           <View style={styles.logoCircle}>
             <Heart size={IconSize.lg} color={Colors.orangeMedium} fill={Colors.orangeMedium} />
@@ -114,7 +115,13 @@ export default function VaccinesScreen() {
       </View>
 
     <View style={styles.containerPrincipal}>
-      <View style={styles.cabecalhoAzul}>
+      
+        <LinearGradient
+        colors={['#FF7A00', '#E52E71', '#5B51D8']}
+        start={{ x: 0, y: 0 }}
+         end={{ x: 1, y: 0 }}
+        style={styles.cabecalhoAzul} 
+  >
         <View
           style={{
             flexDirection: 'row',
@@ -128,6 +135,8 @@ export default function VaccinesScreen() {
 
           <NewVaccineButton petId={petId || ''} />
         </View>
+        
+        
 
         <View
           style={{ flexDirection: 'row', alignItems: 'center', marginTop: 10, gap: 10 }}
@@ -140,8 +149,8 @@ export default function VaccinesScreen() {
           Luna
         </Text>
 
-        
-      </View>
+        </LinearGradient>
+     
 
    <ScrollView style={{ padding: 20 }}>
         {loading ? (

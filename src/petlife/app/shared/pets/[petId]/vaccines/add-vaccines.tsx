@@ -12,6 +12,8 @@ import { Colors, Spacing, Radius, Typography, IconSize } from '@/constants/theme
 import { createVaccine, updateVaccine} from '@/lib/VaccineApi';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { Feather } from '@expo/vector-icons';
+import Logo from '@/components/ui/logo';
+
 
 export default function AddVaccinesScreen() {
   const router = useRouter();
@@ -108,7 +110,7 @@ export default function AddVaccinesScreen() {
       const dataReforcoFinal = proximaDose.length === 10 ? formatToIso(proximaDose) : null;
 
       const payload = {
-        pet_id: Number(petId),
+        pet_id: petId,
         veterinario_id: veterinario_id ? String(veterinario_id) : null,
         tipo: nome,
         data_aplicacao: dataAplicacaoFinal,

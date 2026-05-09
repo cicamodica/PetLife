@@ -8,7 +8,7 @@ interface FormInputProps {
   onChangeText?: (text: string) => void;
   keyboardType?: "default" | "email-address" | "numeric" | "phone-pad";
   editable?: boolean;
-  secureTextEntry: boolean;
+  secureTextEntry?: boolean;
 }
 
 export function FormInput({
