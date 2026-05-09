@@ -34,7 +34,7 @@
       "email": "mirandacosta10@gmail.com",
       "password": "123456",
       "perfil": "tutor",
-      "isLoggedIn": true,
+      "isLoggedIn": false,
       "criado_at": "2026-04-12T19:20:10.705Z",
       "id": "pOf1ktOaxQg",
       "telefone": "31991100093",
@@ -53,6 +53,36 @@
       "telefone": "37998661839",
       "cpf": "74868757695",
       "data_nascimento": "2000-01-01"
+    },
+    {
+      "id": "1839",
+      "nome": "Machado de Assis",
+      "name": "Machado de Assis",
+      "email": "machado.de.assis@gmail.com",
+      "password": "123456",
+      "perfil": "tutor",
+      "telefone": "(21) 99999-9999",
+      "crmv": null,
+      "cpf": "123.456.789-12",
+      "data_nascimento": "1839-06-21",
+      "isLoggedIn": false,
+      "criado_at": "2026-05-07T10:00:00.000Z",
+      "foto_url": "https://res.cloudinary.com/dxbvqijil/image/upload/v1778252791/petlife/tutor-profiles/otcw9qoh2flzkszgrtka.jpg"
+    },
+    {
+      "id": "1920",
+      "nome": "Clarice Lispector",
+      "name": "Clarice Lispector",
+      "email": "claricelispector@gmail.com",
+      "password": "123456",
+      "perfil": "veterinario",
+      "telefone": "(11) 92222-2222",
+      "crmv": "RJ-54321",
+      "data_nascimento": "1920-12-10",
+      "cnpj": "12.345.678/0001-11",
+      "isLoggedIn": true,
+      "criado_at": "2026-05-07T14:30:00.000Z",
+      "foto_url": "https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t7-g1-petlife/blob/main/src/petlife/assets/images/(1920-1977)_Clarice_Lispector_6zxkp_please_credit(palette.fm)_(cropped).png?raw=true"
     },
     {
       "nome": "Marina Soares",
@@ -99,6 +129,18 @@
       "tipo": "trabalho",
       "logradouro": "Avenida Professor Jose Maria Alckmin, 256",
       "id": "TeYZY314TSM"
+    },
+    {
+      "usuario_id": 1839,
+      "tipo": "residencial",
+      "logradouro": "Rua Cosme Velho,174 - Laranjeiras - RJ",
+      "id": "-TkxfaNYWo8"
+    },
+    {
+      "usuario_id": 1920,
+      "tipo": "trabalho",
+      "logradouro": "Rua Gustavo Sampaio, 88 - Leme - RJ",
+      "id": "GdupyL76Y-U"
     }
   ],
   "pets": [
@@ -185,15 +227,27 @@
       "id": "E9hkHnHdOeQ"
     },
     {
-      "nome": "Flokinho",
+      "nome": "Flokinho Marques Sobral",
       "tutor_id": "pOf1ktOaxQg",
-      "especie": "Cao",
-      "raca": "Maltes",
+      "especie": "Cão",
+      "raca": "Maltês",
       "foto_url": null,
       "criado_at": "2026-05-07T02:15:04.448Z",
       "peso_kg": 2.2,
-      "data_nascimento": "2021-05-07",
+      "data_nascimento": "2021-05-02",
       "id": "o-6FAQwH6B0"
+    },
+    {
+      "nome": "Flokinho Marques Sobral",
+      "tutor_id": "1839",
+      "especie": "Cão",
+      "raca": "Maltês",
+      "foto_url": "https://res.cloudinary.com/dxbvqijil/image/upload/v1778252420/petlife/pets/cvaru0lzslgi8qoku6hh.jpg",
+      "criado_at": "2026-05-08T02:17:57.221Z",
+      "peso_kg": 2.2,
+      "data_nascimento": "2021-05-02",
+      "microchip": "-",
+      "id": "Jb6e-whTSAY"
     }
   ],
   "share_codes": [
@@ -231,6 +285,14 @@
       "data_compartilhamento": "2026-05-07T02:54:54.092Z",
       "origin": "direct",
       "id": "imAB_XwD3MA"
+    },
+    {
+      "pet_id": "Jb6e-whTSAY",
+      "tutor_id": "1839",
+      "veterinario_id": "1920",
+      "data_compartilhamento": "2026-05-08T19:43:23.377Z",
+      "origin": "direct",
+      "id": "QMCqDczuVTA"
     }
   ],
   "vacinas": [
@@ -599,6 +661,17 @@
       "Registro": "Estava bem triste hoje pela manha.",
       "suspeita": "Acredito que seja por conta da saida do tutor.",
       "id": "soFsNCz0-nE"
+    },
+    {
+      "pet_id": "Jb6e-whTSAY",
+      "data_registro": "2026-05-07T00:00:00.000Z",
+      "tags": [
+        "consulta",
+        "rotina"
+      ],
+      "Registro": "Solicitou hemograma completo do Flokinho.",
+      "suspeita": "Nenhuma. Apenas rotina.",
+      "id": "4mhvcjFcndw"
     }
   ],
   "eventos_rotina": [

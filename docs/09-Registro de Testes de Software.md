@@ -22,8 +22,8 @@ Para cada caso de teste definido no Plano de Testes de Software, realizamos o re
 | **Caso de Teste** 	| **CT04 – Gerar Histórico Clínico** 	|
 |:---:	|:---:	|
 |	Requisito Associado 	| RF-04 - O sistema deve oferecer uma linha do tempo de saúde do pet, onde os tutores podem registrar e acompanhar eventos clínicos, incluindo upload de resultados de exames, imagens e laudos médicos. Cada registro poderá ser criado, visualizado, editado e excluído, permitindo ao tutor manter as informações sempre atualizadas e organizadas ao longo do tempo. |
-|Registro de evidência | - |
-|Responsável pelo teste | - |
+|Registro de evidência | **Visão do Tutor** <br> <video src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t7-g1-petlife/raw/refs/heads/main/src/petlife/assets/video/historico-clinico-tutor-moldura.mp4" width="390" height="690" controls></video> <br><br> **Visão do Veterinário** <br> <video src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t7-g1-petlife/raw/refs/heads/main/src/petlife/assets/video/historico-clinico-veterinario-moldura.mp4" width="390" height="690" controls></video> |
+|Responsável pelo teste | Márcia Maria dos Reis Marques |
 
 | **Caso de Teste** 	| **CT05 – Diário do Pet** 	|
 |:---:	|:---:	|
