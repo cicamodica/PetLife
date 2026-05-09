@@ -228,6 +228,9 @@ Tela onde o veterinário pode digitar o código ou ler o QR Code gerado pelo tut
 ### Tela de perfil do Pet
 
 ### Tela de Vacinas
+A tela de Vacinas permite acompanhar e gerenciar o histórico de vacinação do animal de estimação de forma prática e organizada. Nela, é possível visualizar as vacinas já aplicadas, os dados de aplicação, a próxima dose programada e a quantidade de doses realizadas. Além disso, a tela oferece opções para adicionar novas vacinas, editar informações existentes ou remover registros, auxiliando no controle da saúde e prevenção do animal.
+
+<img width="448" height="950" alt="image" src="https://github.com/user-attachments/assets/3a3dd6d6-e9c7-47a9-88da-1b53813006bc" />
 
 ### Tela de Medicamentos
 Tela onde o tutor ou o veterinario podem verificar, adiconar ou editar um medicamento que o pet deve tomar. 
