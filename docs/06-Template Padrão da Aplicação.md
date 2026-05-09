@@ -203,8 +203,15 @@ Tela onde o usuário selecionará seu perfil (tutor ou veterinário).
 ### Tela de Complete seu Perfil Veterinário
 
 ### Tela Homepage do Tutor
+Tela que exibe a página principal de um tutor. Contemplando informações de alertas, lembretes, vacinas e pets cadastrados.
+
+<img width="340" height="762" alt="Tela home page do tutor." src="./img/homepage_tutor.png">
 
 ### Tela Homepage do Veterinário
+Tela que exibe a página principal de um veterinário. Contemplando os pets que estão sob sua avaliação.
+
+<img width="340" height="762" alt="Tela home page do veterinário." src="./img/homepage_veterinario.png">
+
 
 ### Tela de Busca do Tutor
 Tela onde o tutor pode buscar por veterinários, baseado em nome, local de trabalho ou por proximidade e pode vincular o perfil do pet ao veterinário.
@@ -261,6 +268,4 @@ Tela onde o tutor pode gerar um código numérico ou um QR Code para que o veter
 Tela onde o usuário recebe notificações relacionadas ao aplicativo.
 
 <img width="347" height="731" alt="Tela de notificações" src="https://github.com/user-attachments/assets/9af00d1b-9247-4cb7-b03c-479453c963b3" />
-
- 
 
