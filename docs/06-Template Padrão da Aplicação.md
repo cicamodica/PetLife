@@ -6,7 +6,7 @@
 A escolha tem como objetivo sintetizar visualmente a complexidade do problema que o aplicativo se propõe a resolver, traduzindo-o em uma imagem amigável, moderna e confiável. 
 
 
-![alt](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t7-g1-petlife/blob/main/src/petlife/assets/images/Logo%20Pet%20Life%20Oficial%20_Nunito.png)
+![alto](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t7-g1-petlife/blob/main/src/petlife/assets/images/logo.png)
 
 
 Observe como os elementos visuais desta marca se conectam perfeitamente com os objetivos, a justificativa e o público-alvo deste projeto: 
@@ -45,7 +45,7 @@ A sombra sutil projetada pela pata dentro do círculo adiciona uma camada de pro
 
 ### Paleta de cores
 
-![paleta de cores](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t7-g1-petlife/blob/main/src/petlife/assets/images/paleta%20de%20cores%20PetLife.png)
+![paleta de cores](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t7-g1-petlife/blob/main/src/petlife/assets/images/Cor-semantica-iconografia2.png)
 
 <br>
 
@@ -103,13 +103,10 @@ A iconografia precisa seguir o mesmo princípio da tipografia: **acolhedora na c
   
 - **Tamanho fixo:** 24×24px na interface, 48×48px em destaque. Grade de 24px garante alinhamento com a tipografia Nunito Regular 400 em 14px — eles respiram juntos.
   
-- **Cor semântica:** Rosa #E64A92 para ações do tutor (afeto, cuidado), azul #4A8AE6 para contexto clínico (dados, diagnóstico), laranja #E6764A para navegação estrutural.
+- **Cor semântica:** Rosa #F4359B para ações do tutor (afeto, cuidado), azul #497DFD para contexto clínico (dados, diagnóstico), laranja #FF6900 para navegação estrutural.
 
 <br>
 
-![cor semantica](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t7-g1-petlife/blob/main/src/petlife/assets/images/Cor-semantica-iconografia.png)
-
-<br>
 
 **Alguns padrões usados no PetLife:** 
 
@@ -172,14 +169,34 @@ As telas seguem o projeto de interface elaborado anteriormente, os templates cri
 - Tela de Notificações
 
 ### Tela Homepage do usuário não logado
+Tela inicial do aplicativo.
+
+<img width="345" height="726" alt="Tela de início" src="https://github.com/user-attachments/assets/19567a6f-0d9b-44ee-9ea0-59babd730931" />
+
 
 ### Tela de Login
+Tela onde o usuário pode realizar o login com as credenciais cadastradas.
+
+<img width="348" height="729" alt="Tela de login" src="https://github.com/user-attachments/assets/4cae458e-edd3-475f-be99-4005c368fd14" />
+
 
 ### Tela Esqueceu a senha? 
+Tela onde o usuário pode inserir o e-mail do cadastro para recuperação de senha via link.
+
+<img width="368" height="776" alt="Esqueceu a senha" src="https://github.com/user-attachments/assets/ce808a21-1486-4d57-8f6f-05f56f2ca1af" />
+
 
 ### Tela Cadastro
+Tela onde o usuário pode realizar seu cadastro inicial.
+
+<img width="349" height="731" alt="Tela de cadastro" src="https://github.com/user-attachments/assets/1d19aa3c-4eaa-4b75-b26a-d0a0203d8e58" />
+
 
 ### Tela de Escolha seu Perfil
+Tela onde o usuário selecionará seu perfil (tutor ou veterinário).
+
+<img width="346" height="728" alt="Tela escolher perfil " src="https://github.com/user-attachments/assets/c0eba2b6-25ae-4c08-adab-2c37a6383c40" />
+
 
 ### Tela de Complete seu Perfil Tutor
 
@@ -196,6 +213,7 @@ Tela onde o tutor pode buscar por veterinários, baseado em nome, local de traba
 
 
 ### Tela de Calendário do Tutor
+<img width="340" height="762" alt="Captura de tela 2026-05-08 185006" src="https://github.com/user-attachments/assets/5aa56c14-c65b-4951-9548-287f217dd979" />
 
 ### Tela de Perfil do Tutor
 
@@ -212,14 +230,23 @@ Tela onde o veterinário pode digitar o código ou ler o QR Code gerado pelo tut
 ### Tela de Vacinas
 
 ### Tela de Medicamentos
+Tela onde o tutor ou o veterinario podem verificar, adiconar ou editar um medicamento que o pet deve tomar. 
+
+<img width="370" height="775" alt="WhatsApp Image 2026-05-08 at 11 22 09" src="https://github.com/user-attachments/assets/386a2c6c-a463-4cb1-8ef9-7f618a783d67" />
+
 
 ### Tela de Histórico Clínico
 Tela compartilhada entre tutor e veterinário, onde ambos podem visualizar, adicionar, editar ou deletar históricos clínicos do pet.
 
 <img width="370" height="775" alt="Tela Histórico Clínico tutor" src="https://github.com/user-attachments/assets/7c9bd251-b864-4ed5-968e-8d5d6f57b22f" />
 
+<br>
 
 ### Tela de Diário do Pet
+Tela compartilhada entre tutor e veterinário, no qual ambos podem visualizar, adicionar, editar ou excluir registros no Diário do Pet.
+
+<img width="370" height="775" alt="Visão Tutor - Tela Diário do Pet" src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t7-g1-petlife/blob/main/src/petlife/assets/images/Wireframe%20-%20diario%20do%20pet%20tutor.png?raw=true"/>
+
 
 ### Tela de Compartilhar Perfil do Pet
 Tela onde o tutor pode gerar um código numérico ou um QR Code para que o veterinário digite/escaneie e tenha seu perfil vinculado ao pet. O tutor pode também vincular um perfil de veterinário diretamente nos cards da página.
@@ -228,5 +255,9 @@ Tela onde o tutor pode gerar um código numérico ou um QR Code para que o veter
 
 
 ### Tela de Notificações
+Tela onde o usuário recebe notificações relacionadas ao aplicativo.
+
+<img width="347" height="731" alt="Tela de notificações" src="https://github.com/user-attachments/assets/9af00d1b-9247-4cb7-b03c-479453c963b3" />
+
  
 
