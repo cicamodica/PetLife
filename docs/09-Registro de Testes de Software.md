@@ -19,11 +19,13 @@ Para cada caso de teste definido no Plano de Testes de Software, realizamos o re
 |Registro de evidência | - |
 |Responsável pelo teste | - |
 
-| **Caso de Teste** 	| **CT04 – Gerar Histórico Clínico** 	|
+| **Caso de Teste** 	| **CT04 – Histórico Clínico** 	|
 |:---:	|:---:	|
-|	Requisito Associado 	| RF-04 - O sistema deve oferecer uma linha do tempo de saúde do pet, onde os tutores podem registrar e acompanhar eventos clínicos, incluindo upload de resultados de exames, imagens e laudos médicos. Cada registro poderá ser criado, visualizado, editado e excluído, permitindo ao tutor manter as informações sempre atualizadas e organizadas ao longo do tempo. |
+|	Requisito Associado 	| RF-04 - O sistema deve oferecer duas visões diferentes: uma do tutor e uma do veterinário. 
+Na visão do tutor, deve aparecer uma linha do tempo com as informações de saúde do pet, no qual os tutores podem vincular um veterinário ao pet escolhido ou gerar um QRcode para o veterinário ter acesso ao histórico clínico compartilhado do pet. Além disso, pode adicionar, visualizar, editar e excluir os registros do histórico clínico, incluindo a possibilidade de realizar o upload de resultados de exames, imagens e laudos médicos. 
+Na visão do veterinário, deve aparecer uma linha do tempo com as informações de saúde dos pets que seus respectivos tutores forneceram acesso. Assim, nesses pets, poderá adicionar, visualizar, editar e excluir os registros do histórico clínico, incluindo a possibilidade de realizar o upload de resultados de exames, imagens e laudos médicos. |
 |Registro de evidência | - |
-|Responsável pelo teste | - |
+|Responsável pelo teste | Márcia Maria dos Reis Marques |
 
 | **Caso de Teste** 	| **CT05 – Diário do Pet** 	|
 |:---:	|:---:	|
