@@ -9,13 +9,13 @@ Os testes funcionais a serem realizados na aplicação são descritos a seguir:
 | Passos  | - Acessar o aplicativo <br> - Realizar login ou cadastro <br> - A partir da tela inicial do aplicativo, na seção Meus pets clicar no botão de novo <br> - Cadastrar informações do pet e clicar em adicionar <br> - Para deletar ou editar o usuário deve entrar no perfil do pet na home page <br>
 |Critério de Êxito | - O usuário consegue criar, deletar e editar um pet.|
 |   |   |
-| **Caso de Teste** 	| **CT02 –**	|
+| **Caso de Teste** 	| **CT02 – Gereciamento de vacinas**	|
 |Requisito Associado | RF-02	- O sistema deve permitir o registro, edição e exclusão de vacinas aplicadas e agendadas, incluindo informações como tipo de vacina, data de aplicação e próximas doses. Deve também possibilitar o acompanhamento do histórico vacinal e o controle de vacinas futuras. |
 | Objetivo do Teste 	| - Validar o ciclo completo de controle de vacinas, garantindo que o usuário consiga registrar novas aplicações ou agendamentos, visualizar o histórico de forma clara (diferenciando vacinas aplicadas de futuras), editar dados de registros existentes e excluir vacinas quando necessário. |
 | Passos 	| -1. Acessar o módulo de Vacinas/Histórico Vacinal.2. (Registro) Adicionar uma nova vacina preenchendo tipo, data, status (aplicada/agendada) e próxima dose, e salvar.3. (Visualização) Verificar se a vacina aparece corretamente na listagem do histórico e de doses futuras.4. (Edição) Selecionar a vacina recém-criada, editar uma informação (ex: alterar de agendada para aplicada) e salvar.5. (Exclusão) Clicar para excluir a vacina e confirmar a exclusão no sistema. |
 |Critério de Êxito | - O sistema executa todas as ações sem erros, exibindo mensagens de confirmação em cada etapa (criação, edição e exclusão). As informações salvas ou alteradas refletem imediatamente na listagem, e, após a exclusão, o registro desaparece permanentemente do histórico do paciente.|
 |   |   |
-| **Caso de Teste** 	| **CT03 –**  Gestão de Medicamentos	|
+| **Caso de Teste** 	| **CT03 –  Gestão de Medicamentos**	|
 |Requisito Associado | RF-03	- O sistema deve permitir o registro, edição e exclusão de prescrições de tratamentos contínuos, incluindo informações como medicamento, dosagem e frequência. Além disso, o tutor deve poder registrar a administração de cada dose, possibilitando o acompanhamento do cumprimento do tratamento ao longo do tempo. |
 | Objetivo do Teste 	| Validar se o sistema permite realizar o CRUD completo de um medicamento e calcular/registrar as doses corretamente em uma única jornada. |
 | Passos 	| 1.Acesse a tela "Novo Medicamento". 2.Preencha os campos: Nome (ex: *Dipirona*), Dosagem (ex: *10 ml*), Frequência (ex: *12 horas*) e Duração (ex: *5 dias*).3.Defina a "Data de Início" para hoje. 3.Salve o registro. 4.Localize o card do medicamento recém-criado na listagem. 5.Clique no ícone de edição (lápis). 6.Altere o campo "Dosagem" para *15 ml* e salve. 7.Clique sobre o card na lista para abrir o modal de histórico de doses. 8. Na "Dose 1", clique no botão "Definir Primeiro Horário". 9. Selecione a hora atual no componente de relógio e confirme. 10.Feche o modal de doses. 11.Clique no ícone de lixeira do respectivo card e confirme a exclusão no modal de alerta. |
@@ -27,11 +27,11 @@ Os testes funcionais a serem realizados na aplicação são descritos a seguir:
 | Passos 	| - Acessar o aplicativo <br> - Realizar login ou cadastro <br> - A partir da tela inicial do aplicativo, acessar o perfil de determinado pet/paciente <br> - Acessar a Quick Action 'Histórico' <br> - Visualizar e acessar dados completos de Históricos adicionados anteriormente <br> - Clicar em 'Adicionar' <br> - Preencher dados solicitados e salvar <br> - Verificar se a página de Histórico Clínico foi atualizada com o novo evento adicionado <br> - Editar os eventos já existentes <br> - Verificar se as informações foram atualizadas <br> - Deletar um evento adicionado anteriormente <br> - Verificar a atualização da página sem o evento deletado. |
 |Critério de Êxito | - O Histórico Clínico foi visualizado, adicionado, editado ou deletado com sucesso. |
 |   |   |
-| **Caso de Teste** 	| **CT05 –**	|
-|Requisito Associado | RF-05	- O sistema deve permitir que os tutores registrem, editem e excluam sintomas diários ou ocorrências anormais do pet, possibilitando a criação de um diário de saúde organizado cronologicamente. |
-| Objetivo do Teste 	| - |
-| Passos 	| - |
-|Critério de Êxito | - |
+| **Caso de Teste** 	| **CT05 – Gestão dos Registros do Diário do Pet**	|
+|Requisito Associado | RF-05	- O sistema deve permitir que os tutores registrem, visualizem,editem e excluam sintomas diários ou ocorrências anormais do pet, possibilitando a criação de um diário de saúde organizado cronologicamente. |
+| Objetivo do Teste 	| Verificar se o usuário consegue adicionar, visualizar, editar e excluir um registro. |
+| Passos 	| Tutor: <br> - Acessar o aplicativo <br> - Realizar login ou cadastro <br> - A partir da tela inicial do aplicativo, acessar o perfil de determinado pet/paciente <br> - Clicar no ícone "Diário" <br> - Clicar em "+ Novo Registro" <br> - Preencher os campos obrigatórios e salvar <br> - Verificar se a página Diário do Pet foi atualizada com o novo registro do diário <br> - Clicar no ícone "olhinho" para visualizar as informações do Registro do Diário do Pet adicionado <br> - Editar os registros existentes <br> - Verificar se as informações foram atualizadas <br> - Excluir um registro do diário do Pet adicionado anteriormente <br> - Verificar a atualização da página sem o evento excluído.|
+|Critério de Êxito | - O Diário do Pet foi visualizado, adicionado, editado e excluído com sucesso. |
 |   |   |
 | **Caso de Teste** 	| **CT06 - Tela de compartilhamento**	|
 |Requisito Associado | RF-06	- O sistema deve permitir que o tutor compartilhe o perfil do seu pet com um veterinário, concedendo acesso às informações clínicas (histórico, medicamentos e vacinas), com possibilidade de revogação do acesso a qualquer momento. |
@@ -45,7 +45,7 @@ Os testes funcionais a serem realizados na aplicação são descritos a seguir:
 | Passos 	| - Cadastrar uma conta <br> - Realizar login <br> - Escolher se a conta será de veterinário ou tutor <br> - Preencher perfil <br> - Editar perfil <br> - Alterar senha <br> - Excluir conta |
 |Critério de Êxito | - Usuário consegue se cadastrar, realizar login, preencher e editar seu perfil, alterar senha e excluir a conta com sucesso. |
 |   |   |
-| **Caso de Teste** 	| **CT08 -**	|
+| **Caso de Teste** 	| **CT08 - Calendário**	|
 |Requisito Associado | RF-08	-O sistema deve oferecer uma agenda em formato de calendário, permitindo que o tutor registre e organize os compromissos do pet, como vacinas, consultas, exames, banho e tosa (petshop), entre outros. A agenda deve permitir o gerenciamento completo dos compromissos, possibilitando criar, visualizar, editar e excluir eventos, garantindo organização e acompanhamento das rotinas do pet. |
 | Objetivo do Teste 	| Verificar se o usuário consegue acessar o calendário, criar, visualizar, editar e excluir eventos de rotina do pet. |
 | Passos 	| - Acessar o aplicativo e realizar o login ou cadastro <br> - Navegar até a aba 'Calendário' <br> - Clicar em 'Novo Evento', preencher os dados solicitados e salvar <br> - Verificar se o novo Evento foi adicionado e está visível na página de Calendário <br> - Selecionar um Evento existente e acionar a opção 'Editar' <br> - Alterar uma informação do Evento e confirmar o salvamento <br> - Selecionar um Evento e realizar a ação de 'Excluir' <br> - Validar se o Evento foi removido e se a página do Calendário foi atualizada sem o item excluído |
