@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useContext } from 'react';
+import React, { useContext } from "react";
 import {
   View,
   StyleSheet,
@@ -6,13 +6,14 @@ import {
   Text,
   ActivityIndicator,
   TouchableOpacity,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { useFocusEffect, useRouter } from 'expo-router';
-import { Pill, CalendarDays, Stethoscope } from 'lucide-react-native';
-import { HomeHeader } from '@/components/home-header';
-import { ArrowLeftButton } from '@/components/icons';
-import { UserContext } from '@/contexts/userContext';
+  FlatList,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { useRouter } from "expo-router";
+import { PawPrint, Settings, Stethoscope } from "lucide-react-native";
+import { HomeHeader } from "@/components/home-header";
+import { ArrowLeftButton } from "@/components/icons";
+import { UserContext } from "@/contexts/userContext";
 import {
   Colors,
   FontFamily,
@@ -20,54 +21,43 @@ import {
   Radius,
   Typography,
   Shadows,
-} from '@/constants/theme';
+} from "@/constants/theme";
+import useApi from "@/hooks/useApi";
 
-const BASE_URL = 'http://10.0.2.2:3000';
+const PAGINATION_LIMIT = 6;
 
 type Notificacao = {
-  id: string;
-  titulo: string;
-  descricao: string;
-  data: string;
-  tipo: 'medicamento' | 'evento' | 'veterinario';
-  lida: boolean;
-  usuario_id: string;
+  data: {
+    id: string;
+    titulo: string;
+    descricao: string;
+    data: number;
+    tipo: "pet" | "config" | "veterinario";
+    lida: boolean;
+    usuario_id: string;
+  }[];
 };
 
 const iconesPorTipo = {
-  medicamento: { icon: Pill, color: Colors.pinkMedium, bg: '#FFF0F8' },
-  evento: { icon: CalendarDays, color: Colors.orangeMedium, bg: '#FFF4EC' },
-  veterinario: { icon: Stethoscope, color: Colors.greenMedium, bg: '#F0FDF9' },
+  pet: { icon: PawPrint, color: Colors.pinkMedium, bg: "#FFF0F8" },
+  config: { icon: Settings, color: Colors.orangeMedium, bg: "#FFF4EC" },
+  veterinario: { icon: Stethoscope, color: Colors.greenMedium, bg: "#F0FDF9" },
 };
 
 const NotificacoesScreen = () => {
   const router = useRouter();
-  const { user } = useContext(UserContext);
-  const [notificacoes, setNotificacoes] = useState<Notificacao[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useFocusEffect(
-    useCallback(() => {
-      const buscar = async () => {
-        if (!user?.id) return;
-        try {
-          setLoading(true);
-          const res = await fetch(`${BASE_URL}/eventos_rotina?usuario_id=${user.id}`);
-          const eventos = await res.json();
-
-          setNotificacoes(dados);
-        } catch {
-          console.log('Erro ao buscar notificações');
-        } finally {
-          setLoading(false);
-        }
-      };
-      buscar();
-    }, [user?.id])
+  const { data, loading, error } = useApi<Notificacao>(
+    "notificacoes",
+    PAGINATION_LIMIT,
   );
 
-  const formatarData = (data: string) =>
-    new Date(data).toLocaleDateString('pt-BR');
+  const formatarData = (data: number) => {
+    return new Date(data * 1000).toLocaleDateString("pt-BR");
+  };
+
+  const notificacoes = data?.data;
+  const shouldRenderList =
+    Array.isArray(notificacoes) && notificacoes.length >= 1;
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -75,53 +65,70 @@ const NotificacoesScreen = () => {
         <HomeHeader />
       </View>
 
-      <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+      <View style={styles.scrollContent}>
         <View style={styles.container}>
-
           {/* Header */}
           <View style={styles.headerRow}>
-            <ArrowLeftButton onPress={() => router.back()} color={Colors.black} />
+            <ArrowLeftButton
+              onPress={() => router.back()}
+              color={Colors.black}
+            />
             <Text style={styles.title}>Notificações</Text>
           </View>
-
-          {loading ? (
-            <ActivityIndicator size="large" color={Colors.orangeMedium} style={{ marginTop: 40 }} />
-          ) : notificacoes.length === 0 ? (
-            <Text style={styles.empty}>Nenhuma notificação.</Text>
-          ) : (
-            notificacoes.map((item) => {
-              const config = iconesPorTipo[item.tipo];
-              const Icone = config.icon;
-              return (
-                <TouchableOpacity
-                  key={item.id}
-                  style={[styles.card, !item.lida && styles.cardNaoLida]}
-                  activeOpacity={0.8}
-                >
-                  {/* borda laranja lateral para não lidas */}
-                  {!item.lida && <View style={styles.bordaLateral} />}
-
-                  {/* ícone */}
-                  <View style={[styles.iconBox, { backgroundColor: config.bg }]}>
-                    <Icone size={20} color={config.color} />
-                  </View>
-
-                  {/* conteúdo */}
-                  <View style={styles.cardContent}>
-                    <Text style={styles.cardTitulo}>{item.titulo}</Text>
-                    <Text style={styles.cardDescricao}>{item.descricao}</Text>
-                    <Text style={styles.cardData}>{formatarData(item.data)}</Text>
-                  </View>
-
-                  {/* bolinha laranja para não lidas */}
-                  {!item.lida && <View style={styles.bolinha} />}
-                </TouchableOpacity>
-              );
-            })
+          {loading && (
+            <ActivityIndicator
+              size="large"
+              color={Colors.orangeMedium}
+              style={{ marginTop: 40 }}
+            />
           )}
+          {error && <Text style={styles.empty}>Oops! Algo deu errado.</Text>}
+          {shouldRenderList && (
+            <FlatList
+              onEndReached={() => console.log("fetch more!!")}
+              initialNumToRender={PAGINATION_LIMIT}
+              showsVerticalScrollIndicator={false}
+              data={notificacoes}
+              ListEmptyComponent={
+                <Text style={styles.empty}>Nenhuma notificação.</Text>
+              }
+              renderItem={({ item }) => {
+                const config = iconesPorTipo[item.tipo];
+                const Icone = config.icon;
+                return (
+                  <TouchableOpacity
+                    key={item.id}
+                    style={[styles.card, !item.lida && styles.cardNaoLida]}
+                    activeOpacity={0.8}
+                  >
+                    {/* borda laranja lateral para não lidas */}
+                    {!item.lida && <View style={styles.bordaLateral} />}
 
+                    {/* ícone */}
+                    <View
+                      style={[styles.iconBox, { backgroundColor: config.bg }]}
+                    >
+                      <Icone size={20} color={config.color} />
+                    </View>
+
+                    {/* conteúdo */}
+                    <View style={styles.cardContent}>
+                      <Text style={styles.cardTitulo}>{item.titulo}</Text>
+                      <Text style={styles.cardDescricao}>{item.descricao}</Text>
+                      <Text style={styles.cardData}>
+                        {formatarData(item.data)}
+                      </Text>
+                    </View>
+
+                    {/* bolinha laranja para não lidas */}
+                    {!item.lida && <View style={styles.bolinha} />}
+                  </TouchableOpacity>
+                );
+              }}
+            />
+          )}
         </View>
-      </ScrollView>
+      </View>
     </SafeAreaView>
   );
 };
@@ -134,43 +141,43 @@ const styles = StyleSheet.create({
   container: { flex: 1, padding: Spacing.xl },
 
   headerRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     marginBottom: Spacing.xxl,
     marginTop: Spacing.sm,
   },
   title: {
     fontSize: Typography.xxl,
     fontFamily: FontFamily.primary,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     color: Colors.black,
     marginLeft: Spacing.sm,
   },
 
   empty: {
     color: Colors.textLight,
-    textAlign: 'center',
+    textAlign: "center",
     marginTop: 40,
     fontFamily: FontFamily.body,
   },
 
   card: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     backgroundColor: Colors.white,
     borderRadius: Radius.lg,
     padding: Spacing.lg,
     marginBottom: Spacing.md,
     borderWidth: 1,
     borderColor: Colors.border,
-    overflow: 'hidden',
+    overflow: "hidden",
     ...Shadows.md,
   },
   cardNaoLida: {
-    backgroundColor: '#FFF8F5',
+    backgroundColor: "#FFF8F5",
   },
   bordaLateral: {
-    position: 'absolute',
+    position: "absolute",
     left: 0,
     top: 0,
     bottom: 0,
@@ -183,8 +190,8 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: Radius.pill,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     marginRight: Spacing.md,
   },
   cardContent: {
@@ -193,7 +200,7 @@ const styles = StyleSheet.create({
   cardTitulo: {
     fontSize: Typography.sm,
     fontFamily: FontFamily.primary,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     color: Colors.light.text,
     marginBottom: Spacing.xxs,
   },

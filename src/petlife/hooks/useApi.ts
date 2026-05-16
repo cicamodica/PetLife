@@ -1,0 +1,79 @@
+import { UserContext } from "@/contexts/userContext";
+import { getJsonServerBaseUrl } from "@/lib/jsonServerBaseUrl";
+import { useState, useEffect, useContext } from "react";
+
+interface UseFetchReturn<T> {
+  data: T | null;
+  loading: boolean;
+  error: Error | null;
+}
+
+const useApi = <T>(
+  endpoint: string,
+  pageLimit: number,
+  options?: RequestInit,
+): UseFetchReturn<T> => {
+  const [data, setData] = useState<T | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<Error | null>(null);
+  const [page, setPage] = useState(1);
+
+  const { user } = useContext(UserContext);
+
+  const base = getJsonServerBaseUrl();
+  const url = `${base}/${endpoint}?usuario_id=${user?.id}&_page=${page}&_per_page=${pageLimit}`;
+
+  //   const fetchMore = async () => {
+  //     const controller = new AbortController();
+  //     const { signal } = controller;
+  //     try {
+  //       const response = await fetch(url, { ...options, signal });
+
+  //       if (!response.ok) {
+  //         throw new Error(`Error: ${response.status} ${response.statusText}`);
+  //       }
+
+  //       const result = await response.json();
+  //       setData(result);
+  //       setError(null);
+  //     } catch (err) {
+  //       if ((err as Error).name !== "AbortError") {
+  //         setError(err as Error);
+  //       }
+  //     }
+  //   };
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    const fetchData = async () => {
+      setLoading(true);
+      try {
+        const response = await fetch(url, { ...options, signal });
+
+        if (!response.ok) {
+          throw new Error(`Error: ${response.status} ${response.statusText}`);
+        }
+
+        const result = await response.json();
+        setData(result);
+        setError(null);
+      } catch (err) {
+        if ((err as Error).name !== "AbortError") {
+          setError(err as Error);
+        }
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+
+    return () => controller.abort();
+  }, []);
+
+  return { data, loading, error };
+};
+
+export default useApi;
