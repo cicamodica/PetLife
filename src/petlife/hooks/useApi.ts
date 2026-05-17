@@ -6,42 +6,47 @@ interface UseFetchReturn<T> {
   data: T | null;
   loading: boolean;
   error: Error | null;
+  fetchMore: () => void;
 }
 
 const useApi = <T>(
   endpoint: string,
   pageLimit: number,
+  mergeFunc: (prevData: T | null, newData: T) => T | null,
   options?: RequestInit,
 ): UseFetchReturn<T> => {
   const [data, setData] = useState<T | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<Error | null>(null);
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState<number | null>(1);
 
   const { user } = useContext(UserContext);
 
   const base = getJsonServerBaseUrl();
   const url = `${base}/${endpoint}?usuario_id=${user?.id}&_page=${page}&_per_page=${pageLimit}`;
 
-  //   const fetchMore = async () => {
-  //     const controller = new AbortController();
-  //     const { signal } = controller;
-  //     try {
-  //       const response = await fetch(url, { ...options, signal });
+  const fetchMore = async () => {
+    if (page === null) return;
+    const controller = new AbortController();
+    const { signal } = controller;
+    try {
+      const response = await fetch(url, { ...options, signal });
 
-  //       if (!response.ok) {
-  //         throw new Error(`Error: ${response.status} ${response.statusText}`);
-  //       }
+      if (!response.ok) {
+        throw new Error(`Error: ${response.status} ${response.statusText}`);
+      }
 
-  //       const result = await response.json();
-  //       setData(result);
-  //       setError(null);
-  //     } catch (err) {
-  //       if ((err as Error).name !== "AbortError") {
-  //         setError(err as Error);
-  //       }
-  //     }
-  //   };
+      const result = await response.json();
+      const mergedData = mergeFunc(data, result);
+      setData(mergedData);
+      setPage(result.next);
+      setError(null);
+    } catch (err) {
+      if ((err as Error).name !== "AbortError") {
+        setError(err as Error);
+      }
+    }
+  };
 
   useEffect(() => {
     const controller = new AbortController();
@@ -58,6 +63,7 @@ const useApi = <T>(
 
         const result = await response.json();
         setData(result);
+        setPage(result.next);
         setError(null);
       } catch (err) {
         if ((err as Error).name !== "AbortError") {
@@ -70,10 +76,12 @@ const useApi = <T>(
 
     fetchData();
 
-    return () => controller.abort();
+    return () => {
+      controller.abort();
+    };
   }, []);
 
-  return { data, loading, error };
+  return { data, loading, error, fetchMore };
 };
 
 export default useApi;

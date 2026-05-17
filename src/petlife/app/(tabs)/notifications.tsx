@@ -26,7 +26,7 @@ import useApi from "@/hooks/useApi";
 
 const PAGINATION_LIMIT = 6;
 
-type Notificacao = {
+type Notificacoes = {
   data: {
     id: string;
     titulo: string;
@@ -46,9 +46,25 @@ const iconesPorTipo = {
 
 const NotificacoesScreen = () => {
   const router = useRouter();
-  const { data, loading, error } = useApi<Notificacao>(
+
+  const mergePaginationData = (
+    prevData: Notificacoes | null,
+    newData: Notificacoes,
+  ) => {
+    if (Array.isArray(prevData?.data)) {
+      console.log("merged >>>>>> ", [...prevData.data, ...newData.data]);
+      return {
+        ...prevData,
+        data: [...prevData.data, ...newData.data],
+      };
+    }
+    return null;
+  };
+
+  const { data, loading, error, fetchMore } = useApi<Notificacoes>(
     "notificacoes",
     PAGINATION_LIMIT,
+    mergePaginationData,
   );
 
   const formatarData = (data: number) => {
@@ -85,7 +101,8 @@ const NotificacoesScreen = () => {
           {error && <Text style={styles.empty}>Oops! Algo deu errado.</Text>}
           {shouldRenderList && (
             <FlatList
-              onEndReached={() => console.log("fetch more!!")}
+              onEndReached={fetchMore}
+              onEndReachedThreshold={0.1}
               initialNumToRender={PAGINATION_LIMIT}
               showsVerticalScrollIndicator={false}
               data={notificacoes}
