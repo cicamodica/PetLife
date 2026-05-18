@@ -1,8 +1,8 @@
 import { ThemedText } from '@/components/themed-text';
-import { useRouter, Stack, useLocalSearchParams } from 'expo-router';
+import { useRouter, Stack, useLocalSearchParams, } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View, TextInput, Alert, Platform, TouchableOpacity } from 'react-native';
 import { ArrowLeftButton } from '@/components/icons';
-import { useState, useEffect  } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import { CancelButton } from '@/components/cancel-button';
 import { SaveButton } from '@/components/SaveButton';
 import { HomeHeader } from '@/components/home-header';
@@ -13,11 +13,13 @@ import { createVaccine, updateVaccine} from '@/lib/VaccineApi';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { Feather } from '@expo/vector-icons';
 import Logo from '@/components/ui/logo';
+import { UserContext } from '@/contexts/userContext';
 
 
 export default function AddVaccinesScreen() {
   const router = useRouter();
-  const { petId, veterinario_id, vaccineId, initialData } = useLocalSearchParams<{ petId: string; veterinario_id: string; vaccineId: string; initialData: string }>();
+  const { user } = useContext(UserContext);
+  const { petId, vaccineId, initialData } = useLocalSearchParams<{ petId: string; vaccineId: string; initialData: string }>();
   const isEditing = !!vaccineId;
   const [isSaving, setIsSaving] = useState(false);
   const [nome, setNome] = useState('');
@@ -111,7 +113,7 @@ export default function AddVaccinesScreen() {
 
       const payload = {
         pet_id: petId,
-        veterinario_id: veterinario_id ? String(veterinario_id) : null,
+        veterinario_id: user?.perfil === 'veterinario' ? String(user.id) : null,
         tipo: nome,
         data_aplicacao: dataAplicacaoFinal,
         data_reforco: dataReforcoFinal,

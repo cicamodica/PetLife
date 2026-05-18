@@ -9,6 +9,7 @@ export default function NewVaccineButton({ petId }: { petId: string }) {
                 size="sm"
                 variant="outline"
                 fullWidth={false}
+                textStyle={{ color: '#ff6900' }}
             />
         </Link>
     )
