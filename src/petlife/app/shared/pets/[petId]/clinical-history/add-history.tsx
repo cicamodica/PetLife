@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
 import { ArrowLeft, FileText, Upload, Calendar } from '@/lib/lucide';
+import { Clock } from 'lucide-react-native';
 import * as DocumentPicker from 'expo-document-picker';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { HomeHeader } from '@/components/home-header';
@@ -23,8 +24,10 @@ import { UserContext } from '@/contexts/userContext';
 import { createClinicalDocument,
   createClinicalHistory,
   getClinicalHistoryById,
+  getDocumentsByEvent,
   getPetById,
-  updateClinicalHistory } from '@/lib/clinicalHistoryApi';
+  updateClinicalHistory,
+  deleteClinicalDocument, } from '@/lib/clinicalHistoryApi';
 
 
 const EVENT_TYPES = [
@@ -93,10 +96,13 @@ export default function AddHistoryScreen() {
   const [dateTouched, setDateTouched] = useState(false);
   const [timeTouched, setTimeTouched] = useState(false);
   const [description, setDescription] = useState('');
-  const [documents, setDocuments] = useState<PickedDocument[]>([]);
+  const [existingDocuments, setExistingDocuments] = useState<any[]>([]);
+  const [newDocuments, setNewDocuments] = useState<PickedDocument[]>([]);
+  const [removedDocumentIds, setRemovedDocumentIds] = useState<string[]>([]);
   const [saving, setSaving] = useState(false);
   const [petName, setPetName] = useState('Pet');
   const [showDatePicker, setShowDatePicker] = useState(false);
+  const [showTimePicker, setShowTimePicker] = useState(false);
 
   useEffect(() => {
   async function loadPet() {
@@ -120,6 +126,9 @@ export default function AddHistoryScreen() {
 
       try {
         const eventData = await getClinicalHistoryById(String(eventId));
+        const eventDocs = await getDocumentsByEvent(String(eventId));
+
+        setExistingDocuments(Array.isArray(eventDocs) ? eventDocs : []);
 
         const tipoFormatado = formatType(eventData.tipo);
         const motivo = extractField(eventData.descricao, 'Motivo') || '';
@@ -176,12 +185,20 @@ export default function AddHistoryScreen() {
       mimeType: asset.mimeType,
     }));
 
-    setDocuments((prev) => [...prev, ...newDocs]);
+    setNewDocuments((prev) => [...prev, ...newDocs]);
   };
 
-  const removeDocument = (index: number) => {
-    setDocuments((prev) => prev.filter((_, i) => i !== index));
+  const removeNewDocument = (index: number) => {
+  setNewDocuments((prev) => prev.filter((_, i) => i !== index));
   };
+
+  const removeExistingDocument = (documentId: string) => {
+  setExistingDocuments((prev) =>
+    prev.filter((doc) => String(doc.id) !== String(documentId)),
+  );
+
+  setRemovedDocumentIds((prev) => [...prev, String(documentId)]);
+};
 
    const normalizeEventTypeMap: Record<
   EventType,
@@ -263,27 +280,51 @@ const normalizeEventType = (value: EventType) => {
   try {
     setSaving(true);
 
-     if (isEditMode && eventId) {
-        await updateClinicalHistory(String(eventId), {
-          pet_id: String(petId),
-          usuario_id: user.id,
-          perfil_autor: user.perfil,
-          veterinario_id:
-            user.perfil === 'veterinario' && user.id ? user.id : null,
-          tipo: normalizeEventType(eventType),
-          descricao: buildDescricao(),
-          data_evento: dataEvento,
-        });
+    if (isEditMode && eventId) {
+      await updateClinicalHistory(String(eventId), {
+        pet_id: String(petId),
+        usuario_id: user.id,
+        perfil_autor: user.perfil,
+        veterinario_id:
+          user.perfil === 'veterinario' && user.id ? user.id : null,
+        tipo: normalizeEventType(eventType),
+        descricao: buildDescricao(),
+        data_evento: dataEvento,
+      });
 
-        Alert.alert('Sucesso', 'Evento clínico atualizado com sucesso!', [
-          {
-            text: 'OK',
-            onPress: () => router.back(),
-          },
-        ]);
-
-        return;
+      if (removedDocumentIds.length > 0) {
+        await Promise.all(
+          removedDocumentIds.map((documentId) =>
+            deleteClinicalDocument(documentId),
+          ),
+        );
       }
+
+      if (newDocuments.length > 0) {
+        await Promise.all(
+          newDocuments.map((doc) =>
+            createClinicalDocument({
+              pet_id: String(petId),
+              evento_medico_id: String(eventId),
+              usuario_id: user.id,
+              titulo: doc.name,
+              tipo_doc: resolveDocumentType(doc.mimeType, doc.name),
+              arquivo_url: doc.uri,
+              data_upload: new Date().toISOString(),
+            }),
+          ),
+        );
+      }
+
+      Alert.alert('Sucesso', 'Evento clínico atualizado com sucesso!', [
+        {
+          text: 'OK',
+          onPress: () => router.back(),
+        },
+      ]);
+
+      return;
+    }
 
    const createdEvent = await createClinicalHistory({
     pet_id: String(petId),
@@ -297,9 +338,9 @@ const normalizeEventType = (value: EventType) => {
   });
 
 
-    if (documents.length > 0) {
+    if (newDocuments.length > 0) {
       await Promise.all(
-        documents.map((doc) =>
+        newDocuments.map((doc) =>
           createClinicalDocument({
             pet_id: String(petId),
             evento_medico_id: createdEvent.id,
@@ -529,6 +570,8 @@ const normalizeEventType = (value: EventType) => {
               <Card style={styles.halfCard}>
                 <CardContent style={styles.sectionContent}>
                   <Text style={styles.label}>Hora</Text>
+                  
+                  <View style={styles.inputWithIcon}>
                   <TextInput
                     value={time}
                     onChangeText={(value) => {
@@ -539,12 +582,19 @@ const normalizeEventType = (value: EventType) => {
                     placeholder="HH:mm"
                     placeholderTextColor={Colors.textLight}
                      style={[
-                      styles.input,
+                      styles.inputWithIconField,
                       !timeTouched && time === initialTime && styles.prefilledPlaceholderText,
                     ]}
                     keyboardType="numeric"
                     maxLength={5}
                   />
+                   <Pressable
+                      onPress={() => setShowTimePicker(true)}
+                      style={styles.inputIconButton}
+                    >
+                      <Clock size={18} color={Colors.textMuted} />
+                    </Pressable>
+                  </View>
                 </CardContent>
               </Card>
             </View>
@@ -567,7 +617,6 @@ const normalizeEventType = (value: EventType) => {
               </CardContent>
             </Card>
 
-            {!isEditMode && (
             <Card>
               <CardContent style={styles.sectionContent}>
                 <Text style={styles.label}>Documentos</Text>
@@ -578,16 +627,33 @@ const normalizeEventType = (value: EventType) => {
                   <Text style={styles.uploadSubtitle}>PDF, JPG ou PNG</Text>
                 </Pressable>
 
-                {documents.length > 0 && (
+                {existingDocuments.length > 0 && (
                   <View style={styles.documentsList}>
-                    {documents.map((doc, index) => (
+                    {existingDocuments.map((doc) => (
+                      <View key={String(doc.id)} style={styles.documentItem}>
+                        <View style={styles.documentInfo}>
+                          <FileText size={16} color={Colors.black} />
+                          <Text style={styles.documentName}>{doc.titulo}</Text>
+                        </View>
+
+                        <Pressable onPress={() => removeExistingDocument(String(doc.id))}>
+                          <Text style={styles.removeText}>Remover</Text>
+                        </Pressable>
+                      </View>
+                    ))}
+                  </View>
+                )}
+
+                {newDocuments.length > 0 && (
+                  <View style={styles.documentsList}>
+                    {newDocuments.map((doc, index) => (
                       <View key={`${doc.uri}-${index}`} style={styles.documentItem}>
                         <View style={styles.documentInfo}>
                           <FileText size={16} color={Colors.black} />
                           <Text style={styles.documentName}>{doc.name}</Text>
                         </View>
 
-                        <Pressable onPress={() => removeDocument(index)}>
+                        <Pressable onPress={() => removeNewDocument(index)}>
                           <Text style={styles.removeText}>Remover</Text>
                         </Pressable>
                       </View>
@@ -596,7 +662,6 @@ const normalizeEventType = (value: EventType) => {
                 )}
               </CardContent>
             </Card>
-            )}
 
            <View style={styles.actions}>
             <View style={styles.actionItem}>
@@ -629,6 +694,23 @@ const normalizeEventType = (value: EventType) => {
               design="material"
               onChange={(event, selectedDate) =>
                 handleDatePickerChange(event, selectedDate, setDate, setShowDatePicker)
+              }
+            />
+          )}
+
+          {showTimePicker && Platform.OS !== 'web' && (
+           <DateTimePicker
+              value={getTimePickerValue(time)}
+              mode="time"
+              display="spinner"
+              is24Hour={true}
+              onChange={(event, selectedTime) =>
+                handleTimePickerChange(
+                  event,
+                  selectedTime,
+                  setTime,
+                  setShowTimePicker,
+                  setTimeTouched,)
               }
             />
           )}
@@ -751,6 +833,45 @@ function getDatePickerValue(dateValue: string) {
   if (parts.length === 3) {
     const [day, month, year] = parts;
     const parsed = new Date(`${year}-${month}-${day}T00:00:00`);
+
+    if (!Number.isNaN(parsed.getTime())) {
+      return parsed;
+    }
+  }
+
+  return new Date();
+}
+
+function handleTimePickerChange(
+  event: any,
+  selectedTime: Date | undefined,
+  setTime: (value: string) => void,
+  setShowTimePicker: (value: boolean) => void,
+  setTimeTouched: (value: boolean) => void,
+) {
+  if (Platform.OS === 'android') {
+    setShowTimePicker(false);
+  }
+
+  if (!selectedTime) {
+    return;
+  }
+
+  setTimeTouched(true);
+  setTime(formatTimeInput(selectedTime));
+}
+
+function getTimePickerValue(timeValue: string) {
+  const parts = String(timeValue).split(':');
+
+  if (parts.length === 2) {
+    const [hour, minute] = parts;
+
+    const parsed = new Date();
+    parsed.setHours(Number(hour));
+    parsed.setMinutes(Number(minute));
+    parsed.setSeconds(0);
+    parsed.setMilliseconds(0);
 
     if (!Number.isNaN(parsed.getTime())) {
       return parsed;
