@@ -724,6 +724,5 @@
       "telefone": "(31) 96666-4444",
       "clinica_vinculada": "Pet Care Sul"
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }

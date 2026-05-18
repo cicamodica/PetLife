@@ -16,6 +16,7 @@ import {
   Pencil,
   Trash,
   Hash,
+  Clock
 } from "lucide-react-native";
 import { Asterisk } from "lucide-react-native/icons";
 import React from "react";
@@ -91,7 +92,7 @@ export function ShieldIcon({ size = 28, color = "#FFFFFF" }: IconProps) {
   return <Shield size={size} color={color} />;
 }
 
-export function PlusIcon({ size = 16, color = Colors.greenMedium }: IconProps) {
+export function PlusIcon({ size = 16, color = Colors.orangeMedium }: IconProps) {
   return <Plus size={size} color={color} />;
 }
 
@@ -115,4 +116,8 @@ export function TrashIcon({ size = 20, color = Colors.textMuted }: IconProps) {
 
 export function HashIcon({ size = 64, color = Colors.blueDark }: IconProps) {
   return <Hash size={size} color={color} />;
+}
+
+export function ClockIcon({ size = 64, color = Colors.textMuted }: IconProps) {
+  return <Clock size={size} color={color} />;
 }
