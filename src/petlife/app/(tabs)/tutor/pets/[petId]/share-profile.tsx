@@ -42,8 +42,6 @@ type ShareVetItem = {
   crmv?: string;
   email?: string;
   phone?: string;
-  specialty?: string;
-  address?: string;
 };
 
 export default function ShareProfileScreen() {
@@ -98,8 +96,6 @@ export default function ShareProfileScreen() {
             crmv: vet.crmv ? String(vet.crmv) : undefined,
             email: vet.email ? String(vet.email) : undefined,
             phone: vet.telefone ? String(vet.telefone) : undefined,
-            specialty: vet.especialidade ? String(vet.especialidade) : undefined,
-            address: formatAddress(vetAddress),
           };
         })
 
@@ -314,27 +310,6 @@ export default function ShareProfileScreen() {
     </SafeAreaView>
   );
 }
-
-function toRad(value: number) {
-  return (value * Math.PI) / 180;
-}
-
-function formatAddress(address: any) {
-  if (!address) return undefined;
-
-  const parts = [
-    address.rua,
-    address.numero,
-    address.bairro,
-    address.cidade,
-    address.estado,
-  ].filter(Boolean);
-
-  if (parts.length === 0) return undefined;
-
-  return parts.join(', ');
-}
-
 
 const styles = StyleSheet.create({
   safeArea: {
