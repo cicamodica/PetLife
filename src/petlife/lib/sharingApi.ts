@@ -1,6 +1,7 @@
 import { getJsonServerBaseUrl } from '@/lib/jsonServerBaseUrl';
 
 export type VeterinarianUser = {
+  especialidade: any;
   id: string | number;
   nome?: string;
   name?: string;
