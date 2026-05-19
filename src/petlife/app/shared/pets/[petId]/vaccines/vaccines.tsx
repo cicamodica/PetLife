@@ -16,6 +16,7 @@ import Logo from '@/components/ui/logo';
 import { LinearGradient } from 'expo-linear-gradient';
 import { UserContext } from '@/contexts/userContext';
 
+
 export default function VaccinesScreen() { 
   const router = useRouter();
   const { petId } = useLocalSearchParams<{ petId: string }>();
@@ -25,7 +26,7 @@ export default function VaccinesScreen() {
   const [petName, setPetName] = useState<string>('');
   const [loading, setLoading] = useState(true);
 
-  // Esse bloco roda toda vez que a tela é aberta 
+   
   useFocusEffect(
     useCallback(() => {
       async function loadData() {
@@ -37,7 +38,7 @@ export default function VaccinesScreen() {
           const petResponse = await fetch(`${process.env.EXPO_PUBLIC_JSON_SERVER_URL}/pets/${petId}`);
           if (petResponse.ok) {
             const petData = await petResponse.json();
-            setPetName(petData.nome); // Puxa exatamente o campo "nome" do  JSON
+            setPetName(petData.nome); 
           }
 
           const data = await getVaccinesByPet(String(petId));
@@ -78,7 +79,7 @@ export default function VaccinesScreen() {
       }
     };
 
-    // Verificamos onde o app está rodando (Web ou Celular)
+    // Confirmação de exclusão
     if (Platform.OS === 'web') {
       const confirmou = window.confirm('Deseja realmente excluir este registro de vacina?');
       if (confirmou) {
@@ -100,34 +101,22 @@ export default function VaccinesScreen() {
     <>
     <Stack.Screen options={{ headerShown: false }} />
     <SafeAreaView style={styles.safe} edges={['top']}>
-      
-          <View style={[styles.whiteHeader, { paddingTop: Spacing.md }]}>
-        <View style={styles.logoRow}>
-          <View style={styles.logoCircle}>
-            <Heart size={IconSize.lg} color={Colors.orangeMedium} fill={Colors.orangeMedium} />
-          </View>
-          <View style={styles.logoTextRow}>
-            <Text style={styles.logoPet}>Pet </Text>
-            <Text style={styles.logoLife}>Life</Text>
-          </View>
-          {/* Notificações*/}
+        <View style={styles.homeHeaderWrapper}>
+          <HomeHeader notificationCount={4} />  
         </View>
-        <Pressable style={styles.bellWrap} hitSlop={12}>
-          <Bell size={IconSize.lg + 2} color={Colors.textMuted} strokeWidth={2} />
-          <View style={styles.badge}>
-            <Text style={styles.badgeText}>4</Text>
-          </View>
-        </Pressable>
-      </View>
 
     <View style={styles.containerPrincipal}>
       
-        <LinearGradient
-        colors={['#FF7A00', '#E52E71', '#5B51D8']}
-        start={{ x: 0, y: 0 }}
-         end={{ x: 1, y: 0 }}
-        style={styles.cabecalhoAzul} 
-  >
+     <LinearGradient
+                   colors={[
+                     Colors.orangeMedium,
+                     Colors.pinkMedium,
+                     Colors.blueMedium,
+                   ]}
+                   start={{ x: 0, y: 0 }}
+                   end={{ x: 1, y: 1 }}
+                    style={[styles.cabecalhoAzul, ]}
+                 >
         <View
           style={{
             flexDirection: 'row',
@@ -139,7 +128,7 @@ export default function VaccinesScreen() {
             <Ionicons name="arrow-back" size={20} color="white" />
           </Pressable>
 
-          <NewVaccineButton petId={petId || ''} />
+          <NewVaccineButton petId={petId || ''} petName={petName} />
         </View>
         
         
@@ -183,6 +172,7 @@ export default function VaccinesScreen() {
                 pathname: '/shared/pets/[petId]/vaccines/add-vaccines',
                  params: {
                  petId: petId,
+                 petName: petName,
                  vaccineId: item.id,
                   initialData: JSON.stringify(item)
                   }
@@ -204,6 +194,9 @@ const styles = StyleSheet.create({
   containerPrincipal: {
     flex: 1,
     backgroundColor: '#FFFFFF',
+  },
+   homeHeaderWrapper: {
+    marginHorizontal: Spacing.lg,
   },
   cabecalhoAzul: {
     padding: 10,

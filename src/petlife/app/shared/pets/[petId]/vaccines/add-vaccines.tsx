@@ -14,12 +14,13 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 import { Feather } from '@expo/vector-icons';
 import Logo from '@/components/ui/logo';
 import { UserContext } from '@/contexts/userContext';
+import { FormInput } from '@/components/form-input';
 
 
 export default function AddVaccinesScreen() {
   const router = useRouter();
   const { user } = useContext(UserContext);
-  const { petId, vaccineId, initialData } = useLocalSearchParams<{ petId: string; vaccineId: string; initialData: string }>();
+  const { petId, vaccineId, initialData, petName } = useLocalSearchParams<{ petId: string; vaccineId: string; initialData: string; petName: string }>();
   const isEditing = !!vaccineId;
   const [isSaving, setIsSaving] = useState(false);
   const [nome, setNome] = useState('');
@@ -139,26 +140,10 @@ export default function AddVaccinesScreen() {
   return (
     <>
    <Stack.Screen options={{ headerShown: false }} />
-    <SafeAreaView style={styles.safe} edges={['top']}>
-      
-          <View style={[styles.whiteHeader]}>
-        <View style={styles.logoRow}>
-          <View style={styles.logoCircle}>
-            <Heart size={IconSize.lg} color={Colors.orangeMedium} fill={Colors.orangeMedium} />
-          </View>
-          <View style={styles.logoTextRow}>
-            <Text style={styles.logoPet}>Pet </Text>
-            <Text style={styles.logoLife}>Life</Text>
-          </View>
-          {/* Notificações*/}
-        </View>
-        <Pressable style={styles.bellWrap} hitSlop={12}>
-          <Bell size={IconSize.lg + 2} color={Colors.textMuted} strokeWidth={2} />
-          <View style={styles.badge}>
-            <Text style={styles.badgeText}>4</Text>
-          </View>
-        </Pressable>
-      </View>
+   <SafeAreaView style={styles.safe} edges={['top']}>
+           <View style={styles.homeHeaderWrapper}>
+             <HomeHeader notificationCount={4} />  
+           </View>
 
     <View style={styles.containerPrincipal}>
       <View style={styles.cabecalho}>
@@ -170,89 +155,103 @@ export default function AddVaccinesScreen() {
             size={24} 
           />
 
-         <Text style={styles.titulo}>
+        <View style={{ flexDirection: 'column' }}>
+         <ThemedText style={styles.titulo}>
               {isEditing ? 'Editar Vacina' : 'Nova Vacina'}
-            </Text>
+            </ThemedText>
+
+            {petName ? (
+              <ThemedText style={styles.subtitulo}>
+                 {petName}
+              </ThemedText>
+            ): null}
+            </View>
 
         </View>
       </View>
 
      
-
-      <View style={[styles.formulario, { flex: 1 }]}>
-        <View style={styles.inputGroup}>
-          <Text style={styles.label}>Nome da Vacina</Text>
-          <TextInput 
-            style={styles.input} 
+<ScrollView style={styles.formulario} showsVerticalScrollIndicator={false}>
+      <View style={styles.cardBox}>
+        
+          <FormInput
+            label="Nome da Vacina" 
             placeholder="Ex: V10" 
-            placeholderTextColor="#A0AEC0"
             value={nome}
             onChangeText={setNome}
             editable={!isSaving}
            />
         </View>
-      <View style={styles.inputGroup}>
-          <Text style={styles.label}>Data de Aplicação</Text>
-          <View style={styles.dateInput}>
-            <TextInput 
-              style={[styles.dateTextInput, { outlineStyle: 'none' } as any]}
-              placeholder="DD/MM/AAAA"
-              placeholderTextColor="#A0AEC0"
-              value={dataAplicacao}
-              onChangeText={(t) => handleDateInput(t, setDataAplicacao)}
-              keyboardType="numeric"
-              maxLength={10}
-              editable={!isSaving}
-              selectTextOnFocus={true}
-            />
-            <TouchableOpacity onPress={() => openPicker('aplicacao')} hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}>
-              <Feather name="calendar" size={IconSize.md} color={Colors.textMuted} />
-            </TouchableOpacity>
-          </View>
-        </View>
+     
+     <View style={styles.row}>
+  
+ 
+  <View style={[styles.cardBox, styles.flex1, { marginRight: Spacing.md, marginBottom: 0 }]}>
+    <ThemedText style={styles.label}>Data de Aplicação</ThemedText>
+    <View style={[styles.dateInput, { borderWidth: 0, paddingHorizontal: 0, backgroundColor: 'transparent' }]}>
+      <TextInput 
+        style={[styles.dateTextInput, { outlineStyle: 'none' } as any]}
+        placeholder="DD/MM/AAAA"
+        placeholderTextColor="#A0AEC0"
+        value={dataAplicacao}
+        onChangeText={(t) => handleDateInput(t, setDataAplicacao)}
+        keyboardType="numeric"
+        maxLength={10}
+        editable={!isSaving}
+        selectTextOnFocus={true}
+      />
+      <TouchableOpacity onPress={() => openPicker('aplicacao')} hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}>
+        <Feather name="calendar" size={IconSize.md} color={Colors.textMuted} />
+      </TouchableOpacity>
+    </View>
+  </View>
 
-        <View style={styles.inputGroup}>
-          <Text style={styles.label}>Próxima Dose</Text>
-          <View style={styles.dateInput}>
-            <TextInput 
-              style={[styles.dateTextInput, { outlineStyle: 'none' } as any]}
-              placeholder="DD/MM/AAAA"
-              placeholderTextColor="#A0AEC0"
-              value={proximaDose}
-              onChangeText={(t) => handleDateInput(t, setProximaDose)}
-              keyboardType="numeric"
-              maxLength={10}
-              editable={!isSaving}
-              selectTextOnFocus={true}
-            />
-            <TouchableOpacity onPress={() => openPicker('reforco')} hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}>
-              <Feather name="calendar" size={IconSize.md} color={Colors.textMuted} />
-            </TouchableOpacity>
-          </View>
-        </View>
-        <View style={styles.inputGroup}>
-          <Text style={styles.label}>Observações</Text>
-          <TextInput 
-            style={styles.input} 
-            placeholder="Ex: Reação alérgica" 
-            placeholderTextColor="#A0AEC0"
-            value={observacoes}
-            onChangeText={setObservacoes}
-            editable={!isSaving}
-           />
-        </View>
+ 
+  <View style={[styles.cardBox, styles.flex1, { marginBottom: 0 }]}>
+    <ThemedText style={styles.label}>Próxima Dose</ThemedText>
+    <View style={[styles.dateInput, { borderWidth: 0, paddingHorizontal: 0, backgroundColor: 'transparent' }]}>
+      <TextInput 
+        style={[styles.dateTextInput, { outlineStyle: 'none' } as any]}
+        placeholder="DD/MM/AAAA"
+        placeholderTextColor="#A0AEC0"
+        value={proximaDose}
+        onChangeText={(t) => handleDateInput(t, setProximaDose)}
+        keyboardType="numeric"
+        maxLength={10}
+        editable={!isSaving}
+        selectTextOnFocus={true}
+      />
+      <TouchableOpacity onPress={() => openPicker('reforco')} hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}>
+        <Feather name="calendar" size={IconSize.md} color={Colors.textMuted} />
+      </TouchableOpacity>
+    </View>
+  </View>
+
+</View>
+
+
+  <View style={styles.cardBox}>
+  <FormInput 
+    label="Observações" 
+    placeholder="Ex: Reação alérgica" 
+    value={observacoes} 
+    onChangeText={setObservacoes} 
+    editable={!isSaving}
+  />
+    </View> 
 
 
          <View style={styles.botoesContainer}>
        <CancelButton onPress={() => router.back()} />
         <SaveButton onPress={handleSave} />
-         
         </View>
-      
+
+      </ScrollView>
+
       </View>
       
         
-    </View>
+    
     {/* Pop-up do Calendário */}
       {showPicker && Platform.OS !== 'web' && (
         <View style={{ backgroundColor: 'white', borderRadius: 10, padding: 10, marginBottom: 20, marginHorizontal: 20 }}>
@@ -269,7 +268,7 @@ export default function AddVaccinesScreen() {
               onPress={() => setShowPicker(false)}
               style={{ marginTop: 10, alignItems: 'center', paddingVertical: 12, backgroundColor: Colors.border, borderRadius: Radius.md }}
             >
-              <Text style={{ color: Colors.black, fontWeight: 'bold', fontSize: 16 }}>Confirmar Data</Text>
+              <ThemedText style={{ color: Colors.black, fontWeight: 'bold', fontSize: 16 }}>Confirmar Data</ThemedText>
             </TouchableOpacity>
           )}
         </View>
@@ -285,11 +284,35 @@ export default function AddVaccinesScreen() {
   safe: {
     flex: 1,
     backgroundColor: '#FFFFFF', 
+  },
+    homeHeaderWrapper: {
+    marginHorizontal: Spacing.lg,
+  
   },  
   containerPrincipal: {
     flex: 1,
-    backgroundColor: '#F8FAFC', 
+    backgroundColor: '#FFFFFF',
+    marginTop: -19, 
   },
+  cardBox: {
+    backgroundColor: Colors.white,
+    borderRadius: Radius.lg,
+    padding: Spacing.lg,
+    marginBottom: Spacing.lg,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 4,
+    elevation: 2,
+    borderWidth: 1,
+    borderColor: 'rgba(0,0,0,0.03)'
+  },
+  row: { 
+    flexDirection: 'row', 
+    justifyContent: 'space-between', 
+    marginBottom: Spacing.lg 
+  },
+  flex1: { flex: 1 },
   cabecalho: {
     paddingHorizontal: 20,
     paddingVertical: 16,
@@ -301,10 +324,15 @@ export default function AddVaccinesScreen() {
     fontWeight: 'bold',
     color: '#000000',
   },
+  subtitulo: {
+    fontSize: 14,
+    color: '#718096', 
+    marginTop: 2,
+  },
  formulario: {
-    paddingHorizontal: 20,
-    paddingTop: 20, 
-    paddingBottom: 40, 
+    paddingHorizontal: Spacing.xl,
+    paddingTop: Spacing.lg, 
+    paddingBottom: 60, 
   },
   inputGroup: {
     marginBottom: 20,
