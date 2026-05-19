@@ -42,8 +42,6 @@ type ShareVetItem = {
   crmv?: string;
   email?: string;
   phone?: string;
-  specialty?: string;
-  address?: string;
 };
 
 export default function ShareProfileScreen() {
@@ -98,8 +96,6 @@ export default function ShareProfileScreen() {
             crmv: vet.crmv ? String(vet.crmv) : undefined,
             email: vet.email ? String(vet.email) : undefined,
             phone: vet.telefone ? String(vet.telefone) : undefined,
-            specialty: vet.especialidade ? String(vet.especialidade) : undefined,
-            address: formatAddress(vetAddress),
           };
         })
 
@@ -174,16 +170,7 @@ export default function ShareProfileScreen() {
         </View>
         
         <View style={styles.container}>
-          <LinearGradient
-            colors={[
-              Colors.orangeMedium,
-              Colors.pinkMedium,
-              Colors.blueMedium,
-            ]}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
-            style={styles.header}
-          >
+          <View style={styles.header}>
             <View style={styles.backButtonWrap}>
               <ArrowLeftButton onPress={() => router.back()} />
             </View>
@@ -195,7 +182,7 @@ export default function ShareProfileScreen() {
                 <Text style={styles.headerSubtitle}>{petName}</Text>
               ) : null}
             </View>
-          </LinearGradient>
+          </View>
         </View>
 
       {petIdRaw && user?.id ? (
@@ -315,26 +302,6 @@ export default function ShareProfileScreen() {
   );
 }
 
-function toRad(value: number) {
-  return (value * Math.PI) / 180;
-}
-
-function formatAddress(address: any) {
-  if (!address) return undefined;
-
-  const parts = [
-    address.rua,
-    address.numero,
-    address.bairro,
-    address.cidade,
-    address.estado,
-  ].filter(Boolean);
-
-  if (parts.length === 0) return undefined;
-
-  return parts.join(', ');
-}
-
 
 const styles = StyleSheet.create({
   safeArea: {
@@ -353,6 +320,7 @@ const styles = StyleSheet.create({
     paddingBottom: 28,
     flexDirection: 'row',
     alignItems: 'center',
+    backgroundColor: Colors.blueDark,
   },
   container:{},
 

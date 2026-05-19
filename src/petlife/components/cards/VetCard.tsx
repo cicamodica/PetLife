@@ -7,7 +7,7 @@ import {
   View,
   Pressable,
 } from 'react-native';
-import { CheckIcon, MapPinIcon } from '../icons';
+import { CheckIcon } from '../icons';
 import { Card } from '@/components/ui/card';
 import { Colors, Radius, Spacing, Typography } from '@/constants/theme';
 import { Button } from '@/components/ui/button';
