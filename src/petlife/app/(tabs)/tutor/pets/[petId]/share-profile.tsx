@@ -170,16 +170,7 @@ export default function ShareProfileScreen() {
         </View>
         
         <View style={styles.container}>
-          <LinearGradient
-            colors={[
-              Colors.orangeMedium,
-              Colors.pinkMedium,
-              Colors.blueMedium,
-            ]}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
-            style={styles.header}
-          >
+          <View style={styles.header}>
             <View style={styles.backButtonWrap}>
               <ArrowLeftButton onPress={() => router.back()} />
             </View>
@@ -191,7 +182,7 @@ export default function ShareProfileScreen() {
                 <Text style={styles.headerSubtitle}>{petName}</Text>
               ) : null}
             </View>
-          </LinearGradient>
+          </View>
         </View>
 
       {petIdRaw && user?.id ? (
@@ -311,6 +302,7 @@ export default function ShareProfileScreen() {
   );
 }
 
+
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
@@ -328,6 +320,7 @@ const styles = StyleSheet.create({
     paddingBottom: 28,
     flexDirection: 'row',
     alignItems: 'center',
+    backgroundColor: Colors.blueDark,
   },
   container:{},
 
