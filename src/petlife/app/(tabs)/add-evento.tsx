@@ -14,12 +14,13 @@ import { useRouter, useLocalSearchParams, Stack } from 'expo-router';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { HomeHeader } from '@/components/home-header';
 import { UserContext } from '@/contexts/userContext';
-import { ArrowLeft,Trash2 } from '@/lib/lucide';
+import { ArrowLeft, Calendar, Clock, Trash2 } from '@/lib/lucide';
 import { Colors, Radius, Spacing, Typography, FontFamily } from '@/constants/theme';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { getJsonServerBaseUrl } from '@/lib/jsonServerBaseUrl';
 
-const BASE_URL = Platform.OS === 'android' ? 'http://10.0.2.2:3000' : 'http://localhost:3000';
+const BASE_URL = getJsonServerBaseUrl();
 
 const TIPOS = ['Lembrete', 'Cuidado', 'Banho', 'Tosa', 'Medicamento'];
 const RECORRENCIAS = ['Sem recorrência', 'Diário', 'Semanal', 'Quinzenal', 'Mensal'];
@@ -114,6 +115,7 @@ const AddCalendarioScreen = () => {
   const [showTipoDropdown, setShowTipoDropdown] = useState(false);
   const [showRecorrenciaDropdown, setShowRecorrenciaDropdown] = useState(false);
   const [showDatePicker, setShowDatePicker] = useState(false);
+  const [showTimePicker, setShowTimePicker] = useState(false); // NOVO
   const [dateTouched, setDateTouched] = useState(false);
 
   useEffect(() => {
@@ -230,9 +232,21 @@ const AddCalendarioScreen = () => {
           body: JSON.stringify(buildEvento()),
         });
 
-        Alert.alert('Sucesso', 'Evento salvo com sucesso!', [
-          { text: 'OK', onPress: () => router.push('/(tabs)/calendar') },
-        ]);
+Alert.alert('Sucesso', 'Evento salvo com sucesso!', [
+  {
+    text: 'OK',
+    onPress: () => {
+      // Resetar os campos
+      setTitulo('');
+      setData('');
+      setHora('');
+      setTipo('');
+      setRecorrencia('');
+      setPetSelecionado(null);
+      router.push('/(tabs)/calendar');
+    }
+  },
+]);
       }
     } catch (error) {
         console.log('ERRO REAL:', error);
@@ -397,6 +411,7 @@ const AddCalendarioScreen = () => {
                       maxLength={10}
                     />
                     <Pressable onPress={() => setShowDatePicker(true)} style={styles.inputIconButton}>
+                      <Calendar size={18} color={Colors.textMuted} />
                     </Pressable>
                   </View>
                 </CardContent>
@@ -405,15 +420,21 @@ const AddCalendarioScreen = () => {
               <Card style={styles.halfCard}>
                 <CardContent style={styles.sectionContent}>
                   <Text style={styles.label}>Horário</Text>
-                  <TextInput
-                    placeholder="HH:mm"
-                    placeholderTextColor={Colors.textLight}
-                    style={styles.input}
-                    value={hora}
-                    onChangeText={(text) => setHora(formatTimeMask(text))}
-                    keyboardType="numeric"
-                    maxLength={5}
-                  />
+                  {/* ALTERADO: adicionado botão com ícone de relógio */}
+                  <View style={styles.inputWithIcon}>
+                    <TextInput
+                      placeholder="HH:mm"
+                      placeholderTextColor={Colors.textLight}
+                      style={styles.inputWithIconField}
+                      value={hora}
+                      onChangeText={(text) => setHora(formatTimeMask(text))}
+                      keyboardType="numeric"
+                      maxLength={5}
+                    />
+                    <Pressable onPress={() => setShowTimePicker(true)} style={styles.inputIconButton}>
+                      <Clock size={18} color={Colors.textMuted} />
+                    </Pressable>
+                  </View>
                 </CardContent>
               </Card>
             </View>
@@ -525,6 +546,28 @@ const AddCalendarioScreen = () => {
               if (selectedDate) {
                 setData(formatDateBrInput(selectedDate));
                 setDateTouched(true);
+              }
+            }}
+          />
+        )}
+
+        {/* NOVO: TimePicker */}
+        {showTimePicker && Platform.OS !== 'web' && (
+          <DateTimePicker
+            value={(() => {
+              const [h, m] = hora.split(':');
+              const d = new Date();
+              d.setHours(Number(h) || 0, Number(m) || 0, 0);
+              return d;
+            })()}
+            mode="time"
+            display="default"
+            onChange={(event, selectedDate) => {
+              if (Platform.OS === 'android') setShowTimePicker(false);
+              if (selectedDate) {
+                const h = String(selectedDate.getHours()).padStart(2, '0');
+                const m = String(selectedDate.getMinutes()).padStart(2, '0');
+                setHora(`${h}:${m}`);
               }
             }}
           />
@@ -689,7 +732,7 @@ const styles = StyleSheet.create({
     borderBottomColor: Colors.border,
   },
   dropdownItemSelected: {
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.blueMedium,
   },
   dropdownItemText: {
     fontFamily: FontFamily.secondary,

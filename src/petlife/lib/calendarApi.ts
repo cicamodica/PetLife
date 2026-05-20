@@ -2,11 +2,6 @@ import { Colors } from "@/constants/theme";
 import { Platform } from "react-native";
 import { getJsonServerBaseUrl } from '@/lib/jsonServerBaseUrl';
 
-const getJsonServerBaseUrl = () => {
-  if (Platform.OS === 'android') return 'http://10.0.2.2:3000';
-  return 'http://localhost:3000';
-};
-
 export const getEventoStyleMeta = (tipo: string) => {
   switch (tipo?.toLowerCase().trim()) {
     case 'mensal':

@@ -8,8 +8,7 @@ import {
   Platform,
 } from "react-native";
 import { useRouter } from "expo-router";
-import { Calendar } from "@/lib/lucide";
-import { Clock } from "lucide-react-native";
+import { Calendar, Clock } from "@/lib/lucide";
 import {
   Colors,
   Spacing,
@@ -17,11 +16,8 @@ import {
   FontFamily,
 } from "@/constants/theme";
 import { PencilIcon, TrashIcon } from "@/components/icons";
-
-const BASE_URL =
-  Platform.OS === "android"
-    ? "http://10.0.2.2:3000"
-    : "http://localhost:3000";
+import { getJsonServerBaseUrl } from '@/lib/jsonServerBaseUrl';
+const BASE_URL = getJsonServerBaseUrl();
 
 const getTipoMeta = (tipo: string) => {
   switch (tipo?.toLowerCase()) {
@@ -150,6 +146,7 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
     gap: 3,
+    justifyContent: 'space-between',
   },
 
   titulo: {
@@ -198,15 +195,13 @@ const styles = StyleSheet.create({
 
   actions: {
     flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-    marginLeft: 8,
+    alignItems: "flex-end",
+    gap: Spacing.lg,
+    justifyContent: 'flex-end',
+    marginTop: Spacing.sm,
   },
 
   actionButton: {
-    padding: 8,
-    borderRadius: 20,
-    backgroundColor: "#F3F4F6",
   },
 });
 
