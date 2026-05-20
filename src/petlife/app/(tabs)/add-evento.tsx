@@ -304,15 +304,6 @@ Alert.alert('Sucesso', 'Evento salvo com sucesso!', [
                 <ArrowLeft size={20} color="black" />
               </Pressable>
 
-              {isEditMode && (
-                <Pressable
-                  style={styles.deleteButton}
-                  onPress={handleDelete}
-                  disabled={deleting}
-                >
-                  <Trash2 size={20} color={Colors.danger} />
-                </Pressable>
-              )}
             </View>
 
             <View>
