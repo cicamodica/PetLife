@@ -12,7 +12,8 @@ interface UseFetchReturn<T> {
 const useApi = <T>(
   endpoint: string,
   pageLimit: number,
-  mergeFunc: (prevData: T | null, newData: T) => T | null,
+  filters: string | null,
+  mergeFunc: (prevData: T | null, newData: T) => T | null | null,
   options?: RequestInit,
 ): UseFetchReturn<T> => {
   const [data, setData] = useState<T | null>(null);
@@ -23,10 +24,10 @@ const useApi = <T>(
   const { user } = useContext(UserContext);
 
   const base = getJsonServerBaseUrl();
-  const url = `${base}/${endpoint}?usuario_id=${user?.id}&_page=${page}&_per_page=${pageLimit}`;
+  const url = `${base}/${endpoint}?usuario_id=${user?.id}&_page=${page}&_per_page=${pageLimit}${filters}`;
 
   const fetchMore = async () => {
-    if (page === null) return;
+    if (loading || page === null || !mergeFunc) return;
     const controller = new AbortController();
     const { signal } = controller;
     try {

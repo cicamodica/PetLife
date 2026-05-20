@@ -31,7 +31,7 @@ type Notificacoes = {
     id: string;
     titulo: string;
     descricao: string;
-    data: number;
+    timestamp: number;
     tipo: "pet" | "config" | "veterinario";
     lida: boolean;
     usuario_id: string;
@@ -52,7 +52,6 @@ const NotificacoesScreen = () => {
     newData: Notificacoes,
   ) => {
     if (Array.isArray(prevData?.data)) {
-      console.log("merged >>>>>> ", [...prevData.data, ...newData.data]);
       return {
         ...prevData,
         data: [...prevData.data, ...newData.data],
@@ -64,6 +63,7 @@ const NotificacoesScreen = () => {
   const { data, loading, error, fetchMore } = useApi<Notificacoes>(
     "notificacoes",
     PAGINATION_LIMIT,
+    "&_sort=-timestamp",
     mergePaginationData,
   );
 
@@ -99,6 +99,9 @@ const NotificacoesScreen = () => {
             />
           )}
           {error && <Text style={styles.empty}>Oops! Algo deu errado.</Text>}
+          {notificacoes?.length === 0 && (
+            <Text style={styles.empty}>Nenhuma notificação.</Text>
+          )}
           {shouldRenderList && (
             <FlatList
               onEndReached={fetchMore}
@@ -106,9 +109,6 @@ const NotificacoesScreen = () => {
               initialNumToRender={PAGINATION_LIMIT}
               showsVerticalScrollIndicator={false}
               data={notificacoes}
-              ListEmptyComponent={
-                <Text style={styles.empty}>Nenhuma notificação.</Text>
-              }
               renderItem={({ item }) => {
                 const config = iconesPorTipo[item.tipo];
                 const Icone = config.icon;
@@ -133,7 +133,7 @@ const NotificacoesScreen = () => {
                       <Text style={styles.cardTitulo}>{item.titulo}</Text>
                       <Text style={styles.cardDescricao}>{item.descricao}</Text>
                       <Text style={styles.cardData}>
-                        {formatarData(item.data)}
+                        {formatarData(item.timestamp)}
                       </Text>
                     </View>
 
