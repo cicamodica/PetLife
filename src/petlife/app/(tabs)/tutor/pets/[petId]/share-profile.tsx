@@ -1,7 +1,6 @@
 import React, { useCallback, useContext, useState } from 'react';
 import {
   ArrowLeftButton,
-  InfoIcon,
 } from '@/components/icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import {
@@ -11,6 +10,9 @@ import {
   View,
   Alert,
   ActivityIndicator,
+  Modal,
+  Image,
+  Pressable,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { VetCard } from '@/components/cards/VetCard';
@@ -28,16 +30,18 @@ import {
   getSharingsByPet,
   getVeterinarians,
 } from '@/lib/sharingApi';
+import { LinearGradient } from 'expo-linear-gradient';
 
 
 type ShareVetItem = {
   id: string;
   name: string;
   clinic: string;
-  distance: string;
-  distanceKm: number;
   hasAccess: boolean;
   sharingId?: string;
+  crmv?: string;
+  email?: string;
+  phone?: string;
 };
 
 export default function ShareProfileScreen() {
@@ -50,6 +54,7 @@ export default function ShareProfileScreen() {
   const [petName, setPetName] = useState('Pet');
   const [vets, setVets] = useState<ShareVetItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const [selectedVet, setSelectedVet] = useState<ShareVetItem | null>(null);
 
   const loadData = useCallback(async () => {
     if (!petId) return;
@@ -80,34 +85,19 @@ export default function ShareProfileScreen() {
             (address) => String(address.usuario_id) === String(vet.id),
           );
 
-          const tutorLat = tutorAddress?.latitude;
-          const tutorLng = tutorAddress?.longitude;
-          const vetLat = vetAddress?.latitude;
-          const vetLng = vetAddress?.longitude;
-
-          const hasCoords =
-            typeof tutorLat === 'number' &&
-            typeof tutorLng === 'number' &&
-            typeof vetLat === 'number' &&
-            typeof vetLng === 'number';
-
-          const distanceKm = hasCoords
-            ? calculateDistanceKm(tutorLat, tutorLng, vetLat, vetLng)
-            : Number.POSITIVE_INFINITY;
-
           return {
             id: String(vet.id),
             name: String(vet.nome ?? vet.name ?? 'Veterinário'),
             clinic:
               vetAddress?.clinica_nome ||
               (vet.crmv ? `CRMV: ${vet.crmv}` : 'Clínica não informada'),
-            distance: hasCoords ? formatDistance(distanceKm) : 'Localização indisponível',
-            distanceKm,
             hasAccess: !!matchingSharing,
             sharingId: matchingSharing ? String(matchingSharing.id) : undefined,
+            crmv: vet.crmv ? String(vet.crmv) : undefined,
+            email: vet.email ? String(vet.email) : undefined,
+            phone: vet.telefone ? String(vet.telefone) : undefined,
           };
         })
-        .sort((a, b) => a.distanceKm - b.distanceKm);
 
       setVets(mapped);
     } catch (error) {
@@ -178,15 +168,20 @@ export default function ShareProfileScreen() {
         <View style={styles.homeHeaderWrapper}>
           <HomeHeader notificationCount={4} />
         </View>
-        <View style={styles.header}>
-          <View style={styles.backButtonWrap}>
-            <ArrowLeftButton onPress={() => router.back()} />
-          </View>
-          <View style={styles.headerTitles}>
-            <Text style={styles.headerTitle}>Compartilhamento</Text>
-            {petIdRaw ? (
-              <Text style={styles.headerSubtitle}>{petName}</Text>
-            ) : null}
+        
+        <View style={styles.container}>
+          <View style={styles.header}>
+            <View style={styles.backButtonWrap}>
+              <ArrowLeftButton onPress={() => router.back()} />
+            </View>
+
+            <View style={styles.headerTitles}>
+              <Text style={styles.headerTitle}>Compartilhamento</Text>
+
+              {petIdRaw ? (
+                <Text style={styles.headerSubtitle}>{petName}</Text>
+              ) : null}
+            </View>
           </View>
         </View>
 
@@ -198,15 +193,7 @@ export default function ShareProfileScreen() {
         />
       ) : null}
 
-        <Text style={styles.sectionTitle}>Veterinários Próximos</Text>
-
-        <View style={styles.warningBox}>
-          <InfoIcon />
-          <Text style={styles.warningText}>
-            Para ver veterinários próximos, adicione seu endereço no
-            <Text style={styles.warningLink}> seu perfil</Text>.
-          </Text>
-        </View>
+        <Text style={styles.sectionTitle}>Veterinários Recomendados</Text>
         
         {loading ? (
           <ActivityIndicator
@@ -220,10 +207,10 @@ export default function ShareProfileScreen() {
               key={vet.id}
               name={vet.name}
               clinic={vet.clinic}
-              distance={vet.distance}
               avatar={require('@/assets/images/profile-photo.jpg')}
               hasAccess={vet.hasAccess}
               onActionPress={() => handleToggleSharing(vet)}
+              onCardPress={() => setSelectedVet(vet)}
             />
           ))
         ) : (
@@ -231,43 +218,88 @@ export default function ShareProfileScreen() {
         )}
 
       </ScrollView>
+      <Modal
+        visible={!!selectedVet}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setSelectedVet(null)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalCard}>
+            {selectedVet && (
+              <>
+                <View style={styles.modalHeader}>
+                  <Image
+                    source={require('@/assets/images/profile-photo.jpg')}
+                    style={styles.modalAvatar}
+                  />
+
+                  <View style={styles.modalHeaderText}>
+                    <Text style={styles.modalTitle}>{selectedVet.name}</Text>
+                    <Text style={styles.modalSubtitle}>{selectedVet.clinic}</Text>
+                  </View>
+                </View>
+
+                <View style={styles.modalSection}>
+                  <Text style={styles.modalLabel}>Status</Text>
+                  <Text style={styles.modalValue}>
+                    {selectedVet.hasAccess
+                      ? 'Perfil compartilhado'
+                      : 'Sem acesso ao perfil'}
+                  </Text>
+                </View>
+
+                {!!selectedVet.crmv && (
+                  <View style={styles.modalSection}>
+                    <Text style={styles.modalLabel}>CRMV</Text>
+                    <Text style={styles.modalValue}>{selectedVet.crmv}</Text>
+                  </View>
+                )}
+
+                {!!selectedVet.email && (
+                  <View style={styles.modalSection}>
+                    <Text style={styles.modalLabel}>E-mail</Text>
+                    <Text style={styles.modalValue}>{selectedVet.email}</Text>
+                  </View>
+                )}
+
+                {!!selectedVet.phone && (
+                  <View style={styles.modalSection}>
+                    <Text style={styles.modalLabel}>Telefone</Text>
+                    <Text style={styles.modalValue}>{selectedVet.phone}</Text>
+                  </View>
+                )}
+
+                <View style={styles.modalActions}>
+                  <Pressable
+                    style={styles.closeButton}
+                    onPress={() => setSelectedVet(null)}
+                  >
+                    <Text style={styles.closeButtonText}>Fechar</Text>
+                  </Pressable>
+
+                  <Pressable
+                    style={[
+                      styles.shareButton,
+                      selectedVet.hasAccess && styles.revokeButton,
+                    ]}
+                    onPress={() => {
+                      void handleToggleSharing(selectedVet);
+                      setSelectedVet(null);
+                    }}
+                  >
+                    <Text style={styles.shareButtonText}>
+                      {selectedVet.hasAccess ? 'Revogar acesso' : 'Compartilhar'}
+                    </Text>
+                  </Pressable>
+                </View>
+              </>
+            )}
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
-}
-
-function toRad(value: number) {
-  return (value * Math.PI) / 180;
-}
-
-function calculateDistanceKm(
-  lat1: number,
-  lon1: number,
-  lat2: number,
-  lon2: number,
-) {
-  const earthRadiusKm = 6371;
-
-  const dLat = toRad(lat2 - lat1);
-  const dLon = toRad(lon2 - lon1);
-
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos(toRad(lat1)) *
-      Math.cos(toRad(lat2)) *
-      Math.sin(dLon / 2) *
-      Math.sin(dLon / 2);
-
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-
-  return earthRadiusKm * c;
-}
-
-function formatDistance(distanceKm: number) {
-  if (!Number.isFinite(distanceKm)) {
-    return 'Localização indisponível';
-  }
-
-  return `${distanceKm.toFixed(1).replace('.', ',')} km`;
 }
 
 
@@ -283,13 +315,15 @@ const styles = StyleSheet.create({
   marginHorizontal: Spacing.lg,
 },
   header: {
-    backgroundColor: Colors.info,
     paddingHorizontal: Spacing.lg,
     paddingTop: Spacing.lg,
     paddingBottom: 28,
     flexDirection: 'row',
     alignItems: 'center',
+    backgroundColor: Colors.blueDark,
   },
+  container:{},
+
   backButtonWrap: {
     marginRight: Spacing.md,
   },
@@ -315,29 +349,6 @@ const styles = StyleSheet.create({
     fontSize: Typography.md,
     color: Colors.light.text,
   },
-  warningBox: {
-    marginTop: Spacing.md,
-    marginHorizontal: Spacing.lg,
-    backgroundColor: '#FFF7ED',
-    borderWidth: 1,
-    borderColor: '#F5D0A9',
-    borderRadius: Radius.lg,
-    padding: 14,
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: Spacing.sm,
-  },
-  warningText: {
-    flex: 1,
-    color: '#B45309',
-    fontSize: Typography.sm,
-    lineHeight: 20,
-    fontFamily: FontFamily.secondary,
-  },
-  warningLink: {
-    textDecorationLine: 'underline',
-    fontFamily: FontFamily.primary,
-  },
    emptyText: {
     marginTop: Spacing.lg,
     marginHorizontal: Spacing.lg,
@@ -345,4 +356,89 @@ const styles = StyleSheet.create({
     color: Colors.textMuted,
     fontSize: Typography.sm,
   },
+  modalOverlay: {
+  flex: 1,
+  backgroundColor: 'rgba(0,0,0,0.35)',
+  justifyContent: 'center',
+  padding: Spacing.xl,
+},
+modalCard: {
+  backgroundColor: Colors.white,
+  borderRadius: Radius.xl,
+  padding: Spacing.xl,
+},
+modalHeader: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  marginBottom: Spacing.lg,
+},
+modalAvatar: {
+  width: 64,
+  height: 64,
+  borderRadius: Radius.pill,
+  marginRight: Spacing.md,
+},
+modalHeaderText: {
+  flex: 1,
+},
+modalTitle: {
+  fontFamily: FontFamily.primary,
+  fontSize: Typography.lg,
+  color: Colors.light.text,
+},
+modalSubtitle: {
+  fontFamily: FontFamily.secondary,
+  fontSize: Typography.sm,
+  color: Colors.textMuted,
+  marginTop: Spacing.xs,
+},
+modalSection: {
+  marginTop: Spacing.sm,
+},
+modalLabel: {
+  fontFamily: FontFamily.primary,
+  fontSize: Typography.xs + 1,
+  color: Colors.textMuted,
+},
+modalValue: {
+  fontFamily: FontFamily.secondary,
+  fontSize: Typography.sm,
+  color: Colors.light.text,
+  marginTop: 2,
+},
+modalActions: {
+  flexDirection: 'row',
+  gap: Spacing.md,
+  marginTop: Spacing.xl,
+},
+closeButton: {
+  flex: 1,
+  minHeight: 44,
+  borderRadius: Radius.sm,
+  borderWidth: 1,
+  borderColor: Colors.border,
+  alignItems: 'center',
+  justifyContent: 'center',
+},
+closeButtonText: {
+  fontFamily: FontFamily.primary,
+  fontSize: Typography.sm,
+  color: Colors.light.text,
+},
+shareButton: {
+  flex: 1,
+  minHeight: 44,
+  borderRadius: Radius.sm,
+  backgroundColor: Colors.info,
+  alignItems: 'center',
+  justifyContent: 'center',
+},
+revokeButton: {
+  backgroundColor: Colors.default,
+},
+shareButtonText: {
+  fontFamily: FontFamily.primary,
+  fontSize: Typography.sm,
+  color: Colors.white,
+},
 });
