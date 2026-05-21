@@ -133,7 +133,7 @@ export default function ShareProfileScreen() {
 
     try {
       if (vet.hasAccess && vet.sharingId) {
-        await deleteSharing(vet.sharingId, vet.name, petName, user.id);
+        await deleteSharing(vet.sharingId, vet.name, vet.id, petName, user.id);
 
         setVets((current) =>
           current.map((item) =>

@@ -141,12 +141,19 @@ export async function createSharing(input: {
     `O perfil do pet ${input.pet_name} foi compartilhado com ${input.vet_name}`,
     "veterinario",
   );
+  createNotification(
+    String(input.veterinario_id),
+    "Compartilhamento de pet",
+    `O perfil do pet ${input.pet_name} foi compartilhado com você`,
+    "veterinario",
+  );
   return res.json() as Promise<SharingRecord>;
 }
 
 export async function deleteSharing(
   sharingId: string,
   vet_name: string,
+  vet_id: string,
   pet_name: string,
   userId: string,
 ) {
@@ -167,6 +174,12 @@ export async function deleteSharing(
     userId,
     "Compartilhamento revogado",
     `O compartilhamento do pet ${pet_name} com ${vet_name} foi revogado`,
+    "veterinario",
+  );
+  createNotification(
+    vet_id,
+    "Compartilhamento revogado",
+    `O compartilhamento do pet ${pet_name} foi revogado`,
     "veterinario",
   );
   return true;

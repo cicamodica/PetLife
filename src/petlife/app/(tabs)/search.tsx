@@ -173,6 +173,7 @@ export default function SearchScreen() {
         await deleteSharing(
           String(existingSharing.id),
           selectedVet.name,
+          selectedVet.id,
           pet.nome,
           user.id,
         );
