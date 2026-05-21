@@ -1,6 +1,7 @@
 import { UserContext } from "@/contexts/userContext";
 import { getJsonServerBaseUrl } from "@/lib/jsonServerBaseUrl";
-import { useState, useEffect, useContext } from "react";
+import { useFocusEffect } from "expo-router";
+import { useState, useContext, useCallback } from "react";
 
 interface UseFetchReturn<T> {
   data: T | null;
@@ -49,38 +50,44 @@ const useApi = <T>(
     }
   };
 
-  useEffect(() => {
-    const controller = new AbortController();
-    const { signal } = controller;
+  useFocusEffect(
+    useCallback(() => {
+      const controller = new AbortController();
+      const { signal } = controller;
 
-    const fetchData = async () => {
-      setLoading(true);
-      try {
-        const response = await fetch(url, { ...options, signal });
+      const fetchData = async () => {
+        setLoading(true);
+        try {
+          const response = await fetch(url, { ...options, signal });
 
-        if (!response.ok) {
-          throw new Error(`Error: ${response.status} ${response.statusText}`);
+          if (!response.ok) {
+            throw new Error(`Error: ${response.status} ${response.statusText}`);
+          }
+
+          const result = await response.json();
+          setData(result);
+          setPage(result.next);
+          setError(null);
+        } catch (err) {
+          if ((err as Error).name !== "AbortError") {
+            setError(err as Error);
+          }
+        } finally {
+          setLoading(false);
         }
+      };
 
-        const result = await response.json();
-        setData(result);
-        setPage(result.next);
+      fetchData();
+
+      return () => {
+        controller.abort();
+        setData(null);
         setError(null);
-      } catch (err) {
-        if ((err as Error).name !== "AbortError") {
-          setError(err as Error);
-        }
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
-
-    return () => {
-      controller.abort();
-    };
-  }, []);
+        setLoading(true);
+        setPage(1);
+      };
+    }, []),
+  );
 
   return { data, loading, error, fetchMore };
 };
