@@ -1,12 +1,25 @@
-import React, {useState} from 'react';
-import { ActivityIndicator, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
-import QRCode from 'react-native-qrcode-svg';
-import { HashIcon } from '@/components/icons';
-import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import { Colors, Radius, Shadows, Spacing, Typography } from '@/constants/theme';
-import { FontFamily } from '@/constants/theme'
-import { createShareCode, type ShareCodeRecord } from '@/lib/sharingApi';
+import React, { useState } from "react";
+import {
+  ActivityIndicator,
+  Modal,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
+import QRCode from "react-native-qrcode-svg";
+import { HashIcon } from "@/components/icons";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import {
+  Colors,
+  Radius,
+  Shadows,
+  Spacing,
+  Typography,
+} from "@/constants/theme";
+import { FontFamily } from "@/constants/theme";
+import { createShareCode, type ShareCodeRecord } from "@/lib/sharingApi";
 
 type ShareCardProps = {
   petId: string;
@@ -20,8 +33,7 @@ export function ShareCard({ petId, tutorId, petName }: ShareCardProps) {
   const [generating, setGenerating] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-   async function handleGenerateQrCode() {
-
+  async function handleGenerateQrCode() {
     if (generating) return;
 
     try {
@@ -29,6 +41,7 @@ export function ShareCard({ petId, tutorId, petName }: ShareCardProps) {
       setErrorMessage(null);
 
       const createdShareCode = await createShareCode({
+        pet_name: petName,
         pet_id: petId,
         tutor_id: tutorId,
       });
@@ -39,7 +52,7 @@ export function ShareCard({ petId, tutorId, petName }: ShareCardProps) {
       const message =
         error instanceof Error
           ? error.message
-          : 'Erro inesperado ao gerar código.';
+          : "Erro inesperado ao gerar código.";
 
       setErrorMessage(message);
     } finally {
@@ -49,27 +62,26 @@ export function ShareCard({ petId, tutorId, petName }: ShareCardProps) {
 
   return (
     <>
-    <Card style={styles.card}>
-      <View style={styles.content}>
+      <Card style={styles.card}>
+        <View style={styles.content}>
+          <HashIcon />
 
-        <HashIcon />
+          <Text style={styles.cardTitle}>Código de compartilhamento</Text>
 
-        <Text style={styles.cardTitle}>Código de compartilhamento</Text>
-
-        <Text style={styles.cardDescription}>
-          Clique no botão abaixo para gerar o código que dará acesso ao perfil
-          {petName ? ' de ' : ' do seu pet'}
-          {petName ? (
-            <Text style={styles.cardDescriptionEmphasis}> {petName}</Text>
-          ) : null}
-        </Text>
+          <Text style={styles.cardDescription}>
+            Clique no botão abaixo para gerar o código que dará acesso ao perfil
+            {petName ? " de " : " do seu pet"}
+            {petName ? (
+              <Text style={styles.cardDescriptionEmphasis}> {petName}</Text>
+            ) : null}
+          </Text>
 
           {errorMessage ? (
             <Text style={styles.errorText}>{errorMessage}</Text>
           ) : null}
 
           <Button
-            title={generating ? 'Gerando...' : 'Gerar'}
+            title={generating ? "Gerando..." : "Gerar"}
             onPress={handleGenerateQrCode}
             variant="info"
             size="default"
@@ -86,7 +98,7 @@ export function ShareCard({ petId, tutorId, petName }: ShareCardProps) {
         transparent
         animationType="fade"
         onRequestClose={() => setModalVisible(false)}
-        >
+      >
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
             <Text style={styles.modalTitle}>Compartilhamento gerado</Text>
@@ -106,8 +118,8 @@ export function ShareCard({ petId, tutorId, petName }: ShareCardProps) {
                 <Text style={styles.codeText}>{shareCode.code}</Text>
 
                 <Text style={styles.expirationText}>
-                  Expira em:{' '}
-                  {new Date(shareCode.expires_at).toLocaleString('pt-BR')}
+                  Expira em:{" "}
+                  {new Date(shareCode.expires_at).toLocaleString("pt-BR")}
                 </Text>
               </>
             ) : null}
@@ -123,7 +135,7 @@ export function ShareCard({ petId, tutorId, petName }: ShareCardProps) {
       </Modal>
     </>
   );
-} 
+}
 
 const styles = StyleSheet.create({
   card: {
@@ -134,7 +146,7 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: Spacing.xl,
-    alignItems: 'center',
+    alignItems: "center",
   },
   cardTitle: {
     fontFamily: FontFamily.primary,
@@ -147,7 +159,7 @@ const styles = StyleSheet.create({
     marginTop: Spacing.lg - 2,
     fontSize: Typography.sm + 1,
     color: Colors.textMuted,
-    textAlign: 'center',
+    textAlign: "center",
     lineHeight: 22,
     paddingHorizontal: Spacing.sm - 2,
     marginBottom: Spacing.lg,
@@ -160,7 +172,7 @@ const styles = StyleSheet.create({
     fontFamily: FontFamily.secondary,
     color: Colors.danger,
     fontSize: Typography.sm,
-    textAlign: 'center',
+    textAlign: "center",
     marginBottom: Spacing.md,
   },
   loading: {
@@ -169,29 +181,29 @@ const styles = StyleSheet.create({
   modalOverlay: {
     flex: 1,
     backgroundColor: Colors.black,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     padding: Spacing.lg,
   },
   modalContent: {
-    width: '100%',
+    width: "100%",
     backgroundColor: Colors.white,
     borderRadius: Radius.xl,
     padding: Spacing.xl,
-    alignItems: 'center',
+    alignItems: "center",
   },
   modalTitle: {
     fontFamily: FontFamily.primary,
     fontSize: Typography.lg,
     color: Colors.light.text,
-    textAlign: 'center',
+    textAlign: "center",
   },
   modalDescription: {
     fontFamily: FontFamily.secondary,
     marginTop: Spacing.sm,
     fontSize: Typography.sm,
     color: Colors.textMuted,
-    textAlign: 'center',
+    textAlign: "center",
     lineHeight: 20,
   },
   qrCodeBox: {
@@ -218,7 +230,7 @@ const styles = StyleSheet.create({
     marginTop: Spacing.md,
     fontSize: Typography.sm,
     color: Colors.textMuted,
-    textAlign: 'center',
+    textAlign: "center",
   },
   closeButton: {
     marginTop: Spacing.xl,
@@ -226,9 +238,9 @@ const styles = StyleSheet.create({
     borderRadius: Radius.pill,
     paddingVertical: Spacing.md,
     paddingHorizontal: Spacing.xl,
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '100%',
+    alignItems: "center",
+    justifyContent: "center",
+    width: "100%",
   },
   closeButtonText: {
     fontFamily: FontFamily.primary,

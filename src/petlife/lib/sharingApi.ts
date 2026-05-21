@@ -1,11 +1,12 @@
-import { getJsonServerBaseUrl } from '@/lib/jsonServerBaseUrl';
+import { getJsonServerBaseUrl } from "@/lib/jsonServerBaseUrl";
+import { createNotification } from "./createNotificationApi";
 
 export type VeterinarianUser = {
   id: string | number;
   nome?: string;
   name?: string;
   email: string;
-  perfil: 'tutor' | 'veterinario';
+  perfil: "tutor" | "veterinario";
   telefone?: string;
   crmv?: string | null;
 };
@@ -16,10 +17,11 @@ export type SharingRecord = {
   tutor_id?: string | number;
   veterinario_id: string | number;
   data_compartilhamento: string;
-  origin?: 'direct' | 'share_code';
+  origin?: "direct" | "share_code";
 };
 
 export type ShareCodeRecord = {
+  pet_name?: string;
   id: string;
   code: string;
   pet_id: string;
@@ -49,7 +51,7 @@ export async function getVeterinarians() {
   const base = getJsonServerBaseUrl();
 
   const response = await fetch(
-    `${base}/users?perfil=${encodeURIComponent('veterinario')}`,
+    `${base}/users?perfil=${encodeURIComponent("veterinario")}`,
   );
 
   if (!response.ok) {
@@ -110,39 +112,50 @@ export async function getSharingByPetAndVet(petId: string, vetId: string) {
 }
 
 export async function createSharing(input: {
+  vet_name: string;
+  pet_name: string;
   pet_id: string | number;
   tutor_id?: string | number;
   veterinario_id: string | number;
-  origin?: 'direct' | 'share_code';
+  origin?: "direct" | "share_code";
 }) {
   const base = getJsonServerBaseUrl();
 
-  const response = await fetch(`${base}/compartilhamentos`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+  const res = await fetch(`${base}/compartilhamentos`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       pet_id: String(input.pet_id),
       tutor_id: input.tutor_id ? String(input.tutor_id) : undefined,
       veterinario_id: String(input.veterinario_id),
       data_compartilhamento: new Date().toISOString(),
-      origin: input.origin ?? 'direct',
+      origin: input.origin ?? "direct",
     }),
   });
-
-  if (!response.ok) {
-    throw new Error(`HTTP_${response.status}`);
+  if (!res.ok) {
+    throw new Error(`HTTP_${res.status}`);
   }
-
-  return response.json() as Promise<SharingRecord>;
+  createNotification(
+    String(input.tutor_id),
+    "Compartilhamento de pet",
+    `O perfil do pet ${input.pet_name} foi compartilhado com ${input.vet_name}`,
+    "veterinario",
+  );
+  return res.json() as Promise<SharingRecord>;
 }
 
-export async function deleteSharing(sharingId: string) {
+export async function deleteSharing(
+  sharingId: string,
+  vet_name: string,
+  pet_name: string,
+  userId: string,
+) {
   const base = getJsonServerBaseUrl();
 
   const response = await fetch(
     `${base}/compartilhamentos/${encodeURIComponent(sharingId)}`,
     {
-      method: 'DELETE',
+      method: "DELETE",
     },
   );
 
@@ -150,6 +163,12 @@ export async function deleteSharing(sharingId: string) {
     throw new Error(`HTTP_${response.status}`);
   }
 
+  createNotification(
+    userId,
+    "Compartilhamento revogado",
+    `O compartilhamento do pet ${pet_name} com ${vet_name} foi revogado`,
+    "veterinario",
+  );
   return true;
 }
 
@@ -194,6 +213,7 @@ function generateShareCode() {
 }
 
 export async function createShareCode(input: {
+  pet_name?: string;
   pet_id: string | number;
   tutor_id: string | number;
 }) {
@@ -203,7 +223,8 @@ export async function createShareCode(input: {
   expiresAt.setHours(expiresAt.getHours() + 24);
 
   const payload: ShareCodeRecord = {
-    id: createLocalId('share-code'),
+    pet_name: input.pet_name,
+    id: createLocalId("share-code"),
     code: generateShareCode(),
     pet_id: String(input.pet_id),
     tutor_id: String(input.tutor_id),
@@ -213,8 +234,8 @@ export async function createShareCode(input: {
   };
 
   const response = await fetch(`${base}/share_codes`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
 
@@ -249,8 +270,8 @@ export async function markShareCodeAsUsed(shareCodeId: string) {
   const response = await fetch(
     `${base}/share_codes/${encodeURIComponent(shareCodeId)}`,
     {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         used: true,
       }),
@@ -267,21 +288,22 @@ export async function markShareCodeAsUsed(shareCodeId: string) {
 export async function redeemShareCode(input: {
   code: string;
   veterinario_id: string | number;
+  vet_name: string;
 }) {
   const shareCode = await getShareCodeByCode(input.code);
 
   if (!shareCode) {
-    throw new Error('Código inválido.');
+    throw new Error("Código inválido.");
   }
 
   if (shareCode.used) {
-    throw new Error('Esse código já foi utilizado.');
+    throw new Error("Esse código já foi utilizado.");
   }
 
   const isExpired = new Date(shareCode.expires_at) < new Date();
 
   if (isExpired) {
-    throw new Error('Esse código expirou.');
+    throw new Error("Esse código expirou.");
   }
 
   const existingSharing = await getSharingByPetAndVet(
@@ -293,22 +315,24 @@ export async function redeemShareCode(input: {
     await deleteShareCode(shareCode.id);
 
     return {
-      status: 'already_shared' as const,
+      status: "already_shared" as const,
       sharing: existingSharing,
     };
   }
 
   const createdSharing = await createSharing({
-  pet_id: shareCode.pet_id,
-  tutor_id: shareCode.tutor_id,
-  veterinario_id: input.veterinario_id,
-  origin: 'share_code',
-});
+    vet_name: input.vet_name,
+    pet_name: shareCode.pet_name ?? "",
+    pet_id: shareCode.pet_id,
+    tutor_id: shareCode.tutor_id,
+    veterinario_id: input.veterinario_id,
+    origin: "share_code",
+  });
 
   await deleteShareCode(shareCode.id);
 
   return {
-    status: 'created' as const,
+    status: "created" as const,
     sharing: createdSharing,
   };
 }
@@ -319,7 +343,7 @@ export async function deleteShareCode(shareCodeId: string) {
   const response = await fetch(
     `${base}/share_codes/${encodeURIComponent(shareCodeId)}`,
     {
-      method: 'DELETE',
+      method: "DELETE",
     },
   );
 

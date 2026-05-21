@@ -1,4 +1,4 @@
-import React, { useMemo, useState,  useCallback, useContext } from 'react';
+import React, { useMemo, useState, useCallback, useContext } from "react";
 import {
   ScrollView,
   StyleSheet,
@@ -10,17 +10,17 @@ import {
   Modal,
   Pressable,
   ActivityIndicator,
-} from 'react-native';
-import { Search } from '@/lib/lucide';
-import { HomeHeader } from '@/components/home-header';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { VetCard } from '@/components/cards/VetCard';
-import { Button } from '@/components/ui/button';
-import { Colors, Radius, Spacing, Typography } from '@/constants/theme';
-import { FontFamily } from '@/constants/theme'
-import { useLocalSearchParams } from 'expo-router';
-import { useFocusEffect } from '@react-navigation/native';
-import { UserContext } from '@/contexts/userContext';
+} from "react-native";
+import { Search } from "@/lib/lucide";
+import { HomeHeader } from "@/components/home-header";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { VetCard } from "@/components/cards/VetCard";
+import { Button } from "@/components/ui/button";
+import { Colors, Radius, Spacing, Typography } from "@/constants/theme";
+import { FontFamily } from "@/constants/theme";
+import { useLocalSearchParams } from "expo-router";
+import { useFocusEffect } from "@react-navigation/native";
+import { UserContext } from "@/contexts/userContext";
 import {
   createSharing,
   deleteSharing,
@@ -31,7 +31,7 @@ import {
   getVeterinarians,
   type PetRecord,
   type SharingRecord,
-} from '@/lib/sharingApi';
+} from "@/lib/sharingApi";
 
 type Veterinarian = {
   id: string;
@@ -48,7 +48,7 @@ export default function SearchScreen() {
   const { petId } = useLocalSearchParams<{ petId?: string }>();
   const { user } = useContext(UserContext);
 
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
   const [veterinarians, setVeterinarians] = useState<Veterinarian[]>([]);
   const [pets, setPets] = useState<PetRecord[]>([]);
   const [sharings, setSharings] = useState<SharingRecord[]>([]);
@@ -58,56 +58,61 @@ export default function SearchScreen() {
   const [petModalVisible, setPetModalVisible] = useState(false);
   const [busyPetId, setBusyPetId] = useState<string | null>(null);
 
-    const loadData = useCallback(async () => {
+  const loadData = useCallback(async () => {
     if (!user?.id) return;
 
     try {
-      const [vetsData, addressesData, petsData, sharingsData] = await Promise.all([
-        getVeterinarians(),
-        getAddresses(),
-        getPetsByTutor(String(user.id)),
-        getSharingsByTutor(String(user.id)),
-      ]);
+      const [vetsData, addressesData, petsData, sharingsData] =
+        await Promise.all([
+          getVeterinarians(),
+          getAddresses(),
+          getPetsByTutor(String(user.id)),
+          getSharingsByTutor(String(user.id)),
+        ]);
 
       setPets(petsData);
       setSharings(sharingsData);
 
-      const tutorAddress = (Array.isArray(addressesData) ? addressesData : []).find(
-      (address) => String(address.usuario_id) === String(user.id),
-    );
+      const tutorAddress = (
+        Array.isArray(addressesData) ? addressesData : []
+      ).find((address) => String(address.usuario_id) === String(user.id));
 
-       const mapped = (Array.isArray(vetsData) ? vetsData : [])
-      .map((vet) => {
-        const vetAddress = (Array.isArray(addressesData) ? addressesData : []).find(
-          (address) => String(address.usuario_id) === String(vet.id),
-        );
+      const mapped = (Array.isArray(vetsData) ? vetsData : [])
+        .map((vet) => {
+          const vetAddress = (
+            Array.isArray(addressesData) ? addressesData : []
+          ).find((address) => String(address.usuario_id) === String(vet.id));
 
-        const tutorLat = tutorAddress?.latitude;
-        const tutorLng = tutorAddress?.longitude;
-        const vetLat = vetAddress?.latitude;
-        const vetLng = vetAddress?.longitude;
+          const tutorLat = tutorAddress?.latitude;
+          const tutorLng = tutorAddress?.longitude;
+          const vetLat = vetAddress?.latitude;
+          const vetLng = vetAddress?.longitude;
 
-        const hasCoords =
-        typeof tutorLat === 'number' &&
-        typeof tutorLng === 'number' &&
-        typeof vetLat === 'number' &&
-        typeof vetLng === 'number';
+          const hasCoords =
+            typeof tutorLat === "number" &&
+            typeof tutorLng === "number" &&
+            typeof vetLat === "number" &&
+            typeof vetLng === "number";
 
-    const distanceKm = hasCoords
-       ? calculateDistanceKm(tutorLat, tutorLng, vetLat, vetLng)
-        : Number.POSITIVE_INFINITY;
+          const distanceKm = hasCoords
+            ? calculateDistanceKm(tutorLat, tutorLng, vetLat, vetLng)
+            : Number.POSITIVE_INFINITY;
 
-    const sharingsWithVet = (Array.isArray(sharingsData) ? sharingsData : []).filter(
+          const sharingsWithVet = (
+            Array.isArray(sharingsData) ? sharingsData : []
+          ).filter(
             (sharing) => String(sharing.veterinario_id) === String(vet.id),
           );
 
           return {
             id: String(vet.id),
-            name: String(vet.nome ?? vet.name ?? 'Veterinário'),
+            name: String(vet.nome ?? vet.name ?? "Veterinário"),
             clinic:
               vetAddress?.clinica_nome ||
-              (vet.crmv ? `CRMV: ${vet.crmv}` : 'Clínica não informada'),
-            distance: hasCoords ? formatDistance(distanceKm) : 'Localização indisponível',
+              (vet.crmv ? `CRMV: ${vet.crmv}` : "Clínica não informada"),
+            distance: hasCoords
+              ? formatDistance(distanceKm)
+              : "Localização indisponível",
             distanceKm,
             hasAccess: sharingsWithVet.length > 0,
             sharedPetsCount: sharingsWithVet.length,
@@ -115,14 +120,14 @@ export default function SearchScreen() {
         })
         .sort((a, b) => a.distanceKm - b.distanceKm);
 
-    setVeterinarians(mapped);
-  } catch (error) {
-    console.error('Erro ao carregar veterinários:', error);
-    Alert.alert('Erro', 'Não foi possível carregar os veterinários.');
-  }  finally {
+      setVeterinarians(mapped);
+    } catch (error) {
+      console.error("Erro ao carregar veterinários:", error);
+      Alert.alert("Erro", "Não foi possível carregar os veterinários.");
+    } finally {
       setLoading(false);
     }
-}, [user?.id]);
+  }, [user?.id]);
 
   useFocusEffect(
     useCallback(() => {
@@ -138,11 +143,11 @@ export default function SearchScreen() {
     return veterinarians.filter(
       (vet) =>
         vet.name.toLowerCase().includes(query) ||
-        vet.clinic.toLowerCase().includes(query)
+        vet.clinic.toLowerCase().includes(query),
     );
   }, [searchQuery, veterinarians]);
 
- const openPetSelectionModal = (vet: Veterinarian) => {
+  const openPetSelectionModal = (vet: Veterinarian) => {
     setSelectedVet(vet);
     setPetModalVisible(true);
   };
@@ -165,21 +170,28 @@ export default function SearchScreen() {
       );
 
       if (existingSharing) {
-        await deleteSharing(String(existingSharing.id));
+        await deleteSharing(
+          String(existingSharing.id),
+          selectedVet.name,
+          pet.nome,
+          user.id,
+        );
 
         Alert.alert(
-          'Sucesso',
+          "Sucesso",
           `Compartilhamento de ${pet.nome} com ${selectedVet.name} foi revogado.`,
         );
       } else {
         await createSharing({
+          vet_name: selectedVet.name,
+          pet_name: pet.nome,
           pet_id: String(pet.id),
           tutor_id: String(user.id),
           veterinario_id: String(selectedVet.id),
         });
 
         Alert.alert(
-          'Sucesso',
+          "Sucesso",
           `Perfil de ${pet.nome} compartilhado com ${selectedVet.name}.`,
         );
       }
@@ -187,8 +199,8 @@ export default function SearchScreen() {
       await loadData();
       closePetSelectionModal();
     } catch (error) {
-      console.error('Erro ao alterar compartilhamento do pet:', error);
-      Alert.alert('Erro', 'Não foi possível alterar o compartilhamento.');
+      console.error("Erro ao alterar compartilhamento do pet:", error);
+      Alert.alert("Erro", "Não foi possível alterar o compartilhamento.");
     } finally {
       setBusyPetId(null);
     }
@@ -212,15 +224,15 @@ export default function SearchScreen() {
           <HomeHeader notificationCount={4} />
         </View>
 
-        
         <View style={styles.container}>
           <View style={styles.header}>
             <Text style={styles.title}>Buscar Veterinários</Text>
             <Text style={styles.subtitle}>
-              Encontre veterinários próximos e compartilhe o perfil dos seus pets
+              Encontre veterinários próximos e compartilhe o perfil dos seus
+              pets
             </Text>
           </View>
-            
+
           <View style={styles.searchWrapper}>
             <Search size={20} color="#9CA3AF" style={styles.searchIcon} />
             <TextInput
@@ -241,14 +253,17 @@ export default function SearchScreen() {
               <View>
                 {filteredVets.map((vet) => (
                   <VetCard
-                     key={vet.id}
+                    key={vet.id}
                     name={vet.name}
                     clinic={vet.clinic}
                     distance={vet.distance}
-                    avatar={vet.photo ?? require('../../assets/images/profile-photo.jpg')}
+                    avatar={
+                      vet.photo ??
+                      require("../../assets/images/profile-photo.jpg")
+                    }
                     hasAccess={vet.hasAccess}
-                    statusText={vet.hasAccess ? 'Gerenciar' : 'Selecionar pet'}
-                    permissionText={`${vet.sharedPetsCount} pet${vet.sharedPetsCount === 1 ? '' : 's'} compartilhado${vet.sharedPetsCount === 1 ? '' : 's'}`}
+                    statusText={vet.hasAccess ? "Gerenciar" : "Selecionar pet"}
+                    permissionText={`${vet.sharedPetsCount} pet${vet.sharedPetsCount === 1 ? "" : "s"} compartilhado${vet.sharedPetsCount === 1 ? "" : "s"}`}
                     actionText="Gerenciar pets"
                     onActionPress={() => openPetSelectionModal(vet)}
                   />
@@ -257,7 +272,9 @@ export default function SearchScreen() {
             ) : (
               <View style={styles.emptyState}>
                 <Search size={56} color="#D1D5DB" />
-                <Text style={styles.emptyTitle}>Nenhum veterinário encontrado</Text>
+                <Text style={styles.emptyTitle}>
+                  Nenhum veterinário encontrado
+                </Text>
                 <Text style={styles.emptySubtitle}>
                   Tente buscar com outros termos
                 </Text>
@@ -265,10 +282,9 @@ export default function SearchScreen() {
             )}
           </View>
         </View>
-        
       </ScrollView>
 
-<Modal
+      <Modal
         visible={petModalVisible}
         transparent
         animationType="fade"
@@ -279,13 +295,14 @@ export default function SearchScreen() {
             <Text style={styles.modalTitle}>
               {selectedVet
                 ? `Selecionar pet para ${selectedVet.name}`
-                : 'Selecionar pet'}
+                : "Selecionar pet"}
             </Text>
 
             {pets.length > 0 ? (
               pets.map((pet) => {
                 const existingSharing =
-                  selectedVet && getPetSharingState(String(pet.id), String(selectedVet.id));
+                  selectedVet &&
+                  getPetSharingState(String(pet.id), String(selectedVet.id));
 
                 const isBusy = busyPetId === String(pet.id);
 
@@ -294,14 +311,22 @@ export default function SearchScreen() {
                     <View style={styles.petOptionInfo}>
                       <Text style={styles.petOptionName}>{pet.nome}</Text>
                       <Text style={styles.petOptionStatus}>
-                        {existingSharing ? 'Já compartilhado' : 'Disponível para compartilhar'}
+                        {existingSharing
+                          ? "Já compartilhado"
+                          : "Disponível para compartilhar"}
                       </Text>
                     </View>
 
                     <Button
-                      title={isBusy ? 'Aguarde...' : existingSharing ? 'Revogar' : 'Compartilhar'}
+                      title={
+                        isBusy
+                          ? "Aguarde..."
+                          : existingSharing
+                            ? "Revogar"
+                            : "Compartilhar"
+                      }
                       onPress={() => handleSelectPetForSharing(pet)}
-                      variant={existingSharing ? 'outline' : 'info'}
+                      variant={existingSharing ? "outline" : "info"}
                       size="sm"
                       fullWidth={false}
                     />
@@ -358,10 +383,10 @@ function calculateDistanceKm(
 
 function formatDistance(distanceKm: number) {
   if (!Number.isFinite(distanceKm)) {
-    return 'Localização indisponível';
+    return "Localização indisponível";
   }
 
-  return `${distanceKm.toFixed(1).replace('.', ',')} km`;
+  return `${distanceKm.toFixed(1).replace(".", ",")} km`;
 }
 
 const styles = StyleSheet.create({
@@ -372,9 +397,9 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingBottom: Spacing.xxl,
   },
-   homeHeaderWrapper: {
-  marginHorizontal: Spacing.lg,
-},
+  homeHeaderWrapper: {
+    marginHorizontal: Spacing.lg,
+  },
   container: {
     paddingTop: Spacing.lg,
   },
@@ -395,19 +420,19 @@ const styles = StyleSheet.create({
     color: Colors.textMuted,
   },
   sectionHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: Spacing.sm,
     marginBottom: 14,
   },
   searchWrapper: {
-     position: 'relative',
-    justifyContent: 'center',
+    position: "relative",
+    justifyContent: "center",
     marginBottom: Spacing.xxl,
     marginHorizontal: Spacing.xl,
   },
   searchIcon: {
-    position: 'absolute',
+    position: "absolute",
     left: 14,
     zIndex: 1,
   },
@@ -431,8 +456,8 @@ const styles = StyleSheet.create({
     color: Colors.textMuted,
   },
   emptyState: {
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     paddingVertical: 48,
     marginHorizontal: Spacing.xl,
   },
@@ -447,10 +472,10 @@ const styles = StyleSheet.create({
     fontSize: 13,
     color: Colors.textLight,
   },
-   modalOverlay: {
+  modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.35)',
-    justifyContent: 'center',
+    backgroundColor: "rgba(0,0,0,0.35)",
+    justifyContent: "center",
     padding: Spacing.xl,
   },
   modalCard: {
@@ -465,9 +490,9 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.lg,
   },
   petOption: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
     gap: Spacing.md,
     paddingVertical: Spacing.md,
     borderBottomWidth: 1,

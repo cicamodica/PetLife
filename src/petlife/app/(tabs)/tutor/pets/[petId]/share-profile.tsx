@@ -1,9 +1,6 @@
-import React, { useCallback, useContext, useState } from 'react';
-import {
-  ArrowLeftButton,
-  InfoIcon,
-} from '@/components/icons';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import React, { useCallback, useContext, useState } from "react";
+import { ArrowLeftButton, InfoIcon } from "@/components/icons";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import {
   ScrollView,
   StyleSheet,
@@ -11,24 +8,23 @@ import {
   View,
   Alert,
   ActivityIndicator,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { VetCard } from '@/components/cards/VetCard';
-import { ShareCard } from '@/components/cards/ShareCard'
-import { HomeHeader } from '@/components/home-header';
-import { Colors, Radius, Spacing, Typography } from '@/constants/theme';
-import { FontFamily } from '@/constants/theme'
-import { UserContext } from '@/contexts/userContext';
-import { useFocusEffect } from '@react-navigation/native';
-import { getPetById } from '@/lib/clinicalHistoryApi';
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { VetCard } from "@/components/cards/VetCard";
+import { ShareCard } from "@/components/cards/ShareCard";
+import { HomeHeader } from "@/components/home-header";
+import { Colors, Radius, Spacing, Typography } from "@/constants/theme";
+import { FontFamily } from "@/constants/theme";
+import { UserContext } from "@/contexts/userContext";
+import { useFocusEffect } from "@react-navigation/native";
+import { getPetById } from "@/lib/clinicalHistoryApi";
 import {
   createSharing,
   deleteSharing,
   getAddresses,
   getSharingsByPet,
   getVeterinarians,
-} from '@/lib/sharingApi';
-
+} from "@/lib/sharingApi";
 
 type ShareVetItem = {
   id: string;
@@ -47,7 +43,7 @@ export default function ShareProfileScreen() {
 
   const petIdRaw = Array.isArray(petId) ? petId[0] : petId;
 
-  const [petName, setPetName] = useState('Pet');
+  const [petName, setPetName] = useState("Pet");
   const [vets, setVets] = useState<ShareVetItem[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -57,28 +53,31 @@ export default function ShareProfileScreen() {
     try {
       setLoading(true);
 
-      const [petData, vetsData, sharingsData, addressesData] = await Promise.all([
-        getPetById(String(petId)),
-        getVeterinarians(),
-        getSharingsByPet(String(petId)),
-        getAddresses(),
-      ]);
+      const [petData, vetsData, sharingsData, addressesData] =
+        await Promise.all([
+          getPetById(String(petId)),
+          getVeterinarians(),
+          getSharingsByPet(String(petId)),
+          getAddresses(),
+        ]);
 
-      setPetName(petData?.nome ?? 'Pet');
+      setPetName(petData?.nome ?? "Pet");
 
-       const tutorAddress = (Array.isArray(addressesData) ? addressesData : []).find(
-        (address) => String(address.usuario_id) === String(user?.id),
-      );
+      const tutorAddress = (
+        Array.isArray(addressesData) ? addressesData : []
+      ).find((address) => String(address.usuario_id) === String(user?.id));
 
-      const mapped = (Array.isArray(vetsData) ? vetsData : []).map((vet) => {
-
-        const matchingSharing = (Array.isArray(sharingsData) ? sharingsData : []).find(
-          (sharing) => String(sharing.veterinario_id) === String(vet.id),
-        );
-
-      const vetAddress = (Array.isArray(addressesData) ? addressesData : []).find(
-            (address) => String(address.usuario_id) === String(vet.id),
+      const mapped = (Array.isArray(vetsData) ? vetsData : [])
+        .map((vet) => {
+          const matchingSharing = (
+            Array.isArray(sharingsData) ? sharingsData : []
+          ).find(
+            (sharing) => String(sharing.veterinario_id) === String(vet.id),
           );
+
+          const vetAddress = (
+            Array.isArray(addressesData) ? addressesData : []
+          ).find((address) => String(address.usuario_id) === String(vet.id));
 
           const tutorLat = tutorAddress?.latitude;
           const tutorLng = tutorAddress?.longitude;
@@ -86,10 +85,10 @@ export default function ShareProfileScreen() {
           const vetLng = vetAddress?.longitude;
 
           const hasCoords =
-            typeof tutorLat === 'number' &&
-            typeof tutorLng === 'number' &&
-            typeof vetLat === 'number' &&
-            typeof vetLng === 'number';
+            typeof tutorLat === "number" &&
+            typeof tutorLng === "number" &&
+            typeof vetLat === "number" &&
+            typeof vetLng === "number";
 
           const distanceKm = hasCoords
             ? calculateDistanceKm(tutorLat, tutorLng, vetLat, vetLng)
@@ -97,11 +96,13 @@ export default function ShareProfileScreen() {
 
           return {
             id: String(vet.id),
-            name: String(vet.nome ?? vet.name ?? 'Veterinário'),
+            name: String(vet.nome ?? vet.name ?? "Veterinário"),
             clinic:
               vetAddress?.clinica_nome ||
-              (vet.crmv ? `CRMV: ${vet.crmv}` : 'Clínica não informada'),
-            distance: hasCoords ? formatDistance(distanceKm) : 'Localização indisponível',
+              (vet.crmv ? `CRMV: ${vet.crmv}` : "Clínica não informada"),
+            distance: hasCoords
+              ? formatDistance(distanceKm)
+              : "Localização indisponível",
             distanceKm,
             hasAccess: !!matchingSharing,
             sharingId: matchingSharing ? String(matchingSharing.id) : undefined,
@@ -111,8 +112,8 @@ export default function ShareProfileScreen() {
 
       setVets(mapped);
     } catch (error) {
-      console.error('Erro ao carregar compartilhamentos:', error);
-      Alert.alert('Erro', 'Não foi possível carregar os compartilhamentos.');
+      console.error("Erro ao carregar compartilhamentos:", error);
+      Alert.alert("Erro", "Não foi possível carregar os compartilhamentos.");
     } finally {
       setLoading(false);
     }
@@ -126,13 +127,13 @@ export default function ShareProfileScreen() {
 
   const handleToggleSharing = async (vet: ShareVetItem) => {
     if (!petId || !user?.id) {
-      Alert.alert('Erro', 'Usuário ou pet não identificado.');
+      Alert.alert("Erro", "Usuário ou pet não identificado.");
       return;
     }
 
     try {
       if (vet.hasAccess && vet.sharingId) {
-        await deleteSharing(vet.sharingId);
+        await deleteSharing(vet.sharingId, vet.name, petName, user.id);
 
         setVets((current) =>
           current.map((item) =>
@@ -142,15 +143,17 @@ export default function ShareProfileScreen() {
           ),
         );
 
-        Alert.alert('Sucesso', 'Compartilhamento revogado com sucesso.');
+        Alert.alert("Sucesso", "Compartilhamento revogado com sucesso.");
         return;
       }
 
       const created = await createSharing({
+        vet_name: vet.name,
+        pet_name: petName,
         pet_id: String(petId),
         tutor_id: String(user.id),
         veterinario_id: String(vet.id),
-        origin: 'direct',
+        origin: "direct",
       });
 
       setVets((current) =>
@@ -165,15 +168,15 @@ export default function ShareProfileScreen() {
         ),
       );
 
-      Alert.alert('Sucesso', 'Perfil compartilhado com sucesso.');
+      Alert.alert("Sucesso", "Perfil compartilhado com sucesso.");
     } catch (error) {
-      console.error('Erro ao alterar compartilhamento:', error);
-      Alert.alert('Erro', 'Não foi possível alterar o compartilhamento.');
+      console.error("Erro ao alterar compartilhamento:", error);
+      Alert.alert("Erro", "Não foi possível alterar o compartilhamento.");
     }
   };
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top']}>
+    <SafeAreaView style={styles.safeArea} edges={["top"]}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.homeHeaderWrapper}>
           <HomeHeader notificationCount={4} />
@@ -190,13 +193,13 @@ export default function ShareProfileScreen() {
           </View>
         </View>
 
-      {petIdRaw && user?.id ? (
-        <ShareCard
-          petId={String(petIdRaw)}
-          tutorId={String(user.id)}
-          petName={petName}
-        />
-      ) : null}
+        {petIdRaw && user?.id ? (
+          <ShareCard
+            petId={String(petIdRaw)}
+            tutorId={String(user.id)}
+            petName={petName}
+          />
+        ) : null}
 
         <Text style={styles.sectionTitle}>Veterinários Próximos</Text>
 
@@ -207,7 +210,7 @@ export default function ShareProfileScreen() {
             <Text style={styles.warningLink}> seu perfil</Text>.
           </Text>
         </View>
-        
+
         {loading ? (
           <ActivityIndicator
             size="large"
@@ -221,7 +224,7 @@ export default function ShareProfileScreen() {
               name={vet.name}
               clinic={vet.clinic}
               distance={vet.distance}
-              avatar={require('@/assets/images/profile-photo.jpg')}
+              avatar={require("@/assets/images/profile-photo.jpg")}
               hasAccess={vet.hasAccess}
               onActionPress={() => handleToggleSharing(vet)}
             />
@@ -229,7 +232,6 @@ export default function ShareProfileScreen() {
         ) : (
           <Text style={styles.emptyText}>Nenhum veterinário encontrado.</Text>
         )}
-
       </ScrollView>
     </SafeAreaView>
   );
@@ -264,12 +266,11 @@ function calculateDistanceKm(
 
 function formatDistance(distanceKm: number) {
   if (!Number.isFinite(distanceKm)) {
-    return 'Localização indisponível';
+    return "Localização indisponível";
   }
 
-  return `${distanceKm.toFixed(1).replace('.', ',')} km`;
+  return `${distanceKm.toFixed(1).replace(".", ",")} km`;
 }
-
 
 const styles = StyleSheet.create({
   safeArea: {
@@ -280,15 +281,15 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.xxl,
   },
   homeHeaderWrapper: {
-  marginHorizontal: Spacing.lg,
-},
+    marginHorizontal: Spacing.lg,
+  },
   header: {
     backgroundColor: Colors.info,
     paddingHorizontal: Spacing.lg,
     paddingTop: Spacing.lg,
     paddingBottom: 28,
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
   },
   backButtonWrap: {
     marginRight: Spacing.md,
@@ -318,27 +319,27 @@ const styles = StyleSheet.create({
   warningBox: {
     marginTop: Spacing.md,
     marginHorizontal: Spacing.lg,
-    backgroundColor: '#FFF7ED',
+    backgroundColor: "#FFF7ED",
     borderWidth: 1,
-    borderColor: '#F5D0A9',
+    borderColor: "#F5D0A9",
     borderRadius: Radius.lg,
     padding: 14,
-    flexDirection: 'row',
-    alignItems: 'flex-start',
+    flexDirection: "row",
+    alignItems: "flex-start",
     gap: Spacing.sm,
   },
   warningText: {
     flex: 1,
-    color: '#B45309',
+    color: "#B45309",
     fontSize: Typography.sm,
     lineHeight: 20,
     fontFamily: FontFamily.secondary,
   },
   warningLink: {
-    textDecorationLine: 'underline',
+    textDecorationLine: "underline",
     fontFamily: FontFamily.primary,
   },
-   emptyText: {
+  emptyText: {
     marginTop: Spacing.lg,
     marginHorizontal: Spacing.lg,
     fontFamily: FontFamily.secondary,
