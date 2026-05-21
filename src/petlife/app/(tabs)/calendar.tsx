@@ -65,10 +65,12 @@ console.log('ID do usuário:', user?.id); // ← adiciona essa linha
     return 'sem recorrência';
   };
 
-  const formatarData = (dataHora: string) => {
-    return dataHora?.split('T')[0] ?? '';
-  };
-
+const formatarData = (dataHora: string) => {
+  const parts = dataHora?.split('T')[0]?.split('-');
+  if (!parts || parts.length !== 3) return '';
+  const [ano, mes, dia] = parts;
+  return `${dia}/${mes}/${ano}`;
+};
   const formatarHora = (dataHora: string) => {
     return dataHora?.split('T')[1]?.slice(0, 5) ?? '';
   };

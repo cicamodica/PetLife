@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect, useContext, useCallback } from 'react';
 import {
   View,
   StyleSheet,
@@ -10,7 +10,7 @@ import {
   Platform,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter, useLocalSearchParams, Stack } from 'expo-router';
+import { useRouter, useLocalSearchParams, Stack, useFocusEffect } from 'expo-router';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { HomeHeader } from '@/components/home-header';
 import { UserContext } from '@/contexts/userContext';
@@ -118,7 +118,8 @@ const AddCalendarioScreen = () => {
   const [showTimePicker, setShowTimePicker] = useState(false); // NOVO
   const [dateTouched, setDateTouched] = useState(false);
 
-  useEffect(() => {
+useFocusEffect(
+  useCallback(() => {
     const buscarPets = async () => {
       if (!user?.id) return;
       try {
@@ -130,7 +131,8 @@ const AddCalendarioScreen = () => {
       }
     };
     buscarPets();
-  }, [user?.id]);
+  }, [user?.id])
+);
 
   useEffect(() => {
     if (!isEditMode) return;

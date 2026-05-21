@@ -1,11 +1,10 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import {
   StyleSheet,
   Text,
   View,
   Pressable,
   Alert,
-  Platform,
 } from "react-native";
 import { useRouter } from "expo-router";
 import { Calendar, Clock } from "@/lib/lucide";
@@ -17,6 +16,7 @@ import {
 } from "@/constants/theme";
 import { PencilIcon, TrashIcon } from "@/components/icons";
 import { getJsonServerBaseUrl } from '@/lib/jsonServerBaseUrl';
+
 const BASE_URL = getJsonServerBaseUrl();
 
 const getTipoMeta = (tipo: string) => {
@@ -50,6 +50,15 @@ const CalendarioCard = ({
 }: Props) => {
   const router = useRouter();
   const { accentColor, iconBg } = getTipoMeta(tipo);
+  const [petNome, setPetNome] = useState<string>('');
+
+  useEffect(() => {
+    if (!pet) return;
+    fetch(`${BASE_URL}/pets/${pet}`)
+      .then(r => r.json())
+      .then(data => setPetNome(data?.nome ?? ''))
+      .catch(() => setPetNome(''));
+  }, [pet]);
 
   const handleEdit = () => {
     router.push(`/add-evento?eventoId=${eventoId}`);
@@ -87,7 +96,7 @@ const CalendarioCard = ({
 
       <View style={styles.content}>
         <Text style={styles.titulo}>{titulo}</Text>
-        <Text style={styles.pet}>{pet}</Text>
+        {!!petNome && <Text style={styles.pet}>{petNome}</Text>}
 
         <View style={styles.dateTimeRow}>
           <Text style={styles.dateTime}>{data}</Text>
