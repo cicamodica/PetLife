@@ -4,6 +4,7 @@ import {
   formatIsoDateToBr,
   parseBirthBrToIso,
 } from "@/lib/tutorCompleteProfileApi";
+import { createNotification } from "./createNotificationApi";
 
 type JsonEndereco = {
   id: string | number;
@@ -137,6 +138,14 @@ export async function saveVetCompleteProfile(
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(userBody),
+  }).then((data) => {
+    createNotification(
+      vetId,
+      "Atualização de perfil",
+      "Seu perfil foi atualizado",
+      "config",
+    );
+    return data;
   });
 
   const logradouro = data.logradouro.trim();
