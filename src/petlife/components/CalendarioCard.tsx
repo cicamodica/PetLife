@@ -203,7 +203,7 @@ const styles = StyleSheet.create({
     alignItems: "flex-end",
     gap: Spacing.lg,
     justifyContent: 'flex-end',
-    marginTop: Spacing.sm,
+    marginTop: 80,
   },
   actionButton: {
   },
