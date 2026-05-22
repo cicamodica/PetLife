@@ -24,8 +24,10 @@ const useApi = <T>(
 
   const { user } = useContext(UserContext);
 
+  const id = String(user?.id);
+
   const base = getJsonServerBaseUrl();
-  const url = `${base}/${endpoint}?usuario_id=${user?.id}&_page=${page}&_per_page=${pageLimit}${filters}`;
+  const url = `${base}/${endpoint}?usuario_id=${id}&_page=${page}&_per_page=${pageLimit}${filters}`;
 
   const fetchMore = async () => {
     if (loading || page === null || !mergeFunc) return;
