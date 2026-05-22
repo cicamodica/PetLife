@@ -8,7 +8,7 @@ import { PetProfileHero } from '@/components/pet-profile/pet-profile-hero';
 import { PetSegmentTabs } from '@/components/pet-profile/pet-segment-tabs';
 import { Colors, FontFamily } from '@/constants/theme';
 import { UserContext } from '@/contexts/userContext';
-import { getPetById, type PetProfile } from '@/data/pets';
+import { type PetProfile } from "@/data/pets";
 import { deleteTutorPetCascade, fetchPetProfileDetail } from '@/lib/tutorHomeData';
 import { useFocusEffect } from '@react-navigation/native';
 import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
@@ -35,9 +35,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 type TutorSegment = 'overview' | 'health' | 'routine';
 
-const QUICK_TEAL = '#0d9488';
-const QUICK_PURPLE = '#9333ea';
-
 export default function TutorPetProfileScreen() {
   const router = useRouter();
   const { user } = useContext(UserContext);
@@ -61,12 +58,10 @@ export default function TutorPetProfileScreen() {
     try {
       if (user?.id) {
         const remote = await fetchPetProfileDetail(resolvedPetId, user.id);
-        if (remote) {
-          setPet(remote);
-          return;
-        }
+        setPet(remote ?? undefined);
+        return;
       }
-      setPet(getPetById(resolvedPetId));
+      setPet(undefined);
     } finally {
       setLoading(false);
     }
@@ -137,54 +132,60 @@ export default function TutorPetProfileScreen() {
 
   const quickActions: PetQuickActionItem[] = [
     {
-      id: 'vaccines',
-      label: 'Vacinas',
-      icon: <Syringe size={22} color={Colors.blueMedium} strokeWidth={2} />,
-      badgeCount: pet.vaccineCount,
-      badgeColor: 'blue',
-      onPress: () =>
-        router.push({
-          pathname: '/shared/pets/[petId]/vaccines/vaccines',
-          params: { petId: petIdParam },
-        }),
-    },
-    {
-      id: 'medicines',
-      label: 'Remédios',
-      icon: <Pill size={22} color={Colors.pinkMedium} strokeWidth={2} />,
-      badgeCount: pet.medicineCount > 0 ? pet.medicineCount : undefined,
-      badgeColor: 'pink',
-      onPress: () =>
-        router.push({
-          pathname: '/shared/pets/[petId]/treatments/treatments',
-          params: { petId: petIdParam },
-        }),
-    },
-    {
-      id: 'history',
-      label: 'Histórico',
+      id: "vaccines",
+      label: "Vacinas",
       icon: (
-            <View style={styles.historyIconBadge}>
-              <FileText size={20} color={Colors.white} strokeWidth={2} />
-            </View>
-            ),
+        <View style={styles.vaccinesIconBadge}>
+          <Syringe size={20} color={Colors.white} strokeWidth={2} />
+        </View>
+      ),
+      badgeColor: "blue",
       onPress: () =>
         router.push({
-          pathname: '/shared/pets/[petId]/clinical-history/clinical-history',
+          pathname: "/shared/pets/[petId]/vaccines/vaccines",
           params: { petId: petIdParam },
         }),
     },
     {
-      id: 'diary',
-      label: 'Diário',
+      id: "medicines",
+      label: "Remédios",
       icon: (
-            <View style={styles.diaryIconBadge}>
-              <BookOpen size={20} color={Colors.white} strokeWidth={2} />
-            </View>
-            ),
+        <View style={styles.medicinesIconBadge}>
+          <Pill size={20} color={Colors.white} strokeWidth={2} />
+        </View>
+      ),
+      badgeColor: "pink",
       onPress: () =>
         router.push({
-          pathname: '/shared/pets/[petId]/pet-diary/pet-diary',
+          pathname: "/shared/pets/[petId]/treatments/treatments",
+          params: { petId: petIdParam },
+        }),
+    },
+    {
+      id: "history",
+      label: "Histórico",
+      icon: (
+        <View style={styles.historyIconBadge}>
+          <FileText size={20} color={Colors.white} strokeWidth={2} />
+        </View>
+      ),
+      onPress: () =>
+        router.push({
+          pathname: "/shared/pets/[petId]/clinical-history/clinical-history",
+          params: { petId: petIdParam },
+        }),
+    },
+    {
+      id: "diary",
+      label: "Diário",
+      icon: (
+        <View style={styles.diaryIconBadge}>
+          <BookOpen size={20} color={Colors.white} strokeWidth={2} />
+        </View>
+      ),
+      onPress: () =>
+        router.push({
+          pathname: "/shared/pets/[petId]/pet-diary/pet-diary",
           params: { petId: petIdParam },
         }),
     },
@@ -281,21 +282,26 @@ export default function TutorPetProfileScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: '#fff' },
+  safe: { flex: 1, backgroundColor: "#fff" },
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: 20, paddingBottom: 32 },
   loadingWrap: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     padding: 24,
   },
-  missingWrap: { flex: 1, padding: 24, justifyContent: 'center', alignItems: 'center' },
+  missingWrap: {
+    flex: 1,
+    padding: 24,
+    justifyContent: "center",
+    alignItems: "center",
+  },
   missingTitle: {
     fontFamily: FontFamily.secondary,
     fontSize: 18,
-    fontWeight: '600',
-    color: '#111',
+    fontWeight: "600",
+    color: "#111",
     marginBottom: 16,
   },
   missingButton: {
@@ -306,55 +312,70 @@ const styles = StyleSheet.create({
   },
   missingButtonText: {
     fontFamily: FontFamily.secondary,
-    color: '#fff',
+    color: "#fff",
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   vetName: {
     fontFamily: FontFamily.secondary,
     fontSize: 16,
-    fontWeight: '600',
-    color: '#111',
+    fontWeight: "600",
+    color: "#111",
   },
   shareProfileButton: {
     marginTop: 6,
-    width: '100%',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    width: "100%",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     gap: 10,
-    backgroundColor: '#2563EB',
+    backgroundColor: Colors.blueMedium,
     borderRadius: 14,
     paddingVertical: 14,
     paddingHorizontal: 16,
   },
   shareProfileButtonText: {
     fontFamily: FontFamily.secondary,
-    color: '#fff',
+    color: "#fff",
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   placeholderText: {
     fontFamily: FontFamily.body,
     fontSize: 14,
-    color: '#374151',
+    color: "#374151",
     lineHeight: 22,
   },
+  vaccinesIconBadge: {
+    width: 38,
+    height: 38,
+    borderRadius: 13,
+    backgroundColor: Colors.blueMedium,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  medicinesIconBadge: {
+    width: 38,
+    height: 38,
+    borderRadius: 13,
+    backgroundColor: Colors.pinkMedium,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   historyIconBadge: {
-  width: 38,
-  height: 38,
-  borderRadius: 13,
-  backgroundColor: Colors.orangeMedium,
-  alignItems: 'center',
-  justifyContent: 'center',
-},
-
+    width: 38,
+    height: 38,
+    borderRadius: 13,
+    backgroundColor: Colors.orangeMedium,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   diaryIconBadge: {
-  width: 38,
-  height: 38,
-  borderRadius: 13,
-  backgroundColor: Colors.purpleMedium,
-  alignItems: 'center',
-  justifyContent: 'center',
-},
+    width: 38,
+    height: 38,
+    borderRadius: 13,
+    backgroundColor: Colors.purpleMedium,
+    alignItems: "center",
+    justifyContent: "center",
+  },
 });

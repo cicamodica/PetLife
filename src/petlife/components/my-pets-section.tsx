@@ -1,4 +1,4 @@
-import { PETS, type MyPetItem } from '@/data/pets';
+import { type MyPetItem } from '@/data/pets';
 import { Colors, FontFamily, Radius } from '@/constants/theme';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -15,7 +15,7 @@ type MyPetsSectionProps = Readonly<{
 }>;
 
 export function MyPetsSection({
-  pets = PETS,
+  pets = [],
   onNewPet,
   onPressPet,
   onPetPress,

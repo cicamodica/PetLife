@@ -1,5 +1,5 @@
 import { Colors } from '@/constants/theme';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 export type PetQuickActionItem = Readonly<{
   id: string;
@@ -16,35 +16,28 @@ type PetQuickActionsProps = Readonly<{
 
 export function PetQuickActions({ items }: PetQuickActionsProps) {
   return (
-    <ScrollView
-      horizontal
-      nestedScrollEnabled
-      showsHorizontalScrollIndicator={false}
-      contentContainerStyle={styles.quickRow}
-    >
-      {items.map((item) => (
-        (() => {
-          let badgeStyle = styles.quickBadgeBlue;
-          if (item.badgeColor === 'pink') {
-            badgeStyle = styles.quickBadgePink;
-          } else if (item.badgeColor === 'orange') {
-            badgeStyle = styles.quickBadgeOrange;
-          }
+    <View style={styles.quickRow}>
+      {items.map((item) => {
+        let badgeStyle = styles.quickBadgeBlue;
+        if (item.badgeColor === 'pink') {
+          badgeStyle = styles.quickBadgePink;
+        } else if (item.badgeColor === 'orange') {
+          badgeStyle = styles.quickBadgeOrange;
+        }
 
-          return (
-            <Pressable key={item.id} style={styles.quickCard} onPress={item.onPress}>
-              <View style={styles.quickIconWrap}>{item.icon}</View>
-              <Text style={styles.quickLabel}>{item.label}</Text>
-              {typeof item.badgeCount === 'number' ? (
-                <View style={[styles.quickBadge, badgeStyle]}>
-                  <Text style={styles.quickBadgeText}>{item.badgeCount}</Text>
-                </View>
-              ) : null}
-            </Pressable>
-          );
-        })()
-      ))}
-    </ScrollView>
+        return (
+          <Pressable key={item.id} style={styles.quickCard} onPress={item.onPress}>
+            <View style={styles.quickIconWrap}>{item.icon}</View>
+            <Text style={styles.quickLabel}>{item.label}</Text>
+            {typeof item.badgeCount === 'number' ? (
+              <View style={[styles.quickBadge, badgeStyle]}>
+                <Text style={styles.quickBadgeText}>{item.badgeCount}</Text>
+              </View>
+            ) : null}
+          </Pressable>
+        );
+      })}
+    </View>
   );
 }
 
@@ -56,7 +49,8 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   quickCard: {
-    width: 86,
+    flex: 1,
+    minWidth: 0,
     backgroundColor: '#fff',
     borderRadius: 16,
     paddingVertical: 12,

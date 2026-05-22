@@ -8,7 +8,7 @@ import { PetProfileHero } from '@/components/pet-profile/pet-profile-hero';
 import { PetSegmentTabs } from '@/components/pet-profile/pet-segment-tabs';
 import { Colors } from '@/constants/theme';
 import { UserContext } from '@/contexts/userContext';
-import { getPetById, type PetProfile } from '@/data/pets';
+import { type PetProfile } from '@/data/pets';
 import {
   fetchPetProfileDetailForVet,
 } from '@/lib/tutorHomeData';
@@ -34,9 +34,6 @@ type VaccineRow = {
   nextDose?: string;
 };
 
-const QUICK_TEAL = '#14b8a6';
-const QUICK_ORANGE = '#f97316';
-
 export default function VetPetProfileScreen() {
   const router = useRouter();
   const goToVetHome = () => router.replace('/vet');
@@ -61,12 +58,10 @@ export default function VetPetProfileScreen() {
           resolvedPetId,
           user.id,
         );
-        if (remote) {
-          setPet(remote);
-          return;
-        }
+        setPet(remote ?? undefined);
+        return;
       }
-      setPet(getPetById(resolvedPetId));
+      setPet(undefined);
     } finally {
       setLoading(false);
     }
@@ -118,59 +113,63 @@ export default function VetPetProfileScreen() {
   const vaccineRows: VaccineRow[] =
     pet.vaccineList != null ? [...pet.vaccineList] : staticVaccineRows;
 
-  const diaryBadge =
-    pet.diaryEntryCount != null && pet.diaryEntryCount > 0
-      ? pet.diaryEntryCount
-      : undefined;
-
   const quickActions: PetQuickActionItem[] = [
     {
-      id: 'vaccines',
-      label: 'Vacinas',
-      icon: <Syringe size={22} color={Colors.blueMedium} strokeWidth={2} />,
-      badgeCount: pet.vaccineCount,
-      badgeColor: 'blue',
+      id: "vaccines",
+      label: "Vacinas",
+      icon: (
+        <View style={styles.vaccinesIconBadge}>
+          <Syringe size={20} color={Colors.white} strokeWidth={2} />
+        </View>
+      ),
+      badgeColor: "blue",
       onPress: () =>
         router.push({
-          pathname: '/shared/pets/[petId]/vaccines/vaccines',
+          pathname: "/shared/pets/[petId]/vaccines/vaccines",
           params: { petId: petIdParam },
         }),
     },
     {
-      id: 'medicines',
-      label: 'Remédios',
-      icon: <Pill size={22} color={Colors.pinkMedium} strokeWidth={2} />,
-      badgeCount: pet.medicineCount > 0 ? pet.medicineCount : undefined,
-      badgeColor: 'pink',
+      id: "medicines",
+      label: "Remédios",
+      icon: (
+        <View style={styles.medicinesIconBadge}>
+          <Pill size={20} color={Colors.white} strokeWidth={2} />
+        </View>
+      ),
+      badgeColor: "pink",
       onPress: () =>
         router.push({
-          pathname: '/shared/pets/[petId]/treatments/treatments',
+          pathname: "/shared/pets/[petId]/treatments/treatments",
           params: { petId: petIdParam },
         }),
     },
-     {
-        id: 'history',
-        label: 'Histórico',
-        icon: (
-              <View style={styles.historyIconBadge}>
-                <FileText size={20} color={Colors.white} strokeWidth={2} />
-              </View>
-              ),
-        onPress: () =>
-          router.push({
-            pathname: '/shared/pets/[petId]/clinical-history/clinical-history',
-            params: { petId: petIdParam },
-          }),
-      },
     {
-      id: 'diary',
-      label: 'Diário',
-      icon: <BookOpen size={22} color={QUICK_ORANGE} strokeWidth={2} />,
-      badgeCount: diaryBadge,
-      badgeColor: 'orange',
+      id: "history",
+      label: "Histórico",
+      icon: (
+        <View style={styles.historyIconBadge}>
+          <FileText size={20} color={Colors.white} strokeWidth={2} />
+        </View>
+      ),
       onPress: () =>
         router.push({
-          pathname: '/vet/patients/[petId]/diary/patient-diary',
+          pathname: "/shared/pets/[petId]/clinical-history/clinical-history",
+          params: { petId: petIdParam },
+        }),
+    },
+    {
+      id: "diary",
+      label: "Diário",
+      icon: (
+        <View style={styles.diaryIconBadge}>
+          <BookOpen size={20} color={Colors.white} strokeWidth={2} />
+        </View>
+      ),
+      badgeColor: "orange",
+      onPress: () =>
+        router.push({
+          pathname: "/vet/patients/[petId]/diary/patient-diary",
           params: { petId: petIdParam },
         }),
     },
@@ -366,12 +365,36 @@ const styles = StyleSheet.create({
     color: '#111827',
     fontWeight: '500',
   },
-   historyIconBadge: {
-  width: 38,
-  height: 38,
-  borderRadius: 13,
-  backgroundColor: Colors.orangeMedium,
-  alignItems: 'center',
-  justifyContent: 'center',
-}
+  vaccinesIconBadge: {
+    width: 38,
+    height: 38,
+    borderRadius: 13,
+    backgroundColor: Colors.blueMedium,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  medicinesIconBadge: {
+    width: 38,
+    height: 38,
+    borderRadius: 13,
+    backgroundColor: Colors.pinkMedium,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  historyIconBadge: {
+    width: 38,
+    height: 38,
+    borderRadius: 13,
+    backgroundColor: Colors.orangeMedium,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  diaryIconBadge: {
+    width: 38,
+    height: 38,
+    borderRadius: 13,
+    backgroundColor: Colors.purpleMedium,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });
