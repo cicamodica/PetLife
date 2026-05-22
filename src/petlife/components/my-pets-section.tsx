@@ -1,5 +1,5 @@
 import { PETS, type MyPetItem } from '@/data/pets';
-import { Colors, FontFamily } from '@/constants/theme';
+import { Colors, FontFamily, Radius } from '@/constants/theme';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Plus } from '@/lib/lucide';
@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
     color: '#111',
   },
   novoGradient: {
-    borderRadius: 20,
+    borderRadius: Radius.sm,
     overflow: 'hidden',
   },
   novoButton: {
