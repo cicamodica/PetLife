@@ -8,27 +8,28 @@ import {
   Alert,
   ScrollView,
   Platform,
-} from 'react-native';
-import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
-import { ArrowLeft, FileText, Upload, Calendar } from '@/lib/lucide';
-import { Clock } from 'lucide-react-native';
-import * as DocumentPicker from 'expo-document-picker';
-import DateTimePicker from '@react-native-community/datetimepicker';
-import { HomeHeader } from '@/components/home-header';
-import { Button } from '@/components/ui/button';
-import { Colors, Spacing, Typography, Radius } from '@/constants/theme';
-import { Card, CardContent } from '@/components/ui/card';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { FontFamily } from '@/constants/theme'
-import { UserContext } from '@/contexts/userContext';
-import { createClinicalDocument,
+} from "react-native";
+import { useLocalSearchParams, useRouter, Stack } from "expo-router";
+import { ArrowLeft, FileText, Upload, Calendar } from "@/lib/lucide";
+import { Clock } from "lucide-react-native";
+import * as DocumentPicker from "expo-document-picker";
+import DateTimePicker from "@react-native-community/datetimepicker";
+import { HomeHeader } from "@/components/home-header";
+import { Button } from "@/components/ui/button";
+import { Colors, Spacing, Typography, Radius } from "@/constants/theme";
+import { Card, CardContent } from "@/components/ui/card";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { FontFamily } from "@/constants/theme";
+import { UserContext } from "@/contexts/userContext";
+import {
+  createClinicalDocument,
   createClinicalHistory,
   getClinicalHistoryById,
   getDocumentsByEvent,
   getPetById,
   updateClinicalHistory,
-  deleteClinicalDocument, } from '@/lib/clinicalHistoryApi';
-
+  deleteClinicalDocument,
+} from "@/lib/clinicalHistoryApi";
 
 const EVENT_TYPES = [
   "Consulta",
@@ -95,7 +96,7 @@ export default function AddHistoryScreen() {
   const [time, setTime] = useState(initialTime);
   const [dateTouched, setDateTouched] = useState(false);
   const [timeTouched, setTimeTouched] = useState(false);
-  const [description, setDescription] = useState('');
+  const [description, setDescription] = useState("");
   const [existingDocuments, setExistingDocuments] = useState<any[]>([]);
   const [newDocuments, setNewDocuments] = useState<PickedDocument[]>([]);
   const [removedDocumentIds, setRemovedDocumentIds] = useState<string[]>([]);
@@ -194,27 +195,27 @@ export default function AddHistoryScreen() {
   };
 
   const removeNewDocument = (index: number) => {
-  setNewDocuments((prev) => prev.filter((_, i) => i !== index));
+    setNewDocuments((prev) => prev.filter((_, i) => i !== index));
   };
 
   const removeExistingDocument = (documentId: string) => {
-  setExistingDocuments((prev) =>
-    prev.filter((doc) => String(doc.id) !== String(documentId)),
-  );
+    setExistingDocuments((prev) =>
+      prev.filter((doc) => String(doc.id) !== String(documentId)),
+    );
 
-  setRemovedDocumentIds((prev) => [...prev, String(documentId)]);
-};
+    setRemovedDocumentIds((prev) => [...prev, String(documentId)]);
+  };
 
-   const normalizeEventTypeMap: Record<
-  EventType,
-  'consulta' | 'exame' | 'retorno' | 'internacao' | 'cirurgia'
-> = {
-  Consulta: 'consulta',
-  Exame: 'exame',
-  Retorno: 'retorno',
-  Internação: 'internacao',
-  Cirurgia: 'cirurgia',
-};
+  const normalizeEventTypeMap: Record<
+    EventType,
+    "consulta" | "exame" | "retorno" | "internacao" | "cirurgia"
+  > = {
+    Consulta: "consulta",
+    Exame: "exame",
+    Retorno: "retorno",
+    Internação: "internacao",
+    Cirurgia: "cirurgia",
+  };
 
   const normalizeEventType = (value: EventType) => {
     return normalizeEventTypeMap[value];
@@ -292,32 +293,69 @@ export default function AddHistoryScreen() {
     try {
       setSaving(true);
 
-    if (isEditMode && eventId) {
-      await updateClinicalHistory(String(eventId), {
+      if (isEditMode && eventId) {
+        await updateClinicalHistory(String(eventId), {
+          pet_id: String(petId),
+          usuario_id: user.id,
+          perfil_autor: user.perfil,
+          veterinario_id:
+            user.perfil === "veterinario" && user.id ? user.id : null,
+          tipo: normalizeEventType(eventType),
+          descricao: buildDescricao(),
+          data_evento: dataEvento,
+        });
+
+        if (removedDocumentIds.length > 0) {
+          await Promise.all(
+            removedDocumentIds.map((documentId) =>
+              deleteClinicalDocument(documentId),
+            ),
+          );
+        }
+
+        if (newDocuments.length > 0) {
+          await Promise.all(
+            newDocuments.map((doc) =>
+              createClinicalDocument({
+                pet_id: String(petId),
+                evento_medico_id: String(eventId),
+                usuario_id: user.id,
+                titulo: doc.name,
+                tipo_doc: resolveDocumentType(doc.mimeType, doc.name),
+                arquivo_url: doc.uri,
+                data_upload: new Date().toISOString(),
+              }),
+            ),
+          );
+        }
+
+        Alert.alert("Sucesso", "Evento clínico atualizado com sucesso!", [
+          {
+            text: "OK",
+            onPress: () => router.back(),
+          },
+        ]);
+
+        return;
+      }
+
+      const createdEvent = await createClinicalHistory({
         pet_id: String(petId),
         usuario_id: user.id,
         perfil_autor: user.perfil,
         veterinario_id:
-          user.perfil === 'veterinario' && user.id ? user.id : null,
+          user.perfil === "veterinario" && user.id ? user.id : null,
         tipo: normalizeEventType(eventType),
         descricao: buildDescricao(),
         data_evento: dataEvento,
       });
-
-      if (removedDocumentIds.length > 0) {
-        await Promise.all(
-          removedDocumentIds.map((documentId) =>
-            deleteClinicalDocument(documentId),
-          ),
-        );
-      }
 
       if (newDocuments.length > 0) {
         await Promise.all(
           newDocuments.map((doc) =>
             createClinicalDocument({
               pet_id: String(petId),
-              evento_medico_id: String(eventId),
+              evento_medico_id: createdEvent.id,
               usuario_id: user.id,
               titulo: doc.name,
               tipo_doc: resolveDocumentType(doc.mimeType, doc.name),
@@ -327,44 +365,6 @@ export default function AddHistoryScreen() {
           ),
         );
       }
-
-      Alert.alert('Sucesso', 'Evento clínico atualizado com sucesso!', [
-        {
-          text: 'OK',
-          onPress: () => router.back(),
-        },
-      ]);
-
-      return;
-    }
-
-   const createdEvent = await createClinicalHistory({
-    pet_id: String(petId),
-    usuario_id: user.id,
-    perfil_autor: user.perfil,
-    veterinario_id:
-      user.perfil === 'veterinario' && user.id ? user.id : null,
-    tipo: normalizeEventType(eventType),
-    descricao: buildDescricao(),
-    data_evento: dataEvento,
-  });
-
-
-    if (newDocuments.length > 0) {
-      await Promise.all(
-        newDocuments.map((doc) =>
-          createClinicalDocument({
-            pet_id: String(petId),
-            evento_medico_id: createdEvent.id,
-            usuario_id: user.id,
-            titulo: doc.name,
-            tipo_doc: resolveDocumentType(doc.mimeType, doc.name),
-            arquivo_url: doc.uri,
-            data_upload: new Date().toISOString(),
-          }),
-        ),
-      );
-    }
 
       Alert.alert("Sucesso", `${eventType} adicionado com sucesso!`, [
         {
@@ -586,25 +586,27 @@ export default function AddHistoryScreen() {
               <Card style={styles.halfCard}>
                 <CardContent style={styles.sectionContent}>
                   <Text style={styles.label}>Hora</Text>
-                  
+
                   <View style={styles.inputWithIcon}>
-                  <TextInput
-                    value={time}
-                    onChangeText={(value) => {
-                      setTimeTouched(true);
-                      setTime(formatTimeMask(value));
-                    }}
-                    onFocus={() => setTimeTouched(true)}
-                    placeholder="HH:mm"
-                    placeholderTextColor={Colors.textLight}
-                     style={[
-                      styles.inputWithIconField,
-                      !timeTouched && time === initialTime && styles.prefilledPlaceholderText,
-                    ]}
-                    keyboardType="numeric"
-                    maxLength={5}
-                  />
-                   <Pressable
+                    <TextInput
+                      value={time}
+                      onChangeText={(value) => {
+                        setTimeTouched(true);
+                        setTime(formatTimeMask(value));
+                      }}
+                      onFocus={() => setTimeTouched(true)}
+                      placeholder="HH:mm"
+                      placeholderTextColor={Colors.textLight}
+                      style={[
+                        styles.inputWithIconField,
+                        !timeTouched &&
+                          time === initialTime &&
+                          styles.prefilledPlaceholderText,
+                      ]}
+                      keyboardType="numeric"
+                      maxLength={5}
+                    />
+                    <Pressable
                       onPress={() => setShowTimePicker(true)}
                       style={styles.inputIconButton}
                     >
@@ -637,9 +639,14 @@ export default function AddHistoryScreen() {
               <CardContent style={styles.sectionContent}>
                 <Text style={styles.label}>Documentos</Text>
 
-                <Pressable style={styles.uploadBox} onPress={handlePickDocuments}>
+                <Pressable
+                  style={styles.uploadBox}
+                  onPress={handlePickDocuments}
+                >
                   <Upload size={36} color={Colors.textLight} />
-                  <Text style={styles.uploadTitle}>Clique para anexar documentos</Text>
+                  <Text style={styles.uploadTitle}>
+                    Clique para anexar documentos
+                  </Text>
                   <Text style={styles.uploadSubtitle}>PDF, JPG ou PNG</Text>
                 </Pressable>
 
@@ -652,7 +659,9 @@ export default function AddHistoryScreen() {
                           <Text style={styles.documentName}>{doc.titulo}</Text>
                         </View>
 
-                        <Pressable onPress={() => removeExistingDocument(String(doc.id))}>
+                        <Pressable
+                          onPress={() => removeExistingDocument(String(doc.id))}
+                        >
                           <Text style={styles.removeText}>Remover</Text>
                         </Pressable>
                       </View>
@@ -663,7 +672,10 @@ export default function AddHistoryScreen() {
                 {newDocuments.length > 0 && (
                   <View style={styles.documentsList}>
                     {newDocuments.map((doc, index) => (
-                      <View key={`${doc.uri}-${index}`} style={styles.documentItem}>
+                      <View
+                        key={`${doc.uri}-${index}`}
+                        style={styles.documentItem}
+                      >
                         <View style={styles.documentInfo}>
                           <FileText size={16} color={Colors.black} />
                           <Text style={styles.documentName}>{doc.name}</Text>
@@ -678,29 +690,6 @@ export default function AddHistoryScreen() {
                 )}
               </CardContent>
             </Card>
-
-                  {documents.length > 0 && (
-                    <View style={styles.documentsList}>
-                      {documents.map((doc, index) => (
-                        <View
-                          key={`${doc.uri}-${index}`}
-                          style={styles.documentItem}
-                        >
-                          <View style={styles.documentInfo}>
-                            <FileText size={16} color={Colors.black} />
-                            <Text style={styles.documentName}>{doc.name}</Text>
-                          </View>
-
-                          <Pressable onPress={() => removeDocument(index)}>
-                            <Text style={styles.removeText}>Remover</Text>
-                          </Pressable>
-                        </View>
-                      ))}
-                    </View>
-                  )}
-                </CardContent>
-              </Card>
-            )}
 
             <View style={styles.actions}>
               <View style={styles.actionItem}>
@@ -742,8 +731,8 @@ export default function AddHistoryScreen() {
             />
           )}
 
-          {showTimePicker && Platform.OS !== 'web' && (
-           <DateTimePicker
+          {showTimePicker && Platform.OS !== "web" && (
+            <DateTimePicker
               value={getTimePickerValue(time)}
               mode="time"
               display="spinner"
@@ -754,7 +743,8 @@ export default function AddHistoryScreen() {
                   selectedTime,
                   setTime,
                   setShowTimePicker,
-                  setTimeTouched,)
+                  setTimeTouched,
+                )
               }
             />
           )}
@@ -895,7 +885,7 @@ function handleTimePickerChange(
   setShowTimePicker: (value: boolean) => void,
   setTimeTouched: (value: boolean) => void,
 ) {
-  if (Platform.OS === 'android') {
+  if (Platform.OS === "android") {
     setShowTimePicker(false);
   }
 
@@ -908,7 +898,7 @@ function handleTimePickerChange(
 }
 
 function getTimePickerValue(timeValue: string) {
-  const parts = String(timeValue).split(':');
+  const parts = String(timeValue).split(":");
 
   if (parts.length === 2) {
     const [hour, minute] = parts;
