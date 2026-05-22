@@ -28,14 +28,14 @@ Para cada caso de teste definido no Plano de Testes de Software, realizamos o re
 |   **Caso de Teste**    |                                                                                        **CT05 – Diário do Pet**                                                                                         |
 | :--------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
 |  Requisito Associado   | **RF-05** - O sistema deve permitir que os tutores registrem, editem e excluam sintomas diários ou ocorrências anormais do pet, possibilitando a criação de um diário de saúde organizado cronologicamente. |
-| Registro de evidência  |                    <img width="390" height="690" alt="Registro de treste Diário Pet final" src="https://github.com/user-attachments/assets/fe3841e8-27d6-4d8a-8ed2-9834d21cdb0b" />                     |
+| Registro de evidência  |  <img width="400" height="711" alt="Teste Diário" src="https://github.com/user-attachments/assets/df2100f6-c4c3-442d-ae84-bd14b1192479" /> |
 | Responsável pelo teste |                                                                                      Maria Cecilia Caruzzo Modica                                                                                       |
 
 |   **Caso de Teste**    |                                                                                                     **CT06 – Tela de compartilhamento**                                                                                                     |
 | :--------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
 |  Requisito Associado   | **RF-06** - O sistema deve permitir que o tutor compartilhe o perfil do seu pet com um veterinário, concedendo acesso às informações clínicas (histórico, medicamentos e vacinas), com possibilidade de revogação do acesso a qualquer momento. |
-| Registro de evidência  |                                                                                                                      -                                                                                                                      |
-| Responsável pelo teste |                                                                                                                      -                                                                                                                      |
+| Registro de evidência  | <video width="400" height="711" alt="Teste tela de compartilhamento" src="https://github.com/user-attachments/assets/0846e08b-73ac-4a6d-80c6-dc63175f1044" controls></video>  |
+| Responsável pelo teste |                                                                                                                      Lucas Costa                                                                                                                      |
 
 |   **Caso de Teste**    |                                             **CT07 – **                                              |
 | :--------------------: | :--------------------------------------------------------------------------------------------------: |
@@ -43,11 +43,12 @@ Para cada caso de teste definido no Plano de Testes de Software, realizamos o re
 | Registro de evidência  |                                                  -                                                   |
 | Responsável pelo teste |                                                  -                                                   |
 
-|   **Caso de Teste**    |                                                                                                                                                                                               **CT08 – **                                                                                                                                                                                               |
+|   **Caso de Teste**    |                                                                                                                                                                                               **CT08 – Calendário**                                                                                                                                                                                               |
 | :--------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
 |  Requisito Associado   | **RF-08** -O sistema deve oferecer uma agenda em formato de calendário, permitindo que o tutor registre e organize os compromissos do pet, como vacinas, consultas, exames, banho e tosa (petshop), entre outros. A agenda deve permitir o gerenciamento completo dos compromissos, possibilitando criar, visualizar, editar e excluir eventos, garantindo organização e acompanhamento das rotinas do pet. |
-| Registro de evidência  |                                                                                                                                                                                                    -                                                                                                                                                                                                    |
-| Responsável pelo teste |                                                                                                                                                                                                    -                                                                                                                                                                                                    |
+| Registro de evidência  | <img width="400" height="711" alt="Teste calendário" src="https://github.com/user-attachments/assets/ca738e40-eacd-4b77-9715-a266514c3cd1" /> |
+| Responsável pelo teste |       Maria Cecilia Caruzzo Modica   |
+
 
 ## Relatório de testes de software
 

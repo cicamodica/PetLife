@@ -1,15 +1,13 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import {
   StyleSheet,
   Text,
   View,
   Pressable,
   Alert,
-  Platform,
 } from "react-native";
 import { useRouter } from "expo-router";
-import { Calendar } from "@/lib/lucide";
-import { Clock } from "lucide-react-native";
+import { Calendar, Clock } from "@/lib/lucide";
 import {
   Colors,
   Spacing,
@@ -17,17 +15,24 @@ import {
   FontFamily,
 } from "@/constants/theme";
 import { PencilIcon, TrashIcon } from "@/components/icons";
+import { getJsonServerBaseUrl } from '@/lib/jsonServerBaseUrl';
 
-const BASE_URL =
-  Platform.OS === "android"
-    ? "http://10.0.2.2:3000"
-    : "http://localhost:3000";
+const BASE_URL = getJsonServerBaseUrl();
 
 const getTipoMeta = (tipo: string) => {
   switch (tipo?.toLowerCase()) {
     case "mensal":
-    case "semanal":
       return { accentColor: Colors.purpleMedium, iconBg: "#F3E8FF" };
+    case "semanal":
+      return { accentColor: Colors.blueMedium, iconBg: "#E0F2FE" };
+    case "quinzenal":
+      return { accentColor: '#0891B2', iconBg: '#CFFAFE' };
+    case "diário":
+    case "diario":
+      return { accentColor: '#16A34A', iconBg: '#DCFCE7' };
+    case "único":
+    case "unico":
+      return { accentColor: '#D97706', iconBg: '#FEF3C7' };
     default:
       return { accentColor: Colors.textMuted, iconBg: "#F3F4F6" };
   }
@@ -54,6 +59,15 @@ const CalendarioCard = ({
 }: Props) => {
   const router = useRouter();
   const { accentColor, iconBg } = getTipoMeta(tipo);
+  const [petNome, setPetNome] = useState<string>('');
+
+  useEffect(() => {
+    if (!pet) return;
+    fetch(`${BASE_URL}/pets/${pet}`)
+      .then(r => r.json())
+      .then(data => setPetNome(data?.nome ?? ''))
+      .catch(() => setPetNome(''));
+  }, [pet]);
 
   const handleEdit = () => {
     router.push(`/add-evento?eventoId=${eventoId}`);
@@ -71,9 +85,7 @@ const CalendarioCard = ({
               `${BASE_URL}/eventos_rotina/${eventoId}`,
               { method: "DELETE" }
             );
-
             if (!response.ok) throw new Error("Erro ao deletar");
-
             await onDelete?.();
           } catch (e) {
             Alert.alert("Erro", "Não foi possível excluir o evento.");
@@ -91,7 +103,7 @@ const CalendarioCard = ({
 
       <View style={styles.content}>
         <Text style={styles.titulo}>{titulo}</Text>
-        <Text style={styles.pet}>{pet}</Text>
+        {!!petNome && <Text style={styles.pet}>{petNome}</Text>}
 
         <View style={styles.dateTimeRow}>
           <Text style={styles.dateTime}>{data}</Text>
@@ -110,7 +122,6 @@ const CalendarioCard = ({
         <Pressable onPress={handleEdit} style={styles.actionButton}>
           <PencilIcon size={18} color={Colors.info} />
         </Pressable>
-
         <Pressable onPress={handleDelete} style={styles.actionButton}>
           <TrashIcon size={18} color={Colors.danger} />
         </Pressable>
@@ -136,7 +147,6 @@ const styles = StyleSheet.create({
     elevation: 1,
     position: "relative",
   },
-
   iconWrapper: {
     width: 36,
     height: 36,
@@ -146,42 +156,36 @@ const styles = StyleSheet.create({
     marginRight: Spacing.md,
     marginTop: Spacing.lg,
   },
-
   content: {
     flex: 1,
     gap: 3,
+    justifyContent: 'space-between',
   },
-
   titulo: {
     fontFamily: FontFamily.primary,
     fontSize: Typography.md,
     fontWeight: "600",
     color: Colors.light.text,
   },
-
   pet: {
     fontFamily: FontFamily.secondary,
     fontSize: Typography.sm,
     color: Colors.textMuted,
   },
-
   dateTimeRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
     marginTop: 2,
   },
-
   clockIcon: {
     marginHorizontal: 2,
   },
-
   dateTime: {
     fontFamily: FontFamily.secondary,
     fontSize: Typography.sm,
     color: Colors.textMuted,
   },
-
   badge: {
     alignSelf: "flex-start",
     paddingHorizontal: 8,
@@ -189,24 +193,19 @@ const styles = StyleSheet.create({
     borderRadius: 6,
     marginTop: 4,
   },
-
   badgeText: {
     fontFamily: FontFamily.secondary,
     fontSize: Typography.xs,
     fontWeight: "500",
   },
-
   actions: {
     flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-    marginLeft: 8,
+    alignItems: "flex-end",
+    gap: Spacing.lg,
+    justifyContent: 'flex-end',
+    marginTop: 80,
   },
-
   actionButton: {
-    padding: 8,
-    borderRadius: 20,
-    backgroundColor: "#F3F4F6",
   },
 });
 

@@ -112,7 +112,9 @@ export default function ProfileVetScreen() {
     <>
       <StatusBar style="dark" />
       <View style={[styles.container, { paddingTop: insets.top }]}>
-        <HomeHeader />
+        <View style={styles.homeHeaderWrapper}>
+          <HomeHeader />
+        </View>
 
         {loading ? (
           <View style={styles.loadingWrap}>
@@ -309,6 +311,9 @@ function GradientButton({
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.white },
+  homeHeaderWrapper: {
+    paddingHorizontal: Spacing.xl,
+  },
   scrollContent: { padding: Spacing.xl, gap: Spacing.xxl },
   loadingWrap: {
     flex: 1,

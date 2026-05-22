@@ -235,7 +235,7 @@ const styles = StyleSheet.create({
   closeButton: {
     marginTop: Spacing.xl,
     backgroundColor: Colors.info,
-    borderRadius: Radius.pill,
+    borderRadius: Radius.sm,
     paddingVertical: Spacing.md,
     paddingHorizontal: Spacing.xl,
     alignItems: "center",

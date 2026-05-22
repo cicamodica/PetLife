@@ -1,4 +1,5 @@
 import { Colors } from '@/constants/theme';
+import { HomeHeader } from '@/components/home-header';
 import { UserContext } from '@/contexts/userContext';
 import { getJsonServerBaseUrl } from '@/lib/jsonServerBaseUrl';
 import { parseIdadeToDataNascimento, parsePesoKg } from "@/lib/petFormParse";
@@ -8,9 +9,7 @@ import { Image } from "expo-image";
 import * as ImagePicker from "expo-image-picker";
 import { useRouter, Stack } from 'expo-router';
 import {
-  Bell,
   ChevronLeft,
-  Heart,
   Upload,
 } from '@/lib/lucide';
 import { useContext, useState } from 'react';
@@ -165,26 +164,8 @@ export default function AddPetScreen() {
     <>
       <Stack.Screen options={{ headerShown: false }} />
       <SafeAreaView style={styles.safe} edges={["top"]}>
-        <View style={styles.topHeader}>
-          <View style={styles.logoRow}>
-            <View style={styles.logoCircle}>
-              <Heart
-                size={22}
-                color={Colors.orangeMedium}
-                fill={Colors.orangeMedium}
-              />
-            </View>
-            <View style={styles.logoTextRow}>
-              <Text style={styles.logoPet}>Pet </Text>
-              <Text style={styles.logoLife}>Life</Text>
-            </View>
-          </View>
-          <Pressable style={styles.bellWrap} hitSlop={12}>
-            <Bell size={26} color="#374151" strokeWidth={2} />
-            <View style={styles.badge}>
-              <Text style={styles.badgeText}>4</Text>
-            </View>
-          </Pressable>
+        <View style={styles.homeHeaderWrapper}>
+          <HomeHeader notificationCount={4} />
         </View>
 
         <Pressable
@@ -360,67 +341,8 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#fff",
   },
-  topHeader: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
+  homeHeaderWrapper: {
     paddingHorizontal: 20,
-    paddingTop: 4,
-    paddingBottom: 8,
-    backgroundColor: "#fff",
-  },
-  logoRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 10,
-  },
-  logoCircle: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: "#fff",
-    alignItems: "center",
-    justifyContent: "center",
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.08,
-    shadowRadius: 3,
-    elevation: 2,
-  },
-  logoTextRow: {
-    flexDirection: "row",
-    alignItems: "baseline",
-  },
-  logoPet: {
-    fontSize: 22,
-    fontWeight: "700",
-    color: Colors.orangeMedium,
-  },
-  logoLife: {
-    fontSize: 22,
-    fontWeight: "700",
-    color: Colors.pinkMedium,
-  },
-  bellWrap: {
-    position: "relative",
-    padding: 4,
-  },
-  badge: {
-    position: "absolute",
-    top: -2,
-    right: -2,
-    minWidth: 20,
-    height: 20,
-    borderRadius: 10,
-    backgroundColor: Colors.pinkMedium,
-    alignItems: "center",
-    justifyContent: "center",
-    paddingHorizontal: 5,
-  },
-  badgeText: {
-    color: "#fff",
-    fontSize: 11,
-    fontWeight: "700",
   },
   navRow: {
     flexDirection: "row",
@@ -448,9 +370,8 @@ const styles = StyleSheet.create({
   },
   photoBox: {
     alignSelf: "center",
-    width: "100%",
-    maxWidth: 200,
-    aspectRatio: 1,
+    width: 128,
+    height: 128,
     borderRadius: 16,
     borderWidth: 2,
     borderColor: Colors.orangeMedium,

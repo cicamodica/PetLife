@@ -1,7 +1,7 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect,useContext } from 'react';
 import { FlatList, StyleSheet, View, Text, TouchableOpacity, Pressable, ActivityIndicator, Alert,Modal, ScrollView, Platform } from 'react-native'; 
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaInsets, SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter, Stack, useLocalSearchParams } from 'expo-router';
 import { Heart, Bell } from '@/lib/lucide';
 import { Colors, Spacing, Radius, Typography, IconSize} from '@/constants/theme';
@@ -11,12 +11,17 @@ import { MedicationCard, Medication } from '../../../../../components/medication
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Button } from '@/components/ui/button';
+import { getJsonServerBaseUrl } from '@/lib/jsonServerBaseUrl';
+import { HomeHeader } from '@/components/home-header';
+import { UserContext } from '@/contexts/userContext';
 
 
 export default function TreatmentsScreen() {
   const insets = useSafeAreaInsets(); 
   const router = useRouter();
-  const { petId } = useLocalSearchParams<{ petId: string }>();
+  const { petId, petName } = useLocalSearchParams<{ petId: string; petName: string }>();
+  const [fetchedPetName, setFetchedPetName] = useState('Carregando...');
+  const { user } = useContext(UserContext);
 
   const [treatments, setTreatments] = useState<Medication[]>([]);
   const [loading, setLoading] = useState(true);
@@ -27,6 +32,28 @@ export default function TreatmentsScreen() {
 
   const [showTimePicker, setShowTimePicker] = useState(false);
   const [firstDoseDate, setFirstDoseDate] = useState(new Date());
+
+  useEffect(() => {
+    const fetchPetName = async () => {
+      if (!petId) return;
+      try {
+        const base = getJsonServerBaseUrl();
+        const res = await fetch(`${base}/pets/${petId}`);
+        if (res.ok) {
+          const petData = await res.json();
+          
+          setFetchedPetName(petData.nome); 
+        } else {
+          setFetchedPetName('Meu Pet');
+        }
+      } catch (error) {
+        console.log("Erro ao buscar nome do pet:", error);
+        setFetchedPetName('Meu Pet');
+      }
+    };
+    
+    fetchPetName();
+  }, [petId]);
 
   
   const loadData = useCallback(async () => {
@@ -57,7 +84,7 @@ export default function TreatmentsScreen() {
             }
 
             return {
-              dObj: new Date(`${year}-${month}-${day}T00:00:00`),
+              dObj: new Date(Number(year), Number(month) - 1, Number(day), 12, 0, 0),
               strBr: `${day}/${month}/${year}`,
             };
           };
@@ -65,7 +92,7 @@ export default function TreatmentsScreen() {
         const formatted = data.flatMap((item: any) => {
             const inicioGlobal = safeParseDate(item.data_inicio);
             
-            // EXTRAÇÃO DE DURAÇÃO E RECORRÊNCIA
+            
             const durMatch = item.duracao_uso ? item.duracao_uso.match(/(\d+)\s*(.*)/) : null;
             const durAmt = durMatch ? parseInt(durMatch[1], 10) : 0;
             const durUnit = durMatch ? durMatch[2].toLowerCase() : '';
@@ -74,7 +101,7 @@ export default function TreatmentsScreen() {
             const recAmt = recMatch ? parseInt(recMatch[1], 10) : 0;
             const recUnit = recMatch ? recMatch[2].toLowerCase() : '';
 
-            // CÁLCULO DE DOSES POR CICLO
+            
             let totalDoses = 0;
             if (durAmt > 0 && item.frequencia_horas) {
               let horasTotais = 0;
@@ -88,9 +115,10 @@ export default function TreatmentsScreen() {
             const ciclosTotais = item.ciclos && item.ciclos > 1 ? item.ciclos : 1;
             const cardsGerados = [];
 
-            // GERAÇÃO INDIVIDUAL POR CICLO
+            
             for (let i = 1; i <= ciclosTotais; i++) {
-              //  CÁLCULO DA DATA DE INÍCIO DESTE CICLO 
+              
+              
               let cycleStartObj = inicioGlobal.dObj ? new Date(inicioGlobal.dObj) : null;
               
               if (cycleStartObj && i > 1 && recAmt > 0) {
@@ -100,26 +128,39 @@ export default function TreatmentsScreen() {
                 else if (recUnit.startsWith('mes')) cycleStartObj.setMonth(cycleStartObj.getMonth() + (saltos * recAmt));
               }
 
-              // CÁLCULO DA DATA DE TÉRMINO DESTE CICLO 
+              
               let cycleEndObj = cycleStartObj ? new Date(cycleStartObj) : null;
               if (cycleEndObj && durAmt > 0) {
-                if (durUnit.startsWith('dia')) cycleEndObj.setDate(cycleEndObj.getDate() + durAmt);
-                else if (durUnit.startsWith('semana')) cycleEndObj.setDate(cycleEndObj.getDate() + (durAmt * 7));
-                else if (durUnit.startsWith('mes')) cycleEndObj.setMonth(cycleEndObj.getMonth() + durAmt);
+                if (durUnit.startsWith('dia')) cycleEndObj.setDate(cycleEndObj.getDate() + durAmt - 1);
+                else if (durUnit.startsWith('semana')) cycleEndObj.setDate(cycleEndObj.getDate() + (durAmt * 7) - 1);
+                else if (durUnit.startsWith('mes')) { cycleEndObj.setMonth(cycleEndObj.getMonth() + durAmt); cycleEndObj.setDate(cycleEndObj.getDate() - 1); }
               } else {
-                cycleEndObj = null; // Só fica nulo se for Uso Contínuo de verdade
+                cycleEndObj = null;
+              }
+
+              const isContinuous = !item.duracao_uso;
+
+              const dataInicioVisual = cycleStartObj
+                ? `${String(cycleStartObj.getDate()).padStart(2,'0')}/${String(cycleStartObj.getMonth()+1).padStart(2,'0')}/${cycleStartObj.getFullYear()}`
+                : '--/--/----';
+
+              const dataFimVisual = cycleEndObj
+                ? `${String(cycleEndObj.getDate()).padStart(2,'0')}/${String(cycleEndObj.getMonth()+1).padStart(2,'0')}/${cycleEndObj.getFullYear()}`
+                : '--/--/----';
+
+              
+              let textoDataCard = '';
+              if (isContinuous) {
+                textoDataCard = 'Uso Contínuo';
+              } else {
+                textoDataCard = `${dataInicioVisual} até ${dataFimVisual}`;
               }
 
               
-              const dataFimVisual = cycleEndObj 
-                ? `Até ${String(cycleEndObj.getDate()).padStart(2,'0')}/${String(cycleEndObj.getMonth()+1).padStart(2,'0')}/${cycleEndObj.getFullYear()}`
-                : 'Uso contínuo';
 
-              
               const historyData = item.historico_doses ? item.historico_doses[`ciclo_${i}`] : [];
               const dosesTomadas = historyData ? historyData.filter((d: any) => d.taken).length : 0;
 
-              // DEFINIÇÃO DAS TAGS 
               let tagStatus = 'Em andamento';
               if (cycleStartObj && hoje < cycleStartObj) {
                 tagStatus = 'A iniciar';
@@ -134,7 +175,8 @@ export default function TreatmentsScreen() {
                 frequencia_horas: String(item.frequencia_horas),
                 type: tagStatus, 
                 data_fim: item.data_fim,
-                endDate: dataFimVisual, 
+                startDate: dataInicioVisual,
+                endDate: textoDataCard,
                 cycleIndex: i,
                 totalCycles: ciclosTotais,
                 totalDoses: totalDoses,
@@ -164,19 +206,17 @@ useFocusEffect(
     }, [loadData]) 
   );
 
-  // Abre o Modal e prepara as doses
+  
   const handleOpenModal = (cardData: any) => {
     setSelectedCard(cardData);
     
-    // 1. Identifica se é uso contínuo
+    
     const isContinuous = !cardData.rawTreatment.data_fim;
     
-    // 2. Define a chave do histórico e a quantidade de doses
-    // Se for contínuo, usamos uma chave fixa 'ciclo_1' e mostramos 7 dias
+    
     const historyKey = isContinuous ? 'ciclo_1' : `ciclo_${cardData.cycleIndex}`;
     
-    // Se for contínuo, calculamos as doses para 7 dias baseado na frequência
-    // Ex: Se for a cada 12h, são 2 doses por dia * 7 dias = 14 doses.
+    
     let totalDosesToShow = cardData.totalDoses;
     
     if (isContinuous) {
@@ -186,7 +226,7 @@ useFocusEffect(
 
     const history = cardData.rawTreatment.historico_doses?.[historyKey] || [];
     
-    // 3. Gera as caixinhas
+    
     const generatedDoses = [];
     for (let i = 0; i < totalDosesToShow; i++) {
       generatedDoses.push({
@@ -199,22 +239,21 @@ useFocusEffect(
     setDosesList(generatedDoses);
     setModalVisible(true);
   };
-  // Função limpa para enviar ao banco
+  
   const saveDosesToDb = async (newDoses: any[]) => {
     try {
       const updatedTreatment = { ...selectedCard.rawTreatment };
       if (!updatedTreatment.historico_doses) updatedTreatment.historico_doses = {};
       updatedTreatment.historico_doses[`ciclo_${selectedCard.cycleIndex}`] = newDoses;
       await updateTreatment(selectedCard.rawTreatment.id, updatedTreatment);
-      loadData(); // Atualiza as tags e a barra de progresso no fundo
+      loadData(); 
     } catch (error) {
       console.log("Erro ao salvar histórico:", error);
     }
   };
 
-  // Verifica as datas antes de deixar abrir o relógio
+  
   const handleTryStartFirstDose = () => {
-    // Se não tiver data salva, só abre o relógio direto
     if (!selectedCard?.cycleStartDate) {
       setFirstDoseDate(new Date());
       setShowTimePicker(true);
@@ -227,65 +266,93 @@ useFocusEffect(
     const dataPlanejada = new Date(selectedCard.cycleStartDate);
     dataPlanejada.setHours(0, 0, 0, 0);
 
-    // Formata para DD/MM/AAAA para exibir na mensagem
     const dataFormatada = `${String(dataPlanejada.getDate()).padStart(2, '0')}/${String(dataPlanejada.getMonth() + 1).padStart(2, '0')}/${dataPlanejada.getFullYear()}`;
 
-    // TENTOU INICIAR ANTES DO DIA
-    if (hoje < dataPlanejada) {
-      Alert.alert(
-        'Tratamento Futuro', 
-        `Esse tratamento deve iniciar apenas no dia ${dataFormatada}.`
-      );
-      return; // Bloqueia e não abre o relógio
-    }
-
-    
     const openPicker = () => {
       setFirstDoseDate(new Date());
       setShowTimePicker(true);
     };
 
-    // TENTOU INICIAR ATRASADO
+    
+    const salvarMudancaDataRecalculada = async () => {
+      try {
+        const today = new Date();
+        const todayIso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+
+        let updatedTreatment = { ...selectedCard.rawTreatment, data_inicio: todayIso };
+
+        
+        if (selectedCard.rawTreatment.data_inicio && selectedCard.rawTreatment.data_fim) {
+          
+          const oldStartStr = String(selectedCard.rawTreatment.data_inicio).split('T')[0];
+          const oldEndStr = String(selectedCard.rawTreatment.data_fim).split('T')[0];
+
+          const oldStartParts = oldStartStr.split('-');
+          const oldEndParts = oldEndStr.split('-');
+
+          
+          const oldStartObj = new Date(Number(oldStartParts), Number(oldStartParts) - 1, Number(oldStartParts), 12, 0, 0);
+          const oldEndObj = new Date(Number(oldEndParts), Number(oldEndParts) - 1, Number(oldEndParts), 12, 0, 0);
+          const todayObj = new Date(today.getFullYear(), today.getMonth(), today.getDate(), 12, 0, 0);
+
+          
+          const diffTime = todayObj.getTime() - oldStartObj.getTime();
+          
+          
+          const newEndObj = new Date(oldEndObj.getTime() + diffTime);
+          
+          updatedTreatment.data_fim = `${newEndObj.getFullYear()}-${String(newEndObj.getMonth() + 1).padStart(2, '0')}-${String(newEndObj.getDate()).padStart(2, '0')}`;
+        }
+
+        
+        await updateTreatment(selectedCard.rawTreatment.id, updatedTreatment);
+        
+        
+        loadData(); 
+
+       
+        setSelectedCard((prev: any) => ({
+          ...prev,
+          rawTreatment: updatedTreatment
+        }));
+
+        
+        openPicker();
+      } catch (error) {
+        console.log("Erro ao atualizar datas:", error);
+        Alert.alert('Erro', 'Não foi possível reajustar as datas do tratamento.');
+      }
+    };
+
+    
+    if (hoje < dataPlanejada) {
+      Alert.alert(
+        'Adiantar Tratamento', 
+        `Este tratamento estava programado para iniciar no dia ${dataFormatada}. Deseja adiantar o início e os próximos ciclos para hoje?`,
+        [
+          { text: 'Não, manter data', style: 'cancel' },
+          { text: 'Sim, iniciar hoje', onPress: salvarMudancaDataRecalculada }
+        ]
+      );
+      return; 
+    }
+
+    
     if (hoje > dataPlanejada) {
       Alert.alert(
         'Atenção',
-        `Você está iniciando este tratamento após a data recomendada (${dataFormatada}). Deseja alterar a data inicial para hoje?`,
+        `Você está iniciando este tratamento após a data recomendada (${dataFormatada}). Deseja adiar o início e reajustar os próximos ciclos para hoje?`,
         [
-          {
-            text: 'Não, seguir normal',
-            style: 'cancel',
-            onPress: openPicker,
-          },
-          {
-            text: 'Sim, atualizar para hoje',
-            onPress: async () => {
-              try {
-                
-                const d = new Date();
-                const todayStr = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
-                
-                const updatedTreatment = { ...selectedCard.rawTreatment, data_inicio: todayStr };
-                
-                
-                await updateTreatment(selectedCard.rawTreatment.id, updatedTreatment);
-                
-                
-                loadData(); 
-                openPicker();
-              } catch (error) {
-                console.log("Erro ao atualizar data de início", error);
-              }
-            }
-          }
+          { text: 'Não, seguir normal', style: 'cancel', onPress: openPicker },
+          { text: 'Sim, atualizar para hoje', onPress: salvarMudancaDataRecalculada }
         ]
       );
       return;
     }
 
-    // ESTÁ NO DIA EXATO
+    
     openPicker();
   };
-
   const handleDeleteTreatment = (id: string | number) => {
     Alert.alert(
       "Excluir Medicamento",
@@ -294,11 +361,11 @@ useFocusEffect(
         { text: "Cancelar", style: "cancel" },
         {
           text: "Excluir",
-          style: "destructive", // No iOS deixa o texto vermelho
+          style: "destructive", 
           onPress: async () => {
             try {
               await deleteTreatment(id);
-              loadData(); // Recarrega a lista para o card sumir da tela
+              loadData(); 
             } catch (error) {
               console.log("Erro ao excluir:", error);
               Alert.alert("Erro", "Não foi possível excluir o medicamento.");
@@ -310,7 +377,7 @@ useFocusEffect(
   };
 
   const handleToggleDose = (index: number) => {
-    // Bloqueia se tentar clicar na dose 0 sem definir o horário primeiro
+    
     if (index === 0 && !dosesList[0].time) return;
 
     const newDoses = [...dosesList];
@@ -320,9 +387,9 @@ useFocusEffect(
     if (isNowTaken) {
       newDoses[index].time = new Date().toISOString();
     } else {
-      newDoses[index].time = null; // Desmarcou a dose atual
+      newDoses[index].time = null; 
       
-      // Limpa os horários projetados das próximas se desmarcar a Dose 1
+      
       if (index === 0) {
         for (let i = 1; i < newDoses.length; i++) {
           if (!newDoses[i].taken) {
@@ -332,24 +399,24 @@ useFocusEffect(
       }
     }
 
-    // Agora essas duas linhas estão dentro da função corretamente!
+    
     setDosesList(newDoses);
     saveDosesToDb(newDoses);
   };
 
-  // Quando o usuário ESCOLHE O HORÁRIO no relógio para a Dose 0
+  
   const handleTimePicked = (event: any, selectedDate?: Date) => {
     if (Platform.OS === 'android') setShowTimePicker(false);
     if (selectedDate && event.type !== 'dismissed') {
       const newDoses = [...dosesList];
       
-      // Marca a primeira dose como tomada no horário escolhido
+      
       newDoses[0].taken = true;
       newDoses[0].time = selectedDate.toISOString();
 
       const freqHoras = Number(selectedCard.frequencia_horas);
       
-      // Calcula as próximas doses baseadas NESTA hora escolhida
+      
       for (let i = 1; i < newDoses.length; i++) {
         if (!newDoses[i].taken) {
           const nextTime = new Date(selectedDate.getTime() + (i * freqHoras * 60 * 60 * 1000));
@@ -368,36 +435,31 @@ useFocusEffect(
   
   return (
     <>
-    <Stack.Screen options={{ headerShown: false }} />
-    <View style={styles.container}>
+      <Stack.Screen options={{ headerShown: false }} />
+
       
-      {/* === CABEÇALHO BRANCO (PET LIFE) === */}
-      <View style={[styles.whiteHeader, { paddingTop: insets.top + Spacing.md }]}>
-        <View style={styles.logoRow}>
-          <View style={styles.logoCircle}>
-            <Heart size={IconSize.lg} color={Colors.orangeMedium} fill={Colors.orangeMedium} />
-          </View>
-          <View style={styles.logoTextRow}>
-            <Text style={styles.logoPet}>Pet </Text>
-            <Text style={styles.logoLife}>Life</Text>
-          </View>
-          {/* Notificações*/}
+      <SafeAreaView style={[styles.container, { paddingHorizontal: 0 }]} edges={['top']}>
+
+        
+        <View style={[styles.homeHeaderWrapper, { paddingHorizontal: Spacing.lg }]}>
+          <HomeHeader notificationCount={4} />
         </View>
-        <Pressable style={styles.bellWrap} hitSlop={12}>
-          <Bell size={IconSize.lg + 2} color={Colors.textMuted} strokeWidth={2} />
-          <View style={styles.badge}>
-            <Text style={styles.badgeText}>4</Text>
-          </View>
-        </Pressable>
-      </View>
 
-
-      {/* === CABEÇALHO DEGRADÊ === */}
+      
       <LinearGradient 
-        colors={['#FF7A00', '#E52E71', '#5B51D8']} // Do Laranja para Rosa para Azul
+        colors={['#FF7A00', '#E52E71', '#5B51D8']} 
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 0 }}
-        style={styles.gradientHeader}
+        style={[
+          styles.gradientHeader, 
+          { 
+            borderRadius: 0, 
+            marginHorizontal: 0, 
+            marginTop: 0, 
+            paddingHorizontal: Spacing.lg, 
+            paddingVertical: Spacing.lg
+          }
+        ]}
       >
         <View style={styles.headerTopRow}>
           <TouchableOpacity onPress={() => router.back()}>
@@ -409,7 +471,10 @@ useFocusEffect(
             onPress={() =>
               router.push({
                 pathname: '/shared/pets/[petId]/treatments/add-treatment',
-                params: { petId: String(petId) },
+                params: { 
+                  petId: String(petId),
+                  petName: fetchedPetName,
+                },
               })
             }
             variant="whiteOutline"
@@ -423,43 +488,55 @@ useFocusEffect(
           <MaterialCommunityIcons name="pill" size={IconSize.lg} color={Colors.white} style={styles.pillIcon} />
           <Text style={styles.headerTitle}>Medicamentos</Text>
         </View>
-        <Text style={styles.headerSubtitle}>Luna</Text>
+        <Text style={styles.headerSubtitle}>{fetchedPetName}</Text>
       </LinearGradient>
 
 
-      {/* === LISTA MEDICAMENTOS === */}
+      
       {loading ? (
         <ActivityIndicator size="large" color={Colors.pinkMedium} style={{ marginTop: Spacing.xxl }} />
       ) : (
       <FlatList
         data={treatments}
         keyExtractor={(item) => item.id}
-        renderItem={({ item }) => <MedicationCard 
-      data={item}
-      onPress={() => handleOpenModal(item)} 
-      onEdit={() => {
-        router.push({
-          pathname: '/shared/pets/[petId]/treatments/add-treatment',
-          params: { 
-            petId: String(petId),
-            treatmentId: String(item.rawTreatment.id), 
-            initialData: JSON.stringify(item) 
-          },
-        });
-      }}
-      onDelete={() => handleDeleteTreatment(item.rawTreatment.id)}
-     
-    />}
-        contentContainerStyle={styles.listContainer}
+        
+        contentContainerStyle={[styles.listContainer, { paddingHorizontal: Spacing.lg }]}
+        renderItem={({ item }) => {
+          
+          const userRoleFormatado = user?.perfil === 'veterinario' ? 'Veterinário' : 'Tutor';
+          const prescritor = item.rawTreatment?.prescrito_por;
+          const isOwner = !prescritor || prescritor === userRoleFormatado;
+
+          return (
+            <MedicationCard 
+              data={item}
+              canModify={isOwner} 
+              onPress={() => handleOpenModal(item)} 
+              onEdit={() => {
+                router.push({
+                  pathname: '/shared/pets/[petId]/treatments/add-treatment',
+                  params: { 
+                    petId: String(petId),
+                    petName: fetchedPetName,
+                    treatmentId: String(item.rawTreatment.id), 
+                    initialData: JSON.stringify(item) 
+                  },
+                });
+              }}
+              onDelete={() => handleDeleteTreatment(item.rawTreatment.id)}
+            />
+          );
+        }}
+        
         showsVerticalScrollIndicator={false}
-      ListEmptyComponent={
-            <Text style={{ textAlign: 'center', color: Colors.textMuted, marginTop: 40 }}>
-              Nenhum medicamento registrado ainda.
-            </Text>
-          }
-        />
+        ListEmptyComponent={
+          <Text style={{ fontFamily: 'Nunito_600SemiBold', textAlign: 'center', color: Colors.textMuted, marginTop: 40 }}>
+            Nenhum medicamento registrado ainda.
+          </Text>
+        }
+      />
       )}
-      {/* === MODAL DE CONTROLE DE DOSES === */}
+      
       <Modal visible={isModalVisible} transparent animationType="slide">
         <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', justifyContent: 'flex-end' }}>
           <View style={{ backgroundColor: Colors.white, padding: 20, borderTopLeftRadius: 24, borderTopRightRadius: 24, maxHeight: '80%' }}>
@@ -475,7 +552,7 @@ useFocusEffect(
 
             <ScrollView showsVerticalScrollIndicator={false}>
               {dosesList.map((dose, i) => {
-                // Formata a data para mostrar bonito na tela
+                
                 let timeString = 'Pendente';
                 if (dose.time) {
                   const d = new Date(dose.time);
@@ -487,11 +564,14 @@ useFocusEffect(
                     key={i} 
                     onPress={() => handleToggleDose(i)}
                     style={{ 
-                      flexDirection: 'row', alignItems: 'center', paddingVertical: 15, 
-                      borderBottomWidth: 1, borderBottomColor: Colors.border 
+                      flexDirection: 'row', 
+                      alignItems: 'center', 
+                      paddingVertical: 15, 
+                      borderBottomWidth: 1, 
+                      borderBottomColor: Colors.border 
                     }}
                   >
-                    {/* Checkbox Visual */}
+                    
                     <View style={{ 
                       width: 24, height: 24, borderRadius: 6, borderWidth: 2, 
                       borderColor: dose.taken ? Colors.pinkMedium : Colors.textMuted,
@@ -501,102 +581,109 @@ useFocusEffect(
                       {dose.taken && <Feather name="check" size={16} color="white" />}
                     </View>
 
-                    <View>
-                      <Text style={{ fontSize: 16, fontWeight: 'bold', color: dose.taken ? Colors.textMuted : Colors.black, textDecorationLine: dose.taken ? 'line-through' : 'none' }}>
+                    
+                    <View style={{ flex: 1 }}>
+                      <Text style={{ fontSize: 16, fontFamily: 'Nunito_800ExtraBold', color: dose.taken ? Colors.textMuted : Colors.black, textDecorationLine: dose.taken ? 'line-through' : 'none' }}>
                         Dose {i + 1}
                       </Text>
                       
-                      {/* BOTÃO DE DEFINIR HORA (APENAS DOSE 0) */}
-                      {i === 0 && !dose.time ? (
-                        <TouchableOpacity 
-                          style={{ backgroundColor: Colors.border, paddingHorizontal: 12, paddingVertical: 6, borderRadius: Radius.sm, marginTop: 4 }}
-                          onPress={handleTryStartFirstDose}
-                           
-                        >
-                          <Text style={{ fontSize: 12, color: Colors.black, fontWeight: 'bold' }}>Definir Primeiro Horário</Text>
-                        </TouchableOpacity>
-                      ) : (
-                        <Text style={{ fontSize: 12, color: dose.time ? Colors.pinkMedium : Colors.textMuted, marginTop: 2 }}>
+                      
+                      {(dose.time || i !== 0) && (
+                        <Text style={{ fontSize: 12, color: dose.time ? Colors.pinkMedium : Colors.textMuted, marginTop: 2, fontFamily: 'Nunito_600SemiBold' }}>
                           {timeString}
                         </Text>
                       )}
                     </View>
+
+                    
+                    {i === 0 && !dose.time && (
+                      <TouchableOpacity 
+                        style={{ 
+                          backgroundColor: Colors.blueMedium, 
+                          paddingHorizontal: 14, 
+                          paddingVertical: 8, 
+                          borderRadius: 8,
+                          marginLeft: 10 
+                        }}
+                        onPress={handleTryStartFirstDose}
+                      >
+                        <Text style={{ fontSize: 12, color: 'white', fontFamily: 'Nunito_800ExtraBold' }}>
+                          Definir Horário
+                        </Text>
+                      </TouchableOpacity>
+                    )}
                   </TouchableOpacity>
                 );
               })}
             </ScrollView>
-            {/*  RELÓGIO E CONFIRMAÇÃO  */}
+            
             {showTimePicker && (
-              <View style={{ 
-                position: 'absolute', 
-                bottom: 0, 
-                left: 0, 
-                right: 0,
-                backgroundColor: '#ffffff', 
-                padding: 20, 
-                borderTopLeftRadius: 24,
-                borderTopRightRadius: 24,
-                shadowColor: '#000',
-                shadowOffset: { width: 0, height: -4 },
-                shadowOpacity: 0.15,
-                shadowRadius: 10,
-                elevation: 10,
-                alignItems: 'center',
-                zIndex: 1000 
-              }}>
-                <View style={{ width: 40, height: 4, backgroundColor: '#E0E0E0', borderRadius: 2, marginBottom: 15 }} />
+              Platform.OS === 'ios' ? (
                 
-                <Text style={{ fontWeight: 'bold', marginBottom: 10, color: '#000000', fontSize: Typography.md }}>
-                  Deslize para escolher a hora:
-                </Text>
+                <View style={{ 
+                  position: 'absolute', bottom: 0, left: 0, right: 0,
+                  backgroundColor: '#ffffff', padding: 20, 
+                  borderTopLeftRadius: 24, borderTopRightRadius: 24,
+                  shadowColor: '#000', shadowOffset: { width: 0, height: -4 },
+                  shadowOpacity: 0.15, shadowRadius: 10, elevation: 10,
+                  alignItems: 'center', zIndex: 1000 
+                }}>
+                  <View style={{ width: 40, height: 4, backgroundColor: '#E0E0E0', borderRadius: 2, marginBottom: 15 }} />
+                  <Text style={{ fontWeight: 'bold', marginBottom: 10, color: '#000000', fontSize: Typography.md,fontFamily: 'Nunito_800ExtraBold' }}>
+                    Deslize para escolher a hora:
+                  </Text>
 
-                <DateTimePicker
-                  value={firstDoseDate}
-                  mode="time"
-                  is24Hour={true}
-                  display="spinner" 
-                  themeVariant="light" 
-                  textColor="#000000" 
-                  style={{ height: 130, width: '100%' }} 
-                  onChange={(event, date) => {
-                    if (date) setFirstDoseDate(date); 
-                    if (Platform.OS === 'android') {
-                      handleTimePicked(event, date);
-                    }
-                  }}
-                />
+                  <DateTimePicker
+                    value={firstDoseDate}
+                    mode="time"
+                    is24Hour={true}
+                    display="spinner" 
+                    themeVariant="light" 
+                    textColor="#000000" 
+                    style={{ height: 130, width: '100%' }} 
+                    onChange={(event, date) => {
+                      if (date) setFirstDoseDate(date); 
+                    }}
+                  />
 
-                {Platform.OS === 'ios' && (
                   <TouchableOpacity
                     style={{
-                      marginTop: 10,
-                      backgroundColor: Colors.pinkMedium,
-                      paddingVertical: 14,
-                      paddingHorizontal: 40,
-                      borderRadius: Radius.md,
-                      width: '100%',
-                      alignItems: 'center'
+                      marginTop: 10, backgroundColor: Colors.pinkMedium,
+                      paddingVertical: 14, paddingHorizontal: 40,
+                      borderRadius: Radius.md, width: '100%', alignItems: 'center'
                     }}
                     onPress={() => {
                       handleTimePicked({ type: 'set' }, firstDoseDate);
                       setShowTimePicker(false); 
                     }}
                   >
-                    <Text style={{ color: 'white', fontWeight: 'bold', fontSize: Typography.md }}>
+                    <Text style={{ color: 'white', fontWeight: 'bold', fontSize: Typography.md, fontFamily: 'Nunito_800ExtraBold' }}>
                       Confirmar Horário
                     </Text>
                   </TouchableOpacity>
-                )}
-              </View>
+                </View>
+              ) : (
+                
+                <DateTimePicker
+                  value={firstDoseDate}
+                  mode="time"
+                  is24Hour={true}
+                  display="default" 
+                  onChange={(event, date) => {
+                    handleTimePicked(event, date);
+                  }}
+                />
+              )
             )}
-
-          </View>
+          </View> 
         </View>
       </Modal>
-    </View>
+
+    </SafeAreaView>
     </>
   );
 }
+
 
 const styles = StyleSheet.create({
   container: { 
@@ -604,7 +691,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#F5F7FA' 
   },
   
-  // Estilos da Barra Branca 
+   
   whiteHeader: {
     backgroundColor: Colors.white,
     flexDirection: 'row',
@@ -619,7 +706,7 @@ const styles = StyleSheet.create({
     alignItems: 'center', justifyContent: 'center',
   },
   logoTextRow: { flexDirection: 'row', alignItems: 'baseline' },
-  logoPet: { fontSize: Typography.xxl - 2, fontWeight: '700', color: Colors.orangeMedium },
+  logoPet: { fontSize: Typography.xxl - 2, fontWeight: '700', color: Colors.orangeMedium,fontFamily: 'Nunito_800ExtraBold' },
   logoLife: { fontSize: Typography.xxl - 2, fontWeight: '700', color: Colors.pinkMedium },
   bellWrap: { position: 'relative', padding: Spacing.xs },
   badge: {
@@ -627,9 +714,9 @@ const styles = StyleSheet.create({
     borderRadius: Radius.pill, backgroundColor: Colors.pinkMedium,
     alignItems: 'center', justifyContent: 'center', paddingHorizontal: Spacing.xs,
   },
-  badgeText: { color: Colors.white, fontSize: 11, fontWeight: '700' },
+  badgeText: { color: Colors.white, fontSize: 11, fontWeight: '700', fontFamily: 'Nunito_800ExtraBold' },
 
-  // Estilos da Barra Rosa
+  
   gradientHeader: { 
     paddingHorizontal: Spacing.xl, 
     paddingTop: Spacing.xl, 
@@ -638,17 +725,39 @@ const styles = StyleSheet.create({
   headerTopRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: Spacing.xl },
   newButton: { backgroundColor: Colors.white, flexDirection: 'row', alignItems: 'center', paddingHorizontal: Spacing.lg, paddingVertical: Spacing.sm, borderRadius: Radius.pill },
   newButtonText: { color: Colors.pinkMedium, fontWeight: 'bold', marginLeft: 6 },
-  headerTitleRow: { flexDirection: 'row', alignItems: 'center' },
+
   pillIcon: { marginRight: Spacing.sm, transform: [{ rotate: '45deg' }] },
-  headerTitle: { color: Colors.white, fontSize: Typography.xxl, fontWeight: 'bold' },
-  headerSubtitle: { color: Colors.white, fontSize: Typography.sm, fontWeight: '600', marginTop: Spacing.xs },
+  headerTitle: {
+  color: Colors.white,
+  fontSize: Typography.xxl,
+  fontFamily: 'Nunito_800ExtraBold',
+},
+  headerSubtitle: { 
+    color: Colors.white, 
+    fontSize: Typography.sm, 
+    fontFamily: 'Nunito_600SemiBold', 
+    marginTop: Spacing.xs 
+  },
   
-  // Estilos da Lista
   listContainer: { padding: Spacing.xl },
-modalTitle: {
+  modalTitle: {
     fontSize: 18,
-    fontWeight: 'bold',
+    fontFamily: 'Nunito_800ExtraBold', 
     color: Colors.black, 
     flex: 1,
   },
+  safeArea: {
+  flex: 1,
+  backgroundColor: Colors.white,
+},
+
+homeHeaderWrapper: {
+  backgroundColor: Colors.white,
+  paddingBottom: Spacing.sm,
+},
+headerTitleRow: {
+  flexDirection: 'row',
+  alignItems: 'center',
+},
+
 });

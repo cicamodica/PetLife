@@ -161,3 +161,15 @@ export async function deleteDocumentsByEvent(eventId: string) {
 
   return true;
 }
+
+export async function deleteClinicalDocument(documentId: string) {
+  const base = getJsonServerBaseUrl();
+
+  const response = await fetch(`${base}/documentos/${documentId}`, {
+    method: 'DELETE',
+  });
+
+  if (!response.ok) {
+    throw new Error('Erro ao excluir documento clínico.');
+  }
+}

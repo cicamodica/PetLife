@@ -2,6 +2,7 @@ import { getJsonServerBaseUrl } from "@/lib/jsonServerBaseUrl";
 import { createNotification } from "./createNotificationApi";
 
 export type VeterinarianUser = {
+  especialidade: any;
   id: string | number;
   nome?: string;
   name?: string;

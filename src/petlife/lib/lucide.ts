@@ -14,6 +14,7 @@ export {
   Check,
   ChevronLeft,
   ChevronRight,
+  Clock,
   FileText,
   Heart,
   House as Home,

@@ -123,8 +123,17 @@ export default function ProfileScreen() {
   return (
     <>
       <StatusBar style="dark" />
-      <View style={[styles.container, { paddingTop: insets.top }]}>
-        <HomeHeader />
+      <View
+        style={[
+          styles.container,
+          {
+            paddingTop: insets.top,
+          },
+        ]}
+      >
+        <View style={styles.homeHeaderWrapper}>
+          <HomeHeader />
+        </View>
 
         {loading ? (
           <View style={styles.loadingWrap}>
@@ -149,9 +158,9 @@ export default function ProfileScreen() {
 
             <LinearGradient
               colors={[
-                Colors.orangeTransparent,
-                Colors.pinkTransparent,
-                Colors.blueTransparent,
+                Colors.orangeMedium,
+                Colors.pinkMedium,
+                Colors.blueMedium,
               ]}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
@@ -339,6 +348,9 @@ function GradientButton({
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.white },
+  homeHeaderWrapper: {
+    paddingHorizontal: Spacing.xl,
+  },
   scrollContent: { padding: Spacing.xl, gap: Spacing.xxl },
   loadingWrap: {
     flex: 1,
@@ -418,7 +430,7 @@ const styles = StyleSheet.create({
   actionGroup: { gap: Spacing.md },
   gradientButton: {
     minHeight: 52,
-    borderRadius: Radius.pill,
+    borderRadius: Radius.sm,
     justifyContent: "center",
     alignItems: "center",
   },

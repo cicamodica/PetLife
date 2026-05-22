@@ -3,17 +3,19 @@ import { PetInfoCard } from "@/components/pet-profile/pet-info-card";
 import {
   PetQuickActions,
   type PetQuickActionItem,
-} from "@/components/pet-profile/pet-quick-actions";
-import { PetProfileHero } from "@/components/pet-profile/pet-profile-hero";
-import { PetSegmentTabs } from "@/components/pet-profile/pet-segment-tabs";
-import { Colors } from "@/constants/theme";
-import { UserContext } from "@/contexts/userContext";
-import { getPetById, type PetProfile } from "@/data/pets";
-import { fetchPetProfileDetailForVet } from "@/lib/tutorHomeData";
-import { useFocusEffect } from "@react-navigation/native";
-import { useLocalSearchParams, useRouter, Stack } from "expo-router";
-import { BookOpen, FileText, Pill, Syringe } from "@/lib/lucide";
-import { useCallback, useContext, useState } from "react";
+} from '@/components/pet-profile/pet-quick-actions';
+import { PetProfileHero } from '@/components/pet-profile/pet-profile-hero';
+import { PetSegmentTabs } from '@/components/pet-profile/pet-segment-tabs';
+import { Colors } from '@/constants/theme';
+import { UserContext } from '@/contexts/userContext';
+import { type PetProfile } from '@/data/pets';
+import {
+  fetchPetProfileDetailForVet,
+} from '@/lib/tutorHomeData';
+import { useFocusEffect } from '@react-navigation/native';
+import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
+import { BookOpen, FileText, Pill, Syringe } from '@/lib/lucide';
+import { useCallback, useContext, useState } from 'react';
 import {
   ActivityIndicator,
   Pressable,
@@ -31,9 +33,6 @@ type VaccineRow = {
   date: string;
   nextDose?: string;
 };
-
-const QUICK_TEAL = "#14b8a6";
-const QUICK_ORANGE = "#f97316";
 
 export default function VetPetProfileScreen() {
   const router = useRouter();
@@ -59,12 +58,10 @@ export default function VetPetProfileScreen() {
           resolvedPetId,
           user.id,
         );
-        if (remote) {
-          setPet(remote);
-          return;
-        }
+        setPet(remote ?? undefined);
+        return;
       }
-      setPet(getPetById(resolvedPetId));
+      setPet(undefined);
     } finally {
       setLoading(false);
     }
@@ -116,17 +113,15 @@ export default function VetPetProfileScreen() {
   const vaccineRows: VaccineRow[] =
     pet.vaccineList != null ? [...pet.vaccineList] : staticVaccineRows;
 
-  const diaryBadge =
-    pet.diaryEntryCount != null && pet.diaryEntryCount > 0
-      ? pet.diaryEntryCount
-      : undefined;
-
   const quickActions: PetQuickActionItem[] = [
     {
       id: "vaccines",
       label: "Vacinas",
-      icon: <Syringe size={22} color={Colors.blueMedium} strokeWidth={2} />,
-      badgeCount: pet.vaccineCount,
+      icon: (
+        <View style={styles.vaccinesIconBadge}>
+          <Syringe size={20} color={Colors.white} strokeWidth={2} />
+        </View>
+      ),
       badgeColor: "blue",
       onPress: () =>
         router.push({
@@ -137,8 +132,11 @@ export default function VetPetProfileScreen() {
     {
       id: "medicines",
       label: "Remédios",
-      icon: <Pill size={22} color={Colors.pinkMedium} strokeWidth={2} />,
-      badgeCount: pet.medicineCount > 0 ? pet.medicineCount : undefined,
+      icon: (
+        <View style={styles.medicinesIconBadge}>
+          <Pill size={20} color={Colors.white} strokeWidth={2} />
+        </View>
+      ),
       badgeColor: "pink",
       onPress: () =>
         router.push({
@@ -163,8 +161,11 @@ export default function VetPetProfileScreen() {
     {
       id: "diary",
       label: "Diário",
-      icon: <BookOpen size={22} color={QUICK_ORANGE} strokeWidth={2} />,
-      badgeCount: diaryBadge,
+      icon: (
+        <View style={styles.diaryIconBadge}>
+          <BookOpen size={20} color={Colors.white} strokeWidth={2} />
+        </View>
+      ),
       badgeColor: "orange",
       onPress: () =>
         router.push({
@@ -376,5 +377,37 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.orangeMedium,
     alignItems: "center",
     justifyContent: "center",
+  },
+  vaccinesIconBadge: {
+    width: 38,
+    height: 38,
+    borderRadius: 13,
+    backgroundColor: Colors.blueMedium,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  medicinesIconBadge: {
+    width: 38,
+    height: 38,
+    borderRadius: 13,
+    backgroundColor: Colors.pinkMedium,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  historyIconBadge: {
+    width: 38,
+    height: 38,
+    borderRadius: 13,
+    backgroundColor: Colors.orangeMedium,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  diaryIconBadge: {
+    width: 38,
+    height: 38,
+    borderRadius: 13,
+    backgroundColor: Colors.purpleMedium,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

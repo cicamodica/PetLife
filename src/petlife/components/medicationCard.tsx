@@ -3,7 +3,7 @@ import { View, Text, StyleSheet,TouchableOpacity } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { Colors, Spacing } from '@/constants/theme'; 
 import { Card, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
-import { TrashIcon } from './icons';
+import { PencilIcon, TrashIcon } from './icons';
 
 
 
@@ -23,6 +23,7 @@ export interface Medication {
   totalDoses?: number; 
   dosesTaken?: number; 
   rawTreatment?: any;  
+  canModify?: boolean;
 }
 
 interface Props {
@@ -30,19 +31,19 @@ interface Props {
   onEdit: () => void; 
   onPress: () => void;
   onDelete: () => void;
+  canModify?: boolean;
 }
 
-export function MedicationCard({ data, onEdit, onPress, onDelete}: Props) {
-   const isContinuousTreatment = !data.data_fim;
+export function MedicationCard({ data, onEdit, onPress, onDelete, canModify = true }: Props) {
+  
+  const isContinuousTreatment = data.endDate === 'Uso contínuo' || data.endDate === 'Uso Contínuo';
    
-  // Escolhe as cores dependendo da tag
+  
   const getTagColors = (status: string) => {
     if (status === 'Encerrado') return { bg: '#FFEBEE', text: '#C62828' }; 
     return { bg: '#7091F5', text: '#FFFFFF' }; 
   };
 
-const colors = getTagColors(data.type ?? 'Ativo');
-// Calcula a porcentagem da barra de progresso
   const progressPercent = data.totalDoses 
     ? Math.min(100, Math.round(((data.dosesTaken || 0) / data.totalDoses) * 100)) 
     : 0;
@@ -54,50 +55,78 @@ const colors = getTagColors(data.type ?? 'Ativo');
         <CardHeader>
           <View style={styles.headerRow}>
             <View style={{ flex: 1 }}>
-              <CardTitle style={[styles.title, { color: Colors.pinkMedium }]}>{data.medicamento || data.name}</CardTitle>
-              {!isContinuousTreatment && data.totalCycles && data.totalCycles > 1 && (
-                <Text style={{ fontSize: 12, color: Colors.pinkMedium, fontWeight: 'bold', marginTop: 2 }}>
-                  Ciclo {data.cycleIndex} de {data.totalCycles}
-                </Text>
-              )}
+              <CardTitle style={[styles.title, { color: Colors.pinkMedium, fontFamily: 'Nunito_800ExtraBold' }]}>
+                {data.medicamento || data.name}
+              </CardTitle>
+              
             </View>
             
             <View style={styles.rightActions}>
-              <View style={{ backgroundColor: getTagColors(data.type).bg, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 16, marginRight: 8 }}>
-                <Text style={{ color: getTagColors(data.type).text, fontSize: 12, fontWeight: 'bold' }}>{data.type || 'Ativo'}</Text>
+              
+              
+              <View style={{ 
+                backgroundColor: '#7091F5', 
+                paddingHorizontal: 10, 
+                paddingVertical: 4, 
+                borderRadius: 16, 
+                marginRight: 8 
+              }}>
+                <Text style={{ color: '#FFFFFF', fontSize: 12, fontFamily: 'Nunito_800ExtraBold' }}>
+                  {data.rawTreatment?.prescrito_por === 'Veterinário' ? 'Veterinário' : 'Tutor'}
+                </Text>
               </View>
 
-              <TouchableOpacity onPress={onEdit} hitSlop={15} style={{ marginRight: 16 }}>
-                <Feather name="edit-2" size={18} color={Colors.info} />
-              </TouchableOpacity>
+              
+              {canModify && (
+                <>
+                  <TouchableOpacity onPress={onEdit} hitSlop={15} style={{ marginRight: 16 }}>
+                    <Feather name="edit-2" size={18} color={Colors.info} />
+                  </TouchableOpacity>
 
-              <TouchableOpacity onPress={onDelete} hitSlop={15}>
-                <Feather name="trash-2" size={18} color={Colors.danger} />
-              </TouchableOpacity>
+                  <TouchableOpacity onPress={onDelete} hitSlop={15}>
+                    <Feather name="trash-2" size={18} color={Colors.danger} />
+                  </TouchableOpacity>
+                </>
+              )}
             </View>
-          </View>
+            </View>
           
-          <CardDescription>
+          <CardDescription style={{ fontFamily: 'Nunito_600SemiBold' }}>
             {data.dose || data.dosage} • a cada {data.frequencia_horas || data.frequency}h
           </CardDescription>
         </CardHeader>
 
         <CardFooter style={{ flexDirection: 'column', alignItems: 'stretch', gap: 10 }}>
+          
+          
+          {data.totalCycles && data.totalCycles > 1 ? (
+            <Text style={{ fontSize: 14, color: Colors.pinkMedium, fontFamily: 'Nunito_800ExtraBold', marginBottom: -4 }}>
+              Ciclo {data.cycleIndex} de {data.totalCycles}
+            </Text>
+          ) : null}
+
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <Feather name="clock" size={14} color={Colors.textMuted} />
             
             
-            <Text style={{ marginLeft: 6, color: Colors.textMuted }}>
-              {isContinuousTreatment ? 'Uso Contínuo' : (data.data_fim || data.endDate)}
+            <Text style={{ marginLeft: 6, color: Colors.textMuted, fontFamily: 'Nunito_600SemiBold' }}>
+              {data.endDate ? data.endDate.split(' • ') : ''}
+            </Text>
+            
+          </View>
+
+          <View style={{ alignSelf: 'flex-start', backgroundColor: getTagColors(data.type ?? 'Ativo').bg, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 16 }}>
+            <Text style={{ color: getTagColors(data.type ?? 'Ativo').text, fontSize: 12, fontWeight: 'bold' }}>
+              {data.type || 'Ativo'}
             </Text>
           </View>
 
           
-          {!isContinuousTreatment && !!data.totalDoses && (
+          {!isContinuousTreatment && !!data.totalDoses && (data.dosesTaken || 0) > 0 && (
             <View style={{ marginTop: 8 }}>
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 }}>
-                <Text style={{ fontSize: 12, color: Colors.textMuted }}>Progresso do ciclo</Text>
-                <Text style={{ fontSize: 12, color: Colors.pinkMedium, fontWeight: 'bold' }}>{progressPercent}%</Text>
+                <Text style={{ fontSize: 12, color: Colors.textMuted, fontFamily: 'Nunito_600SemiBold' }}>Progresso do ciclo</Text>
+                <Text style={{ fontSize: 12, color: Colors.pinkMedium, fontFamily: 'Nunito_800ExtraBold' }}>{progressPercent}%</Text>
               </View>
               <View style={{ height: 6, backgroundColor: Colors.border, borderRadius: 3, overflow: 'hidden' }}>
                 <View style={{ width: `${progressPercent}%`, height: '100%', backgroundColor: Colors.pinkMedium }} />
@@ -111,10 +140,12 @@ const colors = getTagColors(data.type ?? 'Ativo');
   );
 }
 
+
+
 const styles = StyleSheet.create({
   cardContainer: {
-     marginBottom: Spacing.lg,
-    },
+    marginBottom: Spacing.lg,
+  },
   headerRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',

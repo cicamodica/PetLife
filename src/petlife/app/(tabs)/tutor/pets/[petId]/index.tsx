@@ -3,18 +3,15 @@ import { PetInfoCard } from "@/components/pet-profile/pet-info-card";
 import {
   PetQuickActions,
   type PetQuickActionItem,
-} from "@/components/pet-profile/pet-quick-actions";
-import { PetProfileHero } from "@/components/pet-profile/pet-profile-hero";
-import { PetSegmentTabs } from "@/components/pet-profile/pet-segment-tabs";
-import { Colors, FontFamily } from "@/constants/theme";
-import { UserContext } from "@/contexts/userContext";
-import { getPetById, type PetProfile } from "@/data/pets";
-import {
-  deleteTutorPetCascade,
-  fetchPetProfileDetail,
-} from "@/lib/tutorHomeData";
-import { useFocusEffect } from "@react-navigation/native";
-import { useLocalSearchParams, useRouter, Stack } from "expo-router";
+} from '@/components/pet-profile/pet-quick-actions';
+import { PetProfileHero } from '@/components/pet-profile/pet-profile-hero';
+import { PetSegmentTabs } from '@/components/pet-profile/pet-segment-tabs';
+import { Colors, FontFamily } from '@/constants/theme';
+import { UserContext } from '@/contexts/userContext';
+import { type PetProfile } from "@/data/pets";
+import { deleteTutorPetCascade, fetchPetProfileDetail } from '@/lib/tutorHomeData';
+import { useFocusEffect } from '@react-navigation/native';
+import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
 import {
   BookOpen,
   FileText,
@@ -37,9 +34,6 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 type TutorSegment = "overview" | "health" | "routine";
-
-const QUICK_TEAL = "#0d9488";
-const QUICK_PURPLE = "#9333ea";
 
 export default function TutorPetProfileScreen() {
   const router = useRouter();
@@ -64,12 +58,10 @@ export default function TutorPetProfileScreen() {
     try {
       if (user?.id) {
         const remote = await fetchPetProfileDetail(resolvedPetId, user.id);
-        if (remote) {
-          setPet(remote);
-          return;
-        }
+        setPet(remote ?? undefined);
+        return;
       }
-      setPet(getPetById(resolvedPetId));
+      setPet(undefined);
     } finally {
       setLoading(false);
     }
@@ -151,8 +143,11 @@ export default function TutorPetProfileScreen() {
     {
       id: "vaccines",
       label: "Vacinas",
-      icon: <Syringe size={22} color={Colors.blueMedium} strokeWidth={2} />,
-      badgeCount: pet.vaccineCount,
+      icon: (
+        <View style={styles.vaccinesIconBadge}>
+          <Syringe size={20} color={Colors.white} strokeWidth={2} />
+        </View>
+      ),
       badgeColor: "blue",
       onPress: () =>
         router.push({
@@ -163,8 +158,11 @@ export default function TutorPetProfileScreen() {
     {
       id: "medicines",
       label: "Remédios",
-      icon: <Pill size={22} color={Colors.pinkMedium} strokeWidth={2} />,
-      badgeCount: pet.medicineCount > 0 ? pet.medicineCount : undefined,
+      icon: (
+        <View style={styles.medicinesIconBadge}>
+          <Pill size={20} color={Colors.white} strokeWidth={2} />
+        </View>
+      ),
       badgeColor: "pink",
       onPress: () =>
         router.push({
@@ -354,7 +352,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: 10,
-    backgroundColor: "#2563EB",
+    backgroundColor: Colors.blueMedium,
     borderRadius: 14,
     paddingVertical: 14,
     paddingHorizontal: 16,
@@ -371,6 +369,22 @@ const styles = StyleSheet.create({
     color: "#374151",
     lineHeight: 22,
   },
+  vaccinesIconBadge: {
+    width: 38,
+    height: 38,
+    borderRadius: 13,
+    backgroundColor: Colors.blueMedium,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  medicinesIconBadge: {
+    width: 38,
+    height: 38,
+    borderRadius: 13,
+    backgroundColor: Colors.pinkMedium,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   historyIconBadge: {
     width: 38,
     height: 38,
@@ -379,7 +393,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-
   diaryIconBadge: {
     width: 38,
     height: 38,
