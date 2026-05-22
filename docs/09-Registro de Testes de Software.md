@@ -43,11 +43,12 @@ Para cada caso de teste definido no Plano de Testes de Software, realizamos o re
 | Registro de evidência  |                                                  -                                                   |
 | Responsável pelo teste |                                                  -                                                   |
 
-|   **Caso de Teste**    |                                                                                                                                                                                               **CT08 – **                                                                                                                                                                                               |
+|   **Caso de Teste**    |                                                                                                                                                                                               **CT08 – Calendário**                                                                                                                                                                                               |
 | :--------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
 |  Requisito Associado   | **RF-08** -O sistema deve oferecer uma agenda em formato de calendário, permitindo que o tutor registre e organize os compromissos do pet, como vacinas, consultas, exames, banho e tosa (petshop), entre outros. A agenda deve permitir o gerenciamento completo dos compromissos, possibilitando criar, visualizar, editar e excluir eventos, garantindo organização e acompanhamento das rotinas do pet. |
-| Registro de evidência  |                                                                                                                                                                                                    -                                                                                                                                                                                                    |
-| Responsável pelo teste |                                                                                                                                                                                                    -                                                                                                                                                                                                    |
+| Registro de evidência  | <img width="400" height="711" alt="Teste calendário" src="https://github.com/user-attachments/assets/ca738e40-eacd-4b77-9715-a266514c3cd1" /> |
+| Responsável pelo teste |       Maria Cecilia Caruzzo Modica   |
+
 
 ## Relatório de testes de software
 
