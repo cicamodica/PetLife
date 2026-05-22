@@ -1,4 +1,4 @@
-import React, { useCallback, useContext, useEffect, useState } from 'react';
+import React, { useCallback, useContext, useEffect, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
@@ -9,39 +9,45 @@ import {
   TouchableOpacity,
   TextInput,
   Platform,
-} from 'react-native';
-import DateTimePicker from '@react-native-community/datetimepicker';
-import { Feather } from '@expo/vector-icons';
-import { StatusBar } from 'expo-status-bar';
-import { Image } from 'expo-image';
-import * as ImagePicker from 'expo-image-picker';
-import { uploadImageToCloudinary } from '@/lib/cloudinary';
-import { FormInput } from '@/components/form-input';
-import { useRouter, useLocalSearchParams } from 'expo-router';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { Colors, Spacing, Radius, Typography, IconSize } from '@/constants/theme';
-import { Button } from '@/components/ui/button';
-import { HomeHeader } from '@/components/home-header';
-import { UserContext, type User } from '@/contexts/userContext';
+} from "react-native";
+import DateTimePicker from "@react-native-community/datetimepicker";
+import { Feather } from "@expo/vector-icons";
+import { StatusBar } from "expo-status-bar";
+import { Image } from "expo-image";
+import * as ImagePicker from "expo-image-picker";
+import { uploadImageToCloudinary } from "@/lib/cloudinary";
+import { FormInput } from "@/components/form-input";
+import { useRouter, useLocalSearchParams } from "expo-router";
+import { SafeAreaView } from "react-native-safe-area-context";
+import {
+  Colors,
+  Spacing,
+  Radius,
+  Typography,
+  IconSize,
+} from "@/constants/theme";
+import { Button } from "@/components/ui/button";
+import { HomeHeader } from "@/components/home-header";
+import { UserContext, type User } from "@/contexts/userContext";
 import {
   loadTutorCompleteProfile,
   parseBirthBrToIso,
   saveTutorCompleteProfile,
-} from '@/lib/tutorCompleteProfileApi';
-import { fetchTutorProfileScreenData } from '@/lib/tutorHomeData';
+} from "@/lib/tutorCompleteProfileApi";
+import { fetchTutorProfileScreenData } from "@/lib/tutorHomeData";
 
 export default function ProfileTutorScreen() {
   const router = useRouter();
   const params = useLocalSearchParams();
-  const isEditing = params.isEditing === 'true';
+  const isEditing = params.isEditing === "true";
   const { user, setUser } = useContext(UserContext);
 
-  const [nome, setNome] = useState('');
-  const [cpf, setCpf] = useState('');
-  const [birthDateBr, setBirthDateBr] = useState('');
-  const [email, setEmail] = useState('');
-  const [telefone, setTelefone] = useState('');
-  const [logradouro, setLogradouro] = useState('');
+  const [nome, setNome] = useState("");
+  const [cpf, setCpf] = useState("");
+  const [birthDateBr, setBirthDateBr] = useState("");
+  const [email, setEmail] = useState("");
+  const [telefone, setTelefone] = useState("");
+  const [logradouro, setLogradouro] = useState("");
   const [enderecoId, setEnderecoId] = useState<string | null>(null);
 
   const [initialLoading, setInitialLoading] = useState(true);
@@ -56,7 +62,7 @@ export default function ProfileTutorScreen() {
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
 
   const load = useCallback(async () => {
-    if (!user?.id || user.perfil !== 'tutor') {
+    if (!user?.id || user.perfil !== "tutor") {
       setInitialLoading(false);
       return;
     }
@@ -78,8 +84,8 @@ export default function ProfileTutorScreen() {
       setNotificationCount(profile.notificationCount);
     } catch {
       Alert.alert(
-        'Erro',
-        'Não foi possível carregar seus dados. Verifique o json-server.',
+        "Erro",
+        "Não foi possível carregar seus dados. Verifique o json-server.",
       );
     } finally {
       setInitialLoading(false);
@@ -88,28 +94,28 @@ export default function ProfileTutorScreen() {
 
   useEffect(() => {
     if (!user) {
-      router.replace('/');
+      router.replace("/");
       return;
     }
-    if (user.perfil !== 'tutor') {
-      router.replace('/vet');
+    if (user.perfil !== "tutor") {
+      router.replace("/vet");
       return;
     }
     void load();
   }, [user, load, router]);
 
   const validate = (): string | null => {
-    if (!nome.trim()) return 'Informe o nome completo.';
-    if (!cpf.trim()) return 'Informe o CPF.';
+    if (!nome.trim()) return "Informe o nome completo.";
+    if (!cpf.trim()) return "Informe o CPF.";
     if (!birthDateBr.trim()) {
-      return 'Informe a data de nascimento (dd/mm/aaaa).';
+      return "Informe a data de nascimento (dd/mm/aaaa).";
     }
     if (parseBirthBrToIso(birthDateBr) == null) {
-      return 'Data inválida. Use o formato dd/mm/aaaa.';
+      return "Data inválida. Use o formato dd/mm/aaaa.";
     }
-    if (!email.trim()) return 'Informe o e-mail.';
-    if (!telefone.trim()) return 'Informe o telefone.';
-    if (!logradouro.trim()) return 'Informe o endereço.';
+    if (!email.trim()) return "Informe o e-mail.";
+    if (!telefone.trim()) return "Informe o telefone.";
+    if (!logradouro.trim()) return "Informe o endereço.";
     return null;
   };
 
@@ -117,13 +123,13 @@ export default function ProfileTutorScreen() {
     const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!perm.granted) {
       Alert.alert(
-        'Permissão',
-        'Permita o acesso às fotos nas configurações do dispositivo.',
+        "Permissão",
+        "Permita o acesso às fotos nas configurações do dispositivo.",
       );
       return;
     }
     const r = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ['images'],
+      mediaTypes: ["images"],
       allowsEditing: true,
       aspect: [1, 1],
       quality: 0.85,
@@ -137,8 +143,8 @@ export default function ProfileTutorScreen() {
     const perm = await ImagePicker.requestCameraPermissionsAsync();
     if (!perm.granted) {
       Alert.alert(
-        'Permissão',
-        'Permita o acesso à câmera nas configurações do dispositivo.',
+        "Permissão",
+        "Permita o acesso à câmera nas configurações do dispositivo.",
       );
       return;
     }
@@ -153,17 +159,17 @@ export default function ProfileTutorScreen() {
   };
 
   const openPhotoChooser = () => {
-    Alert.alert('Foto de perfil', undefined, [
-      { text: 'Tirar foto', onPress: () => void takePhoto() },
-      { text: 'Escolher da galeria', onPress: () => void pickFromLibrary() },
-      { text: 'Cancelar', style: 'cancel' },
+    Alert.alert("Foto de perfil", undefined, [
+      { text: "Tirar foto", onPress: () => void takePhoto() },
+      { text: "Escolher da galeria", onPress: () => void pickFromLibrary() },
+      { text: "Cancelar", style: "cancel" },
     ]);
   };
 
   const handleSave = async () => {
     const err = validate();
     if (err) {
-      Alert.alert('Campos obrigatórios', err);
+      Alert.alert("Campos obrigatórios", err);
       return;
     }
     if (!user?.id) return;
@@ -173,13 +179,13 @@ export default function ProfileTutorScreen() {
       setUploadingPhoto(true);
       try {
         const { secureUrl } = await uploadImageToCloudinary(localPhotoUri, {
-          folder: 'petlife/tutor-profiles',
+          folder: "petlife/tutor-profiles",
         });
         fotoUrlPayload = secureUrl;
       } catch {
         Alert.alert(
-          'Foto',
-          'Não foi possível enviar a foto. Verifique o Cloudinary no .env e tente novamente.',
+          "Foto",
+          "Não foi possível enviar a foto. Verifique o Cloudinary no .env e tente novamente.",
         );
         setUploadingPhoto(false);
         return;
@@ -224,26 +230,26 @@ export default function ProfileTutorScreen() {
           password: String(u.password ?? prev.password),
         } as User;
       });
-      if (Platform.OS === 'web') {
+      if (Platform.OS === "web") {
         // Alerta simples que funciona na Web
-        window.alert('Perfil atualizado! Seus dados foram salvos.');
-        
+        window.alert("Perfil atualizado! Seus dados foram salvos.");
+
         // Redirecionamento forçado com caminhos absolutos
         if (isEditing) {
-          router.replace('/(tabs)/tutor/profile');
+          router.replace("/(tabs)/tutor/profile");
         } else {
-          router.replace('/(tabs)/tutor');
+          router.replace("/(tabs)/tutor");
         }
       } else {
         // Alerta que funciona no Celular
-        Alert.alert('Perfil atualizado', 'Seus dados foram salvos.', [
+        Alert.alert("Perfil atualizado", "Seus dados foram salvos.", [
           {
-            text: 'OK',
+            text: "OK",
             onPress: () => {
               if (isEditing) {
-                router.replace('/(tabs)/tutor/profile');
+                router.replace("/(tabs)/tutor/profile");
               } else {
-                router.replace('/(tabs)/tutor');
+                router.replace("/(tabs)/tutor");
               }
             },
           },
@@ -251,8 +257,8 @@ export default function ProfileTutorScreen() {
       }
     } catch {
       Alert.alert(
-        'Erro',
-        'Não foi possível salvar. Verifique a data (dd/mm/aaaa) e o json-server.',
+        "Erro",
+        "Não foi possível salvar. Verifique a data (dd/mm/aaaa) e o json-server.",
       );
     } finally {
       setSaving(false);
@@ -260,24 +266,24 @@ export default function ProfileTutorScreen() {
   };
 
   const handleDateChange = (event: any, selectedDate?: Date) => {
-    if (Platform.OS === 'android') {
+    if (Platform.OS === "android") {
       setShowDatePicker(false);
     }
-    
-    if (selectedDate && event.type !== 'dismissed') {
+
+    if (selectedDate && event.type !== "dismissed") {
       setDateObj(selectedDate);
-      const dia = String(selectedDate.getDate()).padStart(2, '0');
-      const mes = String(selectedDate.getMonth() + 1).padStart(2, '0');
+      const dia = String(selectedDate.getDate()).padStart(2, "0");
+      const mes = String(selectedDate.getMonth() + 1).padStart(2, "0");
       const ano = selectedDate.getFullYear();
       setBirthDateBr(`${dia}/${mes}/${ano}`);
     } else {
-      if(Platform.OS === 'ios' && event.type === 'dismissed') {
+      if (Platform.OS === "ios" && event.type === "dismissed") {
         setShowDatePicker(false);
       }
     }
   };
   const handleDateInput = (text: string) => {
-    const cleaned = text.replace(/\D/g, '');
+    const cleaned = text.replace(/\D/g, "");
 
     let formatted = cleaned;
     if (cleaned.length > 2) {
@@ -291,15 +297,14 @@ export default function ProfileTutorScreen() {
   };
 
   const handlePhoneInput = (text: string) => {
-    const cleaned = text.replace(/\D/g, '').slice(0, 11);
+    const cleaned = text.replace(/\D/g, "").slice(0, 11);
 
     let formatted = cleaned;
 
     if (cleaned.length > 2) {
       formatted = `(${cleaned.slice(0, 2)}) ${cleaned.slice(2)}`;
     }
-    
-  
+
     if (cleaned.length > 6) {
       if (cleaned.length < 11) {
         // Formato para Fixo ou enquanto está digitando (XX) XXXX-XXXX
@@ -310,15 +315,12 @@ export default function ProfileTutorScreen() {
       }
     }
 
-    
     setTelefone(formatted);
   };
 
   const handleCPFInput = (text: string) => {
-    
-    const cleaned = text.replace(/\D/g, '').slice(0, 11);
+    const cleaned = text.replace(/\D/g, "").slice(0, 11);
 
-    
     let formatted = cleaned;
     if (cleaned.length > 3) {
       formatted = `${cleaned.slice(0, 3)}.${cleaned.slice(3)}`;
@@ -330,17 +332,16 @@ export default function ProfileTutorScreen() {
       formatted = `${cleaned.slice(0, 3)}.${cleaned.slice(3, 6)}.${cleaned.slice(6, 9)}-${cleaned.slice(9, 11)}`;
     }
 
-    
     setCpf(formatted);
   };
 
-  if (user?.perfil !== 'tutor') {
+  if (user?.perfil !== "tutor") {
     return null;
   }
 
   if (initialLoading) {
     return (
-      <SafeAreaView style={styles.safe} edges={['top']}>
+      <SafeAreaView style={styles.safe} edges={["top"]}>
         <View style={styles.loadingWrap}>
           <ActivityIndicator size="large" color={Colors.orangeMedium} />
         </View>
@@ -349,20 +350,22 @@ export default function ProfileTutorScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
+    <SafeAreaView style={styles.safe} edges={["top"]}>
       <View style={styles.container}>
         <StatusBar style="dark" />
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.scrollContent}
         >
-          <HomeHeader notificationCount={notificationCount} />
-          <Text style={styles.headerTitle}>{isEditing ? 'Editar Perfil' : 'Complete seu Perfil'}</Text>
+          <HomeHeader />
+          <Text style={styles.headerTitle}>
+            {isEditing ? "Editar Perfil" : "Complete seu Perfil"}
+          </Text>
           <View style={styles.alertCard}>
             <Text style={styles.alertText}>
-             {isEditing 
-        ? 'Atualize suas informações. E-mail e CPF não podem ser alterados por segurança.'
-        : 'Complete seus dados obrigatórios para começar a usar o Pet Life'}
+              {isEditing
+                ? "Atualize suas informações. E-mail e CPF não podem ser alterados por segurança."
+                : "Complete seus dados obrigatórios para começar a usar o Pet Life"}
             </Text>
           </View>
 
@@ -390,7 +393,11 @@ export default function ProfileTutorScreen() {
                 />
               )}
               <View style={styles.cameraBadge}>
-                <Feather name="camera" size={IconSize.sm} color={Colors.white} />
+                <Feather
+                  name="camera"
+                  size={IconSize.sm}
+                  color={Colors.white}
+                />
               </View>
             </TouchableOpacity>
             <Text style={styles.photoLabel}>Foto (opcional)</Text>
@@ -422,41 +429,64 @@ export default function ProfileTutorScreen() {
                 onChangeText={handleDateInput}
                 keyboardType="numeric"
               />
-              
-              <TouchableOpacity onPress={() => {
-                const parsed = parseBirthBrToIso(birthDateBr);
-                if (parsed) {
-                  const [ano, mes, dia] = parsed.split('-');
-                  setDateObj(new Date(Number(ano), Number(mes) - 1, Number(dia)));
-                } else {
-                  setDateObj(new Date());
-                }
-                setShowDatePicker(true);
-              }}>
-                <Feather name="calendar" size={IconSize.md} color={Colors.black} />
+
+              <TouchableOpacity
+                onPress={() => {
+                  const parsed = parseBirthBrToIso(birthDateBr);
+                  if (parsed) {
+                    const [ano, mes, dia] = parsed.split("-");
+                    setDateObj(
+                      new Date(Number(ano), Number(mes) - 1, Number(dia)),
+                    );
+                  } else {
+                    setDateObj(new Date());
+                  }
+                  setShowDatePicker(true);
+                }}
+              >
+                <Feather
+                  name="calendar"
+                  size={IconSize.md}
+                  color={Colors.black}
+                />
               </TouchableOpacity>
             </View>
           </View>
 
           {/* O Calendário que aparece quando clica no ícone */}
           {showDatePicker && (
-            <View style={{ backgroundColor: Colors.white, marginTop: 10, borderRadius: Radius.md, padding: Spacing.sm }}>
+            <View
+              style={{
+                backgroundColor: Colors.white,
+                marginTop: 10,
+                borderRadius: Radius.md,
+                padding: Spacing.sm,
+              }}
+            >
               <DateTimePicker
-              value={dateObj}
-              mode="date"
-              display={Platform.OS === 'ios' ? 'inline' : 'default'}
-              onChange={handleDateChange}
-              maximumDate={new Date()} 
-              themeVariant="light"
-              textColor='black'
-            />
-          {/* Botão de fechar exclusivo para iOS, já que o 'inline' não fecha sozinho */}
-              {Platform.OS === 'ios' && (
-                <TouchableOpacity 
+                value={dateObj}
+                mode="date"
+                display={Platform.OS === "ios" ? "inline" : "default"}
+                onChange={handleDateChange}
+                maximumDate={new Date()}
+                themeVariant="light"
+                textColor="black"
+              />
+              {/* Botão de fechar exclusivo para iOS, já que o 'inline' não fecha sozinho */}
+              {Platform.OS === "ios" && (
+                <TouchableOpacity
                   onPress={() => setShowDatePicker(false)}
-                  style={{ backgroundColor: Colors.border, padding: 12, borderRadius: Radius.md, alignItems: 'center', marginTop: 8 }}
+                  style={{
+                    backgroundColor: Colors.border,
+                    padding: 12,
+                    borderRadius: Radius.md,
+                    alignItems: "center",
+                    marginTop: 8,
+                  }}
                 >
-                  <Text style={{ fontWeight: 'bold', color: Colors.black }}>Confirmar Data</Text>
+                  <Text style={{ fontWeight: "bold", color: Colors.black }}>
+                    Confirmar Data
+                  </Text>
                 </TouchableOpacity>
               )}
             </View>
@@ -488,10 +518,10 @@ export default function ProfileTutorScreen() {
             <Button
               title={
                 uploadingPhoto
-                  ? 'Enviando foto…'
+                  ? "Enviando foto…"
                   : saving
-                    ? 'Salvando…'
-                    : 'Salvar'
+                    ? "Salvando…"
+                    : "Salvar"
               }
               variant="secondary"
               disabled={saving || uploadingPhoto}
@@ -509,13 +539,13 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.white },
   loadingWrap: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     padding: Spacing.xl,
   },
   headerTitle: {
     fontSize: Typography.xxl - 2,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     color: Colors.black,
     marginBottom: Spacing.lg,
   },
@@ -537,20 +567,20 @@ const styles = StyleSheet.create({
     color: Colors.warning,
     fontSize: Typography.sm,
     lineHeight: 20,
-    fontWeight: '600',
+    fontWeight: "600",
   },
-  photoContainer: { alignItems: 'center', marginBottom: Spacing.xxxl },
+  photoContainer: { alignItems: "center", marginBottom: Spacing.xxxl },
   photoCircle: {
     width: 120,
     height: 120,
     borderRadius: Radius.pill,
     backgroundColor: Colors.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-    position: 'relative',
+    alignItems: "center",
+    justifyContent: "center",
+    position: "relative",
     borderWidth: 1,
     borderColor: Colors.borderStrong,
-    overflow: 'hidden',
+    overflow: "hidden",
   },
   photoPreview: {
     width: 120,
@@ -558,15 +588,15 @@ const styles = StyleSheet.create({
     borderRadius: Radius.pill,
   },
   cameraBadge: {
-    position: 'absolute',
+    position: "absolute",
     bottom: 5,
     right: 5,
     backgroundColor: Colors.orangeMedium,
     width: 32,
     height: 32,
     borderRadius: Radius.pill,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     borderWidth: 2,
     borderColor: Colors.white,
   },
@@ -578,14 +608,14 @@ const styles = StyleSheet.create({
   inputGroup: { marginBottom: Spacing.lg },
   label: {
     fontSize: Typography.sm,
-    fontWeight: '600',
+    fontWeight: "600",
     color: Colors.black,
     marginBottom: Spacing.xs,
   },
   dateInput: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
     backgroundColor: Colors.border,
     borderWidth: 1,
     borderColor: Colors.borderStrong,

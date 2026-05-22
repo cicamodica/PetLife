@@ -1,19 +1,13 @@
-import { HomeHeader } from '@/components/home-header';
-import { PatientCard } from '@/components/patient-card';
-import { Colors, FontFamily } from '@/constants/theme';
-import { UserContext } from '@/contexts/userContext';
-import { fetchVetHomeData, type VetPatientRow } from '@/lib/vetHomeData';
-import { LinearGradient } from 'expo-linear-gradient';
-import { useFocusEffect } from '@react-navigation/native';
-import { useRouter } from 'expo-router';
-import { Search } from '@/lib/lucide';
-import {
-  useCallback,
-  useContext,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import { HomeHeader } from "@/components/home-header";
+import { PatientCard } from "@/components/patient-card";
+import { Colors, FontFamily } from "@/constants/theme";
+import { UserContext } from "@/contexts/userContext";
+import { fetchVetHomeData, type VetPatientRow } from "@/lib/vetHomeData";
+import { LinearGradient } from "expo-linear-gradient";
+import { useFocusEffect } from "@react-navigation/native";
+import { useRouter } from "expo-router";
+import { Search } from "@/lib/lucide";
+import { useCallback, useContext, useMemo, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Pressable,
@@ -22,8 +16,8 @@ import {
   Text,
   TextInput,
   View,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function VetHomeScreen() {
   const router = useRouter();
@@ -33,7 +27,7 @@ export default function VetHomeScreen() {
   const [vaccineReminderCount, setVaccineReminderCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState("");
 
   const lastUserIdRef = useRef<string | undefined>(undefined);
   const skipSpinnerNextRef = useRef(false);
@@ -58,7 +52,7 @@ export default function VetHomeScreen() {
         setPatients([]);
         setVaccineReminderCount(0);
         setError(
-          'Não foi possível carregar os pacientes. Verifique o json-server.',
+          "Não foi possível carregar os pacientes. Verifique o json-server.",
         );
       } finally {
         if (showSpinner) setLoading(false);
@@ -93,7 +87,7 @@ export default function VetHomeScreen() {
 
   if (loading) {
     return (
-      <SafeAreaView style={styles.safe} edges={['top']}>
+      <SafeAreaView style={styles.safe} edges={["top"]}>
         <View style={styles.centered}>
           <ActivityIndicator size="large" color={Colors.blueMedium} />
         </View>
@@ -103,7 +97,7 @@ export default function VetHomeScreen() {
 
   if (error) {
     return (
-      <SafeAreaView style={styles.safe} edges={['top']}>
+      <SafeAreaView style={styles.safe} edges={["top"]}>
         <View style={styles.centered}>
           <Text style={styles.errorText}>{error}</Text>
           <Pressable
@@ -118,12 +112,12 @@ export default function VetHomeScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.safe} edges={['top']}>
+    <SafeAreaView style={styles.safe} edges={["top"]}>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
-        <HomeHeader notificationCount={vaccineReminderCount} />
+        <HomeHeader />
 
         <LinearGradient
-          colors={['#18c4ad', '#1b7df5']}
+          colors={["#18c4ad", "#1b7df5"]}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.statsCard}
@@ -180,7 +174,7 @@ export default function VetHomeScreen() {
               image={patient.photo}
               onPress={() =>
                 router.push({
-                  pathname: '/vet/patients/[petId]',
+                  pathname: "/vet/patients/[petId]",
                   params: { petId: String(patient.id) },
                 })
               }
@@ -194,7 +188,7 @@ export default function VetHomeScreen() {
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: '#f8fafc',
+    backgroundColor: "#f8fafc",
   },
   scroll: {
     flex: 1,
@@ -205,16 +199,16 @@ const styles = StyleSheet.create({
   },
   centered: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     paddingHorizontal: 24,
     gap: 16,
   },
   errorText: {
     fontFamily: FontFamily.body,
     fontSize: 15,
-    color: '#b91c1c',
-    textAlign: 'center',
+    color: "#b91c1c",
+    textAlign: "center",
   },
   retryBtn: {
     paddingHorizontal: 20,
@@ -224,29 +218,29 @@ const styles = StyleSheet.create({
   },
   retryText: {
     fontFamily: FontFamily.secondary,
-    color: '#fff',
-    fontWeight: '600',
+    color: "#fff",
+    fontWeight: "600",
     fontSize: 15,
   },
   statsCard: {
     borderRadius: 26,
     paddingVertical: 28,
-    alignItems: 'center',
+    alignItems: "center",
     marginBottom: 24,
   },
   statsValue: {
     fontFamily: FontFamily.primary,
     fontSize: 50,
-    fontWeight: '800',
-    color: '#fff',
+    fontWeight: "800",
+    color: "#fff",
     lineHeight: 56,
   },
   statsLabel: {
     fontFamily: FontFamily.secondary,
     marginTop: 8,
     fontSize: 12,
-    color: '#fff',
-    fontWeight: '600',
+    color: "#fff",
+    fontWeight: "600",
   },
   sectionHeader: {
     marginBottom: 12,
@@ -254,16 +248,16 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontFamily: FontFamily.secondary,
     fontSize: 17,
-    fontWeight: '600',
-    color: '#111827',
+    fontWeight: "600",
+    color: "#111827",
   },
   searchWrap: {
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
     borderRadius: 16,
     paddingHorizontal: 14,
     paddingVertical: 12,
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 8,
     marginBottom: 20,
   },
@@ -271,13 +265,13 @@ const styles = StyleSheet.create({
     fontFamily: FontFamily.body,
     flex: 1,
     fontSize: 16,
-    color: '#111827',
+    color: "#111827",
   },
   patientsTitle: {
     fontFamily: FontFamily.primary,
     fontSize: 36,
-    fontWeight: '800',
-    color: '#111827',
+    fontWeight: "800",
+    color: "#111827",
     marginBottom: 14,
   },
   emptyWrap: {
@@ -287,20 +281,20 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontFamily: FontFamily.secondary,
     fontSize: 18,
-    fontWeight: '600',
-    color: '#111827',
+    fontWeight: "600",
+    color: "#111827",
     marginBottom: 8,
   },
   emptySubtitle: {
     fontFamily: FontFamily.body,
     fontSize: 15,
-    color: '#6b7280',
+    color: "#6b7280",
     lineHeight: 22,
   },
   noMatch: {
     fontFamily: FontFamily.body,
     fontSize: 15,
-    color: '#6b7280',
+    color: "#6b7280",
     marginBottom: 12,
   },
 });

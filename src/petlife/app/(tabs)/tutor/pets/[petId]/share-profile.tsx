@@ -179,7 +179,7 @@ export default function ShareProfileScreen() {
     <SafeAreaView style={styles.safeArea} edges={["top"]}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.homeHeaderWrapper}>
-          <HomeHeader notificationCount={4} />
+          <HomeHeader />
         </View>
         <View style={styles.header}>
           <View style={styles.backButtonWrap}>

@@ -112,7 +112,7 @@ export default function ProfileVetScreen() {
     <>
       <StatusBar style="dark" />
       <View style={[styles.container, { paddingTop: insets.top }]}>
-        <HomeHeader notificationCount={profile.notificationCount} />
+        <HomeHeader />
 
         {loading ? (
           <View style={styles.loadingWrap}>

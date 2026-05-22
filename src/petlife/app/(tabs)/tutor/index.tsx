@@ -1,29 +1,20 @@
-import { MyPetsSection } from '@/components/my-pets-section';
-import { HomeHeader } from '@/components/home-header';
-import { Colors, FontFamily } from '@/constants/theme';
-import { UserContext } from '@/contexts/userContext';
+import { MyPetsSection } from "@/components/my-pets-section";
+import { HomeHeader } from "@/components/home-header";
+import { Colors, FontFamily } from "@/constants/theme";
+import { UserContext } from "@/contexts/userContext";
 import {
   fetchTutorHomeData,
   type FeaturedPetHome,
   type HomeAlert,
   type HomeVetUpdate,
-} from '@/lib/tutorHomeData';
-import type { MyPetItem } from '@/data/pets';
-import { LinearGradient } from 'expo-linear-gradient';
-import { Image } from 'expo-image';
-import { useFocusEffect } from '@react-navigation/native';
+} from "@/lib/tutorHomeData";
+import type { MyPetItem } from "@/data/pets";
+import { LinearGradient } from "expo-linear-gradient";
+import { Image } from "expo-image";
+import { useFocusEffect } from "@react-navigation/native";
 import { useRouter } from "expo-router";
-import {
-  AlertCircle,
-  ChevronRight,
-  FileText,
-} from '@/lib/lucide';
-import {
-  useCallback,
-  useContext,
-  useRef,
-  useState,
-} from 'react';
+import { AlertCircle, ChevronRight, FileText } from "@/lib/lucide";
+import { useCallback, useContext, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Pressable,
@@ -31,8 +22,8 @@ import {
   StyleSheet,
   Text,
   View,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function TutorHomeScreen() {
   const router = useRouter();
@@ -68,7 +59,9 @@ export default function TutorHomeScreen() {
         setVetUpdates(data.vetUpdates);
         setMyPets(data.pets);
       } catch {
-        setError('Não foi possível carregar os dados. Verifique o json-server.');
+        setError(
+          "Não foi possível carregar os dados. Verifique o json-server.",
+        );
         setFeaturedPet(null);
         setAlerts([]);
         setVetUpdates([]);
@@ -99,7 +92,7 @@ export default function TutorHomeScreen() {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <HomeHeader notificationCount={alerts.length} />
+        <HomeHeader />
 
         {loading ? (
           <View style={styles.centered}>
@@ -110,7 +103,10 @@ export default function TutorHomeScreen() {
         {error ? (
           <View style={styles.errorBox}>
             <Text style={styles.errorText}>{error}</Text>
-            <Pressable onPress={() => load({ showSpinner: true })} style={styles.retryBtn}>
+            <Pressable
+              onPress={() => load({ showSpinner: true })}
+              style={styles.retryBtn}
+            >
               <Text style={styles.retryText}>Tentar novamente</Text>
             </Pressable>
           </View>
@@ -214,10 +210,10 @@ export default function TutorHomeScreen() {
 
         <MyPetsSection
           pets={myPets}
-          onNewPet={() => router.push('/tutor/pets/add-pet')}
+          onNewPet={() => router.push("/tutor/pets/add-pet")}
           onPressPet={(pet) =>
             router.push({
-              pathname: '/tutor/pets/[petId]',
+              pathname: "/tutor/pets/[petId]",
               params: { petId: String(pet.id) },
             })
           }
@@ -230,7 +226,7 @@ export default function TutorHomeScreen() {
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
   },
   scroll: {
     flex: 1,
@@ -241,21 +237,21 @@ const styles = StyleSheet.create({
   },
   centered: {
     paddingVertical: 16,
-    alignItems: 'center',
+    alignItems: "center",
   },
   errorBox: {
     marginBottom: 16,
     padding: 12,
-    backgroundColor: '#fef2f2',
+    backgroundColor: "#fef2f2",
     borderRadius: 12,
   },
   errorText: {
     fontFamily: FontFamily.body,
-    color: '#b91c1c',
+    color: "#b91c1c",
     marginBottom: 8,
   },
   retryBtn: {
-    alignSelf: 'flex-start',
+    alignSelf: "flex-start",
     paddingVertical: 8,
     paddingHorizontal: 12,
     backgroundColor: Colors.orangeMedium,
@@ -263,28 +259,28 @@ const styles = StyleSheet.create({
   },
   retryText: {
     fontFamily: FontFamily.secondary,
-    color: '#fff',
-    fontWeight: '600',
+    color: "#fff",
+    fontWeight: "600",
   },
   emptyHint: {
     fontFamily: FontFamily.body,
-    color: '#6b7280',
+    color: "#6b7280",
     marginBottom: 20,
     fontSize: 15,
   },
   subtle: {
     fontFamily: FontFamily.body,
-    color: '#9ca3af',
+    color: "#9ca3af",
     marginBottom: 12,
     fontSize: 14,
   },
   petCard: {
-    flexDirection: 'row',
+    flexDirection: "row",
     borderRadius: 24,
     padding: 16,
     gap: 14,
     marginBottom: 28,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.12,
     shadowRadius: 8,
@@ -294,60 +290,60 @@ const styles = StyleSheet.create({
     width: 100,
     height: 100,
     borderRadius: 16,
-    backgroundColor: 'rgba(255,255,255,0.3)',
+    backgroundColor: "rgba(255,255,255,0.3)",
   },
   petInfo: {
     flex: 1,
-    justifyContent: 'center',
+    justifyContent: "center",
     gap: 4,
   },
   petNameRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flexWrap: 'wrap',
+    flexDirection: "row",
+    alignItems: "center",
+    flexWrap: "wrap",
     gap: 8,
     marginBottom: 4,
   },
   petName: {
     fontFamily: FontFamily.primary,
     fontSize: 24,
-    fontWeight: '800',
-    color: '#fff',
+    fontWeight: "800",
+    color: "#fff",
   },
   petChip: {
-    backgroundColor: 'rgba(251, 100, 183, 0.45)',
+    backgroundColor: "rgba(251, 100, 183, 0.45)",
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 20,
   },
   petChipText: {
     fontFamily: FontFamily.secondary,
-    color: '#fff',
+    color: "#fff",
     fontSize: 12,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   petLine: {
     fontFamily: FontFamily.body,
-    color: 'rgba(255,255,255,0.95)',
+    color: "rgba(255,255,255,0.95)",
     fontSize: 13,
     lineHeight: 18,
   },
   sectionHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 8,
     marginBottom: 14,
   },
   sectionTitle: {
     fontFamily: FontFamily.secondary,
     fontSize: 17,
-    fontWeight: '600',
-    color: '#111',
+    fontWeight: "600",
+    color: "#111",
   },
   alertCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#e8eef5',
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#e8eef5",
     borderRadius: 16,
     paddingVertical: 14,
     paddingHorizontal: 16,
@@ -367,34 +363,34 @@ const styles = StyleSheet.create({
   alertPet: {
     fontFamily: FontFamily.body,
     fontSize: 13,
-    color: '#6b7280',
+    color: "#6b7280",
     marginBottom: 4,
   },
   alertMessage: {
     fontFamily: FontFamily.secondary,
     fontSize: 15,
-    fontWeight: '600',
-    color: '#111',
+    fontWeight: "600",
+    color: "#111",
     lineHeight: 20,
   },
   vetSectionTitle: {
     fontFamily: FontFamily.secondary,
     fontSize: 17,
-    fontWeight: '600',
-    color: '#111',
+    fontWeight: "600",
+    color: "#111",
     marginTop: 20,
     marginBottom: 14,
   },
   vetCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#fff',
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#fff",
     borderRadius: 16,
     padding: 14,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: 'rgba(81, 162, 255, 0.45)',
-    shadowColor: '#000',
+    borderColor: "rgba(81, 162, 255, 0.45)",
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.05,
     shadowRadius: 2,
@@ -404,9 +400,9 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: 'rgba(81, 162, 255, 0.15)',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "rgba(81, 162, 255, 0.15)",
+    alignItems: "center",
+    justifyContent: "center",
     marginRight: 12,
   },
   vetTextCol: {
@@ -416,20 +412,20 @@ const styles = StyleSheet.create({
   vetPet: {
     fontFamily: FontFamily.secondary,
     fontSize: 14,
-    fontWeight: '600',
-    color: '#111',
+    fontWeight: "600",
+    color: "#111",
     marginBottom: 4,
   },
   vetDescription: {
     fontFamily: FontFamily.body,
     fontSize: 14,
-    color: '#374151',
+    color: "#374151",
     lineHeight: 20,
     marginBottom: 4,
   },
   vetDate: {
     fontFamily: FontFamily.body,
     fontSize: 12,
-    color: '#9ca3af',
+    color: "#9ca3af",
   },
 });

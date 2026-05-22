@@ -74,8 +74,8 @@ export default function AddDiaryScreen() {
         setDate(formatDateBrInput(parsedDate));
         setDateTouched(true);
         setTags(Array.isArray(entry.tags) ? entry.tags : []);
-        setDescription(entry.Registro ?? '');
-        setSuspicion(entry.suspeita ?? '');
+        setDescription(entry.Registro ?? "");
+        setSuspicion(entry.suspeita ?? "");
       } catch {
         Alert.alert(
           "Erro",
@@ -160,7 +160,7 @@ export default function AddDiaryScreen() {
 
       <SafeAreaView style={styles.safeArea} edges={["top"]}>
         <View style={styles.homeHeaderWrapper}>
-          <HomeHeader notificationCount={4} />
+          <HomeHeader />
         </View>
 
         <View style={styles.container}>
@@ -171,7 +171,7 @@ export default function AddDiaryScreen() {
 
             <View style={styles.headerTextContent}>
               <Text style={styles.headerTitle} numberOfLines={2}>
-                {isEditMode ? 'Editar Registro' : 'Novo Registro'}
+                {isEditMode ? "Editar Registro" : "Novo Registro"}
               </Text>
               <Text style={styles.headerSubtitle}>{petName}</Text>
             </View>

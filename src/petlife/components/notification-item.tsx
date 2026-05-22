@@ -6,10 +6,11 @@ import {
   Spacing,
   Typography,
 } from "@/constants/theme";
+import { NotificationsContext } from "@/contexts/notificationsContext";
 import { getJsonServerBaseUrl } from "@/lib/jsonServerBaseUrl";
 import { Background } from "@react-navigation/elements";
 import { PawPrint, Settings, Stethoscope, Trash2 } from "lucide-react-native";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import {
   StyleSheet,
   TouchableOpacity,
@@ -45,6 +46,7 @@ const NotificationItem = ({
   const [isRead, setIsRead] = useState(lida);
   const [showDelete, setShowDelete] = useState(false);
   const [deleted, setDeleted] = useState(false);
+  const { setNotifications } = useContext(NotificationsContext);
 
   const formatarData = (data: number) => {
     return new Date(data * 1000).toLocaleDateString("pt-BR");
@@ -68,6 +70,7 @@ const NotificationItem = ({
       .then((res) => {
         if (res.ok) {
           setIsRead(true);
+          setNotifications((prevState) => prevState - 1);
         }
         if (!res.ok) {
           throw new Error(
@@ -91,6 +94,7 @@ const NotificationItem = ({
       .then((res) => {
         if (res.ok) {
           setDeleted(true);
+          setNotifications((prevState) => prevState - 1);
         }
         if (!res.ok) {
           throw new Error(
