@@ -28,7 +28,7 @@ Para cada caso de teste definido no Plano de Testes de Software, realizamos o re
 |   **Caso de Teste**    |                                                                                        **CT05 – Diário do Pet**                                                                                         |
 | :--------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
 |  Requisito Associado   | **RF-05** - O sistema deve permitir que os tutores registrem, editem e excluam sintomas diários ou ocorrências anormais do pet, possibilitando a criação de um diário de saúde organizado cronologicamente. |
-| Registro de evidência  |                    <img width="390" height="690" alt="Registro de treste Diário Pet final" src="https://github.com/user-attachments/assets/fe3841e8-27d6-4d8a-8ed2-9834d21cdb0b" />                     |
+| Registro de evidência  |  <img width="400" height="711" alt="Teste Diário" src="https://github.com/user-attachments/assets/df2100f6-c4c3-442d-ae84-bd14b1192479" /> |
 | Responsável pelo teste |                                                                                      Maria Cecilia Caruzzo Modica                                                                                       |
 
 |   **Caso de Teste**    |                                                                                                     **CT06 – Tela de compartilhamento**                                                                                                     |
