@@ -15,6 +15,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { AsteriskIcon } from "@/components/icons";
 import GoBackButton from "@/components/go-back-button";
+import { NotificationsContext } from "@/contexts/notificationsContext";
 
 const MIN_PASSWORD_LEN = 5;
 
@@ -27,6 +28,7 @@ const ChangePasswordScreen = () => {
   const [done, setDone] = useState(false);
 
   const { user, setUser } = useContext(UserContext);
+  const { setNotifications } = useContext(NotificationsContext);
   const router = useRouter();
 
   const navigateUrl =
@@ -34,6 +36,7 @@ const ChangePasswordScreen = () => {
 
   const updateUserContext = (password: string) => {
     setUser((prevUser) => prevUser && { ...prevUser, password });
+    setNotifications((prev) => prev + 1);
     setDone(true);
     setLoading(false);
   };

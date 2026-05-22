@@ -25,6 +25,7 @@ import {
   getSharingsByPet,
   getVeterinarians,
 } from "@/lib/sharingApi";
+import { NotificationsContext } from "@/contexts/notificationsContext";
 
 type ShareVetItem = {
   id: string;
@@ -40,6 +41,7 @@ export default function ShareProfileScreen() {
   const router = useRouter();
   const { petId } = useLocalSearchParams<{ petId?: string }>();
   const { user } = useContext(UserContext);
+  const { setNotifications } = useContext(NotificationsContext);
 
   const petIdRaw = Array.isArray(petId) ? petId[0] : petId;
 
@@ -133,7 +135,13 @@ export default function ShareProfileScreen() {
 
     try {
       if (vet.hasAccess && vet.sharingId) {
-        await deleteSharing(vet.sharingId, vet.name, vet.id, petName, user.id);
+        await deleteSharing(
+          vet.sharingId,
+          vet.name,
+          vet.id,
+          petName,
+          user.id,
+        ).then(() => setNotifications((prev) => prev + 1));
 
         setVets((current) =>
           current.map((item) =>
@@ -154,8 +162,10 @@ export default function ShareProfileScreen() {
         tutor_id: String(user.id),
         veterinario_id: String(vet.id),
         origin: "direct",
+      }).then((data) => {
+        setNotifications((prev) => prev + 1);
+        return data;
       });
-
       setVets((current) =>
         current.map((item) =>
           item.id === vet.id

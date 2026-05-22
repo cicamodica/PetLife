@@ -32,12 +32,14 @@ import {
 } from "@/lib/vetCompleteProfileApi";
 import { fetchVetProfileScreenData } from "@/lib/vetHomeData";
 import DateTimePicker from "@react-native-community/datetimepicker";
+import { NotificationsContext } from "@/contexts/notificationsContext";
 
 export default function ProfileVetScreen() {
   const router = useRouter();
   const params = useLocalSearchParams();
   const isEditing = params.isEditing === "true";
   const { user, setUser } = useContext(UserContext);
+  const { setNotifications } = useContext(NotificationsContext);
 
   const [nome, setNome] = useState("");
   const [birthDateBr, setBirthDateBr] = useState("");
@@ -49,7 +51,6 @@ export default function ProfileVetScreen() {
 
   const [initialLoading, setInitialLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [notificationCount, setNotificationCount] = useState(0);
 
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [dateObj, setDateObj] = useState(new Date());
@@ -61,7 +62,7 @@ export default function ProfileVetScreen() {
     }
     setInitialLoading(true);
     try {
-      const [form, profile] = await Promise.all([
+      const [form] = await Promise.all([
         loadVetCompleteProfile(user.id),
         fetchVetProfileScreenData(user.id),
       ]);
@@ -71,7 +72,6 @@ export default function ProfileVetScreen() {
       setCnpj(form.cnpj);
       setLogradouro(form.logradouro);
       setEnderecoId(form.enderecoId);
-      setNotificationCount(profile.notificationCount);
       setTelefone(form.telefone || "");
     } catch {
       Alert.alert(
@@ -135,7 +135,10 @@ export default function ProfileVetScreen() {
             telefone,
           },
           enderecoId,
-        );
+        ).then((data) => {
+          setNotifications((prev) => prev + 1);
+          return data;
+        });
       setEnderecoId(nextEid);
       setUser((prev) => {
         if (prev == null) return prev;

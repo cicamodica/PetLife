@@ -35,12 +35,14 @@ import {
   saveTutorCompleteProfile,
 } from "@/lib/tutorCompleteProfileApi";
 import { fetchTutorProfileScreenData } from "@/lib/tutorHomeData";
+import { NotificationsContext } from "@/contexts/notificationsContext";
 
 export default function ProfileTutorScreen() {
   const router = useRouter();
   const params = useLocalSearchParams();
   const isEditing = params.isEditing === "true";
   const { user, setUser } = useContext(UserContext);
+  const { setNotifications } = useContext(NotificationsContext);
 
   const [nome, setNome] = useState("");
   const [cpf, setCpf] = useState("");
@@ -52,7 +54,6 @@ export default function ProfileTutorScreen() {
 
   const [initialLoading, setInitialLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [notificationCount, setNotificationCount] = useState(0);
 
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [dateObj, setDateObj] = useState(new Date());
@@ -68,7 +69,7 @@ export default function ProfileTutorScreen() {
     }
     setInitialLoading(true);
     try {
-      const [form, profile] = await Promise.all([
+      const [form] = await Promise.all([
         loadTutorCompleteProfile(user.id),
         fetchTutorProfileScreenData(user.id),
       ]);
@@ -81,7 +82,6 @@ export default function ProfileTutorScreen() {
       setEnderecoId(form.enderecoId);
       setRemoteFotoUrl(form.foto_url);
       setLocalPhotoUri(null);
-      setNotificationCount(profile.notificationCount);
     } catch {
       Alert.alert(
         "Erro",
@@ -208,7 +208,10 @@ export default function ProfileTutorScreen() {
             ...(fotoUrlPayload !== undefined && { foto_url: fotoUrlPayload }),
           },
           enderecoId,
-        );
+        ).then((data) => {
+          setNotifications((prev) => prev + 1);
+          return data;
+        });
       setEnderecoId(nextEid);
       if (fotoUrlPayload !== undefined) {
         setRemoteFotoUrl(fotoUrlPayload);

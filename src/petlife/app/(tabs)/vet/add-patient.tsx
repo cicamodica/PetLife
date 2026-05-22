@@ -24,10 +24,12 @@ import { FontFamily } from "@/constants/theme";
 import { UserContext } from "@/contexts/userContext";
 import { redeemShareCode } from "@/lib/sharingApi";
 import { AddPatientCard } from "@/components/cards/AddPatientCard";
+import { NotificationsContext } from "@/contexts/notificationsContext";
 
 export default function VetAddPatientScreen() {
   const router = useRouter();
   const { user } = useContext(UserContext);
+  const { setNotifications } = useContext(NotificationsContext);
   const [permission, requestPermission] = useCameraPermissions();
 
   const [code, setCode] = useState("");
@@ -63,6 +65,7 @@ export default function VetAddPatientScreen() {
           "Esse pet já estava compartilhado com você.",
         );
       } else {
+        setNotifications((prev) => prev + 1);
         Alert.alert(
           "Perfil vinculado",
           "O perfil do pet foi vinculado ao seu acesso com sucesso.",

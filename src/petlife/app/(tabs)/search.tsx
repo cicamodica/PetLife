@@ -8,8 +8,6 @@ import {
   ImageSourcePropType,
   Alert,
   Modal,
-  Pressable,
-  ActivityIndicator,
 } from "react-native";
 import { Search } from "@/lib/lucide";
 import { HomeHeader } from "@/components/home-header";
@@ -18,7 +16,6 @@ import { VetCard } from "@/components/cards/VetCard";
 import { Button } from "@/components/ui/button";
 import { Colors, Radius, Spacing, Typography } from "@/constants/theme";
 import { FontFamily } from "@/constants/theme";
-import { useLocalSearchParams } from "expo-router";
 import { useFocusEffect } from "@react-navigation/native";
 import { UserContext } from "@/contexts/userContext";
 import {
@@ -32,6 +29,7 @@ import {
   type PetRecord,
   type SharingRecord,
 } from "@/lib/sharingApi";
+import { NotificationsContext } from "@/contexts/notificationsContext";
 
 type Veterinarian = {
   id: string;
@@ -45,8 +43,8 @@ type Veterinarian = {
 };
 
 export default function SearchScreen() {
-  const { petId } = useLocalSearchParams<{ petId?: string }>();
   const { user } = useContext(UserContext);
+  const { setNotifications } = useContext(NotificationsContext);
 
   const [searchQuery, setSearchQuery] = useState("");
   const [veterinarians, setVeterinarians] = useState<Veterinarian[]>([]);
@@ -176,7 +174,9 @@ export default function SearchScreen() {
           selectedVet.id,
           pet.nome,
           user.id,
-        );
+        ).then(() => {
+          setNotifications((prev) => prev + 1);
+        });
 
         Alert.alert(
           "Sucesso",
@@ -189,6 +189,8 @@ export default function SearchScreen() {
           pet_id: String(pet.id),
           tutor_id: String(user.id),
           veterinario_id: String(selectedVet.id),
+        }).then(() => {
+          setNotifications((prev) => prev + 1);
         });
 
         Alert.alert(
@@ -249,7 +251,7 @@ export default function SearchScreen() {
             <Text style={styles.resultsTitle}>
               {filteredVets.length} veterinários encontrados
             </Text>
-
+            {loading && <Text>...</Text>}
             {filteredVets.length > 0 ? (
               <View>
                 {filteredVets.map((vet) => (
