@@ -44,6 +44,7 @@ const NotificationItem = ({
   const Icone = config.icon;
 
   const handleClick = () => {
+    if (lida === true) return;
     const base = getJsonServerBaseUrl();
     fetch(`${base}/notificacoes/${id}`, {
       method: "PATCH",
