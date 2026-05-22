@@ -202,6 +202,8 @@ const styles = StyleSheet.create({
     marginLeft: Spacing.sm,
   },
   lixeira: {
+    borderColor: Colors.borderStrong,
+    borderWidth: 1,
     width: 35,
     height: 35,
     borderRadius: Radius.md,
