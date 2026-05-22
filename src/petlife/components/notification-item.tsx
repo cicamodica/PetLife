@@ -7,9 +7,17 @@ import {
   Typography,
 } from "@/constants/theme";
 import { getJsonServerBaseUrl } from "@/lib/jsonServerBaseUrl";
-import { PawPrint, Settings, Stethoscope } from "lucide-react-native";
+import { Background } from "@react-navigation/elements";
+import { PawPrint, Settings, Stethoscope, Trash2 } from "lucide-react-native";
 import { useState } from "react";
-import { StyleSheet, TouchableOpacity, View, Text } from "react-native";
+import {
+  StyleSheet,
+  TouchableOpacity,
+  View,
+  Text,
+  Button,
+  Pressable,
+} from "react-native";
 
 interface NotificationItemProps {
   id: string;
@@ -35,17 +43,19 @@ const NotificationItem = ({
   tipo,
 }: NotificationItemProps) => {
   const [isRead, setIsRead] = useState(lida);
+  const [showDelete, setShowDelete] = useState(false);
+  const [deleted, setDeleted] = useState(false);
 
   const formatarData = (data: number) => {
     return new Date(data * 1000).toLocaleDateString("pt-BR");
   };
+  const base = getJsonServerBaseUrl();
 
   const config = ICONS_TYPES[tipo];
   const Icone = config.icon;
 
   const handleClick = () => {
     if (lida === true) return;
-    const base = getJsonServerBaseUrl();
     fetch(`${base}/notificacoes/${id}`, {
       method: "PATCH",
       headers: {
@@ -54,18 +64,50 @@ const NotificationItem = ({
       body: JSON.stringify({
         lida: true,
       }),
-    }).then((res) => {
-      if (res.ok) {
-        setIsRead(true);
-      }
-      if (!res.ok) {
-        throw new Error(`notificationItem >>>>> HTTP: ${res.status}`);
-      }
-    });
+    })
+      .then((res) => {
+        if (res.ok) {
+          setIsRead(true);
+        }
+        if (!res.ok) {
+          throw new Error(
+            `notificationItem >>>>> handleClick >>>>> HTTP: ${res.status}`,
+          );
+        }
+      })
+      .catch((error) =>
+        console.error("notificationItem >>>>> handleClick >>>>> ", error),
+      );
   };
+
+  const handleLongClick = () => {
+    setShowDelete((prevState) => !prevState);
+  };
+
+  const handleDelete = () => {
+    fetch(`${base}/notificacoes/${id}`, {
+      method: "DELETE",
+    })
+      .then((res) => {
+        if (res.ok) {
+          setDeleted(true);
+        }
+        if (!res.ok) {
+          throw new Error(
+            `notificationItem >>>>> handleDelete >>>>> HTTP: ${res.status}`,
+          );
+        }
+      })
+      .catch((error) =>
+        console.error("notificationItem >>>>> handleDelete >>>>> ", error),
+      );
+  };
+
+  if (deleted) return null;
 
   return (
     <TouchableOpacity
+      onLongPress={handleLongClick}
       onPress={handleClick}
       key={id}
       style={[styles.card, !isRead && styles.cardNaoLida]}
@@ -87,7 +129,12 @@ const NotificationItem = ({
       </View>
 
       {/* bolinha laranja para não lidas */}
-      {!isRead && <View style={styles.bolinha} />}
+      {!isRead && !showDelete && <View style={styles.bolinha} />}
+      {showDelete && (
+        <Pressable style={styles.lixeira} onPress={handleDelete}>
+          <Trash2 size={22} color={Colors.white} />
+        </Pressable>
+      )}
     </TouchableOpacity>
   );
 };
@@ -153,6 +200,15 @@ const styles = StyleSheet.create({
     borderRadius: Radius.pill,
     backgroundColor: Colors.orangeMedium,
     marginLeft: Spacing.sm,
+  },
+  lixeira: {
+    width: 35,
+    height: 35,
+    borderRadius: Radius.md,
+    backgroundColor: Colors.danger,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
   },
 });
 
