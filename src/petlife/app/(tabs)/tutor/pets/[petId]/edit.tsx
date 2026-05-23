@@ -26,6 +26,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { NotificationsContext } from "@/contexts/notificationsContext";
+import { HomeHeader } from "@/components/home-header";
 
 export default function EditPetScreen() {
   const router = useRouter();
@@ -268,25 +269,7 @@ export default function EditPetScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       <SafeAreaView style={styles.safe} edges={["top"]}>
         <View style={styles.topHeader}>
-          <View style={styles.logoRow}>
-            <View style={styles.logoCircle}>
-              <Heart
-                size={22}
-                color={Colors.orangeMedium}
-                fill={Colors.orangeMedium}
-              />
-            </View>
-            <View style={styles.logoTextRow}>
-              <Text style={styles.logoPet}>Pet </Text>
-              <Text style={styles.logoLife}>Life</Text>
-            </View>
-          </View>
-          <Pressable style={styles.bellWrap} hitSlop={12}>
-            <Bell size={26} color="#374151" strokeWidth={2} />
-            <View style={styles.badge}>
-              <Text style={styles.badgeText}>4</Text>
-            </View>
-          </Pressable>
+          <HomeHeader />
         </View>
 
         <Pressable
@@ -487,13 +470,7 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
   topHeader: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
     paddingHorizontal: 20,
-    paddingTop: 4,
-    paddingBottom: 8,
-    backgroundColor: "#fff",
   },
   logoRow: {
     flexDirection: "row",
