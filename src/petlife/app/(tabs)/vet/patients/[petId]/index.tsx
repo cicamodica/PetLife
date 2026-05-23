@@ -3,19 +3,17 @@ import { PetInfoCard } from "@/components/pet-profile/pet-info-card";
 import {
   PetQuickActions,
   type PetQuickActionItem,
-} from '@/components/pet-profile/pet-quick-actions';
-import { PetProfileHero } from '@/components/pet-profile/pet-profile-hero';
-import { PetSegmentTabs } from '@/components/pet-profile/pet-segment-tabs';
-import { Colors } from '@/constants/theme';
-import { UserContext } from '@/contexts/userContext';
-import { type PetProfile } from '@/data/pets';
-import {
-  fetchPetProfileDetailForVet,
-} from '@/lib/tutorHomeData';
-import { useFocusEffect } from '@react-navigation/native';
-import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
-import { BookOpen, FileText, Pill, Syringe } from '@/lib/lucide';
-import { useCallback, useContext, useState } from 'react';
+} from "@/components/pet-profile/pet-quick-actions";
+import { PetProfileHero } from "@/components/pet-profile/pet-profile-hero";
+import { PetSegmentTabs } from "@/components/pet-profile/pet-segment-tabs";
+import { Colors } from "@/constants/theme";
+import { UserContext } from "@/contexts/userContext";
+import { type PetProfile } from "@/data/pets";
+import { fetchPetProfileDetailForVet } from "@/lib/tutorHomeData";
+import { useFocusEffect } from "@react-navigation/native";
+import { useLocalSearchParams, useRouter, Stack } from "expo-router";
+import { BookOpen, FileText, Pill, Syringe } from "@/lib/lucide";
+import { useCallback, useContext, useState } from "react";
 import {
   ActivityIndicator,
   Pressable,
@@ -383,31 +381,23 @@ const styles = StyleSheet.create({
     height: 38,
     borderRadius: 13,
     backgroundColor: Colors.blueMedium,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   medicinesIconBadge: {
     width: 38,
     height: 38,
     borderRadius: 13,
     backgroundColor: Colors.pinkMedium,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  historyIconBadge: {
-    width: 38,
-    height: 38,
-    borderRadius: 13,
-    backgroundColor: Colors.orangeMedium,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   diaryIconBadge: {
     width: 38,
     height: 38,
     borderRadius: 13,
     backgroundColor: Colors.purpleMedium,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
 });
