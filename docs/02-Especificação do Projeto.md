@@ -217,8 +217,7 @@ As tabelas que se seguem apresentam os requisitos funcionais e não funcionais q
 | RNF-01 | O sistema deve ser compatível com as versões Android 10 ou superior e iOS 15 ou superior. | ALTA |
 | RNF-02 | O sistema deve garantir uma disponibilidade de 99,9% (tempo de atividade), com exceção de períodos de manutenção programada. | ALTA |
 | RNF-03 | O tempo de carregamento das telas e as transições entre elas devem ocorrer em até 2 segundos. | MÉDIA |
-| RNF-04 | O sistema deve permitir que o usuário escolha entre os temas claro e escuro (Dark Mode) e ajuste o tamanho da fonte, visando o conforto visual e a customização pessoal. | BAIXA |
-| RNF-05 | O sistema deve proteger os dados dos usuários por meio de criptografia, uso de protocolo seguro (TLS) na transmissão de informações e autenticação multifator (MFA), garantindo conformidade com a LGPD. | BAIXA 
+| RNF-04 | O sistema deve proteger os dados dos usuários por meio de criptografia, uso de protocolo seguro (TLS) na transmissão de informações e autenticação multifator (MFA), garantindo conformidade com a LGPD. | BAIXA 
 
 ## Restrições
 
