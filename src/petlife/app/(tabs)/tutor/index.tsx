@@ -18,6 +18,7 @@ import {
   AlertCircle,
   ChevronRight,
   FileText,
+  Plus,
 } from '@/lib/lucide';
 import { useCallback, useContext, useState } from 'react';
 import {
@@ -138,9 +139,32 @@ export default function TutorHomeScreen() {
         ) : null}
 
         {!loading && !error && !featuredPet ? (
-          <Text style={styles.emptyHint}>
-            Nenhum pet cadastrado. Adicione um pet para ver o resumo aqui.
-          </Text>
+          <Pressable
+            onPress={() => router.push('/tutor/pets/add-pet')}
+            accessibilityRole="button"
+            accessibilityLabel="Adicionar primeiro pet"
+          >
+            <LinearGradient
+              colors={[
+                Colors.orangeMedium,
+                Colors.pinkMedium,
+                Colors.blueMedium,
+              ]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={styles.petCard}
+            >
+              <View style={styles.emptyPetCardIcon}>
+                <Plus size={40} color="#fff" strokeWidth={2.5} />
+              </View>
+              <View style={styles.petInfo}>
+                <Text style={styles.petName}>Adicionar primeiro pet</Text>
+                <Text style={styles.petLine}>
+                  Toque para cadastrar e ver o resumo aqui.
+                </Text>
+              </View>
+            </LinearGradient>
+          </Pressable>
         ) : null}
 
         <View style={styles.sectionHeader}>
@@ -225,11 +249,13 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     alignItems: 'center',
   },
-  emptyHint: {
-    fontFamily: FontFamily.body,
-    color: '#6b7280',
-    marginBottom: 20,
-    fontSize: 15,
+  emptyPetCardIcon: {
+    width: 100,
+    height: 100,
+    borderRadius: 50,
+    backgroundColor: 'rgba(255,255,255,0.25)',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   subtle: {
     fontFamily: FontFamily.body,
