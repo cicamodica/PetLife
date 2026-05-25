@@ -1,7 +1,9 @@
 import { MyPetsSection } from '@/components/my-pets-section';
 import { HomeHeader } from '@/components/home-header';
+import { ErrorRetry } from '@/components/state/error-retry';
 import { Colors, FontFamily } from '@/constants/theme';
 import { UserContext } from '@/contexts/userContext';
+import { useFocusedReload } from '@/hooks/use-focused-reload';
 import {
   fetchTutorHomeData,
   type FeaturedPetHome,
@@ -11,19 +13,13 @@ import {
 import type { MyPetItem } from '@/data/pets';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Image } from 'expo-image';
-import { useFocusEffect } from '@react-navigation/native';
 import { useRouter } from "expo-router";
 import {
   AlertCircle,
   ChevronRight,
   FileText,
 } from '@/lib/lucide';
-import {
-  useCallback,
-  useContext,
-  useRef,
-  useState,
-} from 'react';
+import { useCallback, useContext, useState } from 'react';
 import {
   ActivityIndicator,
   Pressable,
@@ -44,9 +40,6 @@ export default function TutorHomeScreen() {
   const [alerts, setAlerts] = useState<HomeAlert[]>([]);
   const [vetUpdates, setVetUpdates] = useState<HomeVetUpdate[]>([]);
   const [myPets, setMyPets] = useState<MyPetItem[]>([]);
-
-  const lastUserIdRef = useRef<string | undefined>(undefined);
-  const skipSpinnerNextRef = useRef(false);
 
   const load = useCallback(
     async (options?: { showSpinner?: boolean }) => {
@@ -80,17 +73,7 @@ export default function TutorHomeScreen() {
     [user?.id],
   );
 
-  useFocusEffect(
-    useCallback(() => {
-      if (lastUserIdRef.current !== user?.id) {
-        lastUserIdRef.current = user?.id;
-        skipSpinnerNextRef.current = false;
-      }
-      const showSpinner = !skipSpinnerNextRef.current;
-      skipSpinnerNextRef.current = true;
-      void load({ showSpinner });
-    }, [load]),
-  );
+  useFocusedReload(load, user?.id);
 
   return (
     <SafeAreaView style={styles.safe} edges={["top"]}>
@@ -108,12 +91,11 @@ export default function TutorHomeScreen() {
         ) : null}
 
         {error ? (
-          <View style={styles.errorBox}>
-            <Text style={styles.errorText}>{error}</Text>
-            <Pressable onPress={() => load({ showSpinner: true })} style={styles.retryBtn}>
-              <Text style={styles.retryText}>Tentar novamente</Text>
-            </Pressable>
-          </View>
+          <ErrorRetry
+            message={error}
+            onRetry={() => load({ showSpinner: true })}
+            variant="inline"
+          />
         ) : null}
 
         {!loading && !error && featuredPet ? (
@@ -242,29 +224,6 @@ const styles = StyleSheet.create({
   centered: {
     paddingVertical: 16,
     alignItems: 'center',
-  },
-  errorBox: {
-    marginBottom: 16,
-    padding: 12,
-    backgroundColor: '#fef2f2',
-    borderRadius: 12,
-  },
-  errorText: {
-    fontFamily: FontFamily.body,
-    color: '#b91c1c',
-    marginBottom: 8,
-  },
-  retryBtn: {
-    alignSelf: 'flex-start',
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    backgroundColor: Colors.orangeMedium,
-    borderRadius: 8,
-  },
-  retryText: {
-    fontFamily: FontFamily.secondary,
-    color: '#fff',
-    fontWeight: '600',
   },
   emptyHint: {
     fontFamily: FontFamily.body,

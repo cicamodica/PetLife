@@ -1,4 +1,4 @@
-import React, { useCallback, useContext, useRef, useState } from "react";
+import React, { useCallback, useContext, useState } from "react";
 import {
   ActivityIndicator,
   StyleSheet,
@@ -13,7 +13,7 @@ import { Image } from "expo-image";
 import { StatusBar } from "expo-status-bar";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
-import { useFocusEffect } from "@react-navigation/native";
+import { useFocusedReload } from "@/hooks/use-focused-reload";
 
 import {
   Colors,
@@ -60,9 +60,6 @@ export default function ProfileScreen() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
 
-  const lastUserIdRef = useRef<string | undefined>(undefined);
-  const skipSpinnerNextRef = useRef(false);
-
   const load = useCallback(
     async (options?: { showSpinner?: boolean }) => {
       if (!user?.id) {
@@ -108,17 +105,7 @@ export default function ProfileScreen() {
     router.replace("/");
   };
 
-  useFocusEffect(
-    useCallback(() => {
-      if (lastUserIdRef.current !== user?.id) {
-        lastUserIdRef.current = user?.id;
-        skipSpinnerNextRef.current = false;
-      }
-      const showSpinner = !skipSpinnerNextRef.current;
-      skipSpinnerNextRef.current = true;
-      void load({ showSpinner });
-    }, [load]),
-  );
+  useFocusedReload(load, user?.id);
 
   return (
     <>
@@ -214,7 +201,7 @@ export default function ProfileScreen() {
               />
               <ActionButton
                 title="Alterar senha"
-                icon="trash"
+                icon="key"
                 variant="outline"
                 iconColor={Colors.danger}
                 onPress={() =>

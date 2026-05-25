@@ -1,12 +1,12 @@
 import { PatientCard } from '@/components/patient-card';
 import { Colors } from '@/constants/theme';
 import { UserContext } from '@/contexts/userContext';
+import { useFocusedReload } from '@/hooks/use-focused-reload';
 import { fetchTutorPetsList, type TutorPetListRow } from '@/lib/tutorHomeData';
 import { Plus, Heart } from "@/lib/lucide";
 import { LinearGradient } from 'expo-linear-gradient';
-import { useFocusEffect } from '@react-navigation/native';
 import { useRouter } from "expo-router";
-import { useCallback, useContext, useRef, useState } from "react";
+import { useCallback, useContext, useState } from "react";
 import {
   ActivityIndicator,
   Pressable,
@@ -24,9 +24,6 @@ export default function TutorPets() {
   const [pets, setPets] = useState<TutorPetListRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
-  const lastUserIdRef = useRef<string | undefined>(undefined);
-  const skipSpinnerNextRef = useRef(false);
 
   const load = useCallback(
     async (options?: { showSpinner?: boolean }) => {
@@ -52,17 +49,7 @@ export default function TutorPets() {
     [user?.id],
   );
 
-  useFocusEffect(
-    useCallback(() => {
-      if (lastUserIdRef.current !== user?.id) {
-        lastUserIdRef.current = user?.id;
-        skipSpinnerNextRef.current = false;
-      }
-      const showSpinner = !skipSpinnerNextRef.current;
-      skipSpinnerNextRef.current = true;
-      void load({ showSpinner });
-    }, [load]),
-  );
+  useFocusedReload(load, user?.id);
 
   const tutorName = user?.name ?? 'Tutor';
 

@@ -1,8 +1,10 @@
 import { HomeHeader } from '@/components/home-header';
 import { PetInfoCard } from '@/components/pet-profile/pet-info-card';
+import { PetNotFoundView } from '@/components/pet-profile/pet-not-found-view';
 import { PetProfileQuickActions } from '@/components/pet-profile/pet-profile-quick-actions';
 import { PetProfileHero } from '@/components/pet-profile/pet-profile-hero';
 import { PetSegmentTabs } from '@/components/pet-profile/pet-segment-tabs';
+import { LoadingFullscreen } from '@/components/state/loading-fullscreen';
 import { Colors } from '@/constants/theme';
 import { UserContext } from '@/contexts/userContext';
 import { type PetProfile } from '@/data/pets';
@@ -12,14 +14,7 @@ import {
 import { useFocusEffect } from '@react-navigation/native';
 import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
 import { useCallback, useContext, useState } from 'react';
-import {
-  ActivityIndicator,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 type VetSegment = 'overview' | 'history';
@@ -71,24 +66,16 @@ export default function VetPetProfileScreen() {
 
   if (loading) {
     return (
-      <SafeAreaView style={styles.safe} edges={['top']}>
-        <View style={styles.loadingWrap}>
-          <ActivityIndicator size="large" color={Colors.blueMedium} />
-        </View>
-      </SafeAreaView>
+      <LoadingFullscreen
+        color={Colors.blueMedium}
+        background="#eef2f7"
+      />
     );
   }
 
   if (!pet) {
     return (
-      <SafeAreaView style={styles.safe} edges={['top']}>
-        <View style={styles.missingWrap}>
-          <Text style={styles.missingTitle}>Pet não encontrado</Text>
-          <Pressable style={styles.missingButton} onPress={goToVetHome}>
-            <Text style={styles.missingButtonText}>Voltar</Text>
-          </Pressable>
-        </View>
-      </SafeAreaView>
+      <PetNotFoundView onBack={goToVetHome} background="#eef2f7" />
     );
   }
 
@@ -215,31 +202,6 @@ const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: '#eef2f7' },
   scroll: { flex: 1 },
   scrollContent: { paddingHorizontal: 20, paddingBottom: 32 },
-  loadingWrap: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 24,
-  },
-  missingWrap: {
-    flex: 1,
-    padding: 24,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  missingTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: '#111',
-    marginBottom: 16,
-  },
-  missingButton: {
-    backgroundColor: Colors.blueMedium,
-    paddingVertical: 12,
-    paddingHorizontal: 24,
-    borderRadius: 12,
-  },
-  missingButtonText: { color: '#fff', fontSize: 16, fontWeight: '700' },
   placeholderText: { fontSize: 14, color: '#374151', lineHeight: 22 },
   counterBadge: {
     position: 'absolute',
