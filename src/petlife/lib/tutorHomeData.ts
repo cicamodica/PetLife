@@ -129,6 +129,27 @@ function formatDateTimePt(iso: string): string {
   });
 }
 
+function isInCurrentWeek(value: string | null | undefined): boolean {
+  if (!value) return false;
+  const d = new Date(value);
+  const ms = d.getTime();
+  if (Number.isNaN(ms)) return false;
+
+  // Semana corrente: segunda-feira 00:00 até antes da próxima segunda.
+  const now = new Date();
+  const day = now.getDay(); // 0=dom .. 6=sab
+  const offsetToMonday = (day + 6) % 7;
+
+  const start = new Date(now);
+  start.setHours(0, 0, 0, 0);
+  start.setDate(start.getDate() - offsetToMonday);
+
+  const end = new Date(start);
+  end.setDate(end.getDate() + 7);
+
+  return ms >= start.getTime() && ms < end.getTime();
+}
+
 function ageLabelFromBirth(iso: string | null | undefined): string {
   if (!iso) return "";
   const birth = new Date(iso);
@@ -430,7 +451,11 @@ export async function fetchTutorHomeData(tutorId: string): Promise<{
   const alerts: HomeAlert[] = [];
 
   for (const v of vacinas) {
-    if (v.alerta_reforco && v.data_proxima_dose) {
+    if (
+      v.alerta_reforco &&
+      v.data_proxima_dose &&
+      isInCurrentWeek(v.data_proxima_dose)
+    ) {
       alerts.push({
         id: `vac-${nid(v.id)}`,
         pet: petName(nid(v.pet_id)),
@@ -456,6 +481,7 @@ export async function fetchTutorHomeData(tutorId: string): Promise<{
   }
 
   for (const r of rotina) {
+    if (!isInCurrentWeek(r.data_hora)) continue;
     alerts.push({
       id: `rot-${nid(r.id)}`,
       pet: petName(nid(r.pet_id)),
@@ -513,8 +539,14 @@ export async function fetchTutorHomeData(tutorId: string): Promise<{
     });
   }
 
-  vetRows.sort((a, b) => b.sortMs - a.sortMs);
-  const vetUpdates: HomeVetUpdate[] = vetRows.slice(0, 8).map((row) => ({
+  // Limitar atualizações do veterinário aos últimos 3 meses.
+  const threeMonthsAgo = new Date();
+  threeMonthsAgo.setMonth(threeMonthsAgo.getMonth() - 3);
+  const threeMonthsAgoMs = threeMonthsAgo.getTime();
+
+  const recentVetRows = vetRows.filter((r) => r.sortMs >= threeMonthsAgoMs);
+  recentVetRows.sort((a, b) => b.sortMs - a.sortMs);
+  const vetUpdates: HomeVetUpdate[] = recentVetRows.slice(0, 8).map((row) => ({
     id: row.id,
     pet: row.pet,
     description: row.description,
