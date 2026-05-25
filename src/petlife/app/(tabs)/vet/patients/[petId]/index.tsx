@@ -1,9 +1,6 @@
 import { HomeHeader } from '@/components/home-header';
 import { PetInfoCard } from '@/components/pet-profile/pet-info-card';
-import {
-  PetQuickActions,
-  type PetQuickActionItem,
-} from '@/components/pet-profile/pet-quick-actions';
+import { PetProfileQuickActions } from '@/components/pet-profile/pet-profile-quick-actions';
 import { PetProfileHero } from '@/components/pet-profile/pet-profile-hero';
 import { PetSegmentTabs } from '@/components/pet-profile/pet-segment-tabs';
 import { Colors } from '@/constants/theme';
@@ -14,7 +11,6 @@ import {
 } from '@/lib/tutorHomeData';
 import { useFocusEffect } from '@react-navigation/native';
 import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
-import { BookOpen, FileText, Pill, Syringe } from '@/lib/lucide';
 import { useCallback, useContext, useState } from 'react';
 import {
   ActivityIndicator,
@@ -113,68 +109,6 @@ export default function VetPetProfileScreen() {
   const vaccineRows: VaccineRow[] =
     pet.vaccineList != null ? [...pet.vaccineList] : staticVaccineRows;
 
-  const quickActions: PetQuickActionItem[] = [
-    {
-      id: "vaccines",
-      label: "Vacinas",
-      icon: (
-        <View style={styles.vaccinesIconBadge}>
-          <Syringe size={20} color={Colors.white} strokeWidth={2} />
-        </View>
-      ),
-      badgeColor: "blue",
-      onPress: () =>
-        router.push({
-          pathname: "/shared/pets/[petId]/vaccines/vaccines",
-          params: { petId: petIdParam },
-        }),
-    },
-    {
-      id: "medicines",
-      label: "Remédios",
-      icon: (
-        <View style={styles.medicinesIconBadge}>
-          <Pill size={20} color={Colors.white} strokeWidth={2} />
-        </View>
-      ),
-      badgeColor: "pink",
-      onPress: () =>
-        router.push({
-          pathname: "/shared/pets/[petId]/treatments/treatments",
-          params: { petId: petIdParam },
-        }),
-    },
-    {
-      id: "history",
-      label: "Histórico",
-      icon: (
-        <View style={styles.historyIconBadge}>
-          <FileText size={20} color={Colors.white} strokeWidth={2} />
-        </View>
-      ),
-      onPress: () =>
-        router.push({
-          pathname: "/shared/pets/[petId]/clinical-history/clinical-history",
-          params: { petId: petIdParam },
-        }),
-    },
-    {
-      id: "diary",
-      label: "Diário",
-      icon: (
-        <View style={styles.diaryIconBadge}>
-          <BookOpen size={20} color={Colors.white} strokeWidth={2} />
-        </View>
-      ),
-      badgeColor: "orange",
-      onPress: () =>
-        router.push({
-          pathname: "/vet/patients/[petId]/diary/patient-diary",
-          params: { petId: petIdParam },
-        }),
-    },
-  ];
-
   return (
     <>
       <Stack.Screen options={{ headerShown: false }} />
@@ -195,7 +129,7 @@ export default function VetPetProfileScreen() {
             onBack={goToVetHome}
           />
 
-          <PetQuickActions items={quickActions} />
+          <PetProfileQuickActions petId={petIdParam} variant="vet" />
 
           <PetSegmentTabs<VetSegment>
             activeKey={segment}
@@ -364,37 +298,5 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: '#111827',
     fontWeight: '500',
-  },
-  vaccinesIconBadge: {
-    width: 38,
-    height: 38,
-    borderRadius: 13,
-    backgroundColor: Colors.blueMedium,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  medicinesIconBadge: {
-    width: 38,
-    height: 38,
-    borderRadius: 13,
-    backgroundColor: Colors.pinkMedium,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  historyIconBadge: {
-    width: 38,
-    height: 38,
-    borderRadius: 13,
-    backgroundColor: Colors.orangeMedium,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  diaryIconBadge: {
-    width: 38,
-    height: 38,
-    borderRadius: 13,
-    backgroundColor: Colors.purpleMedium,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
 });

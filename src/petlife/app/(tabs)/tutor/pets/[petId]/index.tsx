@@ -1,9 +1,6 @@
 import { HomeHeader } from '@/components/home-header';
 import { PetInfoCard } from '@/components/pet-profile/pet-info-card';
-import {
-  PetQuickActions,
-  type PetQuickActionItem,
-} from '@/components/pet-profile/pet-quick-actions';
+import { PetProfileQuickActions } from '@/components/pet-profile/pet-profile-quick-actions';
 import { PetProfileHero } from '@/components/pet-profile/pet-profile-hero';
 import { PetSegmentTabs } from '@/components/pet-profile/pet-segment-tabs';
 import { Colors, FontFamily } from '@/constants/theme';
@@ -12,15 +9,7 @@ import { type PetProfile } from "@/data/pets";
 import { deleteTutorPetCascade, fetchPetProfileDetail } from '@/lib/tutorHomeData';
 import { useFocusEffect } from '@react-navigation/native';
 import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
-import {
-  BookOpen,
-  FileText,
-  Pill,
-  Share2,
-  SquarePen,
-  Syringe,
-  Trash2,
-} from '@/lib/lucide';
+import { Share2, SquarePen, Trash2 } from '@/lib/lucide';
 import { useCallback, useContext, useState } from 'react';
 import {
   ActivityIndicator,
@@ -130,67 +119,6 @@ export default function TutorPetProfileScreen() {
 
   const petIdParam = String(pet.id);
 
-  const quickActions: PetQuickActionItem[] = [
-    {
-      id: "vaccines",
-      label: "Vacinas",
-      icon: (
-        <View style={styles.vaccinesIconBadge}>
-          <Syringe size={20} color={Colors.white} strokeWidth={2} />
-        </View>
-      ),
-      badgeColor: "blue",
-      onPress: () =>
-        router.push({
-          pathname: "/shared/pets/[petId]/vaccines/vaccines",
-          params: { petId: petIdParam },
-        }),
-    },
-    {
-      id: "medicines",
-      label: "Remédios",
-      icon: (
-        <View style={styles.medicinesIconBadge}>
-          <Pill size={20} color={Colors.white} strokeWidth={2} />
-        </View>
-      ),
-      badgeColor: "pink",
-      onPress: () =>
-        router.push({
-          pathname: "/shared/pets/[petId]/treatments/treatments",
-          params: { petId: petIdParam },
-        }),
-    },
-    {
-      id: "history",
-      label: "Histórico",
-      icon: (
-        <View style={styles.historyIconBadge}>
-          <FileText size={20} color={Colors.white} strokeWidth={2} />
-        </View>
-      ),
-      onPress: () =>
-        router.push({
-          pathname: "/shared/pets/[petId]/clinical-history/clinical-history",
-          params: { petId: petIdParam },
-        }),
-    },
-    {
-      id: "diary",
-      label: "Diário",
-      icon: (
-        <View style={styles.diaryIconBadge}>
-          <BookOpen size={20} color={Colors.white} strokeWidth={2} />
-        </View>
-      ),
-      onPress: () =>
-        router.push({
-          pathname: "/shared/pets/[petId]/pet-diary/pet-diary",
-          params: { petId: petIdParam },
-        }),
-    },
-  ];
-
   return (
     <>
     <Stack.Screen options={{ headerShown: false }} />
@@ -225,7 +153,7 @@ export default function TutorPetProfileScreen() {
           ]}
         />
 
-        <PetQuickActions items={quickActions} />
+        <PetProfileQuickActions petId={petIdParam} variant="tutor" />
 
         <PetSegmentTabs<TutorSegment>
           activeKey={segment}
@@ -345,37 +273,5 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: "#374151",
     lineHeight: 22,
-  },
-  vaccinesIconBadge: {
-    width: 38,
-    height: 38,
-    borderRadius: 13,
-    backgroundColor: Colors.blueMedium,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  medicinesIconBadge: {
-    width: 38,
-    height: 38,
-    borderRadius: 13,
-    backgroundColor: Colors.pinkMedium,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  historyIconBadge: {
-    width: 38,
-    height: 38,
-    borderRadius: 13,
-    backgroundColor: Colors.orangeMedium,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  diaryIconBadge: {
-    width: 38,
-    height: 38,
-    borderRadius: 13,
-    backgroundColor: Colors.purpleMedium,
-    alignItems: "center",
-    justifyContent: "center",
   },
 });
