@@ -1,29 +1,25 @@
-import { Colors } from '@/constants/theme';
 import { HomeHeader } from '@/components/home-header';
+import { PetFormActions } from '@/components/pet-form/pet-form-actions';
+import {
+  PetFormFields,
+  type PetFormFieldsValues,
+} from '@/components/pet-form/pet-form-fields';
+import { PetPhotoPicker } from '@/components/pet-form/pet-photo-picker';
 import { UserContext } from '@/contexts/userContext';
 import { getJsonServerBaseUrl } from '@/lib/jsonServerBaseUrl';
-import { parseIdadeToDataNascimento, parsePesoKg } from "@/lib/petFormParse";
-import { uploadImageToCloudinary } from "@/lib/cloudinary";
+import { parseIdadeToDataNascimento, parsePesoKg } from '@/lib/petFormParse';
+import { uploadImageToCloudinary } from '@/lib/cloudinary';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Image } from "expo-image";
-import * as ImagePicker from "expo-image-picker";
 import { useRouter, Stack } from 'expo-router';
+import { ChevronLeft } from '@/lib/lucide';
+import { useCallback, useContext, useState } from 'react';
 import {
-  ChevronLeft,
-  Upload,
-} from '@/lib/lucide';
-import { useContext, useState } from 'react';
-import {
-  ActivityIndicator,
-  Alert,
-  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
   Text,
-  TextInput,
   View,
-} from "react-native";
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function AddPetScreen() {
@@ -46,48 +42,40 @@ export default function AddPetScreen() {
   const canSubmit =
     nome.trim().length > 0 && especie.trim().length > 0 && !isBusy;
 
-  const pickFromLibrary = async () => {
-    const perm = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!perm.granted) {
-      setError("Permita o acesso às fotos nas configurações do dispositivo.");
-      return;
-    }
-    const r = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ["images"],
-      allowsEditing: true,
-      aspect: [1, 1],
-      quality: 0.8,
-    });
-    if (!r.canceled) {
-      setLocalPhoto(r.assets[0].uri);
-      setError(null);
-    }
+  const formValues: PetFormFieldsValues = {
+    nome,
+    especie,
+    raca,
+    idade,
+    peso,
+    microchip,
   };
 
-  const takePhoto = async () => {
-    const perm = await ImagePicker.requestCameraPermissionsAsync();
-    if (!perm.granted) {
-      setError("Permita o acesso à câmera nas configurações do dispositivo.");
-      return;
-    }
-    const r = await ImagePicker.launchCameraAsync({
-      allowsEditing: true,
-      aspect: [1, 1],
-      quality: 0.8,
-    });
-    if (!r.canceled) {
-      setLocalPhoto(r.assets[0].uri);
-      setError(null);
-    }
-  };
-
-  const openPhotoChooser = () => {
-    Alert.alert("Foto do pet", undefined, [
-      { text: "Tirar foto", onPress: takePhoto },
-      { text: "Escolher da galeria", onPress: pickFromLibrary },
-      { text: "Cancelar", style: "cancel" },
-    ]);
-  };
+  const handleFieldChange = useCallback(
+    (field: keyof PetFormFieldsValues, value: string) => {
+      switch (field) {
+        case 'nome':
+          setNome(value);
+          break;
+        case 'especie':
+          setEspecie(value);
+          break;
+        case 'raca':
+          setRaca(value);
+          break;
+        case 'idade':
+          setIdade(value);
+          break;
+        case 'peso':
+          setPeso(value);
+          break;
+        case 'microchip':
+          setMicrochip(value);
+          break;
+      }
+    },
+    [],
+  );
 
   const submit = async () => {
     setError(null);
@@ -120,12 +108,12 @@ export default function AddPetScreen() {
       setUploading(true);
       try {
         const { secureUrl } = await uploadImageToCloudinary(localPhoto, {
-          folder: "petlife/pets",
+          folder: 'petlife/pets',
         });
         body.foto_url = secureUrl;
       } catch {
         setError(
-          "Não foi possível enviar a foto. Verifique as configurações do Cloudinary e tente novamente.",
+          'Não foi possível enviar a foto. Verifique as configurações do Cloudinary e tente novamente.',
         );
         setUploading(false);
         return;
@@ -155,15 +143,10 @@ export default function AddPetScreen() {
     }
   };
 
-  const photoBorderStyle =
-    Platform.OS === 'ios'
-      ? { borderStyle: 'dashed' as const }
-      : { borderStyle: 'solid' as const };
-
   return (
     <>
       <Stack.Screen options={{ headerShown: false }} />
-      <SafeAreaView style={styles.safe} edges={["top"]}>
+      <SafeAreaView style={styles.safe} edges={['top']}>
         <View style={styles.homeHeaderWrapper}>
           <HomeHeader notificationCount={4} />
         </View>
@@ -179,7 +162,7 @@ export default function AddPetScreen() {
         </Pressable>
 
         <LinearGradient
-          colors={["#f0f4f8", "#e8eef5", "#f5f0f8"]}
+          colors={['#f0f4f8', '#e8eef5', '#f5f0f8']}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.gradientFill}
@@ -190,145 +173,29 @@ export default function AddPetScreen() {
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
           >
-            <Pressable
-              style={[styles.photoBox, photoBorderStyle]}
-              onPress={openPhotoChooser}
-              accessibilityRole="button"
-              accessibilityLabel="Adicionar foto do pet"
-            >
-              {localPhoto ? (
-                <>
-                  <Image
-                    source={{ uri: localPhoto }}
-                    style={styles.photoPreview}
-                    contentFit="cover"
-                  />
-                  <View style={styles.photoOverlay}>
-                    <Text style={styles.photoOverlayText}>Trocar foto</Text>
-                  </View>
-                </>
-              ) : (
-                <>
-                  <Upload
-                    size={32}
-                    color={Colors.orangeMedium}
-                    strokeWidth={2}
-                  />
-                  <Text style={styles.photoLabel}>Adicionar Foto</Text>
-                </>
-              )}
-            </Pressable>
-
-            <Text style={styles.fieldLabel}>Nome do Pet</Text>
-            <TextInput
-              style={styles.inputFull}
-              placeholder="Ex: Luna"
-              placeholderTextColor="#9ca3af"
-              value={nome}
-              onChangeText={setNome}
+            <PetPhotoPicker
+              photoUri={localPhoto}
+              onPickPhoto={(uri) => {
+                setLocalPhoto(uri);
+                setError(null);
+              }}
+              onPermissionError={setError}
             />
 
-            <View style={styles.row}>
-              <View style={styles.halfCol}>
-                <Text style={styles.fieldLabel}>Espécie</Text>
-                <TextInput
-                  style={styles.inputHalf}
-                  placeholder="Ex: Cão"
-                  placeholderTextColor="#9ca3af"
-                  value={especie}
-                  onChangeText={setEspecie}
-                />
-              </View>
-              <View style={styles.halfCol}>
-                <Text style={styles.fieldLabel}>Raça</Text>
-                <TextInput
-                  style={styles.inputHalf}
-                  placeholder="Ex: Golden"
-                  placeholderTextColor="#9ca3af"
-                  value={raca}
-                  onChangeText={setRaca}
-                />
-              </View>
-            </View>
-
-            <View style={styles.row}>
-              <View style={styles.halfCol}>
-                <Text style={styles.fieldLabel}>Idade</Text>
-                <TextInput
-                  style={styles.inputHalf}
-                  placeholder="Ex: 3 anos"
-                  placeholderTextColor="#9ca3af"
-                  value={idade}
-                  onChangeText={setIdade}
-                />
-              </View>
-              <View style={styles.halfCol}>
-                <Text style={styles.fieldLabel}>Peso</Text>
-                <TextInput
-                  style={styles.inputHalf}
-                  placeholder="Ex: 28kg"
-                  placeholderTextColor="#9ca3af"
-                  value={peso}
-                  onChangeText={setPeso}
-                />
-              </View>
-            </View>
-
-            <Text style={styles.fieldLabel}>
-              Número do Microchip (opcional)
-            </Text>
-            <TextInput
-              style={styles.inputFull}
-              placeholder="Ex: 982000123456789"
-              placeholderTextColor="#9ca3af"
-              value={microchip}
-              onChangeText={setMicrochip}
-              keyboardType="numeric"
-            />
+            <PetFormFields values={formValues} onChange={handleFieldChange} />
 
             {error ? <Text style={styles.errorText}>{error}</Text> : null}
 
-            <View style={styles.actionsRow}>
-              <Pressable
-                style={({ pressed }) => [
-                  styles.cancelBtn,
-                  pressed && styles.cancelBtnPressed,
-                ]}
-                onPress={goBack}
-                accessibilityRole="button"
-                accessibilityLabel="Cancelar"
-              >
-                <Text style={styles.cancelBtnText}>Cancelar</Text>
-              </Pressable>
-              <LinearGradient
-                colors={[Colors.orangeMedium, Colors.pinkMedium]}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 0 }}
-                style={[
-                  styles.addGradient,
-                  !canSubmit && styles.addBtnDisabled,
-                ]}
-              >
-                <Pressable
-                  style={styles.addBtn}
-                  onPress={submit}
-                  disabled={!canSubmit}
-                  accessibilityRole="button"
-                  accessibilityLabel="Adicionar pet"
-                >
-                  {isBusy ? (
-                    <View style={styles.busyRow}>
-                      <ActivityIndicator color="#fff" />
-                      <Text style={styles.addBtnText}>
-                        {uploading ? "Enviando foto…" : "Salvando…"}
-                      </Text>
-                    </View>
-                  ) : (
-                    <Text style={styles.addBtnText}>Adicionar</Text>
-                  )}
-                </Pressable>
-              </LinearGradient>
-            </View>
+            <PetFormActions
+              onCancel={goBack}
+              onSubmit={submit}
+              submitLabel="Adicionar"
+              busyLabel="Salvando…"
+              uploading={uploading}
+              busy={isBusy}
+              disabled={!canSubmit}
+              submitAccessibilityLabel="Adicionar pet"
+            />
           </ScrollView>
         </LinearGradient>
       </SafeAreaView>
@@ -339,23 +206,23 @@ export default function AddPetScreen() {
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: "#fff",
+    backgroundColor: '#fff',
   },
   homeHeaderWrapper: {
     paddingHorizontal: 20,
   },
   navRow: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: 4,
     paddingHorizontal: 16,
     paddingBottom: 12,
-    backgroundColor: "#fff",
+    backgroundColor: '#fff',
   },
   navTitle: {
     fontSize: 20,
-    fontWeight: "700",
-    color: "#111",
+    fontWeight: '700',
+    color: '#111',
   },
   gradientFill: {
     flex: 1,
@@ -368,130 +235,8 @@ const styles = StyleSheet.create({
     paddingTop: 16,
     paddingBottom: 32,
   },
-  photoBox: {
-    alignSelf: "center",
-    width: 128,
-    height: 128,
-    borderRadius: 16,
-    borderWidth: 2,
-    borderColor: Colors.orangeMedium,
-    backgroundColor: "rgba(255, 255, 255, 0.7)",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 8,
-    marginBottom: 24,
-    overflow: "hidden",
-  },
-  photoPreview: {
-    position: "absolute",
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-  },
-  photoOverlay: {
-    position: "absolute",
-    bottom: 0,
-    left: 0,
-    right: 0,
-    backgroundColor: "rgba(0,0,0,0.45)",
-    paddingVertical: 8,
-    alignItems: "center",
-  },
-  photoOverlayText: {
-    color: "#fff",
-    fontSize: 13,
-    fontWeight: "600",
-  },
-  photoLabel: {
-    fontSize: 14,
-    fontWeight: "600",
-    color: Colors.orangeMedium,
-  },
-  fieldLabel: {
-    fontSize: 13,
-    fontWeight: "600",
-    color: "#374151",
-    marginBottom: 8,
-  },
-  inputFull: {
-    backgroundColor: "#fff",
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: "#e5e7eb",
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 15,
-    color: "#111",
-    marginBottom: 16,
-  },
-  row: {
-    flexDirection: "row",
-    gap: 12,
-    marginBottom: 4,
-  },
-  halfCol: {
-    flex: 1,
-  },
-  inputHalf: {
-    backgroundColor: "#fff",
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: "#e5e7eb",
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 15,
-    color: "#111",
-    marginBottom: 16,
-  },
-  actionsRow: {
-    flexDirection: "row",
-    gap: 12,
-    marginTop: 24,
-  },
-  cancelBtn: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    paddingVertical: 14,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: "#d1d5db",
-    backgroundColor: "#fff",
-  },
-  cancelBtnPressed: {
-    opacity: 0.85,
-  },
-  cancelBtnText: {
-    fontSize: 16,
-    fontWeight: "700",
-    color: "#111",
-  },
-  addGradient: {
-    flex: 1,
-    borderRadius: 14,
-    overflow: "hidden",
-  },
-  addBtn: {
-    alignItems: "center",
-    justifyContent: "center",
-    paddingVertical: 14,
-  },
-  busyRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-  },
-  addBtnText: {
-    fontSize: 16,
-    fontWeight: "700",
-    color: "#fff",
-  },
-  addBtnDisabled: {
-    opacity: 0.55,
-  },
   errorText: {
-    color: "#b91c1c",
+    color: '#b91c1c',
     fontSize: 14,
     marginBottom: 12,
     lineHeight: 20,
