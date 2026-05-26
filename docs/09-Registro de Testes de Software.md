@@ -4,14 +4,15 @@ Para cada caso de teste definido no Plano de Testes de Software, realizamos o re
 | **Caso de Teste** | **CT01 – Gerencimento de pet** |
 |:---: |:---: |
 | Requisito Associado | **RF-01** - O sistema deve permitir que os tutores cadastrem, edite e delete seus pets, incluindo informações como nome, espécie, raça, idade e histórico médico simplificado. |
-|Registro de evidência | - |
-|Responsável pelo teste | - |
+|Registro de evidência | ![Uploading WhatsApp-Video-2026-05-25-at-17.46.20.gif…]() |
+|Responsável pelo teste | Matheus Feliciano Andrade Bernardes|
 
 |   **Caso de Teste**    |                                                                                                                                  **CT02 – **                                                                                                                                   |
 | :--------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
 |  Requisito Associado   | **RF-02** - O sistema deve permitir o registro, edição e exclusão de vacinas aplicadas e agendadas, incluindo informações como tipo de vacina, data de aplicação e próximas doses. Deve também possibilitar o acompanhamento do histórico vacinal e o controle de vacinas futuras. |
 | Registro de evidência  |                                                                                                                                       -                                                                                                                                        |
-| Responsável pelo teste |                                                                                                                                       -                                                                                                                                        |
+| Responsável pelo teste |                                                                                                                                       -                          
+                                                                                                             |
 
 |   **Caso de Teste**    |                                                                                                                                                         **CT03 – **                                                                                                                                                         |
 | :--------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
@@ -40,8 +41,8 @@ Para cada caso de teste definido no Plano de Testes de Software, realizamos o re
 |   **Caso de Teste**    |                                             **CT07 – **                                              |
 | :--------------------: | :--------------------------------------------------------------------------------------------------: |
 |  Requisito Associado   | **RF-07** - O sistema deve gerenciar autenticação de usuários e permissões de acesso aos dados dos pets. |
-| Registro de evidência  |                                                  -                                                   |
-| Responsável pelo teste |                                                  -                                                   |
+| Registro de evidência  |<img width="382" height="850" alt="registrodeusuario" src="https://github.com/user-attachments/assets/8bd08d78-5d58-41ec-b96d-36d5e2dbe208" /> |
+| Responsável pelo teste |                                                 Lara Paula Silva                                                 |
 
 |   **Caso de Teste**    |                                                                                                                                                                                               **CT08 – Calendário**                                                                                                                                                                                               |
 | :--------------------: | :-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |

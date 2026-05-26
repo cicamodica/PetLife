@@ -1,20 +1,26 @@
-import { MyPetsSection } from "@/components/my-pets-section";
-import { HomeHeader } from "@/components/home-header";
-import { Colors, FontFamily } from "@/constants/theme";
-import { UserContext } from "@/contexts/userContext";
+import { MyPetsSection } from '@/components/my-pets-section';
+import { HomeHeader } from '@/components/home-header';
+import { ErrorRetry } from '@/components/state/error-retry';
+import { Colors, FontFamily } from '@/constants/theme';
+import { UserContext } from '@/contexts/userContext';
+import { useFocusedReload } from '@/hooks/use-focused-reload';
 import {
   fetchTutorHomeData,
   type FeaturedPetHome,
   type HomeAlert,
   type HomeVetUpdate,
-} from "@/lib/tutorHomeData";
-import type { MyPetItem } from "@/data/pets";
-import { LinearGradient } from "expo-linear-gradient";
-import { Image } from "expo-image";
-import { useFocusEffect } from "@react-navigation/native";
+} from '@/lib/tutorHomeData';
+import type { MyPetItem } from '@/data/pets';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Image } from 'expo-image';
 import { useRouter } from "expo-router";
-import { AlertCircle, ChevronRight, FileText } from "@/lib/lucide";
-import { useCallback, useContext, useRef, useState } from "react";
+import {
+  AlertCircle,
+  ChevronRight,
+  FileText,
+  Plus,
+} from '@/lib/lucide';
+import { useCallback, useContext, useState } from 'react';
 import {
   ActivityIndicator,
   Pressable,
@@ -35,9 +41,6 @@ export default function TutorHomeScreen() {
   const [alerts, setAlerts] = useState<HomeAlert[]>([]);
   const [vetUpdates, setVetUpdates] = useState<HomeVetUpdate[]>([]);
   const [myPets, setMyPets] = useState<MyPetItem[]>([]);
-
-  const lastUserIdRef = useRef<string | undefined>(undefined);
-  const skipSpinnerNextRef = useRef(false);
 
   const load = useCallback(
     async (options?: { showSpinner?: boolean }) => {
@@ -73,17 +76,7 @@ export default function TutorHomeScreen() {
     [user?.id],
   );
 
-  useFocusEffect(
-    useCallback(() => {
-      if (lastUserIdRef.current !== user?.id) {
-        lastUserIdRef.current = user?.id;
-        skipSpinnerNextRef.current = false;
-      }
-      const showSpinner = !skipSpinnerNextRef.current;
-      skipSpinnerNextRef.current = true;
-      void load({ showSpinner });
-    }, [load]),
-  );
+  useFocusedReload(load, user?.id);
 
   return (
     <SafeAreaView style={styles.safe} edges={["top"]}>
@@ -101,15 +94,11 @@ export default function TutorHomeScreen() {
         ) : null}
 
         {error ? (
-          <View style={styles.errorBox}>
-            <Text style={styles.errorText}>{error}</Text>
-            <Pressable
-              onPress={() => load({ showSpinner: true })}
-              style={styles.retryBtn}
-            >
-              <Text style={styles.retryText}>Tentar novamente</Text>
-            </Pressable>
-          </View>
+          <ErrorRetry
+            message={error}
+            onRetry={() => load({ showSpinner: true })}
+            variant="inline"
+          />
         ) : null}
 
         {!loading && !error && featuredPet ? (
@@ -152,9 +141,32 @@ export default function TutorHomeScreen() {
         ) : null}
 
         {!loading && !error && !featuredPet ? (
-          <Text style={styles.emptyHint}>
-            Nenhum pet cadastrado. Adicione um pet para ver o resumo aqui.
-          </Text>
+          <Pressable
+            onPress={() => router.push('/tutor/pets/add-pet')}
+            accessibilityRole="button"
+            accessibilityLabel="Adicionar primeiro pet"
+          >
+            <LinearGradient
+              colors={[
+                Colors.orangeMedium,
+                Colors.pinkMedium,
+                Colors.blueMedium,
+              ]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={styles.petCard}
+            >
+              <View style={styles.emptyPetCardIcon}>
+                <Plus size={40} color="#fff" strokeWidth={2.5} />
+              </View>
+              <View style={styles.petInfo}>
+                <Text style={styles.petName}>Adicionar primeiro pet</Text>
+                <Text style={styles.petLine}>
+                  Toque para cadastrar e ver o resumo aqui.
+                </Text>
+              </View>
+            </LinearGradient>
+          </Pressable>
         ) : null}
 
         <View style={styles.sectionHeader}>
@@ -239,34 +251,13 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     alignItems: "center",
   },
-  errorBox: {
-    marginBottom: 16,
-    padding: 12,
-    backgroundColor: "#fef2f2",
-    borderRadius: 12,
-  },
-  errorText: {
-    fontFamily: FontFamily.body,
-    color: "#b91c1c",
-    marginBottom: 8,
-  },
-  retryBtn: {
-    alignSelf: "flex-start",
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    backgroundColor: Colors.orangeMedium,
-    borderRadius: 8,
-  },
-  retryText: {
-    fontFamily: FontFamily.secondary,
-    color: "#fff",
-    fontWeight: "600",
-  },
-  emptyHint: {
-    fontFamily: FontFamily.body,
-    color: "#6b7280",
-    marginBottom: 20,
-    fontSize: 15,
+  emptyPetCardIcon: {
+    width: 100,
+    height: 100,
+    borderRadius: 50,
+    backgroundColor: 'rgba(255,255,255,0.25)',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   subtle: {
     fontFamily: FontFamily.body,

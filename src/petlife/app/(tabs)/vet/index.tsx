@@ -1,16 +1,16 @@
-import { HomeHeader } from "@/components/home-header";
-import { PatientCard } from "@/components/patient-card";
-import { Colors, FontFamily } from "@/constants/theme";
-import { UserContext } from "@/contexts/userContext";
-import { fetchVetHomeData, type VetPatientRow } from "@/lib/vetHomeData";
-import { LinearGradient } from "expo-linear-gradient";
-import { useFocusEffect } from "@react-navigation/native";
-import { useRouter } from "expo-router";
-import { Search } from "@/lib/lucide";
-import { useCallback, useContext, useMemo, useRef, useState } from "react";
+import { HomeHeader } from '@/components/home-header';
+import { PatientCard } from '@/components/patient-card';
+import { ErrorRetry } from '@/components/state/error-retry';
+import { LoadingFullscreen } from '@/components/state/loading-fullscreen';
+import { Colors, FontFamily } from '@/constants/theme';
+import { UserContext } from '@/contexts/userContext';
+import { useFocusedReload } from '@/hooks/use-focused-reload';
+import { fetchVetHomeData, type VetPatientRow } from '@/lib/vetHomeData';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useRouter } from 'expo-router';
+import { AlertCircle, Search } from '@/lib/lucide';
+import { useCallback, useContext, useMemo, useState } from 'react';
 import {
-  ActivityIndicator,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -28,9 +28,6 @@ export default function VetHomeScreen() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
-
-  const lastUserIdRef = useRef<string | undefined>(undefined);
-  const skipSpinnerNextRef = useRef(false);
 
   const load = useCallback(
     async (options?: { showSpinner?: boolean }) => {
@@ -61,17 +58,7 @@ export default function VetHomeScreen() {
     [user?.id],
   );
 
-  useFocusEffect(
-    useCallback(() => {
-      if (lastUserIdRef.current !== user?.id) {
-        lastUserIdRef.current = user?.id;
-        skipSpinnerNextRef.current = false;
-      }
-      const showSpinner = !skipSpinnerNextRef.current;
-      skipSpinnerNextRef.current = true;
-      void load({ showSpinner });
-    }, [load]),
-  );
+  useFocusedReload(load, user?.id);
 
   const filteredPatients = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -87,26 +74,21 @@ export default function VetHomeScreen() {
 
   if (loading) {
     return (
-      <SafeAreaView style={styles.safe} edges={["top"]}>
-        <View style={styles.centered}>
-          <ActivityIndicator size="large" color={Colors.blueMedium} />
-        </View>
-      </SafeAreaView>
+      <LoadingFullscreen
+        color={Colors.blueMedium}
+        background="#f8fafc"
+      />
     );
   }
 
   if (error) {
     return (
-      <SafeAreaView style={styles.safe} edges={["top"]}>
-        <View style={styles.centered}>
-          <Text style={styles.errorText}>{error}</Text>
-          <Pressable
-            onPress={() => load({ showSpinner: true })}
-            style={styles.retryBtn}
-          >
-            <Text style={styles.retryText}>Tentar novamente</Text>
-          </Pressable>
-        </View>
+      <SafeAreaView style={styles.safe} edges={['top']}>
+        <ErrorRetry
+          message={error}
+          onRetry={() => load({ showSpinner: true })}
+          variant="fullscreen"
+        />
       </SafeAreaView>
     );
   }
@@ -127,6 +109,11 @@ export default function VetHomeScreen() {
         </LinearGradient>
 
         <View style={styles.sectionHeader}>
+          <AlertCircle
+            size={22}
+            color={Colors.blueMedium}
+            strokeWidth={2.5}
+          />
           <Text style={styles.sectionTitle}>Alertas e Lembretes</Text>
         </View>
 
@@ -197,31 +184,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     paddingBottom: 28,
   },
-  centered: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    paddingHorizontal: 24,
-    gap: 16,
-  },
-  errorText: {
-    fontFamily: FontFamily.body,
-    fontSize: 15,
-    color: "#b91c1c",
-    textAlign: "center",
-  },
-  retryBtn: {
-    paddingHorizontal: 20,
-    paddingVertical: 12,
-    backgroundColor: Colors.blueMedium,
-    borderRadius: 12,
-  },
-  retryText: {
-    fontFamily: FontFamily.secondary,
-    color: "#fff",
-    fontWeight: "600",
-    fontSize: 15,
-  },
   statsCard: {
     borderRadius: 26,
     paddingVertical: 28,
@@ -243,12 +205,15 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
   sectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
     marginBottom: 12,
   },
   sectionTitle: {
-    fontFamily: FontFamily.secondary,
-    fontSize: 17,
-    fontWeight: "600",
+    fontFamily: FontFamily.primary,
+    fontSize: 18,
+    fontWeight: "800",
     color: "#111827",
   },
   searchWrap: {
@@ -269,7 +234,7 @@ const styles = StyleSheet.create({
   },
   patientsTitle: {
     fontFamily: FontFamily.primary,
-    fontSize: 36,
+    fontSize: 18,
     fontWeight: "800",
     color: "#111827",
     marginBottom: 14,

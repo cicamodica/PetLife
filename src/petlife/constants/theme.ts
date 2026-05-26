@@ -7,8 +7,8 @@ export const Colors = {
   orangeMedium: "#ff6900",
   pinkMedium: "#f4359b",
   blueMedium: "#497dfd",
-  greenMedium: "#1fc927",
   blueDark: "#155dfc",
+  greenMedium: "#00bba7",
 
   purpleMedium: "#9333ea",
 
