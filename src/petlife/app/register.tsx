@@ -1,20 +1,13 @@
 import GoBackButton from "@/components/go-back-button";
 import GradientBanner from "@/components/gradient-banner";
 import GradientButton from "@/components/gradient-button";
-import { ThemedText } from "@/components/themed-text";
 import { FormInput } from "@/components/ui/input";
-import { Colors, Typography } from "@/constants/theme";
+import { Colors, FontFamily, Typography } from "@/constants/theme";
 import { UserContext, type User } from "@/contexts/userContext";
 import { registerNewUser } from "@/lib/registerUserApi";
 import { useRouter } from "expo-router";
 import { useContext, useState } from "react";
-import {
-  ActivityIndicator,
-  StyleSheet,
-  TextInput,
-  View,
-  Text,
-} from "react-native";
+import { ActivityIndicator, StyleSheet, View, Text } from "react-native";
 
 const MIN_PASSWORD_LEN = 5;
 
@@ -100,9 +93,7 @@ export default function RegisterScreen() {
       />
       {error ? <Text style={styles.errorText}>{error}</Text> : null}
       <View style={styles.inputContainer}>
-        <ThemedText style={styles.label} type="default">
-          Nome completo
-        </ThemedText>
+        <Text style={styles.label}>Nome completo</Text>
         <FormInput
           onChangeText={setNome}
           value={nome}
@@ -110,9 +101,7 @@ export default function RegisterScreen() {
         />
       </View>
       <View style={styles.inputContainer}>
-        <ThemedText style={styles.label} type="default">
-          E-mail
-        </ThemedText>
+        <Text style={styles.label}>E-mail</Text>
         <FormInput
           onChangeText={setEmail}
           value={email}
@@ -123,9 +112,7 @@ export default function RegisterScreen() {
         />
       </View>
       <View style={styles.inputContainer}>
-        <ThemedText style={styles.label} type="default">
-          Senha
-        </ThemedText>
+        <Text style={styles.label}>Senha</Text>
         <FormInput
           secureTextEntry
           onChangeText={setSenha}
@@ -141,13 +128,12 @@ export default function RegisterScreen() {
         />
       </View>
       <View>
-        <ThemedText
+        <Text
           style={styles.linkedText}
-          type="default"
           onPress={() => router.navigate("/login")}
         >
           Já tem conta? Entrar
-        </ThemedText>
+        </Text>
       </View>
     </View>
   );
@@ -180,10 +166,12 @@ const styles = StyleSheet.create({
     marginRight: 20,
   },
   label: {
+    fontFamily: FontFamily.body,
     fontSize: Typography.md,
     marginBottom: 5,
   },
   linkedText: {
+    fontFamily: FontFamily.body,
     color: Colors.blueDark,
     textAlign: "center",
     marginTop: 20,
