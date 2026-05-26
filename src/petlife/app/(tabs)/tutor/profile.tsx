@@ -25,8 +25,9 @@ import {
 import { HomeHeader } from "@/components/home-header";
 import { Card, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { IconSymbol } from "@/components/ui/icon-symbol";
 import { ConfirmationModal } from "@/components/ui/confirmationModal";
+import { KeyRound, LogOut, SquarePen, Trash2, User } from "@/lib/lucide";
+import type { LucideIcon } from "lucide-react-native";
 import { UserContext } from "@/contexts/userContext";
 import {
   fetchTutorProfileScreenData,
@@ -35,8 +36,6 @@ import {
 import { loadTutorEnderecoResidencial } from "@/lib/tutorCompleteProfileApi";
 import { logout } from "@/lib/logoutUserApi";
 import { deleteUser } from "@/lib/deleteUserApi";
-
-type IconName = React.ComponentProps<typeof IconSymbol>["name"];
 
 const EMPTY_PROFILE: TutorProfileScreenData = {
   displayName: "—",
@@ -161,8 +160,7 @@ export default function ProfileScreen() {
                     contentFit="cover"
                   />
                 ) : (
-                  <IconSymbol
-                    name="person.fill"
+                  <User
                     size={IconSize.xl * 1.5}
                     color={Colors.textLight}
                   />
@@ -190,7 +188,7 @@ export default function ProfileScreen() {
             <View style={styles.actionGroup}>
               <GradientButton
                 title="Editar Perfil"
-                icon="pencil"
+                icon={SquarePen}
                 colors={["#FF8A04", "#F642B3"]}
                 onPress={() =>
                   router.push({
@@ -201,7 +199,7 @@ export default function ProfileScreen() {
               />
               <ActionButton
                 title="Alterar senha"
-                icon="key"
+                icon={KeyRound}
                 variant="outline"
                 iconColor={Colors.danger}
                 onPress={() =>
@@ -210,7 +208,7 @@ export default function ProfileScreen() {
               />
               <ActionButton
                 title="Excluir Conta"
-                icon="trash"
+                icon={Trash2}
                 variant="outline"
                 iconColor={Colors.danger}
                 onPress={() => setShowDeleteModal(true)}
@@ -218,7 +216,7 @@ export default function ProfileScreen() {
 
               <ActionButton
                 title="Sair"
-                icon="arrow.right.square"
+                icon={LogOut}
                 variant="outline"
                 onPress={() => setShowLogoutModal(true)}
               />
@@ -275,13 +273,13 @@ function InfoRow({
 
 function ActionButton({
   title,
-  icon,
+  icon: Icon,
   variant,
   iconColor,
   onPress,
 }: {
   title: string;
-  icon: IconName;
+  icon: LucideIcon;
   variant?: "outline" | "default";
   iconColor?: string;
   onPress?: () => void;
@@ -295,8 +293,7 @@ function ActionButton({
       size="lg"
       onPress={onPress}
       leftIcon={
-        <IconSymbol
-          name={icon}
+        <Icon
           size={IconSize.md}
           color={iconColor || defaultIconColor}
         />
@@ -307,12 +304,12 @@ function ActionButton({
 
 function GradientButton({
   title,
-  icon,
+  icon: Icon,
   colors,
   onPress,
 }: {
   title: string;
-  icon: IconName;
+  icon: LucideIcon;
   colors: readonly [string, string, ...string[]];
   onPress?: () => void;
 }) {
@@ -325,7 +322,7 @@ function GradientButton({
         style={styles.gradientButton}
       >
         <View style={styles.buttonContent}>
-          <IconSymbol name={icon} size={IconSize.md} color={Colors.white} />
+          <Icon size={IconSize.md} color={Colors.white} />
           <Text style={styles.gradientButtonText}>{title}</Text>
         </View>
       </LinearGradient>

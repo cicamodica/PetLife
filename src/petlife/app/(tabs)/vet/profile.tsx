@@ -23,8 +23,9 @@ import {
 import { HomeHeader } from "@/components/home-header";
 import { Card, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { IconSymbol } from "@/components/ui/icon-symbol";
 import { ConfirmationModal } from "@/components/ui/confirmationModal";
+import { KeyRound, LogOut, SquarePen, Stethoscope, Trash2 } from "@/lib/lucide";
+import type { LucideIcon } from "lucide-react-native";
 import { UserContext } from "@/contexts/userContext";
 import {
   fetchVetProfileScreenData,
@@ -32,8 +33,6 @@ import {
 } from "@/lib/vetHomeData";
 import { logout } from "@/lib/logoutUserApi";
 import { deleteUser } from "@/lib/deleteUserApi";
-
-type IconName = React.ComponentProps<typeof IconSymbol>["name"];
 
 const EMPTY_PROFILE: VetProfileScreenData = {
   displayName: "—",
@@ -131,8 +130,7 @@ export default function ProfileVetScreen() {
               style={styles.userCard}
             >
               <View style={styles.userIconCircle}>
-                <IconSymbol
-                  name="stethoscope"
+                <Stethoscope
                   size={IconSize.xl * 1.2}
                   color={Colors.info}
                 />
@@ -163,7 +161,7 @@ export default function ProfileVetScreen() {
             <View style={styles.actionGroup}>
               <GradientButton
                 title="Editar Perfil"
-                icon="pencil"
+                icon={SquarePen}
                 colors={["#0CBBA0", "#1D64F2"]}
                 onPress={() =>
                   router.push({
@@ -174,7 +172,7 @@ export default function ProfileVetScreen() {
               />
               <ActionButton
                 title="Alterar senha"
-                icon="key"
+                icon={KeyRound}
                 variant="outline"
                 iconColor={Colors.danger}
                 onPress={() =>
@@ -183,7 +181,7 @@ export default function ProfileVetScreen() {
               />
               <ActionButton
                 title="Excluir Conta"
-                icon="trash"
+                icon={Trash2}
                 variant="outline"
                 iconColor={Colors.danger}
                 onPress={() => setShowDeleteModal(true)}
@@ -191,7 +189,7 @@ export default function ProfileVetScreen() {
 
               <ActionButton
                 title="Sair"
-                icon="arrow.right.square"
+                icon={LogOut}
                 variant="outline"
                 onPress={() => setShowLogoutModal(true)}
               />
@@ -238,13 +236,13 @@ function InfoRow({ label, value }: { label: string; value: string }) {
 
 function ActionButton({
   title,
-  icon,
+  icon: Icon,
   variant,
   iconColor,
   onPress,
 }: {
   title: string;
-  icon: IconName;
+  icon: LucideIcon;
   variant?: "outline" | "default";
   iconColor?: string;
   onPress?: () => void;
@@ -258,8 +256,7 @@ function ActionButton({
       size="lg"
       onPress={onPress}
       leftIcon={
-        <IconSymbol
-          name={icon}
+        <Icon
           size={IconSize.md}
           color={iconColor || defaultIconColor}
         />
@@ -270,12 +267,12 @@ function ActionButton({
 
 function GradientButton({
   title,
-  icon,
+  icon: Icon,
   colors,
   onPress,
 }: {
   title: string;
-  icon: IconName;
+  icon: LucideIcon;
   colors: readonly [string, string, ...string[]];
   onPress?: () => void;
 }) {
@@ -288,7 +285,7 @@ function GradientButton({
         style={styles.gradientButton}
       >
         <View style={styles.buttonContent}>
-          <IconSymbol name={icon} size={IconSize.md} color={Colors.white} />
+          <Icon size={IconSize.md} color={Colors.white} />
           <Text style={styles.gradientButtonText}>{title}</Text>
         </View>
       </LinearGradient>

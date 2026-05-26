@@ -20,6 +20,8 @@ export {
   House as Home,
   Hospital,
   Info,
+  KeyRound,
+  LogOut,
   MapPin,
   Pill,
   Plus,
