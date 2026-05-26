@@ -42,7 +42,7 @@ const ForgotPasswordScreen = () => {
         "service_exmnklb",
         "template_ispribz",
         {
-          email:  toEmail,
+          email: toEmail,
           reset_link: resetLink,
           message: `Acesse o link para redefinir sua senha: ${resetLink}`,
         },
@@ -51,10 +51,9 @@ const ForgotPasswordScreen = () => {
         },
       );
 
-        if (response.status === 200) {
-          console.log("email enviado com sucesso");
-        }
-
+      if (response.status === 200) {
+        console.log("email enviado com sucesso");
+      }
     } catch (err) {
       if (err instanceof EmailJSResponseStatus) {
         console.log("EmailJS Request Failed...", err);
@@ -66,7 +65,7 @@ const ForgotPasswordScreen = () => {
   };
 
   const handleSubmit = async () => {
- try {
+    try {
       setError(null);
       setSuccess(false);
       setLoading(true);
@@ -114,10 +113,9 @@ const ForgotPasswordScreen = () => {
         throw new Error(`Erro ao salvar token. HTTP ${updateResponse.status}`);
       }
 
-
-      const resetLink = `https://cicamodica.github.io/petlife-reset-page/?token=${encodeURIComponent(recoveryToken,
+      const resetLink = `https://cicamodica.github.io/petlife-reset-page/?token=${encodeURIComponent(
+        recoveryToken,
       )}`;
-      
 
       console.log("Link de recuperação:", resetLink);
 
@@ -138,63 +136,47 @@ const ForgotPasswordScreen = () => {
 
   return (
     <View style={styles.forgotPassword}>
-    <GoBackButton style={styles.backButton} />
-
-    <LinearGradient
-      style={styles.gradientIcon}
-      colors={[Colors.orangeMedium, Colors.pinkMedium]}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1.5, y: 2 }}
-      locations={[0.01, 0.5]}
-    >
-      <AsteriskIcon />
-    </LinearGradient>
-
-    <Text style={styles.title}>Esqueceu sua senha?</Text>
-
-    <Text style={styles.subtitle}>
-      Informe o e-mail cadastrado para receber o link de redefinição de senha
-    </Text>
-
-    {error && <Text style={styles.error}>{error}</Text>}
-
-    {success && (
-      <Text style={styles.subtitleDone}>
-        Link enviado com sucesso! Verifique sua caixa de entrada.
+      <GoBackButton style={styles.backButton} />
+      <Text style={styles.title}>Esqueceu sua senha?</Text>
+      <Text style={styles.subtitle}>
+        Informe o e-mail cadastrado para receber o link de redefinição de senha
       </Text>
-    )}
-
-    <FormInput
-      inputMode="email"
-      keyboardType="email-address"
-      textContentType="emailAddress"
-      placeholder="seu@email.com"
-      value={email}
-      onChangeText={setEmail}
-      autoCapitalize="none"
-    />
-
-    <View style={styles.submitButtonWrapper}>
-      <GradientButton
-        text={loading ? "Enviando..." : "Enviar link"}
-        handlePress={handleSubmit}
+      {error && <Text style={styles.error}>{error}</Text>}
+      {success && (
+        <Text style={styles.subtitleDone}>
+          Link enviado com sucesso! Verifique sua caixa de entrada.
+        </Text>
+      )}
+      <FormInput
+        inputMode="email"
+        keyboardType="email-address"
+        textContentType="emailAddress"
+        placeholder="seu@email.com"
+        value={email}
+        onChangeText={setEmail}
+        autoCapitalize="none"
       />
-    </View>
-
-    <Text style={styles.loginText}>
-      Lembrou sua senha?{" "}
-      <Text style={styles.loginLink} onPress={() => router.replace("/login")}>
-        Faça Login
+      <View style={styles.submitButtonWrapper}>
+        <GradientButton
+          text={loading ? "Enviando..." : "Enviar link"}
+          handlePress={handleSubmit}
+        />
+      </View>
+      <Text style={styles.loginText}>
+        Lembrou sua senha?{" "}
+        <Text style={styles.loginLink} onPress={() => router.replace("/login")}>
+          Faça Login
+        </Text>
       </Text>
-    </Text>
-  </View>
-);
+    </View>
+  );
 };
 
 export default ForgotPasswordScreen;
 
 const styles = StyleSheet.create({
   forgotPassword: {
+    backgroundColor: Colors.white,
     flex: 1,
     justifyContent: "center",
     paddingHorizontal: Spacing.xxl,
@@ -224,6 +206,7 @@ const styles = StyleSheet.create({
   },
 
   subtitle: {
+    fontFamily: FontFamily.body,
     textAlign: "center",
     marginBottom: Spacing.xxl,
   },
@@ -247,6 +230,7 @@ const styles = StyleSheet.create({
   loginText: {
     textAlign: "center",
     marginTop: Spacing.lg,
+    fontFamily: FontFamily.body,
   },
 
   loginLink: {
