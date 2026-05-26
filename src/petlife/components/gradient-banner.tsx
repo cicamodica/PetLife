@@ -1,7 +1,7 @@
-import { Colors } from "@/constants/theme";
+import { Colors, FontFamily, Typography } from "@/constants/theme";
 import MaskedView from "@react-native-masked-view/masked-view";
 import { LinearGradient } from "expo-linear-gradient";
-import { StyleSheet, View } from "react-native";
+import { StyleSheet, View, Text } from "react-native";
 import { ThemedText } from "./themed-text";
 import Logo from "./ui/logo";
 
@@ -32,15 +32,15 @@ const GradientBanner = ({ title, subtitle }: GradientBanner) => {
           style={styles.gradientTextBackground}
         />
       </MaskedView>
-      <ThemedText type="default">{subtitle}</ThemedText>
+      <Text style={styles.text}>{subtitle}</Text>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
   logoCircle: {
-    width: 100,
-    height: 100,
+    width: 95,
+    height: 95,
     paddingTop: 5,
     borderRadius: "50%",
     backgroundColor: "#fff",
@@ -69,6 +69,10 @@ const styles = StyleSheet.create({
   gradientTextBackground: {
     height: 150,
     width: 170,
+  },
+  text: {
+    fontFamily: FontFamily.body,
+    fontSize: Typography.md,
   },
 });
 
