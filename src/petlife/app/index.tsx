@@ -1,15 +1,9 @@
-import {
-  ActivityIcon,
-  BellIcon,
-  CalendarIcon,
-  HeartIcon,
-} from "@/components/icons";
+import { ActivityIcon, BellIcon, CalendarIcon } from "@/components/icons";
 import { ThemedText } from "@/components/themed-text";
-import { Colors } from "@/constants/theme";
-import { Button } from "@react-navigation/elements";
+import { Colors, FontFamily, Typography } from "@/constants/theme";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
-import { StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet, View, Text } from "react-native";
 import Logo from "@/components/ui/logo"; //  Importa o componente de logo
 
 export default function HomeScreen() {
@@ -33,49 +27,36 @@ export default function HomeScreen() {
           <Logo size={100} />
         </View>
 
-        <ThemedText lightColor="white" style={styles.title} type="title">
-          Pet Life
-        </ThemedText>
-        <ThemedText lightColor="white" style={styles.subtitle} type="default">
-          Cuide da saúde e rotina do seu pet
-        </ThemedText>
+        <Text style={styles.title}>Pet Life</Text>
+        <Text style={styles.subtitle}>Cuide da saúde e rotina do seu pet</Text>
         <View style={styles.card}>
           <View style={styles.descriptionItemContainer}>
             <View style={styles.descriptionIconContainer}>
               <CalendarIcon />
             </View>
-            <ThemedText lightColor="white" type="default">
-              Gerencie vacinas e medicamentos
-            </ThemedText>
+            <Text style={styles.text}>Gerencie vacinas e medicamentos</Text>
           </View>
           <View style={styles.descriptionItemContainer}>
             <View style={styles.descriptionIconContainer}>
               <ActivityIcon />
             </View>
-            <ThemedText lightColor="white" type="default">
-              Acompanhe histórico clínico
-            </ThemedText>
+            <Text style={styles.text}>Acompanhe histórico clínico</Text>
           </View>
           <View style={styles.descriptionItemContainer}>
             <View style={styles.descriptionIconContainer}>
               <BellIcon />
             </View>
-            <ThemedText lightColor="white" type="default">
-              Receba lembretes importantes
-            </ThemedText>
+            <Text style={styles.text}>Receba lembretes importantes</Text>
           </View>
         </View>
 
-        <Button
+        <Pressable
           onPressIn={() => router.navigate("/login")}
-          color={Colors.orangeMedium}
           style={styles.startButton}
         >
-          Começar agora
-        </Button>
-        <ThemedText lightColor="white" type="default">
-          Grátis para tutores e veterinários
-        </ThemedText>
+          <Text style={styles.startButtonText}>Começar agora</Text>
+        </Pressable>
+        <Text style={styles.text}>Grátis para tutores e veterinários</Text>
       </View>
     </View>
   );
@@ -83,12 +64,16 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   title: {
+    fontFamily: FontFamily.primary,
+    color: Colors.white,
     fontSize: 45,
     marginBottom: 15,
     lineHeight: 36,
   },
   subtitle: {
-    fontSize: 18,
+    fontFamily: FontFamily.secondary,
+    fontSize: Typography.lg,
+    color: Colors.white,
   },
   pageContainer: {
     height: "100%",
@@ -108,10 +93,15 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   heartIconContainer: {
+    display: "flex",
     marginBottom: 15,
     backgroundColor: "white",
-    paddingTop: 5,
-    paddingHorizontal: 3,
+    alignItems: "center",
+    justifyContent: "center",
+    height: 95,
+    width: 95,
+    paddingTop: 6,
+    paddingRight: 2,
     borderRadius: "50%",
   },
   card: {
@@ -136,10 +126,20 @@ const styles = StyleSheet.create({
     borderRadius: 50,
     padding: 10,
   },
+  text: {
+    fontFamily: FontFamily.body,
+    color: Colors.white,
+  },
   startButton: {
     backgroundColor: "white",
-    borderRadius: 10,
+    borderRadius: 11,
     width: "90%",
+    paddingVertical: 10,
     marginTop: 20,
+    alignItems: "center",
+  },
+  startButtonText: {
+    fontFamily: FontFamily.body,
+    color: Colors.orangeMedium,
   },
 });
