@@ -1,4 +1,4 @@
-import React, { useMemo, useState,  useCallback, useContext } from 'react';
+import React, { useMemo, useState, useCallback, useContext } from "react";
 import {
   ScrollView,
   StyleSheet,
@@ -28,7 +28,8 @@ import {
   getVeterinarians,
   type PetRecord,
   type SharingRecord,
-} from '@/lib/sharingApi';
+} from "@/lib/sharingApi";
+import { NotificationsContext } from "@/contexts/notificationsContext";
 import { LinearGradient } from 'expo-linear-gradient';
 
 type Veterinarian = {
@@ -45,8 +46,9 @@ type Veterinarian = {
 
 export default function SearchScreen() {
   const { user } = useContext(UserContext);
+  const { setNotifications } = useContext(NotificationsContext);
 
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
   const [veterinarians, setVeterinarians] = useState<Veterinarian[]>([]);
   const [pets, setPets] = useState<PetRecord[]>([]);
   const [sharings, setSharings] = useState<SharingRecord[]>([]);
@@ -57,7 +59,7 @@ export default function SearchScreen() {
   const [selectedVetDetails, setSelectedVetDetails] = useState<Veterinarian | null>(null);
   const [busyPetId, setBusyPetId] = useState<string | null>(null);
 
-    const loadData = useCallback(async () => {
+  const loadData = useCallback(async () => {
     if (!user?.id) return;
 
     try {
@@ -99,7 +101,7 @@ export default function SearchScreen() {
   }  finally {
       setLoading(false);
     }
-}, [user?.id]);
+  }, [user?.id]);
 
   useFocusEffect(
     useCallback(() => {
@@ -120,7 +122,7 @@ export default function SearchScreen() {
     );
   }, [searchQuery, veterinarians]);
 
- const openPetSelectionModal = (vet: Veterinarian) => {
+  const openPetSelectionModal = (vet: Veterinarian) => {
     setSelectedVet(vet);
     setPetModalVisible(true);
   };
@@ -143,21 +145,33 @@ export default function SearchScreen() {
       );
 
       if (existingSharing) {
-        await deleteSharing(String(existingSharing.id));
+        await deleteSharing(
+          String(existingSharing.id),
+          selectedVet.name,
+          selectedVet.id,
+          pet.nome,
+          user.id,
+        ).then(() => {
+          setNotifications((prev) => prev + 1);
+        });
 
         Alert.alert(
-          'Sucesso',
+          "Sucesso",
           `Compartilhamento de ${pet.nome} com ${selectedVet.name} foi revogado.`,
         );
       } else {
         await createSharing({
+          vet_name: selectedVet.name,
+          pet_name: pet.nome,
           pet_id: String(pet.id),
           tutor_id: String(user.id),
           veterinario_id: String(selectedVet.id),
+        }).then(() => {
+          setNotifications((prev) => prev + 1);
         });
 
         Alert.alert(
-          'Sucesso',
+          "Sucesso",
           `Perfil de ${pet.nome} compartilhado com ${selectedVet.name}.`,
         );
       }
@@ -165,8 +179,8 @@ export default function SearchScreen() {
       await loadData();
       closePetSelectionModal();
     } catch (error) {
-      console.error('Erro ao alterar compartilhamento do pet:', error);
-      Alert.alert('Erro', 'Não foi possível alterar o compartilhamento.');
+      console.error("Erro ao alterar compartilhamento do pet:", error);
+      Alert.alert("Erro", "Não foi possível alterar o compartilhamento.");
     } finally {
       setBusyPetId(null);
     }
@@ -187,18 +201,18 @@ export default function SearchScreen() {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.homeHeaderWrapper}>
-          <HomeHeader notificationCount={4} />
+          <HomeHeader />
         </View>
 
-        
         <View style={styles.container}>
           <View style={styles.header}>
             <Text style={styles.title}>Buscar Veterinários</Text>
             <Text style={styles.subtitle}>
-              Encontre veterinários próximos e compartilhe o perfil dos seus pets
+              Encontre veterinários próximos e compartilhe o perfil dos seus
+              pets
             </Text>
           </View>
-            
+
           <View style={styles.searchWrapper}>
             <Search size={20} color="#9CA3AF" style={styles.searchIcon} />
             <TextInput
@@ -214,7 +228,7 @@ export default function SearchScreen() {
             <Text style={styles.resultsTitle}>
               {filteredVets.length} veterinários encontrados
             </Text>
-
+            {loading && <Text>...</Text>}
             {filteredVets.length > 0 ? (
               <View>
                 {filteredVets.map((vet) => (
@@ -235,7 +249,9 @@ export default function SearchScreen() {
             ) : (
               <View style={styles.emptyState}>
                 <Search size={56} color="#D1D5DB" />
-                <Text style={styles.emptyTitle}>Nenhum veterinário encontrado</Text>
+                <Text style={styles.emptyTitle}>
+                  Nenhum veterinário encontrado
+                </Text>
                 <Text style={styles.emptySubtitle}>
                   Tente buscar com outros termos
                 </Text>
@@ -243,7 +259,6 @@ export default function SearchScreen() {
             )}
           </View>
         </View>
-        
       </ScrollView>
 <Modal
   visible={!!selectedVetDetails}
@@ -322,7 +337,7 @@ export default function SearchScreen() {
   </View>
 </Modal>
 
-<Modal
+      <Modal
         visible={petModalVisible}
         transparent
         animationType="fade"
@@ -333,13 +348,14 @@ export default function SearchScreen() {
             <Text style={styles.modalTitle}>
               {selectedVet
                 ? `Selecionar pet para ${selectedVet.name}`
-                : 'Selecionar pet'}
+                : "Selecionar pet"}
             </Text>
 
             {pets.length > 0 ? (
               pets.map((pet) => {
                 const existingSharing =
-                  selectedVet && getPetSharingState(String(pet.id), String(selectedVet.id));
+                  selectedVet &&
+                  getPetSharingState(String(pet.id), String(selectedVet.id));
 
                 const isBusy = busyPetId === String(pet.id);
 
@@ -348,14 +364,22 @@ export default function SearchScreen() {
                     <View style={styles.petOptionInfo}>
                       <Text style={styles.petOptionName}>{pet.nome}</Text>
                       <Text style={styles.petOptionStatus}>
-                        {existingSharing ? 'Já compartilhado' : 'Disponível para compartilhar'}
+                        {existingSharing
+                          ? "Já compartilhado"
+                          : "Disponível para compartilhar"}
                       </Text>
                     </View>
 
                     <Button
-                      title={isBusy ? 'Aguarde...' : existingSharing ? 'Revogar' : 'Compartilhar'}
+                      title={
+                        isBusy
+                          ? "Aguarde..."
+                          : existingSharing
+                            ? "Revogar"
+                            : "Compartilhar"
+                      }
                       onPress={() => handleSelectPetForSharing(pet)}
-                      variant={existingSharing ? 'outline' : 'info'}
+                      variant={existingSharing ? "outline" : "info"}
                       size="sm"
                       fullWidth={false}
                     />
@@ -391,9 +415,9 @@ const styles = StyleSheet.create({
   scrollContent: {
     paddingBottom: Spacing.xxl,
   },
-   homeHeaderWrapper: {
-  marginHorizontal: Spacing.lg,
-},
+  homeHeaderWrapper: {
+    marginHorizontal: Spacing.lg,
+  },
   container: {
     paddingTop: Spacing.lg,
   },
@@ -414,19 +438,19 @@ const styles = StyleSheet.create({
     color: Colors.textMuted,
   },
   sectionHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: Spacing.sm,
     marginBottom: 14,
   },
   searchWrapper: {
-     position: 'relative',
-    justifyContent: 'center',
+    position: "relative",
+    justifyContent: "center",
     marginBottom: Spacing.xxl,
     marginHorizontal: Spacing.xl,
   },
   searchIcon: {
-    position: 'absolute',
+    position: "absolute",
     left: 14,
     zIndex: 1,
   },
@@ -450,8 +474,8 @@ const styles = StyleSheet.create({
     color: Colors.textMuted,
   },
   emptyState: {
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     paddingVertical: 48,
     marginHorizontal: Spacing.xl,
   },

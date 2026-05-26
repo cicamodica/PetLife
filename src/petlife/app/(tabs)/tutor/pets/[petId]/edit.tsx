@@ -27,12 +27,15 @@ import {
   StyleSheet,
   Text,
   View,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { NotificationsContext } from "@/contexts/notificationsContext";
+import { HomeHeader } from "@/components/home-header";
 
 export default function EditPetScreen() {
   const router = useRouter();
   const { user } = useContext(UserContext);
+  const { setNotifications } = useContext(NotificationsContext);
   const { petId } = useLocalSearchParams<{ petId: string }>();
   const resolvedPetId = Array.isArray(petId) ? petId[0] : petId;
 
@@ -43,12 +46,12 @@ export default function EditPetScreen() {
   >(null);
   const [remoteFotoUrl, setRemoteFotoUrl] = useState<string | null>(null);
 
-  const [nome, setNome] = useState('');
-  const [especie, setEspecie] = useState('');
-  const [raca, setRaca] = useState('');
-  const [idade, setIdade] = useState('');
-  const [peso, setPeso] = useState('');
-  const [microchip, setMicrochip] = useState('');
+  const [nome, setNome] = useState("");
+  const [especie, setEspecie] = useState("");
+  const [raca, setRaca] = useState("");
+  const [idade, setIdade] = useState("");
+  const [peso, setPeso] = useState("");
+  const [microchip, setMicrochip] = useState("");
   const [localPhoto, setLocalPhoto] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -73,24 +76,27 @@ export default function EditPetScreen() {
         setLoadError(true);
         return;
       }
-      setNome(String(row.nome ?? ''));
-      setEspecie(String(row.especie ?? ''));
-      setRaca(row.raca != null && String(row.raca).trim() !== '' ? String(row.raca) : '');
-      setMicrochip(
-        row.microchip != null && String(row.microchip).trim() !== ''
-          ? String(row.microchip).trim()
-          : '',
+      setNome(String(row.nome ?? ""));
+      setEspecie(String(row.especie ?? ""));
+      setRaca(
+        row.raca != null && String(row.raca).trim() !== ""
+          ? String(row.raca)
+          : "",
       );
-      const birth = row.data_nascimento != null
-        ? String(row.data_nascimento).trim()
-        : null;
+      setMicrochip(
+        row.microchip != null && String(row.microchip).trim() !== ""
+          ? String(row.microchip).trim()
+          : "",
+      );
+      const birth =
+        row.data_nascimento != null ? String(row.data_nascimento).trim() : null;
       setOriginalDataNascimento(birth && birth.length > 0 ? birth : null);
       const { idadeDisplay } = birthIsoToApproximateIdadeField(birth);
       setIdade(idadeDisplay);
       if (row.peso_kg != null && !Number.isNaN(Number(row.peso_kg))) {
         setPeso(String(row.peso_kg));
       } else {
-        setPeso('');
+        setPeso("");
       }
       const url = row.foto_url?.trim();
       setRemoteFotoUrl(url && url.length > 0 ? url : null);
@@ -148,15 +154,15 @@ export default function EditPetScreen() {
   const submit = async () => {
     setError(null);
     if (!resolvedPetId) {
-      setError('Pet inválido.');
+      setError("Pet inválido.");
       return;
     }
     if (!nome.trim() || !especie.trim()) {
-      setError('Preencha pelo menos o nome e a espécie.');
+      setError("Preencha pelo menos o nome e a espécie.");
       return;
     }
     if (!user?.id) {
-      setError('Sessão inválida. Entre novamente.');
+      setError("Sessão inválida. Entre novamente.");
       return;
     }
 
@@ -178,12 +184,12 @@ export default function EditPetScreen() {
       setUploading(true);
       try {
         const { secureUrl } = await uploadImageToCloudinary(localPhoto, {
-          folder: 'petlife/pets',
+          folder: "petlife/pets",
         });
         fotoUrl = secureUrl;
       } catch {
         setError(
-          'Não foi possível enviar a foto. Verifique as configurações do Cloudinary e tente novamente.',
+          "Não foi possível enviar a foto. Verifique as configurações do Cloudinary e tente novamente.",
         );
         setUploading(false);
         return;
@@ -201,13 +207,15 @@ export default function EditPetScreen() {
         data_nascimento: dataNascimento,
         microchip: chip.length > 0 ? chip : null,
         foto_url: fotoUrl,
+      }).then(() => {
+        setNotifications((prev) => prev + 1);
       });
       router.back();
     } catch (e) {
       const message =
-        e instanceof Error && e.message === 'FORBIDDEN'
-          ? 'Você não tem permissão para editar este pet.'
-          : 'Não foi possível salvar. Verifique se o json-server está rodando.';
+        e instanceof Error && e.message === "FORBIDDEN"
+          ? "Você não tem permissão para editar este pet."
+          : "Não foi possível salvar. Verifique se o json-server está rodando.";
       setError(message);
     } finally {
       setSaving(false);
@@ -220,7 +228,7 @@ export default function EditPetScreen() {
     return (
       <>
         <Stack.Screen options={{ headerShown: false }} />
-        <SafeAreaView style={styles.safe} edges={['top']}>
+        <SafeAreaView style={styles.safe} edges={["top"]}>
           <View style={styles.loadingWrap}>
             <ActivityIndicator size="large" color={Colors.orangeMedium} />
           </View>
@@ -233,9 +241,11 @@ export default function EditPetScreen() {
     return (
       <>
         <Stack.Screen options={{ headerShown: false }} />
-        <SafeAreaView style={styles.safe} edges={['top']}>
+        <SafeAreaView style={styles.safe} edges={["top"]}>
           <View style={styles.loadingWrap}>
-            <Text style={styles.errorTitle}>Não foi possível carregar o pet</Text>
+            <Text style={styles.errorTitle}>
+              Não foi possível carregar o pet
+            </Text>
             <Pressable style={styles.retryBtn} onPress={goBack}>
               <Text style={styles.retryBtnText}>Voltar</Text>
             </Pressable>
@@ -250,25 +260,7 @@ export default function EditPetScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       <SafeAreaView style={styles.safe} edges={['top']}>
         <View style={styles.topHeader}>
-          <View style={styles.logoRow}>
-            <View style={styles.logoCircle}>
-              <Heart
-                size={22}
-                color={Colors.orangeMedium}
-                fill={Colors.orangeMedium}
-              />
-            </View>
-            <View style={styles.logoTextRow}>
-              <Text style={styles.logoPet}>Pet </Text>
-              <Text style={styles.logoLife}>Life</Text>
-            </View>
-          </View>
-          <Pressable style={styles.bellWrap} hitSlop={12}>
-            <Bell size={26} color="#374151" strokeWidth={2} />
-            <View style={styles.badge}>
-              <Text style={styles.badgeText}>4</Text>
-            </View>
-          </Pressable>
+          <HomeHeader />
         </View>
 
         <Pressable
@@ -327,20 +319,20 @@ export default function EditPetScreen() {
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
   },
   loadingWrap: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     padding: 24,
   },
   errorTitle: {
     fontSize: 16,
-    fontWeight: '600',
-    color: '#111',
+    fontWeight: "600",
+    color: "#111",
     marginBottom: 16,
-    textAlign: 'center',
+    textAlign: "center",
   },
   retryBtn: {
     backgroundColor: Colors.blueMedium,
@@ -349,84 +341,25 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   retryBtnText: {
-    color: '#fff',
+    color: "#fff",
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   topHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
     paddingHorizontal: 20,
-    paddingTop: 4,
-    paddingBottom: 8,
-    backgroundColor: '#fff',
-  },
-  logoRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-  },
-  logoCircle: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.08,
-    shadowRadius: 3,
-    elevation: 2,
-  },
-  logoTextRow: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-  },
-  logoPet: {
-    fontSize: 22,
-    fontWeight: '700',
-    color: Colors.orangeMedium,
-  },
-  logoLife: {
-    fontSize: 22,
-    fontWeight: '700',
-    color: Colors.pinkMedium,
-  },
-  bellWrap: {
-    position: 'relative',
-    padding: 4,
-  },
-  badge: {
-    position: 'absolute',
-    top: -2,
-    right: -2,
-    minWidth: 20,
-    height: 20,
-    borderRadius: 10,
-    backgroundColor: Colors.pinkMedium,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 5,
-  },
-  badgeText: {
-    color: '#fff',
-    fontSize: 11,
-    fontWeight: '700',
   },
   navRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 4,
     paddingHorizontal: 16,
     paddingBottom: 12,
-    backgroundColor: '#fff',
+    backgroundColor: "#fff",
   },
   navTitle: {
     fontSize: 20,
-    fontWeight: '700',
-    color: '#111',
+    fontWeight: "700",
+    color: "#111",
   },
   gradientFill: {
     flex: 1,
@@ -440,7 +373,7 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
   },
   errorText: {
-    color: '#b91c1c',
+    color: "#b91c1c",
     fontSize: 14,
     marginBottom: 12,
     lineHeight: 20,

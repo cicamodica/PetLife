@@ -16,8 +16,8 @@ import {
   Text,
   TextInput,
   View,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function VetHomeScreen() {
   const router = useRouter();
@@ -27,7 +27,7 @@ export default function VetHomeScreen() {
   const [vaccineReminderCount, setVaccineReminderCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState("");
 
   const load = useCallback(
     async (options?: { showSpinner?: boolean }) => {
@@ -49,7 +49,7 @@ export default function VetHomeScreen() {
         setPatients([]);
         setVaccineReminderCount(0);
         setError(
-          'Não foi possível carregar os pacientes. Verifique o json-server.',
+          "Não foi possível carregar os pacientes. Verifique o json-server.",
         );
       } finally {
         if (showSpinner) setLoading(false);
@@ -96,7 +96,7 @@ export default function VetHomeScreen() {
   return (
     <SafeAreaView style={styles.safe} edges={["top"]}>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
-        <HomeHeader notificationCount={vaccineReminderCount} />
+        <HomeHeader />
 
         <LinearGradient
           colors={["#18c4ad", "#1b7df5"]}

@@ -118,7 +118,7 @@ export default function ProfileScreen() {
         ]}
       >
         <View style={styles.homeHeaderWrapper}>
-          <HomeHeader notificationCount={profile.notificationCount} />
+          <HomeHeader />
         </View>
 
         {loading ? (

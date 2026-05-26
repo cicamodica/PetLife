@@ -99,7 +99,7 @@ export default function ProfileVetScreen() {
       <StatusBar style="dark" />
       <View style={[styles.container, { paddingTop: insets.top }]}>
         <View style={styles.homeHeaderWrapper}>
-          <HomeHeader notificationCount={profile.notificationCount} />
+          <HomeHeader />
         </View>
 
         {loading ? (

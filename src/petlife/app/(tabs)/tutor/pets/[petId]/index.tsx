@@ -16,7 +16,7 @@ import { useCallback, useContext, useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-type TutorSegment = 'overview' | 'health' | 'routine';
+type TutorSegment = "overview" | "health" | "routine";
 
 export default function TutorPetProfileScreen() {
   const router = useRouter();
@@ -27,7 +27,7 @@ export default function TutorPetProfileScreen() {
   const [pet, setPet] = useState<PetProfile | undefined>(undefined);
   const [loading, setLoading] = useState(true);
   const [deleting, setDeleting] = useState(false);
-  const [segment, setSegment] = useState<TutorSegment>('overview');
+  const [segment, setSegment] = useState<TutorSegment>("overview");
 
   const goBack = () => router.back();
 
@@ -58,34 +58,43 @@ export default function TutorPetProfileScreen() {
 
   const handleDeletePet = useCallback(() => {
     if (deleting) return;
-    Alert.alert('Excluir pet', 'Tem certeza? Esta ação não pode ser desfeita.', [
-      { text: 'Cancelar', style: 'cancel' },
-      {
-        text: 'Excluir',
-        style: 'destructive',
-        onPress: async () => {
-          if (!resolvedPetId || !user?.id) {
-            Alert.alert('Erro', 'Não foi possível identificar o pet para exclusão.');
-            return;
-          }
-          setDeleting(true);
-          try {
-            await deleteTutorPetCascade(resolvedPetId, String(user.id));
-            Alert.alert('Pet excluído', 'O pet e os registros relacionados foram removidos.', [
-              { text: 'OK', onPress: () => router.back() },
-            ]);
-          } catch (error) {
-            const message =
-              error instanceof Error && error.message === 'FORBIDDEN'
-                ? 'Você não tem permissão para excluir este pet.'
-                : 'Não foi possível excluir o pet agora. Verifique se o json-server está rodando e tente novamente.';
-            Alert.alert('Erro ao excluir', message);
-          } finally {
-            setDeleting(false);
-          }
+    Alert.alert(
+      "Excluir pet",
+      "Tem certeza? Esta ação não pode ser desfeita.",
+      [
+        { text: "Cancelar", style: "cancel" },
+        {
+          text: "Excluir",
+          style: "destructive",
+          onPress: async () => {
+            if (!resolvedPetId || !user?.id) {
+              Alert.alert(
+                "Erro",
+                "Não foi possível identificar o pet para exclusão.",
+              );
+              return;
+            }
+            setDeleting(true);
+            try {
+              await deleteTutorPetCascade(resolvedPetId, String(user.id));
+              Alert.alert(
+                "Pet excluído",
+                "O pet e os registros relacionados foram removidos.",
+                [{ text: "OK", onPress: () => router.back() }],
+              );
+            } catch (error) {
+              const message =
+                error instanceof Error && error.message === "FORBIDDEN"
+                  ? "Você não tem permissão para excluir este pet."
+                  : "Não foi possível excluir o pet agora. Verifique se o json-server está rodando e tente novamente.";
+              Alert.alert("Erro ao excluir", message);
+            } finally {
+              setDeleting(false);
+            }
+          },
         },
-      },
-    ]);
+      ],
+    );
   }, [deleting, resolvedPetId, router, user?.id]);
 
   if (loading) {
@@ -102,91 +111,105 @@ export default function TutorPetProfileScreen() {
 
   return (
     <>
-    <Stack.Screen options={{ headerShown: false }} />
-    <SafeAreaView style={styles.safe} edges={['top']}>
-      <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
-        <HomeHeader notificationCount={4} />
+      <Stack.Screen options={{ headerShown: false }} />
+      <SafeAreaView style={styles.safe} edges={["top"]}>
+        <ScrollView
+          style={styles.scroll}
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
+        >
+          <HomeHeader />
 
-        <PetProfileHero
-          petImage={pet.image}
-          petName={pet.name}
-          petBreedAge={pet.breedAge}
-          petWeight={pet.weightLabel}
-          microchip={pet.microchip}
-          onBack={goBack}
-          rightActions={[
-            {
-              id: 'edit',
-              icon: <SquarePen size={22} color="#fff" strokeWidth={2} />,
-              onPress: () =>
-                router.push({
-                  pathname: '/tutor/pets/[petId]/edit',
-                  params: { petId: petIdParam },
-                }),
-              accessibilityLabel: 'Editar pet',
-            },
-            {
-              id: 'delete',
-              icon: <Trash2 size={22} color="#fff" strokeWidth={2} />,
-              onPress: handleDeletePet,
-              accessibilityLabel: 'Excluir pet',
-            },
-          ]}
-        />
+          <PetProfileHero
+            petImage={pet.image}
+            petName={pet.name}
+            petBreedAge={pet.breedAge}
+            petWeight={pet.weightLabel}
+            microchip={pet.microchip}
+            onBack={goBack}
+            rightActions={[
+              {
+                id: "edit",
+                icon: <SquarePen size={22} color="#fff" strokeWidth={2} />,
+                onPress: () =>
+                  router.push({
+                    pathname: "/tutor/pets/[petId]/edit",
+                    params: { petId: petIdParam },
+                  }),
+                accessibilityLabel: "Editar pet",
+              },
+              {
+                id: "delete",
+                icon: <Trash2 size={22} color="#fff" strokeWidth={2} />,
+                onPress: handleDeletePet,
+                accessibilityLabel: "Excluir pet",
+              },
+            ]}
+          />
 
         <PetProfileQuickActions petId={petIdParam} variant="tutor" />
 
-        <PetSegmentTabs<TutorSegment>
-          activeKey={segment}
-          onChange={setSegment}
-          items={[
-            { key: 'overview', label: 'Visão Geral' },
-            { key: 'health', label: 'Saúde' },
-            { key: 'routine', label: 'Rotina' },
-          ]}
-        />
+          <PetSegmentTabs<TutorSegment>
+            activeKey={segment}
+            onChange={setSegment}
+            items={[
+              { key: "overview", label: "Visão Geral" },
+              { key: "health", label: "Saúde" },
+              { key: "routine", label: "Rotina" },
+            ]}
+          />
 
-        {segment === 'overview' ? (
-          <>
-            <PetInfoCard
-              title="Informações Gerais"
-              rows={[
-                { label: 'Espécie', value: pet.species },
-                { label: 'Raça', value: pet.breed },
-                { label: 'Idade', value: pet.ageLabel },
-                { label: 'Peso Atual', value: pet.weightLabel.replace(/^Peso:\s*/i, '') },
-                { label: 'Microchip', value: pet.microchip, mono: true },
-              ]}
-            />
-            <PetInfoCard title="Veterinário Responsável">
-              <Text style={styles.vetName}>{pet.vetName}</Text>
+          {segment === "overview" ? (
+            <>
+              <PetInfoCard
+                title="Informações Gerais"
+                rows={[
+                  { label: "Espécie", value: pet.species },
+                  { label: "Raça", value: pet.breed },
+                  { label: "Idade", value: pet.ageLabel },
+                  {
+                    label: "Peso Atual",
+                    value: pet.weightLabel.replace(/^Peso:\s*/i, ""),
+                  },
+                  { label: "Microchip", value: pet.microchip, mono: true },
+                ]}
+              />
+              <PetInfoCard title="Veterinário Responsável">
+                <Text style={styles.vetName}>{pet.vetName}</Text>
+              </PetInfoCard>
+              <Pressable
+                style={styles.shareProfileButton}
+                onPress={() =>
+                  router.push({
+                    pathname: "/tutor/pets/[petId]/share-profile",
+                    params: { petId: petIdParam },
+                  })
+                }
+                accessibilityRole="button"
+                accessibilityLabel="Compartilhar perfil do pet"
+              >
+                <Share2 size={22} color="#fff" strokeWidth={2} />
+                <Text style={styles.shareProfileButtonText}>
+                  Compartilhar Perfil
+                </Text>
+              </Pressable>
+            </>
+          ) : null}
+
+          {segment === "health" ? (
+            <PetInfoCard title="Saúde">
+              <Text style={styles.placeholderText}>{pet.healthNote}</Text>
             </PetInfoCard>
-            <Pressable
-              style={styles.shareProfileButton}
-              onPress={() => router.push({ pathname: '/tutor/pets/[petId]/share-profile', params: { petId: petIdParam } })}
-              accessibilityRole="button"
-              accessibilityLabel="Compartilhar perfil do pet"
-            >
-              <Share2 size={22} color="#fff" strokeWidth={2} />
-              <Text style={styles.shareProfileButtonText}>Compartilhar Perfil</Text>
-            </Pressable>
-          </>
-        ) : null}
+          ) : null}
 
-        {segment === 'health' ? (
-          <PetInfoCard title="Saúde">
-            <Text style={styles.placeholderText}>{pet.healthNote}</Text>
-          </PetInfoCard>
-        ) : null}
-
-        {segment === 'routine' ? (
-          <PetInfoCard title="Rotina">
-            <Text style={styles.placeholderText}>{pet.routineNote}</Text>
-          </PetInfoCard>
-        ) : null}
-      </ScrollView>
-    </SafeAreaView>
-  </>
+          {segment === "routine" ? (
+            <PetInfoCard title="Rotina">
+              <Text style={styles.placeholderText}>{pet.routineNote}</Text>
+            </PetInfoCard>
+          ) : null}
+        </ScrollView>
+      </SafeAreaView>
+    </>
   );
 }
 

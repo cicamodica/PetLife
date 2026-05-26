@@ -2,15 +2,34 @@ import React, { useCallback, useState } from "react";
 import { useLocalSearchParams, useRouter, Stack } from "expo-router";
 import { ArrowLeft, Plus, BookOpen } from "@/lib/lucide";
 import { EyeIcon, PencilIcon, TrashIcon } from "@/components/icons/index";
-import { View, Text, ScrollView, StyleSheet, ActivityIndicator, Alert, Pressable, Modal } from "react-native";
+import {
+  View,
+  Text,
+  ScrollView,
+  StyleSheet,
+  ActivityIndicator,
+  Alert,
+  Pressable,
+  Modal,
+} from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useFocusEffect } from "@react-navigation/native";
 import { HomeHeader } from "@/components/home-header";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Colors, FontFamily, Radius, Spacing, Typography } from "@/constants/theme";
-import { getDiaryByPet, deleteDiaryEntry, type DiaryEntry } from "@/lib/petDiaryApi";
+import {
+  Colors,
+  FontFamily,
+  Radius,
+  Spacing,
+  Typography,
+} from "@/constants/theme";
+import {
+  getDiaryByPet,
+  deleteDiaryEntry,
+  type DiaryEntry,
+} from "@/lib/petDiaryApi";
 import { getPetById } from "@/lib/clinicalHistoryApi";
 
 export default function PetDiary() {
@@ -90,7 +109,7 @@ export default function PetDiary() {
       <Stack.Screen options={{ headerShown: false }} />
       <SafeAreaView style={styles.safeArea} edges={["top"]}>
         <View style={styles.homeHeaderWrapper}>
-          <HomeHeader notificationCount={4} />
+          <HomeHeader />
         </View>
 
         <View style={styles.container}>
@@ -112,7 +131,12 @@ export default function PetDiary() {
 
               <Button
                 title="Adicionar"
-                onPress={() => router.push({ pathname: '/shared/pets/[petId]/pet-diary/add-diary', params: { petId: String(petId) } })}
+                onPress={() =>
+                  router.push({
+                    pathname: "/shared/pets/[petId]/pet-diary/add-diary",
+                    params: { petId: String(petId) },
+                  })
+                }
                 variant="whiteOutline"
                 size="sm"
                 leftIcon={<Plus size={16} color={Colors.orangeMedium} />}
@@ -164,8 +188,12 @@ export default function PetDiary() {
 
                     {!!entry.suspeita && (
                       <View style={styles.suspeitaContainer}>
-                        <Text style={styles.suspeitaLabel}>Suspeita/Observação:</Text>
-                        <Text style={styles.suspeitaText}>{entry.suspeita}</Text>
+                        <Text style={styles.suspeitaLabel}>
+                          Suspeita/Observação:
+                        </Text>
+                        <Text style={styles.suspeitaText}>
+                          {entry.suspeita}
+                        </Text>
                       </View>
                     )}
 
@@ -179,8 +207,13 @@ export default function PetDiary() {
                       <Pressable
                         onPress={() =>
                           router.push({
-                            pathname: '/shared/pets/[petId]/pet-diary/add-diary',
-                            params: { petId: String(petId), entryId: String(entry.id), mode: 'edit' },
+                            pathname:
+                              "/shared/pets/[petId]/pet-diary/add-diary",
+                            params: {
+                              petId: String(petId),
+                              entryId: String(entry.id),
+                              mode: "edit",
+                            },
                           })
                         }
                         style={styles.actionBtn}
@@ -215,12 +248,16 @@ export default function PetDiary() {
                 <Text style={styles.modalTitle}>Detalhes do registro</Text>
 
                 <Text style={styles.modalLabel}>Data</Text>
-                <Text style={styles.modalValue}>{formatDate(selectedEntry.data_registro)}</Text>
+                <Text style={styles.modalValue}>
+                  {formatDate(selectedEntry.data_registro)}
+                </Text>
 
                 {selectedEntry.tags && selectedEntry.tags.length > 0 && (
                   <>
                     <Text style={styles.modalLabel}>Tags</Text>
-                    <Text style={styles.modalValue}>{selectedEntry.tags.join(', ')}</Text>
+                    <Text style={styles.modalValue}>
+                      {selectedEntry.tags.join(", ")}
+                    </Text>
                   </>
                 )}
 
@@ -230,7 +267,9 @@ export default function PetDiary() {
                 {!!selectedEntry.suspeita && (
                   <>
                     <Text style={styles.modalLabel}>Suspeita/Observação</Text>
-                    <Text style={styles.modalValue}>{selectedEntry.suspeita}</Text>
+                    <Text style={styles.modalValue}>
+                      {selectedEntry.suspeita}
+                    </Text>
                   </>
                 )}
 
@@ -355,15 +394,15 @@ const styles = StyleSheet.create({
   },
 
   tagsRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
+    flexDirection: "row",
+    flexWrap: "wrap",
     gap: Spacing.xs,
     marginTop: Spacing.sm,
     marginBottom: Spacing.sm,
   },
 
   tagPill: {
-    backgroundColor: '#ffedd5',
+    backgroundColor: "#ffedd5",
     paddingHorizontal: Spacing.sm + 2,
     paddingVertical: Spacing.xs,
     borderRadius: Radius.pill,
@@ -376,9 +415,9 @@ const styles = StyleSheet.create({
   },
 
   actionsRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    justifyContent: 'flex-end',
+    flexDirection: "row",
+    alignItems: "flex-end",
+    justifyContent: "flex-end",
     gap: Spacing.lg,
     marginTop: Spacing.lg,
   },
@@ -389,8 +428,8 @@ const styles = StyleSheet.create({
 
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.35)',
-    justifyContent: 'center',
+    backgroundColor: "rgba(0,0,0,0.35)",
+    justifyContent: "center",
     padding: Spacing.xl,
   },
 
@@ -428,10 +467,10 @@ const styles = StyleSheet.create({
   suspeitaContainer: {
     marginTop: Spacing.sm,
     padding: Spacing.md,
-    backgroundColor: '#fff7ed',
+    backgroundColor: "#fff7ed",
     borderRadius: Radius.md,
     borderWidth: 1,
-    borderColor: '#fed7aa',
+    borderColor: "#fed7aa",
   },
 
   suspeitaLabel: {
@@ -444,6 +483,6 @@ const styles = StyleSheet.create({
   suspeitaText: {
     fontFamily: FontFamily.secondary,
     fontSize: Typography.sm,
-    color: '#c2410c',
+    color: "#c2410c",
   },
 });

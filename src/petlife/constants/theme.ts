@@ -1,7 +1,7 @@
-import { Platform } from 'react-native';
+import { Platform } from "react-native";
 
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+const tintColorLight = "#0a7ea4";
+const tintColorDark = "#fff";
 
 export const Colors = {
   orangeMedium: "#ff6900",
@@ -79,11 +79,11 @@ export const Colors = {
  */
 export const FontFamily = {
   /** Nunito ExtraBold (800) — use em títulos, cabeçalhos e elementos de destaque */
-  primary: 'Nunito_800ExtraBold',
+  primary: "Nunito_800ExtraBold",
   /** Nunito SemiBold (600) — use em subtítulos, labels de formulário e textos de botões */
-  secondary: 'Nunito_600SemiBold',
+  secondary: "Nunito_600SemiBold",
   /** Nunito Regular (400) — use em textos de parágrafo, inputs e texto geral */
-  body: 'Nunito_400Regular',
+  body: "Nunito_400Regular",
 } as const;
 
 /**
@@ -94,15 +94,15 @@ export const FontFamily = {
 export const Fonts = Platform.select({
   ios: {
     sans: FontFamily.body,
-    serif: 'ui-serif',
-    rounded: 'ui-rounded',
-    mono: 'ui-monospace',
+    serif: "ui-serif",
+    rounded: "ui-rounded",
+    mono: "ui-monospace",
   },
   default: {
     sans: FontFamily.body,
-    serif: 'serif',
-    rounded: 'normal',
-    mono: 'monospace',
+    serif: "serif",
+    rounded: "normal",
+    mono: "monospace",
   },
   web: {
     sans: FontFamily.body,
@@ -113,7 +113,8 @@ export const Fonts = Platform.select({
   },
 });
 
-export const Spacing = { //Espaçamento
+export const Spacing = {
+  //Espaçamento
   xxs: 2,
   xs: 4,
   sm: 8,
@@ -124,7 +125,8 @@ export const Spacing = { //Espaçamento
   xxxl: 32,
 };
 
-export const Radius = { //border radius
+export const Radius = {
+  //border radius
   sm: 8,
   md: 12,
   lg: 16,
@@ -133,7 +135,8 @@ export const Radius = { //border radius
   pill: 999,
 };
 
-export const Typography = { //tipografia
+export const Typography = {
+  //tipografia
   xs: 12,
   sm: 14,
   md: 16,
@@ -142,7 +145,8 @@ export const Typography = { //tipografia
   xxl: 24,
 };
 
-export const IconSize = { //tamanho do ícone
+export const IconSize = {
+  //tamanho do ícone
   xs: 12,
   sm: 16,
   md: 20,
@@ -150,23 +154,24 @@ export const IconSize = { //tamanho do ícone
   xl: 28,
 };
 
-export const Shadows = { //sombras
+export const Shadows = {
+  //sombras
   sm: {
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOpacity: 0.05,
     shadowRadius: 4,
     shadowOffset: { width: 0, height: 1 },
     elevation: 1,
   },
   md: {
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOpacity: 0.08,
     shadowRadius: 8,
     shadowOffset: { width: 0, height: 2 },
     elevation: 2,
   },
   lg: {
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOpacity: 0.12,
     shadowRadius: 12,
     shadowOffset: { width: 0, height: 4 },
