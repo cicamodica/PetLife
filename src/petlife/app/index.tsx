@@ -66,8 +66,8 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: FontFamily.primary,
     color: Colors.white,
-    fontSize: 45,
-    marginBottom: 15,
+    fontSize: Typography.xxxl,
+    marginBottom: 10,
     lineHeight: 36,
   },
   subtitle: {
@@ -94,7 +94,7 @@ const styles = StyleSheet.create({
   },
   heartIconContainer: {
     display: "flex",
-    marginBottom: 15,
+    marginBottom: 10,
     backgroundColor: "white",
     alignItems: "center",
     justifyContent: "center",
