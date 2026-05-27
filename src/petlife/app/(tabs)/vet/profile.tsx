@@ -130,10 +130,7 @@ export default function ProfileVetScreen() {
               style={styles.userCard}
             >
               <View style={styles.userIconCircle}>
-                <Stethoscope
-                  size={IconSize.xl * 1.2}
-                  color={Colors.info}
-                />
+                <Stethoscope size={IconSize.xl * 1.2} color={Colors.info} />
               </View>
               <Text style={styles.userName} numberOfLines={2}>
                 {profile.displayName}
@@ -182,15 +179,15 @@ export default function ProfileVetScreen() {
               <ActionButton
                 title="Excluir Conta"
                 icon={Trash2}
-                variant="outline"
-                iconColor={Colors.danger}
+                variant="destructive"
+                iconColor={Colors.white}
                 onPress={() => setShowDeleteModal(true)}
               />
 
               <ActionButton
                 title="Sair"
                 icon={LogOut}
-                variant="outline"
+                variant="info"
                 onPress={() => setShowLogoutModal(true)}
               />
             </View>
@@ -243,7 +240,7 @@ function ActionButton({
 }: {
   title: string;
   icon: LucideIcon;
-  variant?: "outline" | "default";
+  variant?: "outline" | "default" | "destructive" | "info";
   iconColor?: string;
   onPress?: () => void;
 }) {
@@ -256,10 +253,7 @@ function ActionButton({
       size="lg"
       onPress={onPress}
       leftIcon={
-        <Icon
-          size={IconSize.md}
-          color={iconColor || defaultIconColor}
-        />
+        <Icon size={IconSize.md} color={iconColor || defaultIconColor} />
       }
     />
   );
@@ -367,7 +361,7 @@ const styles = StyleSheet.create({
   actionGroup: { gap: Spacing.md },
   gradientButton: {
     minHeight: 52,
-    borderRadius: Radius.pill,
+    borderRadius: Radius.sm,
     justifyContent: "center",
     alignItems: "center",
   },

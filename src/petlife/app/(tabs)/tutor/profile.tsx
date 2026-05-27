@@ -160,10 +160,7 @@ export default function ProfileScreen() {
                     contentFit="cover"
                   />
                 ) : (
-                  <User
-                    size={IconSize.xl * 1.5}
-                    color={Colors.textLight}
-                  />
+                  <User size={IconSize.xl * 1.5} color={Colors.textLight} />
                 )}
               </View>
               <Text style={styles.userName} numberOfLines={2}>
@@ -209,15 +206,15 @@ export default function ProfileScreen() {
               <ActionButton
                 title="Excluir Conta"
                 icon={Trash2}
-                variant="outline"
-                iconColor={Colors.danger}
+                variant="destructive"
+                iconColor={Colors.white}
                 onPress={() => setShowDeleteModal(true)}
               />
 
               <ActionButton
                 title="Sair"
                 icon={LogOut}
-                variant="outline"
+                variant="info"
                 onPress={() => setShowLogoutModal(true)}
               />
             </View>
@@ -280,7 +277,7 @@ function ActionButton({
 }: {
   title: string;
   icon: LucideIcon;
-  variant?: "outline" | "default";
+  variant?: "outline" | "default" | "destructive" | "info";
   iconColor?: string;
   onPress?: () => void;
 }) {
@@ -293,10 +290,7 @@ function ActionButton({
       size="lg"
       onPress={onPress}
       leftIcon={
-        <Icon
-          size={IconSize.md}
-          color={iconColor || defaultIconColor}
-        />
+        <Icon size={IconSize.md} color={iconColor || defaultIconColor} />
       }
     />
   );
