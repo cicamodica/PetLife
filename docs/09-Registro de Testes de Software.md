@@ -1,7 +1,7 @@
 # Registro de Testes de Software
 
 Para cada caso de teste definido no Plano de Testes de Software, realizamos o registro das evidências dos testes feitos na aplicação, que comprovam que o critério de êxito foi alcançado.
-| **Caso de Teste** | **CT01 – Gerencimento de pet** |
+| **Caso de Teste** | **CT01 – Gerenciamento de pet** |
 |:---: |:---: |
 | Requisito Associado | **RF-01** - O sistema deve permitir que os tutores cadastrem, edite e delete seus pets, incluindo informações como nome, espécie, raça, idade e histórico médico simplificado. |
 |Registro de evidência | ![Uploading WhatsApp-Video-2026-05-25-at-17.46.20.gif…]() |
@@ -13,7 +13,7 @@ Para cada caso de teste definido no Plano de Testes de Software, realizamos o re
 | Registro de evidência  | <img width="348" height="770" alt="WhatsApp Video 2026-05-28 at 16 47 43" src="https://github.com/user-attachments/assets/cc4c8b46-0803-48a2-93dd-292dc05000bd" /> |
 | Responsável pelo teste | Mariana Turibio Gressi   |
 
-|   **Caso de Teste**    |                                                                                                                                                         **CT03 – **                                                                                                                                                         |
+|   **Caso de Teste**    |                                                                                                                                                         **CT03 – Gestão de Medicamentos**                                                                                                                                                         |
 | :--------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
 |  Requisito Associado   | **RF-03** - O sistema deve permitir o registro, edição e exclusão de prescrições de tratamentos contínuos, incluindo informações como medicamento, dosagem e frequência. Além disso, o tutor deve poder registrar a administração de cada dose, possibilitando o acompanhamento do cumprimento do tratamento ao longo do tempo. |
 | Registro de evidência  | <img width="464" height="832" alt="registro-ct03" src="https://github.com/user-attachments/assets/397832a4-0133-49cd-ae05-328360af15e8" /> |
@@ -21,7 +21,7 @@ Para cada caso de teste definido no Plano de Testes de Software, realizamos o re
 
 |  **Caso de Teste**  |                                **CT04 – Histórico Clínico**                                |
 | :-----------------: | :----------------------------------------------------------------------------------------: |
-| Requisito Associado | **RF-04** - O sistema deve oferecer duas visões diferentes: uma do tutor e uma do veterinário.<br><br> **Na visão do tutor:** deve aparecer uma linha do tempo com as informações de saúde do pet, no qual os tutores podem vincular um veterinário ao pet escolhido ou gerar um QRcode para o veterinário ter acesso ao histórico clínico compartilhado do pet. Além disso, pode adicionar, visualizar, editar e excluir os registros do histórico clínico, incluindo a possibilidade de realizar o upload de resultados de exames, imagens e laudos médicos. <br><br> **Na visão do veterinário:** deve aparecer uma linha do tempo com as informações de saúde dos pets que seus respectivos tutores forneceram acesso. Assim, nesses pets, poderá adicionar, visualizar, editar e excluir os registros do histórico clínico, incluindo a possibilidade de realizar o upload de resultados de exames, imagens e laudos médicos. <br><br>|
+| Requisito Associado | **RF-04** - O sistema deve oferecer uma linha do tempo de saúde do pet, onde os tutores podem registrar e acompanhar eventos clínicos, incluindo upload de resultados de exames, imagens e laudos médicos. Cada registro poderá ser criado, visualizado, editado e excluído, permitindo ao tutor manter as informações sempre atualizadas e organizadas ao longo do tempo.<br><br>|
 |Registro de evidência | <br><br> **Visão do Tutor** <br> <video alt="visão do tutor" src="https://github.com/user-attachments/assets/859af977-edd4-4ad1-aaf5-e3f60430a2ab" width="390" height="690" controls></video> <br><br> **Visão do Veterinário** <br> <video alt="visão do veterinário" src="https://github.com/user-attachments/assets/d2f48f06-0ca8-4a4e-8189-9f0d37c4cfd5" width="390" height="690" controls></video>|
 |Responsável pelo teste | Márcia Maria dos Reis Marques |
 
@@ -37,7 +37,7 @@ Para cada caso de teste definido no Plano de Testes de Software, realizamos o re
 | Registro de evidência  | <video width="400" height="711" alt="Teste tela de compartilhamento" src="https://github.com/user-attachments/assets/0846e08b-73ac-4a6d-80c6-dc63175f1044" controls></video>  |
 | Responsável pelo teste |                                                                                                                      Lucas Costa                                                                                                                      |
 
-|   **Caso de Teste**    |                                             **CT07 – **                                              |
+|   **Caso de Teste**    |                                             **CT07 – Gestão de usuários**                                              |
 | :--------------------: | :--------------------------------------------------------------------------------------------------: |
 |  Requisito Associado   | **RF-07** - O sistema deve gerenciar autenticação de usuários e permissões de acesso aos dados dos pets. |
 | Registro de evidência  |<img width="382" height="850" alt="registrodeusuario" src="https://github.com/user-attachments/assets/8bd08d78-5d58-41ec-b96d-36d5e2dbe208" /> |
