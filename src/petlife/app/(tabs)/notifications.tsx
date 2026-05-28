@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext } from "react";
 import {
   View,
   StyleSheet,
@@ -13,6 +13,7 @@ import { ArrowLeftButton } from "@/components/icons";
 import { Colors, FontFamily, Spacing, Typography } from "@/constants/theme";
 import useApi from "@/hooks/useApi";
 import NotificationItem from "@/components/notification-item";
+import { UserContext } from "@/contexts/userContext";
 
 const PAGINATION_LIMIT = 6;
 
@@ -30,6 +31,11 @@ type Notificacoes = {
 
 const NotificacoesScreen = () => {
   const router = useRouter();
+  const { user } = useContext(UserContext);
+
+  const handleBack = () => {
+    router.replace(user?.perfil === "veterinario" ? "/vet" : "/tutor");
+  };
 
   const mergePaginationData = (
     prevData: Notificacoes | null,
@@ -66,7 +72,7 @@ const NotificacoesScreen = () => {
           {/* Header */}
           <View style={styles.headerRow}>
             <ArrowLeftButton
-              onPress={() => router.back()}
+              onPress={handleBack}
               color={Colors.black}
             />
             <Text style={styles.title}>Notificações</Text>
