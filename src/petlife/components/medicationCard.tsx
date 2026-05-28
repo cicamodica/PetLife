@@ -3,7 +3,7 @@ import { View, Text, StyleSheet,TouchableOpacity } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { Colors, Spacing } from '@/constants/theme'; 
 import { Card, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
-import { PencilIcon, TrashIcon } from './icons';
+import { Pencil as PencilIcon, Trash as TrashIcon } from "lucide-react-native";
 
 
 
@@ -79,17 +79,19 @@ export function MedicationCard({ data, onEdit, onPress, onDelete, canModify = tr
               
               {canModify && (
                 <>
+                  {/* Lápis em Azul */}
                   <TouchableOpacity onPress={onEdit} hitSlop={15} style={{ marginRight: 16 }}>
-                    <Feather name="edit-2" size={18} color={Colors.info} />
+                    <PencilIcon size={18} color={Colors.info} />
                   </TouchableOpacity>
 
+                  {/* Lixeira em Vermelho */}
                   <TouchableOpacity onPress={onDelete} hitSlop={15}>
-                    <Feather name="trash-2" size={18} color={Colors.danger} />
+                    <TrashIcon size={18} color={Colors.danger} />
                   </TouchableOpacity>
                 </>
               )}
             </View>
-            </View>
+          </View>
           
           <CardDescription style={{ fontFamily: 'Nunito_600SemiBold' }}>
             {data.dose || data.dosage} • a cada {data.frequencia_horas || data.frequency}h
