@@ -384,7 +384,7 @@ const ano = Number(parts || 0);
         
         
         <View style={[styles.homeHeaderWrapper, { paddingHorizontal: Spacing.lg }]}>
-          <HomeHeader notificationCount={4} />
+          <HomeHeader />
         </View>
 
         

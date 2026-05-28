@@ -442,7 +442,7 @@ useFocusEffect(
 
         
         <View style={[styles.homeHeaderWrapper, { paddingHorizontal: Spacing.lg }]}>
-          <HomeHeader notificationCount={4} />
+          <HomeHeader />
         </View>
 
       
