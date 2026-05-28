@@ -4,7 +4,7 @@ Para cada caso de teste definido no Plano de Testes de Software, realizamos o re
 | **Caso de Teste** | **CT01 – Gerenciamento de pet** |
 |:---: |:---: |
 | Requisito Associado | **RF-01** - O sistema deve permitir que os tutores cadastrem, edite e delete seus pets, incluindo informações como nome, espécie, raça, idade e histórico médico simplificado. |
-|Registro de evidência | ![Uploading WhatsApp-Video-2026-05-25-at-17.46.20.gif…]() |
+|Registro de evidência | <img width="388" height="694" alt="whatsapp-video-2026-05-26-at-223906_HjWx4IqD (1)" src="https://github.com/user-attachments/assets/e17f0ec3-0b52-4bc0-afa1-2733d060ae81" />|
 |Responsável pelo teste | Matheus Feliciano Andrade Bernardes|
 
 |   **Caso de Teste**    |                                                                                                                                  **CT02 – Gerenciamento de Vacinas**                                                                                                                                   |
