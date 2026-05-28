@@ -7,12 +7,11 @@ Para cada caso de teste definido no Plano de Testes de Software, realizamos o re
 |Registro de evidência | ![Uploading WhatsApp-Video-2026-05-25-at-17.46.20.gif…]() |
 |Responsável pelo teste | Matheus Feliciano Andrade Bernardes|
 
-|   **Caso de Teste**    |                                                                                                                                  **CT02 – **                                                                                                                                   |
+|   **Caso de Teste**    |                                                                                                                                  **CT02 – Gerenciamento de Vacinas**                                                                                                                                   |
 | :--------------------: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
 |  Requisito Associado   | **RF-02** - O sistema deve permitir o registro, edição e exclusão de vacinas aplicadas e agendadas, incluindo informações como tipo de vacina, data de aplicação e próximas doses. Deve também possibilitar o acompanhamento do histórico vacinal e o controle de vacinas futuras. |
-| Registro de evidência  |                                                                                                                                       -                                                                                                                                        |
-| Responsável pelo teste |                                                                                                                                       -                          
-                                                                                                             |
+| Registro de evidência  | <img width="348" height="770" alt="WhatsApp Video 2026-05-28 at 16 47 43" src="https://github.com/user-attachments/assets/cc4c8b46-0803-48a2-93dd-292dc05000bd" /> |
+| Responsável pelo teste | Mariana Turibio Gressi   |
 
 |   **Caso de Teste**    |                                                                                                                                                         **CT03 – **                                                                                                                                                         |
 | :--------------------: | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: |
