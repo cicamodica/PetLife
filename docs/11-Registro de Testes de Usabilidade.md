@@ -37,7 +37,7 @@ Usuario 12: Dr. Lucas Ferreira Alves (34 anos) | Perfil: Veterinário | Familiar
 | Usuário 3    |                    |                                 |                 |                        |                              |                     |  
 | Usuário 4    |                    |                                 |                 |                        |                              |                     | 
 | Usuário 5    |                    |                                 |                 |                        |                              |                     | 
-| Usuário 6    |                    |                                 |                 |                        |                              |                     |
+| Usuário 6    |      130           |           16                      |    Sim             |         Nenhum erro grave               |                  "Formulários diretos. Foi fácil editar a idade."            |          
 | Usuário 7    |                    |                                 |                 |                        |                              |                     |
 | Usuário 8    |                |                                |                 |                       |           |                     
 
@@ -50,12 +50,12 @@ Usuario 12: Dr. Lucas Ferreira Alves (34 anos) | Perfil: Veterinário | Familiar
 | Usuário 3   |                    |                                 |                 |                        |                              |                     |  
 | Usuário 4   |                    |                                 |                 |                        |                              |                     | 
 | Usuário 5   |                    |                                 |                 |                        |                              |                     |
-| Usuário 6    |                    |                                 |                 |                        |                              |                     |
+| Usuário 6    | 165s	              |14 	                             |Sim	             |Tentou clicar no card do profissional inteiro em vez de ir na lixeira para revogar.  |	"Poderia ter um botão de revogar maior, mas funcionou."   |
 | Usuário 7    |                    |                                 |                 |                        |                              |                     |
 | Usuário 8    |                    |                                 |                 |                        |                              |                     |
 | Usuário 9    |                    |                                 |                 |                        |                              |                     |
 | Usuário 10   |                    |                                 |                 |                        |                              |                     |
-| Usuário 11   |                    |                                 |                 |                        |                              |                     |
+| Usuário 11   |      400           |	31	                             |Não	|O tempo do convite expirou enquanto tentava navegar até a área de inserir código.|"Me perdi nas abas até achar onde colocar a senha do tutor."|
 | Usuário 12   |           70         |                8                 |       Sim          |            Nenhum erro.            |       "Sincronização impecável, o paciente já caiu na minha fila."                           |         
 
 **Cenário 3**: Após a consulta, o animal precisa tomar um antibiótico. O usuário (pode ser o tutor ou o veterinário que está com acesso) precisa registrar esse medicamento no sistema e sinalizar que a primeira dose já foi administrada.        
@@ -65,12 +65,12 @@ Usuario 12: Dr. Lucas Ferreira Alves (34 anos) | Perfil: Veterinário | Familiar
 | Usuário 3   |                    |                                 |                 |                        |                              |                     |  
 | Usuário 4   |                    |                                 |                 |                        |                              |                     | 
 | Usuário 5   |                    |                                 |                 |                        |                              |                     | 
-| Usuário 6    |                    |                                 |                 |                        |                              |                     |
+| Usuário 6    | 145               |	14	                              |Sim	             |Nenhum erro.	             |"A matemática do sistema calculando as próximas doses funciona super bem." |                
 | Usuário 7    |                    |                                 |                 |                        |                              |                     |
 | Usuário 8    |                    |                                 |                 |                        |                              |                     |
 | Usuário 9    |                    |                                 |                 |                        |                              |                     |
 | Usuário 10   |                    |                                 |                 |                        |                              |                     |
-| Usuário 11   |                    |                                 |                 |                        |                              |                     |
+| Usuário 11   |     360           |	28	                              |Sim	|Errou cliques ao tentar apagar um zero no campo de miligramas.|	"Tenho medo de digitar a dose errada nesse teclado pequeno do celular."|
 | Usuário 12   |       75             |               10                  |        Sim         |       Nenhum erro.                 |        "Altere a dosagem e o tutor vê na hora. Prático."                      |                     |
 
 **Cenário 4**: O pet apresentou vômito pela manhã. O tutor quer anotar esse sintoma diário e, logo depois, registrar no histórico que realizou uma consulta de emergência.         
@@ -81,7 +81,7 @@ Usuario 12: Dr. Lucas Ferreira Alves (34 anos) | Perfil: Veterinário | Familiar
 | Usuário 3   |                    |                                 |                 |                        |                              |                     |  
 | Usuário 4   |                    |                                 |                 |                        |                              |                     | 
 | Usuário 5   |                    |                                 |                 |                        |                              |                     |
-| Usuário 6    |                    |                                 |                 |                        |                              |                     |
+| Usuário 6    |    150             |	16	                             |Sim	             |Procurou o Histórico no menu inferior antes de achar na Quick Action.	|"Assim que achei o botão, o resto fluiu muito bem."|
 | Usuário 7    |                    |                                 |                 |                        |                              |                     |
 | Usuário 8    |                    |                                 |                 |                        |                              |                     |
 
@@ -94,7 +94,7 @@ Usuario 12: Dr. Lucas Ferreira Alves (34 anos) | Perfil: Veterinário | Familiar
 | Usuário 3   |                    |                                 |                 |                        |                              |                     |  
 | Usuário 4   |                    |                                 |                 |                        |                              |                     | 
 | Usuário 5   |                    |                                 |                 |                        |                              |                     |
-| Usuário 6    |                    |                                 |                 |                        |                              |                     |
+| Usuário 6    |    160             |	15	                          |Sim	                |Nenhum erro.	               |"É bom, mas eu prefiro ver compromissos em formato de lista corrida (agenda)."|
 | Usuário 7    |                    |                                 |                 |                        |                              |                     |
 | Usuário 8    |                    |                                 |                 |                        |                              |                     |
 
