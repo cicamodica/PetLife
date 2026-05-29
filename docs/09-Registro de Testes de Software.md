@@ -22,7 +22,7 @@ Para cada caso de teste definido no Plano de Testes de Software, realizamos o re
 |  **Caso de Teste**  |                                **CT04 – Histórico Clínico**                                |
 | :-----------------: | :----------------------------------------------------------------------------------------: |
 | Requisito Associado | **RF-04** - O sistema deve oferecer uma linha do tempo de saúde do pet, onde os tutores podem registrar e acompanhar eventos clínicos, incluindo upload de resultados de exames, imagens e laudos médicos. Cada registro poderá ser criado, visualizado, editado e excluído, permitindo ao tutor manter as informações sempre atualizadas e organizadas ao longo do tempo.<br><br>|
-|Registro de evidência | <br><br> **Visão do Tutor** <br> <video alt="visão do tutor" src="https://github.com/user-attachments/assets/859af977-edd4-4ad1-aaf5-e3f60430a2ab" width="390" height="690" controls></video> <br><br> **Visão do Veterinário** <br> <video alt="visão do veterinário" src="https://github.com/user-attachments/assets/d2f48f06-0ca8-4a4e-8189-9f0d37c4cfd5" width="390" height="690" controls></video>|
+|Registro de evidência | <br><br> <img width="478" height="850" alt="Image" src="https://github.com/user-attachments/assets/500e9c06-8b0f-4a6b-a827-00f38f6a789b" />|
 |Responsável pelo teste | Márcia Maria dos Reis Marques |
 
 |   **Caso de Teste**    |                                                                                        **CT05 – Diário do Pet**                                                                                         |
