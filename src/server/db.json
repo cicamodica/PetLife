@@ -505,6 +505,56 @@
       "tipo_doc": "imagem",
       "arquivo_url": "https://example.com/docs/mingau-rx.pdf",
       "data_upload": "2026-02-05T10:15:00.000Z"
+    },
+    {
+      "pet_id": "Jb6e-whTSAY",
+      "evento_medico_id": "iZleJ0Kg4c0",
+      "usuario_id": "1839",
+      "titulo": "Screenshot_20260523_221207_Instagram.jpg",
+      "tipo_doc": "imagem",
+      "arquivo_url": "file:///data/user/0/host.exp.exponent/cache/DocumentPicker/6e322ec4-dd2d-454b-826b-cd33325d6920.jpg",
+      "data_upload": "2026-05-26T00:47:11.748Z",
+      "id": "FHh5qTWvTrM"
+    },
+    {
+      "pet_id": "Jb6e-whTSAY",
+      "evento_medico_id": "pbJfe4_9yig",
+      "usuario_id": "1839",
+      "titulo": "Screenshot_20260523_221223_Instagram.jpg",
+      "tipo_doc": "imagem",
+      "arquivo_url": "file:///data/user/0/host.exp.exponent/cache/DocumentPicker/a3178c85-8016-49c2-9c9b-308e624d8b9a.jpg",
+      "data_upload": "2026-05-26T00:48:11.581Z",
+      "id": "zThA6pC7hhE"
+    },
+    {
+      "pet_id": "Jb6e-whTSAY",
+      "evento_medico_id": "H8mLLk4zssg",
+      "usuario_id": "1839",
+      "titulo": "Screenshot_20260523_221207_Instagram.jpg",
+      "tipo_doc": "imagem",
+      "arquivo_url": "file:///data/user/0/host.exp.exponent/cache/DocumentPicker/f27f83d1-3281-4d86-b0a1-71a6243dd4d6.jpg",
+      "data_upload": "2026-05-26T00:49:02.480Z",
+      "id": "oZt2MVdW_7k"
+    },
+    {
+      "pet_id": "Jb6e-whTSAY",
+      "evento_medico_id": "_iGHQrezD7M",
+      "usuario_id": "1839",
+      "titulo": "Screenshot_20260523_221207_Instagram.jpg",
+      "tipo_doc": "imagem",
+      "arquivo_url": "file:///data/user/0/host.exp.exponent/cache/DocumentPicker/a483d830-0d93-45cf-ae8f-be5da64adb21.jpg",
+      "data_upload": "2026-05-26T00:50:09.963Z",
+      "id": "R_Fld83orBc"
+    },
+    {
+      "pet_id": "Jb6e-whTSAY",
+      "evento_medico_id": "-P7PzkHAOEU",
+      "usuario_id": "1920",
+      "titulo": "Screenshot_20260523_221223_Instagram.jpg",
+      "tipo_doc": "imagem",
+      "arquivo_url": "file:///data/user/0/host.exp.exponent/cache/DocumentPicker/be3e58a6-faa2-46ad-a262-02b4fd34ae76.jpg",
+      "data_upload": "2026-05-26T01:14:36.051Z",
+      "id": "mEZf-lTTG3Y"
     }
   ],
   "eventos_medicos": [
@@ -587,6 +637,66 @@
       "descricao": "Motivo: Rim\n...",
       "data_evento": "2026-05-07T03:02:00.000Z",
       "id": "mzUsZnRmZFQ"
+    },
+    {
+      "pet_id": "Jb6e-whTSAY",
+      "usuario_id": "1839",
+      "perfil_autor": "tutor",
+      "veterinario_id": null,
+      "tipo": "exame",
+      "descricao": "Motivo: Check-up anual.\nDetalhe: Hemograma Completo\nRotina.",
+      "data_evento": "2026-05-21T00:46:00.000Z",
+      "id": "iZleJ0Kg4c0"
+    },
+    {
+      "pet_id": "Jb6e-whTSAY",
+      "usuario_id": "1839",
+      "perfil_autor": "tutor",
+      "veterinario_id": null,
+      "tipo": "retorno",
+      "descricao": "Motivo: Para saber se a coceira intensa parou.\nTudo certo.",
+      "data_evento": "2026-05-26T00:47:00.000Z",
+      "id": "pbJfe4_9yig"
+    },
+    {
+      "pet_id": "Jb6e-whTSAY",
+      "usuario_id": "1839",
+      "perfil_autor": "tutor",
+      "veterinario_id": null,
+      "tipo": "internacao",
+      "descricao": "Motivo: Castração\nPara evitar outros problemas no órgão sexual.",
+      "data_evento": "2026-05-04T00:48:00.000Z",
+      "id": "H8mLLk4zssg"
+    },
+    {
+      "pet_id": "Jb6e-whTSAY",
+      "usuario_id": "1839",
+      "perfil_autor": "tutor",
+      "veterinario_id": null,
+      "tipo": "cirurgia",
+      "descricao": "Motivo: Tártaro\nDetalhe: Cirurgia Dentária\nDevido à idade.",
+      "data_evento": "2026-05-05T17:10:00.000Z",
+      "id": "zK_zXBOJ0uo"
+    },
+    {
+      "pet_id": "Jb6e-whTSAY",
+      "usuario_id": "1839",
+      "perfil_autor": "tutor",
+      "veterinario_id": null,
+      "tipo": "consulta",
+      "descricao": "Motivo: Check-up\nTudo certo.",
+      "data_evento": "2026-05-11T00:49:00.000Z",
+      "id": "_iGHQrezD7M"
+    },
+    {
+      "pet_id": "Jb6e-whTSAY",
+      "usuario_id": "1920",
+      "perfil_autor": "veterinario",
+      "veterinario_id": "1920",
+      "tipo": "consulta",
+      "descricao": "Motivo: Alergia na pele.\nA investigar.",
+      "data_evento": "2026-05-04T01:10:00.000Z",
+      "id": "-P7PzkHAOEU"
     }
   ],
   "diario_pet": [
