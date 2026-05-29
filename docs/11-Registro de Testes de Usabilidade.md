@@ -37,10 +37,11 @@ Usuario 12: Dr. Lucas Ferreira Alves (34 anos) | Perfil: Veterinário | Familiar
 | Usuário 2 | | | | | | |  
 | Usuário 3 | | | | | | |  
 | Usuário 4 | 380s | 39 | Não | Ficou presa no modal de confirmação de exclusão do segundo pet. | "Fiquei com medo de clicar no botão vermelho e apagar o cachorro errado, preferi parar." | |
-| Usuário 5 | | | | | | |
+| Usuário 5 | 70s | 13 | Sim | Nenhum erro. | "Interface limpa. A exclusão funcionou instantaneamente na tela." |
 | Usuário 6 | 130 | 16 | Sim | Nenhum erro grave | "Formulários diretos. Foi fácil editar a idade." |  
 | Usuário 7 | | | | | | |
 | Usuário 8 | | | | | | |
+| Usuário 10 | 150s | 17 | Sim | Esqueceu de preencher o campo de idade e o sistema barrou o salvamento. | "A validação dos campos obrigatórios funcionou bem." |
 
 **Cenário 2**: O tutor está em uma consulta presencial. O veterinário pede acesso ao histórico clínico do paciente no aplicativo Pet Life. O tutor precisa liberar esse acesso, e o veterinário precisa recebê-lo em seu próprio celular.  
 | **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
@@ -49,27 +50,28 @@ Usuario 12: Dr. Lucas Ferreira Alves (34 anos) | Perfil: Veterinário | Familiar
 | Usuário 2 | | | | | | |  
 | Usuário 3 | | | | | | |  
 | Usuário 4 | 420s |29 | Não | Errou na digitação das letras maiúsculas/minúsculas do código repetidas vezes. | "Achei muito chato ter que digitar esse código cheio de letras." | |
-| Usuário 5 | | | | | | |
+| Usuário 5 | 75s | 9 | Sim | Nenhum erro. | "A revogação de acesso cortou o link na hora, excelente segurança." |
 | Usuário 6 | 165s |14 |Sim |Tentou clicar no card do profissional inteiro em vez de ir na lixeira para revogar. | "Poderia ter um botão de revogar maior, mas funcionou." |
 | Usuário 7 | | | | | | |
 | Usuário 8 | | | | | | |
 | Usuário 9 | 80s | 8 | Sim | Nenhum erro. | "Usar o QR Code puxou a ficha da paciente imediatamente. Maravilhoso." |
-| Usuário 10 | | | | | | |
+| Usuário 10 | 190s | 15 | Sim | Errou um dos caracteres ao digitar o código recebido pelo tutor. | "Se o tutor dita o código, é fácil errar. QR code é muito melhor." |
 | Usuário 11 | 400 | 31 |Não |O tempo do convite expirou enquanto tentava navegar até a área de inserir código.|"Me perdi nas abas até achar onde colocar a senha do tutor."|
 | Usuário 12 | 70 | 8 | Sim | Nenhum erro. | "Sincronização impecável, o paciente já caiu na minha fila." |
 
 **Cenário 3**: Após a consulta, o animal precisa tomar um antibiótico. O usuário (pode ser o tutor ou o veterinário que está com acesso) precisa registrar esse medicamento no sistema e sinalizar que a primeira dose já foi administrada.  
 | **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
 |-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
-| Usuário 1 | 90 | 11 | Sim | Nenhum erro. | "As tags coloridas mostrando se foi o Vet ou Tutor que passou o remédio são ótimas." | | Usuário 2 | | | | | | |  
+| Usuário 1 | 90 | 11 | Sim | Nenhum erro. | "As tags coloridas mostrando se foi o Vet ou Tutor que passou o remédio são ótimas." |
+| Usuário 2 | | | | | | |  
 | Usuário 3 | | | | | | |  
 | Usuário 4 | 390s | 31 | Sim | Hesitou se digitava "12" ou "12h" no campo de frequência. | "A barra rosa enchendo conforme a gente dá o remédio é linda." |
-| Usuário 5 | | | | | | |
+| Usuário 5 | 75s | 10 | Sim | Nenhum erro. | "Listagem super reativa, editou e já mudou na hora na tela." |
 | Usuário 6 | 145 | 14 |Sim |Nenhum erro. |"A matemática do sistema calculando as próximas doses funciona super bem." |  
 | Usuário 7 | | | | | | |
 | Usuário 8 | | | | | | |
 | Usuário 9 | 80s | 12 | Sim | Nenhum erro. | "A prescrição direto pelo app facilita muito a comunicação." |
-| Usuário 10 | | | | | | |
+| Usuário 10 | 180s | 18 | Sim | Editou com sucesso, mas procurou opções mais complexas de bulas que não existiam. | "Bom para o dia a dia, mas bem focado na visão do dono do pet." |
 | Usuário 11 | 360 | 28 |Sim |Errou cliques ao tentar apagar um zero no campo de miligramas.| "Tenho medo de digitar a dose errada nesse teclado pequeno do celular."|
 | Usuário 12 | 75 | 10 | Sim | Nenhum erro. | "Altere a dosagem e o tutor vê na hora. Prático." | |
 
@@ -80,10 +82,11 @@ Usuario 12: Dr. Lucas Ferreira Alves (34 anos) | Perfil: Veterinário | Familiar
 | Usuário 2 | | | | | | |  
 | Usuário 3 | | | | | | |  
 | Usuário 4 | 340s | 29 | Sim | Quase deletou o histórico clínico real confundindo com o card de sintoma. | "Falta um aviso maior dizendo o que pode e o que não pode apagar fácil." |
-| Usuário 5 | | | | | | |
+| Usuário 5 | 72s | 11 | Sim | Nenhum erro. | "Adicionar o evento com o tipo (Exame/Retorno) padroniza tudo, muito bom." |
 | Usuário 6 | 150 | 16 |Sim |Procurou o Histórico no menu inferior antes de achar na Quick Action. |"Assim que achei o botão, o resto fluiu muito bem."|
 | Usuário 7 | | | | | | |
 | Usuário 8 | | | | | | |
+| Usuário 10 | 160s | 15 | Sim | Nenhum erro. | "Consegui ler o sintoma do vômito e bater com a consulta no histórico perfeitamente." |
 
 **Cenário 5**: O tutor quer organizar os próximos compromissos do pet: registrar uma vacina que foi dada hoje e agendar um banho no calendário para o próximo final de semana.  
 | **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
@@ -92,10 +95,11 @@ Usuario 12: Dr. Lucas Ferreira Alves (34 anos) | Perfil: Veterinário | Familiar
 | Usuário 2 | | | | | | |  
 | Usuário 3 | | | | | | |  
 | Usuário 4 | 410s | 35 | Não | Entrou na tela de vacinas e não conseguiu achar o caminho para a tela do calendário geral. | "Me perdi entre as janelas, não sabia como voltar pro menu principal." |
-| Usuário 5 | | | | | | |
+| Usuário 5 | 80s | 12 | Sim | Nenhum erro. | "Fiz a edição de horário e excluí o banho num piscar de olhos." |
 | Usuário 6 | 160 | 15 |Sim |Nenhum erro. |"É bom, mas eu prefiro ver compromissos em formato de lista corrida (agenda)."|
 | Usuário 7 | | | | | | |
 | Usuário 8 | | | | | | |
+| Usuário 10 | 180s | 19 | Sim | Confundiu o botão de calendário do pet com sua própria agenda clínica. | "Fiquei em dúvida se o agendamento ia para a minha agenda ou a do cachorro." |
 
 ## Relatório dos testes de usabilidade
 
