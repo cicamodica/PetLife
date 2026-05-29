@@ -11,21 +11,6 @@ export const deleteUser = async (
 ): Promise<void> => {
   const base = getJsonServerBaseUrl();
 
-  const baseEndpoint = "enderecos"; // recursos identificados pelo usuario_id
-  // deleta endereço identificado pelo usuario_id
-  try {
-    const getEndereçoRes = await fetch(
-      `${base}/${baseEndpoint}?usuario_id=${id}`,
-    );
-    const endereço = await getEndereçoRes.json();
-    const endereçoId = endereço[0].id;
-    fetch(`${base}/${baseEndpoint}/${endereçoId}`, {
-      method: "DELETE",
-    });
-  } catch (error) {
-    console.error("deleteUser >>>>>", error);
-  }
-
   // itera por um array de ids e deleta os recursos pelo endpoint
   const deleteAllResourceByIds = (endpoint: string, ids: string[]) => {
     Promise.all(
@@ -36,6 +21,29 @@ export const deleteUser = async (
       }),
     );
   };
+
+  // deleta endereço identificado pelo usuario_id
+  try {
+    const getEndereçoRes = await fetch(`${base}/enderecos?usuario_id=${id}`);
+    const endereço = await getEndereçoRes.json();
+    const endereçoId = endereço[0].id;
+    fetch(`${base}/enderecos/${endereçoId}`, {
+      method: "DELETE",
+    });
+  } catch (error) {
+    console.error("deleteUser >>>>> deleteEndereço", error);
+  }
+
+  try {
+    const getNotificacoesRes = await fetch(
+      `${base}/notificacoes?usuario_id=${id}`,
+    );
+    const notificacoes = (await getNotificacoesRes.json()) as deleteUserRes[];
+    const notificacoesIds = notificacoes.map((item) => item.id);
+    deleteAllResourceByIds("notificacoes", notificacoesIds);
+  } catch (error) {
+    console.error("deleteUser >>>>> deleteNotificações", error);
+  }
 
   // deleta recursos identificados pelo tratamento_id
   const tratamentosEndpoint = "doses_administradas"; // recursos identificados pelo tratamento_id
@@ -61,6 +69,7 @@ export const deleteUser = async (
     "eventos_medicos",
     "diario_pet",
     "eventos_rotina",
+    "share_codes",
   ]; // recursos identificados pelo pet_id
   const deleteAllPetsResources = (petsIds: string[]) => {
     petsIds.map((petId) => {
