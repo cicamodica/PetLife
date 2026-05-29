@@ -12,10 +12,10 @@ export function SaveButton({ onPress, disabled }: SaveButtonProps) {
   return (
     <View style={{ flex: 1 }}>
 <Button
-      title="Save" 
+      title="Salvar" 
       onPress={onPress}
       disabled={disabled} 
-      //variant="info" 
+      style={{ backgroundColor: Colors.blueMedium }}
       fullWidth={true}
     />
     </View>

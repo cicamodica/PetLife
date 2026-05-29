@@ -1,11 +1,11 @@
 {
   "users": [
     {
-      "id": "1",
-      "nome": "Erison Guimarães",
-      "name": "Erison Guimarães",
+      "id": "3d49bb8c-46ae-4526-b597-b09c1534d387",
+      "nome": "Erison Guimarães!",
+      "name": "Erison Guimarães!",
       "email": "erisonn.santos@gmail.com",
-      "password": "123456",
+      "password": "12345",
       "perfil": "tutor",
       "telefone": "(31) 99999-1111",
       "crmv": null,
@@ -15,17 +15,17 @@
       "criado_at": "2026-01-10T10:00:00.000Z"
     },
     {
-      "id": "2",
+      "id": "a67d2738-e9df-473a-b3fa-80d522c823eb",
       "nome": "Cecilia Modica",
       "name": "Cecilia Modica",
       "email": "ceciliacmodica@gmail.com",
-      "password": "123456",
+      "password": "12345",
       "perfil": "veterinario",
       "telefone": "(31) 98888-2222",
       "crmv": "MG-12345",
       "data_nascimento": "2000-07-12",
       "cnpj": "12.345.678/0001-99",
-      "isLoggedIn": false,
+      "isLoggedIn": true,
       "criado_at": "2026-01-08T14:30:00.000Z"
     },
     {
@@ -80,7 +80,7 @@
       "crmv": "RJ-54321",
       "data_nascimento": "1920-12-10",
       "cnpj": "12.345.678/0001-11",
-      "isLoggedIn": true,
+      "isLoggedIn": false,
       "criado_at": "2026-05-07T14:30:00.000Z",
       "foto_url": "https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t7-g1-petlife/blob/main/src/petlife/assets/images/(1920-1977)_Clarice_Lispector_6zxkp_please_credit(palette.fm)_(cropped).png?raw=true"
     },
@@ -102,15 +102,9 @@
   "enderecos": [
     {
       "id": "1",
-      "usuario_id": 1,
+      "usuario_id": "3d49bb8c-46ae-4526-b597-b09c1534d387",
       "tipo": "residencial",
       "logradouro": "Rua dos Jacarandás, 450 — Belo Horizonte/MG"
-    },
-    {
-      "id": "2",
-      "usuario_id": 2,
-      "tipo": "trabalho",
-      "logradouro": "Av. Afonso Pena, 3000 — Belo Horizonte/MG"
     },
     {
       "usuario_id": "pOf1ktOaxQg",
@@ -141,12 +135,128 @@
       "tipo": "trabalho",
       "logradouro": "Rua Gustavo Sampaio, 88 - Leme - RJ",
       "id": "GdupyL76Y-U"
+    },
+    {
+      "usuario_id": "a67d2738-e9df-473a-b3fa-80d522c823eb",
+      "tipo": "trabalho",
+      "logradouro": "Casa da mae joana",
+      "id": "tFAOl7ObZAs"
+    }
+  ],
+  "notificacoes": [
+    {
+      "id": "ps1-_zRr73Y",
+      "usuario_id": "3d49bb8c-46ae-4526-b597-b09c1534d387",
+      "lida": false,
+      "timestamp": 1779497641,
+      "tipo": "config",
+      "titulo": "Alteração de senha",
+      "descricao": "Sua senha foi alterada com sucesso"
+    },
+    {
+      "id": "kg3ikd9NXig",
+      "usuario_id": "3d49bb8c-46ae-4526-b597-b09c1534d387",
+      "lida": false,
+      "timestamp": 1779499405,
+      "tipo": "config",
+      "titulo": "Alteração de senha",
+      "descricao": "Sua senha foi alterada com sucesso"
+    },
+    {
+      "id": "E6GgRNS0_ao",
+      "usuario_id": "3d49bb8c-46ae-4526-b597-b09c1534d387",
+      "lida": false,
+      "timestamp": 1779499431,
+      "tipo": "veterinario",
+      "titulo": "Compartilhamento revogado",
+      "descricao": "O compartilhamento do pet Luna com Cecilia Modica foi revogado"
+    },
+    {
+      "id": "ERjSoFxZQUk",
+      "usuario_id": "a67d2738-e9df-473a-b3fa-80d522c823eb",
+      "lida": false,
+      "timestamp": 1779499431,
+      "tipo": "veterinario",
+      "titulo": "Compartilhamento revogado",
+      "descricao": "O compartilhamento do pet Luna foi revogado"
+    },
+    {
+      "id": "Rsql_yFhOfo",
+      "usuario_id": "3d49bb8c-46ae-4526-b597-b09c1534d387",
+      "lida": false,
+      "timestamp": 1779499450,
+      "tipo": "config",
+      "titulo": "Atualização de perfil",
+      "descricao": "Seu perfil foi atualizado"
+    },
+    {
+      "id": "wXsWaaQKvZI",
+      "usuario_id": "3d49bb8c-46ae-4526-b597-b09c1534d387",
+      "lida": false,
+      "timestamp": 1779499461,
+      "tipo": "veterinario",
+      "titulo": "Compartilhamento de pet",
+      "descricao": "O perfil do pet Luna foi compartilhado com Cecilia Modica"
+    },
+    {
+      "id": "14Xk3xm811w",
+      "usuario_id": "a67d2738-e9df-473a-b3fa-80d522c823eb",
+      "lida": false,
+      "timestamp": 1779499461,
+      "tipo": "veterinario",
+      "titulo": "Compartilhamento de pet",
+      "descricao": "O perfil do pet Luna foi compartilhado com você"
+    },
+    {
+      "id": "x6U8kyOD6fI",
+      "usuario_id": "1920",
+      "lida": false,
+      "timestamp": 1779499476,
+      "tipo": "veterinario",
+      "titulo": "Compartilhamento de pet",
+      "descricao": "O perfil do pet Luna foi compartilhado com você"
+    },
+    {
+      "id": "aUP6tYgncGo",
+      "usuario_id": "3d49bb8c-46ae-4526-b597-b09c1534d387",
+      "lida": false,
+      "timestamp": 1779499476,
+      "tipo": "veterinario",
+      "titulo": "Compartilhamento de pet",
+      "descricao": "O perfil do pet Luna foi compartilhado com Clarice Lispector"
+    },
+    {
+      "id": "kLqq18UeaDw",
+      "usuario_id": "a67d2738-e9df-473a-b3fa-80d522c823eb",
+      "lida": false,
+      "timestamp": 1779499566,
+      "tipo": "config",
+      "titulo": "Alteração de senha",
+      "descricao": "Sua senha foi alterada com sucesso"
+    },
+    {
+      "id": "rBi7tOefM-Q",
+      "usuario_id": "a67d2738-e9df-473a-b3fa-80d522c823eb",
+      "lida": false,
+      "timestamp": 1779499592,
+      "tipo": "config",
+      "titulo": "Atualização de perfil",
+      "descricao": "Seu perfil foi atualizado"
+    },
+    {
+      "id": "qUCFzIUEsDU",
+      "usuario_id": "a67d2738-e9df-473a-b3fa-80d522c823eb",
+      "lida": false,
+      "timestamp": 1779499692,
+      "tipo": "config",
+      "titulo": "Atualização de perfil",
+      "descricao": "Seu perfil foi atualizado"
     }
   ],
   "pets": [
     {
       "id": "1",
-      "tutor_id": 1,
+      "tutor_id": "3d49bb8c-46ae-4526-b597-b09c1534d387",
       "nome": "Luna",
       "foto_url": null,
       "peso_kg": 28,
@@ -158,7 +268,7 @@
     },
     {
       "id": "2",
-      "tutor_id": 1,
+      "tutor_id": "3d49bb8c-46ae-4526-b597-b09c1534d387",
       "nome": "Mingau",
       "foto_url": null,
       "peso_kg": 4.5,
@@ -170,7 +280,7 @@
     },
     {
       "nome": "Luninha",
-      "tutor_id": 1,
+      "tutor_id": "3d49bb8c-46ae-4526-b597-b09c1534d387",
       "especie": "Cão",
       "raca": "SRD",
       "foto_url": null,
@@ -181,7 +291,7 @@
     },
     {
       "nome": "Reis",
-      "tutor_id": 1,
+      "tutor_id": "3d49bb8c-46ae-4526-b597-b09c1534d387",
       "especie": "Cão",
       "raca": "SRD",
       "foto_url": null,
@@ -263,17 +373,9 @@
   ],
   "compartilhamentos": [
     {
-      "pet_id": "1",
-      "tutor_id": "1",
-      "veterinario_id": "2",
-      "data_compartilhamento": "2026-05-02T00:02:59.262Z",
-      "origin": "share_code",
-      "id": "bRvAHakzI6s"
-    },
-    {
       "pet_id": "E9hkHnHdOeQ",
       "tutor_id": "pOf1ktOaxQg",
-      "veterinario_id": "2",
+      "veterinario_id": "a67d2738-e9df-473a-b3fa-80d522c823eb",
       "data_compartilhamento": "2026-05-07T02:53:52.678Z",
       "origin": "direct",
       "id": "cm5ZrtHoxhc"
@@ -281,7 +383,7 @@
     {
       "pet_id": "o-6FAQwH6B0",
       "tutor_id": "pOf1ktOaxQg",
-      "veterinario_id": "2",
+      "veterinario_id": "a67d2738-e9df-473a-b3fa-80d522c823eb",
       "data_compartilhamento": "2026-05-07T02:54:54.092Z",
       "origin": "direct",
       "id": "imAB_XwD3MA"
@@ -293,6 +395,22 @@
       "data_compartilhamento": "2026-05-08T19:43:23.377Z",
       "origin": "direct",
       "id": "QMCqDczuVTA"
+    },
+    {
+      "pet_id": "1",
+      "tutor_id": "3d49bb8c-46ae-4526-b597-b09c1534d387",
+      "veterinario_id": "a67d2738-e9df-473a-b3fa-80d522c823eb",
+      "data_compartilhamento": "2026-05-23T01:24:21.180Z",
+      "origin": "direct",
+      "id": "_SSsUH2a03Q"
+    },
+    {
+      "pet_id": "1",
+      "tutor_id": "3d49bb8c-46ae-4526-b597-b09c1534d387",
+      "veterinario_id": "1920",
+      "data_compartilhamento": "2026-05-23T01:24:36.246Z",
+      "origin": "direct",
+      "id": "lPy2xPqwOE4"
     }
   ],
   "vacinas": [
@@ -309,7 +427,7 @@
     {
       "id": "3",
       "pet_id": 2,
-      "veterinario_id": 2,
+      "veterinario_id": "a67d2738-e9df-473a-b3fa-80d522c823eb",
       "tipo": "V4 (panleucopenia + respiratórias)",
       "data_aplicacao": "2025-09-20",
       "data_proxima_dose": "2026-03-01",
@@ -419,7 +537,7 @@
     {
       "id": "1",
       "pet_id": 1,
-      "veterinario_id": 2,
+      "veterinario_id": "a67d2738-e9df-473a-b3fa-80d522c823eb",
       "medicamento": "Amoxicilina",
       "dose": "250 mg",
       "frequencia_horas": 12,
@@ -430,7 +548,7 @@
     {
       "id": "2",
       "pet_id": 1,
-      "veterinario_id": 2,
+      "veterinario_id": "a67d2738-e9df-473a-b3fa-80d522c823eb",
       "medicamento": "Omeprazol",
       "dose": "10 mg",
       "frequencia_horas": 24,
@@ -491,7 +609,7 @@
     {
       "id": "1",
       "pet_id": 1,
-      "usuario_id": 1,
+      "usuario_id": "3d49bb8c-46ae-4526-b597-b09c1534d387",
       "titulo": "Exame de sangue — check-up",
       "tipo_doc": "laboratorial",
       "arquivo_url": "https://example.com/docs/luna-hemograma.pdf",
@@ -560,7 +678,7 @@
   "eventos_medicos": [
     {
       "pet_id": "1",
-      "usuario_id": "1",
+      "usuario_id": "3d49bb8c-46ae-4526-b597-b09c1534d387",
       "perfil_autor": "tutor",
       "veterinario_id": null,
       "tipo": "consulta",
@@ -570,9 +688,9 @@
     },
     {
       "pet_id": "1",
-      "usuario_id": "2",
+      "usuario_id": "a67d2738-e9df-473a-b3fa-80d522c823eb",
       "perfil_autor": "veterinario",
-      "veterinario_id": "2",
+      "veterinario_id": "a67d2738-e9df-473a-b3fa-80d522c823eb",
       "tipo": "exame",
       "descricao": "Motivo: Tutor informou que paciente estava apatico\nDetalhe: Hemograma Completo\nAo confirmar que o paciente estava apatico e nao estava ingerindo alimentos a mais de 2 dias, soliciting um exame de sangue completo para investigar as possiveis causas",
       "data_evento": "2026-04-14T14:30:00.000Z",
@@ -822,14 +940,14 @@
   "contatos_referencia": [
     {
       "id": "1",
-      "tutor_id": 1,
+      "tutor_id": "3d49bb8c-46ae-4526-b597-b09c1534d387",
       "nome_contato": "Dr. Carlos Mendes",
       "telefone": "(31) 97777-3333",
       "clinica_vinculada": "Clínica Veterinária Centro"
     },
     {
       "id": "2",
-      "tutor_id": 1,
+      "tutor_id": "3d49bb8c-46ae-4526-b597-b09c1534d387",
       "nome_contato": "Dra. Maria Silva",
       "telefone": "(31) 96666-4444",
       "clinica_vinculada": "Pet Care Sul"

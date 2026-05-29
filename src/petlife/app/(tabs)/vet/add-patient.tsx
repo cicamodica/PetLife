@@ -1,4 +1,4 @@
-import React, { useContext, useState } from 'react';
+import React, { useContext, useState } from "react";
 import {
   Alert,
   Pressable,
@@ -6,25 +6,33 @@ import {
   StyleSheet,
   Text,
   View,
-} from 'react-native';
-import { CameraView, useCameraPermissions } from 'expo-camera';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+} from "react-native";
+import { CameraView, useCameraPermissions } from "expo-camera";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { useRouter } from "expo-router";
 
-import { InfoIcon, ArrowLeftButton } from '@/components/icons';
-import { HomeHeader } from '@/components/home-header';
-import { Colors, Radius, Shadows, Spacing, Typography } from '@/constants/theme';
-import { FontFamily } from '@/constants/theme';
-import { UserContext } from '@/contexts/userContext';
-import { redeemShareCode } from '@/lib/sharingApi';
-import { AddPatientCard } from '@/components/cards/AddPatientCard';
+import { InfoIcon, ArrowLeftButton } from "@/components/icons";
+import { HomeHeader } from "@/components/home-header";
+import {
+  Colors,
+  Radius,
+  Shadows,
+  Spacing,
+  Typography,
+} from "@/constants/theme";
+import { FontFamily } from "@/constants/theme";
+import { UserContext } from "@/contexts/userContext";
+import { redeemShareCode } from "@/lib/sharingApi";
+import { AddPatientCard } from "@/components/cards/AddPatientCard";
+import { NotificationsContext } from "@/contexts/notificationsContext";
 
 export default function VetAddPatientScreen() {
   const router = useRouter();
   const { user } = useContext(UserContext);
+  const { setNotifications } = useContext(NotificationsContext);
   const [permission, requestPermission] = useCameraPermissions();
 
-  const [code, setCode] = useState('');
+  const [code, setCode] = useState("");
   const [loading, setLoading] = useState(false);
   const [scannerVisible, setScannerVisible] = useState(false);
   const [scanned, setScanned] = useState(false);
@@ -33,12 +41,12 @@ export default function VetAddPatientScreen() {
     const codeToRedeem = (rawCode ?? code).trim().toUpperCase();
 
     if (!user?.id) {
-      Alert.alert('Erro', 'Veterinário não identificado.');
+      Alert.alert("Erro", "Veterinário não identificado.");
       return;
     }
 
     if (!codeToRedeem) {
-      Alert.alert('Código obrigatório', 'Digite ou escaneie um código.');
+      Alert.alert("Código obrigatório", "Digite ou escaneie um código.");
       return;
     }
 
@@ -48,30 +56,32 @@ export default function VetAddPatientScreen() {
       const result = await redeemShareCode({
         code: codeToRedeem,
         veterinario_id: String(user.id),
+        vet_name: user.name,
       });
 
-      if (result.status === 'already_shared') {
+      if (result.status === "already_shared") {
         Alert.alert(
-          'Perfil já vinculado',
-          'Esse pet já estava compartilhado com você.',
+          "Perfil já vinculado",
+          "Esse pet já estava compartilhado com você.",
         );
       } else {
+        setNotifications((prev) => prev + 1);
         Alert.alert(
-          'Perfil vinculado',
-          'O perfil do pet foi vinculado ao seu acesso com sucesso.',
+          "Perfil vinculado",
+          "O perfil do pet foi vinculado ao seu acesso com sucesso.",
         );
       }
 
-      setCode('');
+      setCode("");
       setScannerVisible(false);
       setScanned(false);
     } catch (error) {
       const message =
         error instanceof Error
           ? error.message
-          : 'Não foi possível validar o código.';
+          : "Não foi possível validar o código.";
 
-      Alert.alert('Erro', message);
+      Alert.alert("Erro", message);
       setScanned(false);
     } finally {
       setLoading(false);
@@ -84,8 +94,8 @@ export default function VetAddPatientScreen() {
 
       if (!result.granted) {
         Alert.alert(
-          'Permissão necessária',
-          'Você precisa permitir o uso da câmera para ler o QR Code.',
+          "Permissão necessária",
+          "Você precisa permitir o uso da câmera para ler o QR Code.",
         );
         return;
       }
@@ -101,15 +111,15 @@ export default function VetAddPatientScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top']}>
+    <SafeAreaView style={styles.safeArea} edges={["top"]}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.homeHeaderWrapper}>
-          <HomeHeader notificationCount={4} />
+          <HomeHeader />
         </View>
 
         <View style={styles.header}>
           <View style={styles.backButtonWrap}>
-            <ArrowLeftButton onPress={() => router.replace('/vet')} />
+            <ArrowLeftButton onPress={() => router.replace("/vet")} />
           </View>
 
           <View style={styles.headerTitles}>
@@ -150,7 +160,7 @@ export default function VetAddPatientScreen() {
                 style={styles.camera}
                 facing="back"
                 barcodeScannerSettings={{
-                  barcodeTypes: ['qr'],
+                  barcodeTypes: ["qr"],
                 }}
                 onBarcodeScanned={
                   scanned
@@ -194,8 +204,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.lg,
     paddingTop: Spacing.lg,
     paddingBottom: 28,
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
   },
   backButtonWrap: {
     marginRight: Spacing.md,
@@ -219,18 +229,18 @@ const styles = StyleSheet.create({
   warningBox: {
     marginTop: Spacing.md,
     marginHorizontal: Spacing.lg,
-    backgroundColor: '#FFF7ED',
+    backgroundColor: "#FFF7ED",
     borderWidth: 1,
-    borderColor: '#F5D0A9',
+    borderColor: "#F5D0A9",
     borderRadius: Radius.lg,
     padding: 14,
-    flexDirection: 'row',
-    alignItems: 'flex-start',
+    flexDirection: "row",
+    alignItems: "flex-start",
     gap: Spacing.sm,
   },
   warningText: {
     flex: 1,
-    color: '#B45309',
+    color: "#B45309",
     fontSize: Typography.sm,
     lineHeight: 20,
     fontFamily: FontFamily.secondary,
@@ -247,22 +257,22 @@ const styles = StyleSheet.create({
     fontFamily: FontFamily.primary,
     fontSize: Typography.md,
     color: Colors.light.text,
-    textAlign: 'center',
+    textAlign: "center",
   },
   scannerDescription: {
     fontFamily: FontFamily.secondary,
     marginTop: Spacing.sm,
     fontSize: Typography.sm,
     color: Colors.textMuted,
-    textAlign: 'center',
+    textAlign: "center",
     lineHeight: 20,
   },
   cameraWrapper: {
     height: 320,
     marginTop: Spacing.lg,
     borderRadius: Radius.xl,
-    overflow: 'hidden',
-    backgroundColor: '#111827',
+    overflow: "hidden",
+    backgroundColor: "#111827",
   },
   camera: {
     flex: 1,
@@ -272,16 +282,16 @@ const styles = StyleSheet.create({
     marginTop: Spacing.md,
     fontSize: Typography.sm,
     color: Colors.textMuted,
-    textAlign: 'center',
+    textAlign: "center",
     lineHeight: 20,
   },
   cancelButton: {
     height: 48,
     marginTop: Spacing.md,
     borderRadius: Radius.pill,
-    backgroundColor: '#111827',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#111827",
+    alignItems: "center",
+    justifyContent: "center",
   },
   cancelButtonText: {
     fontFamily: FontFamily.primary,

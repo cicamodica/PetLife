@@ -1,29 +1,23 @@
-import GoBackButton from '@/components/go-back-button';
-import GradientBanner from '@/components/gradient-banner';
-import GradientButton from '@/components/gradient-button';
-import { ThemedText } from '@/components/themed-text';
-import { UserContext, type User } from '@/contexts/userContext';
-import { registerNewUser } from '@/lib/registerUserApi';
-import { useRouter } from 'expo-router';
-import { useContext, useState } from 'react';
-import {
-  ActivityIndicator,
-  StyleSheet,
-  TextInput,
-  View,
-  Text,
-} from 'react-native';
+import GoBackButton from "@/components/go-back-button";
+import GradientBanner from "@/components/gradient-banner";
+import GradientButton from "@/components/gradient-button";
+import { FormInput } from "@/components/ui/input";
+import { Colors, FontFamily, Typography } from "@/constants/theme";
+import { UserContext, type User } from "@/contexts/userContext";
+import { registerNewUser } from "@/lib/registerUserApi";
+import { useRouter } from "expo-router";
+import { useContext, useState } from "react";
+import { ActivityIndicator, StyleSheet, View, Text } from "react-native";
 
 const MIN_PASSWORD_LEN = 5;
 
 function mapCreatedToUser(created: Record<string, unknown>): User {
   return {
-    id: String(created.id ?? ''),
-    name: String(created.nome ?? created.name ?? ''),
-    email: String(created.email ?? ''),
-    password: String(created.password ?? ''),
-    perfil:
-      created.perfil === 'veterinario' ? 'veterinario' : 'tutor',
+    id: String(created.id ?? ""),
+    name: String(created.nome ?? created.name ?? ""),
+    email: String(created.email ?? ""),
+    password: String(created.password ?? ""),
+    perfil: created.perfil === "veterinario" ? "veterinario" : "tutor",
     isLoggedIn: Boolean(created.isLoggedIn),
   };
 }
@@ -32,9 +26,9 @@ export default function RegisterScreen() {
   const router = useRouter();
   const { setUser } = useContext(UserContext);
 
-  const [nome, setNome] = useState('');
-  const [email, setEmail] = useState('');
-  const [senha, setSenha] = useState('');
+  const [nome, setNome] = useState("");
+  const [email, setEmail] = useState("");
+  const [senha, setSenha] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -46,11 +40,11 @@ export default function RegisterScreen() {
   const handleRegister = async () => {
     setError(null);
     if (!nome.trim()) {
-      setError('Informe seu nome.');
+      setError("Informe seu nome.");
       return;
     }
     if (!email.trim()) {
-      setError('Informe seu e-mail.');
+      setError("Informe seu e-mail.");
       return;
     }
     if (senha.length < MIN_PASSWORD_LEN) {
@@ -66,13 +60,13 @@ export default function RegisterScreen() {
         password: senha,
       });
       setUser(mapCreatedToUser(created));
-      router.push('/choose-profile');
+      router.push("/choose-profile");
     } catch (e) {
-      if (e instanceof Error && e.message === 'EMAIL_TAKEN') {
-        setError('Este e-mail já está cadastrado.');
+      if (e instanceof Error && e.message === "EMAIL_TAKEN") {
+        setError("Este e-mail já está cadastrado.");
       } else {
         setError(
-          'Não foi possível criar a conta. Verifique o json-server e tente novamente.',
+          "Não foi possível criar a conta. Verifique o json-server e tente novamente.",
         );
       }
     } finally {
@@ -99,23 +93,16 @@ export default function RegisterScreen() {
       />
       {error ? <Text style={styles.errorText}>{error}</Text> : null}
       <View style={styles.inputContainer}>
-        <ThemedText style={styles.label} type="default">
-          Nome completo
-        </ThemedText>
-        <TextInput
-          style={styles.input}
+        <Text style={styles.label}>Nome completo</Text>
+        <FormInput
           onChangeText={setNome}
           value={nome}
           placeholder="Digite seu nome"
-          autoCapitalize="words"
         />
       </View>
       <View style={styles.inputContainer}>
-        <ThemedText style={styles.label} type="default">
-          E-mail
-        </ThemedText>
-        <TextInput
-          style={styles.input}
+        <Text style={styles.label}>E-mail</Text>
+        <FormInput
           onChangeText={setEmail}
           value={email}
           placeholder="seu@email"
@@ -125,12 +112,9 @@ export default function RegisterScreen() {
         />
       </View>
       <View style={styles.inputContainer}>
-        <ThemedText style={styles.label} type="default">
-          Senha
-        </ThemedText>
-        <TextInput
+        <Text style={styles.label}>Senha</Text>
+        <FormInput
           secureTextEntry
-          style={styles.input}
           onChangeText={setSenha}
           value={senha}
           placeholder={`Mínimo ${MIN_PASSWORD_LEN} caracteres`}
@@ -144,13 +128,12 @@ export default function RegisterScreen() {
         />
       </View>
       <View>
-        <ThemedText
+        <Text
           style={styles.linkedText}
-          type="default"
-          onPress={() => router.navigate('/login')}
+          onPress={() => router.navigate("/login")}
         >
-          Já tem conta? entrar
-        </ThemedText>
+          Já tem conta? Entrar
+        </Text>
       </View>
     </View>
   );
@@ -158,23 +141,24 @@ export default function RegisterScreen() {
 
 const styles = StyleSheet.create({
   view: {
-    height: '100%',
+    height: "100%",
+    backgroundColor: Colors.white,
   },
   centered: {
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     paddingHorizontal: 24,
   },
   loadingText: {
     marginTop: 12,
     fontSize: 15,
-    color: '#333',
+    color: "#333",
   },
   errorText: {
-    color: '#b91c1c',
+    color: Colors.danger,
     marginHorizontal: 20,
-    marginBottom: 8,
-    fontSize: 14,
+    marginBottom: 10,
+    fontSize: Typography.md,
   },
   inputContainer: {
     marginBottom: 20,
@@ -182,21 +166,14 @@ const styles = StyleSheet.create({
     marginRight: 20,
   },
   label: {
-    fontSize: 16,
+    fontFamily: FontFamily.body,
+    fontSize: Typography.md,
     marginBottom: 5,
-    color: '#333',
-  },
-  input: {
-    backgroundColor: 'white',
-    height: 45,
-    borderColor: 'grey',
-    borderWidth: 0.3,
-    paddingHorizontal: 10,
-    borderRadius: 10,
   },
   linkedText: {
-    color: 'blue',
-    textAlign: 'center',
+    fontFamily: FontFamily.body,
+    color: Colors.blueDark,
+    textAlign: "center",
     marginTop: 20,
   },
 });

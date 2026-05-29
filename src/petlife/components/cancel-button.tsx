@@ -12,7 +12,7 @@ export function CancelButton({ onPress, disabled }: CancelButtonProps) {
   return (
     <View style={{ flex: 1 }}>
       <Button
-        title="Cancel"
+        title="Cancelar"
         onPress={onPress}
         disabled={disabled}
         variant="outline"

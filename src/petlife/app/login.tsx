@@ -1,12 +1,13 @@
 import GoBackButton from "@/components/go-back-button";
 import GradientBanner from "@/components/gradient-banner";
 import GradientButton from "@/components/gradient-button";
-import { ThemedText } from "@/components/themed-text";
+import { FormInput } from "@/components/ui/input";
+import { Colors, FontFamily, Typography } from "@/constants/theme";
 import { User, UserContext } from "@/contexts/userContext";
 import { getJsonServerBaseUrl } from "@/lib/jsonServerBaseUrl";
 import { useRouter } from "expo-router";
 import { useContext, useState } from "react";
-import { StyleSheet, TextInput, View, Text } from "react-native";
+import { StyleSheet, View, Text } from "react-native";
 
 const MIN_PASSWORD_LEN = 5;
 
@@ -112,28 +113,18 @@ export default function LoginScreen() {
       />
 
       <View style={styles.inputContainer}>
-        {error && (
-          <ThemedText style={styles.error} type="default">
-            {error}
-          </ThemedText>
-        )}
-        <ThemedText style={styles.label} type="default">
-          E-mail
-        </ThemedText>
-        <TextInput
-          style={styles.input}
+        {error && <Text style={styles.error}>{error}</Text>}
+        <Text style={styles.label}>E-mail</Text>
+        <FormInput
           onChangeText={setEmail}
           value={email}
           placeholder="seu@email"
         />
       </View>
       <View style={styles.inputContainer}>
-        <ThemedText style={styles.label} type="default">
-          Senha
-        </ThemedText>
-        <TextInput
+        <Text style={styles.label}>Senha</Text>
+        <FormInput
           secureTextEntry={true}
-          style={styles.input}
           onChangeText={setPassword}
           value={password}
           placeholder="Digite sua senha"
@@ -147,22 +138,20 @@ export default function LoginScreen() {
         />
       </View>
       <View>
-        <ThemedText
+        <Text
           style={styles.linkedText}
-          type="default"
           onPress={() => router.navigate("/register")}
         >
           Não tem conta? Criar agora
-        </ThemedText>
+        </Text>
       </View>
       <View>
-        <ThemedText
+        <Text
           style={styles.linkedText}
-          type="default"
           onPress={() => router.navigate("/forgot-password")}
         >
           Esqueceu a senha?
-        </ThemedText>
+        </Text>
       </View>
     </View>
   );
@@ -171,6 +160,7 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   view: {
     height: "100%",
+    backgroundColor: Colors.white,
   },
   inputContainer: {
     marginBottom: 20,
@@ -178,25 +168,19 @@ const styles = StyleSheet.create({
     marginRight: 20,
   },
   label: {
-    fontSize: 16,
+    fontSize: Typography.md,
+    fontFamily: FontFamily.body,
     marginBottom: 5,
-    color: "#333",
   },
   error: {
-    fontSize: 16,
-    marginBottom: 5,
-    color: "red",
-  },
-  input: {
-    backgroundColor: "white",
-    height: 45,
-    borderColor: "grey",
-    borderWidth: 0.3,
-    paddingHorizontal: 10,
-    borderRadius: 10,
+    fontSize: Typography.md,
+    marginBottom: 10,
+    color: Colors.danger,
   },
   linkedText: {
-    color: "blue",
+    fontFamily: FontFamily.body,
+    fontSize: Typography.md,
+    color: Colors.blueDark,
     textAlign: "center",
     marginTop: 20,
   },

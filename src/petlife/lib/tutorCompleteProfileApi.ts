@@ -1,5 +1,6 @@
 import type { User } from "@/contexts/userContext";
 import { getJsonServerBaseUrl } from "@/lib/jsonServerBaseUrl";
+import { createNotification } from "./createNotificationApi";
 
 type JsonEndereco = {
   id: string | number;
@@ -177,6 +178,14 @@ export async function saveTutorCompleteProfile(
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(userBody),
+  }).then((data) => {
+    createNotification(
+      tutorId,
+      "Atualização de perfil",
+      "Seu perfil foi atualizado",
+      "config",
+    );
+    return data;
   });
 
   const logradouro = data.logradouro.trim();

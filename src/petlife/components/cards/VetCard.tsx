@@ -5,8 +5,9 @@ import {
   StyleSheet,
   Text,
   View,
+  Pressable,
 } from 'react-native';
-import { CheckIcon, MapPinIcon } from '../icons';
+import { CheckIcon } from '../icons';
 import { Card } from '@/components/ui/card';
 import { Colors, Radius, Spacing, Typography } from '@/constants/theme';
 import { Button } from '@/components/ui/button';
@@ -16,25 +17,25 @@ import { FontFamily } from '@/constants/theme'
 type VetCardProps = {
   name: string;
   clinic: string;
-  distance: string;
   avatar: ImageSourcePropType;
   hasAccess?: boolean;
   statusText?: string;
   permissionText?: string;
   actionText?: string;
   onActionPress?: () => void;
+  onCardPress?: () => void;
 };
 
 export function VetCard({
   name,
   clinic,
-  distance,
   avatar,
   hasAccess = true,
   statusText,
   permissionText,
   actionText,
   onActionPress,
+  onCardPress,
 }: VetCardProps) {
   const computedStatusText = statusText ?? (hasAccess ? 'Ativo' : 'Compartilhar');
   const computedPermissionText = permissionText ?? '✓ Permissão concedida';
@@ -44,17 +45,14 @@ export function VetCard({
    <Card style={styles.vetCard}>
       <View style={styles.inner}>
         <View style={styles.vetTopRow}>
-          <Image source={avatar} style={styles.vetAvatar} />
+          <Pressable style={styles.vetIdentity} onPress={onCardPress}>
+            <Image source={avatar} style={styles.vetAvatar} />
 
-          <View style={styles.vetInfo}>
-            <Text style={styles.vetName}>{name}</Text>
-            <Text style={styles.vetClinic}>{clinic}</Text>
-
-            <View style={styles.distanceRow}>
-              <MapPinIcon />
-              <Text style={styles.distanceText}>{distance}</Text>
+            <View style={styles.vetInfo}>
+              <Text style={styles.vetName}>{name}</Text>
+              <Text style={styles.vetClinic}>{clinic}</Text>
             </View>
-          </View>
+          </Pressable>
 
           <Button
             title={computedStatusText}
@@ -63,7 +61,7 @@ export function VetCard({
             size="sm"
             leftIcon={hasAccess ? <CheckIcon /> : undefined}
             fullWidth={false}
-/>
+          />
         </View>
 
         {hasAccess && (
@@ -109,7 +107,6 @@ const styles = StyleSheet.create({
 
   vetInfo: {
     flex: 1,
-    marginRight: Spacing.md,
   },
 
   vetName: {
@@ -125,18 +122,12 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
 
-  distanceRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 6,
-  },
-
-  distanceText: {
-    fontFamily: FontFamily.secondary,
-    marginLeft: Spacing.xs,
-    fontSize: Typography.xs + 1,
-    color: Colors.textMuted,
-  },
+  vetIdentity: {
+  flex: 1,
+  flexDirection: 'row',
+  alignItems: 'center',
+  marginRight: Spacing.md,
+},
 
   vetFooter: {
     marginTop: 14,

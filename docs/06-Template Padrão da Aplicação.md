@@ -203,8 +203,15 @@ Tela onde o usuário selecionará seu perfil (tutor ou veterinário).
 ### Tela de Complete seu Perfil Veterinário
 
 ### Tela Homepage do Tutor
+Tela que exibe a página principal de um tutor. Contemplando informações de alertas, lembretes, vacinas e pets cadastrados.
+
+<img width="340" height="762" alt="Tela home page do tutor." src="./img/homepage_tutor.png">
 
 ### Tela Homepage do Veterinário
+Tela que exibe a página principal de um veterinário. Contemplando os pets que estão sob sua avaliação.
+
+<img width="340" height="762" alt="Tela home page do veterinário." src="./img/homepage_veterinario.png">
+
 
 ### Tela de Busca do Tutor
 Tela onde o tutor pode buscar por veterinários, baseado em nome, local de trabalho ou por proximidade e pode vincular o perfil do pet ao veterinário.
@@ -216,6 +223,9 @@ Tela onde o tutor pode buscar por veterinários, baseado em nome, local de traba
 <img width="340" height="762" alt="Captura de tela 2026-05-08 185006" src="https://github.com/user-attachments/assets/5aa56c14-c65b-4951-9548-287f217dd979" />
 
 ### Tela de Perfil do Tutor
+Tela de consulta de informações pessoais do tutor.
+
+<img width="370" height="777" alt="Tela de adicionar paciente" src="./img/perfil_tutor.png" />
 
 ### Tela de Adicionar Paciente do Veterinário
 Tela onde o veterinário pode digitar o código ou ler o QR Code gerado pelo tutor e se vincular ao perfil de seus pacientes. 
@@ -224,10 +234,20 @@ Tela onde o veterinário pode digitar o código ou ler o QR Code gerado pelo tut
 
 
 ### Tela de perfil do Veterinário
+Tela de consulta de informções pessoais de um veterinário.
+
+<img width="370" height="777" alt="Tela de adicionar paciente" src="./img/perfil_vet.png" />
 
 ### Tela de perfil do Pet
+Tela de consulta de informações de um pet.
+
+<img width="370" height="777" alt="Tela de adicionar paciente" src="./img/perfil_pet.png" />
+
 
 ### Tela de Vacinas
+A tela de Vacinas permite acompanhar e gerenciar o histórico de vacinação do animal de estimação de forma prática e organizada. Nela, é possível visualizar as vacinas já aplicadas, os dados de aplicação, a próxima dose programada e a quantidade de doses realizadas. Além disso, a tela oferece opções para adicionar novas vacinas, editar informações existentes ou remover registros, auxiliando no controle da saúde e prevenção do animal.
+
+<img width="448" height="950" alt="image" src="https://github.com/user-attachments/assets/3a3dd6d6-e9c7-47a9-88da-1b53813006bc" />
 
 ### Tela de Medicamentos
 Tela onde o tutor ou o veterinario podem verificar, adiconar ou editar um medicamento que o pet deve tomar. 
@@ -258,6 +278,4 @@ Tela onde o tutor pode gerar um código numérico ou um QR Code para que o veter
 Tela onde o usuário recebe notificações relacionadas ao aplicativo.
 
 <img width="347" height="731" alt="Tela de notificações" src="https://github.com/user-attachments/assets/9af00d1b-9247-4cb7-b03c-479453c963b3" />
-
- 
 

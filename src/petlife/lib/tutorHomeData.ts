@@ -4,6 +4,7 @@ import type { ImageSourcePropType } from "react-native";
 import { getJsonServerBaseUrl } from "@/lib/jsonServerBaseUrl";
 import { loadTutorEnderecoResidencial } from "@/lib/tutorCompleteProfileApi";
 import { formatIsoDateToBr } from "@/lib/tutorCompleteProfileApi";
+import { createNotification } from "./createNotificationApi";
 
 export type JsonPet = {
   id: string | number;
@@ -129,6 +130,27 @@ function formatDateTimePt(iso: string): string {
   });
 }
 
+function isInCurrentWeek(value: string | null | undefined): boolean {
+  if (!value) return false;
+  const d = new Date(value);
+  const ms = d.getTime();
+  if (Number.isNaN(ms)) return false;
+
+  // Semana corrente: segunda-feira 00:00 até antes da próxima segunda.
+  const now = new Date();
+  const day = now.getDay(); // 0=dom .. 6=sab
+  const offsetToMonday = (day + 6) % 7;
+
+  const start = new Date(now);
+  start.setHours(0, 0, 0, 0);
+  start.setDate(start.getDate() - offsetToMonday);
+
+  const end = new Date(start);
+  end.setDate(end.getDate() + 7);
+
+  return ms >= start.getTime() && ms < end.getTime();
+}
+
 function ageLabelFromBirth(iso: string | null | undefined): string {
   if (!iso) return "";
   const birth = new Date(iso);
@@ -221,17 +243,25 @@ export async function deleteTutorPetCascade(
     throw new Error("FORBIDDEN");
   }
 
-  const [vacinasAll, tratamentosAll, diarioAll, docsAll, rotinaAll, eventosAll, compsAll, dosesAll] =
-    await Promise.all([
-      fetchJson<JsonVacina[]>("/vacinas"),
-      fetchJson<JsonTratamento[]>("/tratamentos"),
-      fetchJson<JsonDiario[]>("/diario_pet"),
-      fetchJson<JsonDocumento[]>("/documentos"),
-      fetchJson<JsonEventoRotina[]>("/eventos_rotina"),
-      fetchJson<JsonEventoMedico[]>("/eventos_medicos"),
-      fetchJson<JsonCompart[]>("/compartilhamentos"),
-      fetchJson<JsonDoseAdministrada[]>("/doses_administradas"),
-    ]);
+  const [
+    vacinasAll,
+    tratamentosAll,
+    diarioAll,
+    docsAll,
+    rotinaAll,
+    eventosAll,
+    compsAll,
+    dosesAll,
+  ] = await Promise.all([
+    fetchJson<JsonVacina[]>("/vacinas"),
+    fetchJson<JsonTratamento[]>("/tratamentos"),
+    fetchJson<JsonDiario[]>("/diario_pet"),
+    fetchJson<JsonDocumento[]>("/documentos"),
+    fetchJson<JsonEventoRotina[]>("/eventos_rotina"),
+    fetchJson<JsonEventoMedico[]>("/eventos_medicos"),
+    fetchJson<JsonCompart[]>("/compartilhamentos"),
+    fetchJson<JsonDoseAdministrada[]>("/doses_administradas"),
+  ]);
 
   const tratamentos = tratamentosAll.filter((t) => nid(t.pet_id) === pid);
   const tratamentoIds = new Set(tratamentos.map((t) => nid(t.id)));
@@ -305,8 +335,7 @@ export async function fetchTutorPetsList(
       species: p.especie,
       breed: p.raca ?? "—",
       age: age.length > 0 ? age : "—",
-      weight:
-        peso != null && !Number.isNaN(peso) ? `${peso}kg` : "—",
+      weight: peso != null && !Number.isNaN(peso) ? `${peso}kg` : "—",
       photo: petImage(p, i),
     };
   });
@@ -328,7 +357,10 @@ function nextVaccineLineForPet(petId: string, vacinas: JsonVacina[]): string {
   return `Próxima vacina (${v.tipo}): ${formatDatePt(v.data_proxima_dose!)}`;
 }
 
-function medicationLineForPet(petId: string, tratamentos: JsonTratamento[]): string {
+function medicationLineForPet(
+  petId: string,
+  tratamentos: JsonTratamento[],
+): string {
   const active = tratamentos.filter(
     (t) => nid(t.pet_id) === petId && t.ativo === true,
   );
@@ -347,13 +379,10 @@ function mapPetToMyItem(p: JsonPet, index: number): MyPetItem {
   const id = nid(p.id);
   const age = ageLabelFromBirth(p.data_nascimento ?? undefined);
   const breed = p.raca ?? "—";
-  const breedAge =
-    age.length > 0 ? `${breed} • ${age}` : breed;
+  const breedAge = age.length > 0 ? `${breed} • ${age}` : breed;
   const peso = p.peso_kg != null ? Number(p.peso_kg) : null;
   const weightLabel =
-    peso != null && !Number.isNaN(peso)
-      ? `Peso: ${peso} kg`
-      : "Peso: —";
+    peso != null && !Number.isNaN(peso) ? `Peso: ${peso} kg` : "Peso: —";
 
   return {
     id,
@@ -373,13 +402,10 @@ function buildFeatured(
   const id = nid(pet.id);
   const age = ageLabelFromBirth(pet.data_nascimento ?? undefined);
   const breed = pet.raca ?? "—";
-  const breedAge =
-    age.length > 0 ? `${breed} • ${age}` : breed;
+  const breedAge = age.length > 0 ? `${breed} • ${age}` : breed;
   const peso = pet.peso_kg != null ? Number(pet.peso_kg) : null;
   const weightLabel =
-    peso != null && !Number.isNaN(peso)
-      ? `Peso: ${peso} kg`
-      : "Peso: —";
+    peso != null && !Number.isNaN(peso) ? `Peso: ${peso} kg` : "Peso: —";
 
   return {
     id,
@@ -423,14 +449,20 @@ export async function fetchTutorHomeData(tutorId: string): Promise<{
   const petById = new Map(pets.map((p) => [nid(p.id), p]));
   const petName = (pid: string) => petById.get(pid)?.nome ?? "Pet";
 
-  const petsSorted = [...pets].sort((a, b) => Number(nid(a.id)) - Number(nid(b.id)));
+  const petsSorted = [...pets].sort(
+    (a, b) => Number(nid(a.id)) - Number(nid(b.id)),
+  );
   const myPets = petsSorted.map((p, i) => mapPetToMyItem(p, i));
   const featured = buildFeatured(petsSorted[0], 0, vacinas, tratamentos);
 
   const alerts: HomeAlert[] = [];
 
   for (const v of vacinas) {
-    if (v.alerta_reforco && v.data_proxima_dose) {
+    if (
+      v.alerta_reforco &&
+      v.data_proxima_dose &&
+      isInCurrentWeek(v.data_proxima_dose)
+    ) {
       alerts.push({
         id: `vac-${nid(v.id)}`,
         pet: petName(nid(v.pet_id)),
@@ -456,6 +488,7 @@ export async function fetchTutorHomeData(tutorId: string): Promise<{
   }
 
   for (const r of rotina) {
+    if (!isInCurrentWeek(r.data_hora)) continue;
     alerts.push({
       id: `rot-${nid(r.id)}`,
       pet: petName(nid(r.pet_id)),
@@ -513,8 +546,14 @@ export async function fetchTutorHomeData(tutorId: string): Promise<{
     });
   }
 
-  vetRows.sort((a, b) => b.sortMs - a.sortMs);
-  const vetUpdates: HomeVetUpdate[] = vetRows.slice(0, 8).map((row) => ({
+  // Limitar atualizações do veterinário aos últimos 3 meses.
+  const threeMonthsAgo = new Date();
+  threeMonthsAgo.setMonth(threeMonthsAgo.getMonth() - 3);
+  const threeMonthsAgoMs = threeMonthsAgo.getTime();
+
+  const recentVetRows = vetRows.filter((r) => r.sortMs >= threeMonthsAgoMs);
+  recentVetRows.sort((a, b) => b.sortMs - a.sortMs);
+  const vetUpdates: HomeVetUpdate[] = recentVetRows.slice(0, 8).map((row) => ({
     id: row.id,
     pet: row.pet,
     description: row.description,
@@ -592,9 +631,7 @@ export async function fetchTutorProfileScreenData(
     birthDate,
     email: dashTutorProfileField(user.email),
     phone: dashTutorProfileField(user.telefone),
-    address: dashTutorProfileField(
-      endRes.logradouro || user.endereco,
-    ),
+    address: dashTutorProfileField(endRes.logradouro || user.endereco),
     fotoUrl,
     notificationCount: home.alerts.length,
   };
@@ -714,10 +751,8 @@ async function assemblePetProfileFromJson(
     vetName,
     vaccineCount: vacinas.length,
     medicineCount: tratamentos.filter((t) => t.ativo === true).length,
-    healthNote:
-      eventos[0]?.descricao ?? "Nenhum registro clínico recente.",
-    routineNote:
-      diarios[0]?.Registro ?? "Nenhuma anotação recente no diário.",
+    healthNote: eventos[0]?.descricao ?? "Nenhum registro clínico recente.",
+    routineNote: diarios[0]?.Registro ?? "Nenhuma anotação recente no diário.",
     nextVaccineLine: nextVaccineLineForPet(pid, vacinas),
     medicationLine: medicationLineForPet(pid, tratamentos),
     vaccineList,
@@ -774,14 +809,24 @@ export async function updateTutorPet(
     foto_url: body.foto_url,
   };
 
-  const res = await fetch(`${base}/pets/${encodeURIComponent(pid)}`, {
+  fetch(`${base}/pets/${encodeURIComponent(pid)}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(patch),
-  });
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status}`);
-  }
+  })
+    .then((res) => {
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+    })
+    .then(() => {
+      createNotification(
+        tutorId,
+        "Edição de pet",
+        `O cadastro do pet ${body.nome} foi editado`,
+        "pet",
+      );
+    });
 }
 
 /** Perfil completo de um pet a partir do JSON Server (valida tutor_id). */

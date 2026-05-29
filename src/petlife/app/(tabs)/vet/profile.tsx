@@ -1,4 +1,4 @@
-import React, { useCallback, useContext, useRef, useState } from "react";
+import React, { useCallback, useContext, useState } from "react";
 import {
   ActivityIndicator,
   StyleSheet,
@@ -12,7 +12,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { StatusBar } from "expo-status-bar";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
-import { useFocusEffect } from "@react-navigation/native";
+import { useFocusedReload } from "@/hooks/use-focused-reload";
 import {
   Colors,
   Radius,
@@ -23,8 +23,9 @@ import {
 import { HomeHeader } from "@/components/home-header";
 import { Card, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { IconSymbol } from "@/components/ui/icon-symbol";
 import { ConfirmationModal } from "@/components/ui/confirmationModal";
+import { KeyRound, LogOut, SquarePen, Stethoscope, Trash2 } from "@/lib/lucide";
+import type { LucideIcon } from "lucide-react-native";
 import { UserContext } from "@/contexts/userContext";
 import {
   fetchVetProfileScreenData,
@@ -32,8 +33,6 @@ import {
 } from "@/lib/vetHomeData";
 import { logout } from "@/lib/logoutUserApi";
 import { deleteUser } from "@/lib/deleteUserApi";
-
-type IconName = React.ComponentProps<typeof IconSymbol>["name"];
 
 const EMPTY_PROFILE: VetProfileScreenData = {
   displayName: "—",
@@ -56,9 +55,6 @@ export default function ProfileVetScreen() {
   const [profile, setProfile] = useState<VetProfileScreenData>(EMPTY_PROFILE);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
-
-  const lastUserIdRef = useRef<string | undefined>(undefined);
-  const skipSpinnerNextRef = useRef(false);
 
   const load = useCallback(
     async (options?: { showSpinner?: boolean }) => {
@@ -96,23 +92,15 @@ export default function ProfileVetScreen() {
     router.replace("/");
   };
 
-  useFocusEffect(
-    useCallback(() => {
-      if (lastUserIdRef.current !== user?.id) {
-        lastUserIdRef.current = user?.id;
-        skipSpinnerNextRef.current = false;
-      }
-      const showSpinner = !skipSpinnerNextRef.current;
-      skipSpinnerNextRef.current = true;
-      void load({ showSpinner });
-    }, [load]),
-  );
+  useFocusedReload(load, user?.id);
 
   return (
     <>
       <StatusBar style="dark" />
       <View style={[styles.container, { paddingTop: insets.top }]}>
-        <HomeHeader notificationCount={profile.notificationCount} />
+        <View style={styles.homeHeaderWrapper}>
+          <HomeHeader />
+        </View>
 
         {loading ? (
           <View style={styles.loadingWrap}>
@@ -142,11 +130,7 @@ export default function ProfileVetScreen() {
               style={styles.userCard}
             >
               <View style={styles.userIconCircle}>
-                <IconSymbol
-                  name="stethoscope"
-                  size={IconSize.xl * 1.2}
-                  color={Colors.info}
-                />
+                <Stethoscope size={IconSize.xl * 1.2} color={Colors.info} />
               </View>
               <Text style={styles.userName} numberOfLines={2}>
                 {profile.displayName}
@@ -174,7 +158,7 @@ export default function ProfileVetScreen() {
             <View style={styles.actionGroup}>
               <GradientButton
                 title="Editar Perfil"
-                icon="pencil"
+                icon={SquarePen}
                 colors={["#0CBBA0", "#1D64F2"]}
                 onPress={() =>
                   router.push({
@@ -185,7 +169,7 @@ export default function ProfileVetScreen() {
               />
               <ActionButton
                 title="Alterar senha"
-                icon="trash"
+                icon={KeyRound}
                 variant="outline"
                 iconColor={Colors.danger}
                 onPress={() =>
@@ -194,16 +178,16 @@ export default function ProfileVetScreen() {
               />
               <ActionButton
                 title="Excluir Conta"
-                icon="trash"
-                variant="outline"
-                iconColor={Colors.danger}
+                icon={Trash2}
+                variant="destructive"
+                iconColor={Colors.white}
                 onPress={() => setShowDeleteModal(true)}
               />
 
               <ActionButton
                 title="Sair"
-                icon="arrow.right.square"
-                variant="outline"
+                icon={LogOut}
+                variant="info"
                 onPress={() => setShowLogoutModal(true)}
               />
             </View>
@@ -249,14 +233,14 @@ function InfoRow({ label, value }: { label: string; value: string }) {
 
 function ActionButton({
   title,
-  icon,
+  icon: Icon,
   variant,
   iconColor,
   onPress,
 }: {
   title: string;
-  icon: IconName;
-  variant?: "outline" | "default";
+  icon: LucideIcon;
+  variant?: "outline" | "default" | "destructive" | "info";
   iconColor?: string;
   onPress?: () => void;
 }) {
@@ -269,11 +253,7 @@ function ActionButton({
       size="lg"
       onPress={onPress}
       leftIcon={
-        <IconSymbol
-          name={icon}
-          size={IconSize.md}
-          color={iconColor || defaultIconColor}
-        />
+        <Icon size={IconSize.md} color={iconColor || defaultIconColor} />
       }
     />
   );
@@ -281,12 +261,12 @@ function ActionButton({
 
 function GradientButton({
   title,
-  icon,
+  icon: Icon,
   colors,
   onPress,
 }: {
   title: string;
-  icon: IconName;
+  icon: LucideIcon;
   colors: readonly [string, string, ...string[]];
   onPress?: () => void;
 }) {
@@ -299,7 +279,7 @@ function GradientButton({
         style={styles.gradientButton}
       >
         <View style={styles.buttonContent}>
-          <IconSymbol name={icon} size={IconSize.md} color={Colors.white} />
+          <Icon size={IconSize.md} color={Colors.white} />
           <Text style={styles.gradientButtonText}>{title}</Text>
         </View>
       </LinearGradient>
@@ -309,6 +289,9 @@ function GradientButton({
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: Colors.white },
+  homeHeaderWrapper: {
+    paddingHorizontal: Spacing.xl,
+  },
   scrollContent: { padding: Spacing.xl, gap: Spacing.xxl },
   loadingWrap: {
     flex: 1,
@@ -378,7 +361,7 @@ const styles = StyleSheet.create({
   actionGroup: { gap: Spacing.md },
   gradientButton: {
     minHeight: 52,
-    borderRadius: Radius.pill,
+    borderRadius: Radius.sm,
     justifyContent: "center",
     alignItems: "center",
   },

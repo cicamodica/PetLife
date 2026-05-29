@@ -1,3 +1,4 @@
+import { createNotification } from "./createNotificationApi";
 import { getJsonServerBaseUrl } from "./jsonServerBaseUrl";
 
 export const ChangePassword = (
@@ -22,6 +23,12 @@ export const ChangePassword = (
       return res.json();
     })
     .then((data) => {
+      createNotification(
+        userId,
+        "Alteração de senha",
+        "Sua senha foi alterada com sucesso",
+        "config",
+      );
       callback(data.password);
     });
 };

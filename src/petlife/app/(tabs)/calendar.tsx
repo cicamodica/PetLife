@@ -1,17 +1,18 @@
 import React, { useState, useCallback, useContext } from 'react';
-import { View, StyleSheet, ScrollView, Text, ActivityIndicator, Platform } from 'react-native';
+import { View, StyleSheet, ScrollView, Text, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Chip } from 'react-native-paper';
-import { Calendar } from 'lucide-react-native';
+import { Calendar } from '@/lib/lucide';
 import { useFocusEffect } from 'expo-router';
 import CalendarioCard from '@/components/CalendarioCard';
 import BotaoNovoEvento from '@/components/BotaoNovoEvento';
 import { HomeHeader } from "@/components/home-header";
-import { Colors, Spacing } from "@/constants/theme";
+import { Colors, Spacing, FontFamily } from "@/constants/theme";
 import { UserContext } from '@/contexts/userContext';
 import { useRouter } from 'expo-router';
+import { getJsonServerBaseUrl } from '@/lib/jsonServerBaseUrl';
 
-const BASE_URL = Platform.OS === 'android' ? 'http://10.0.2.2:3000' : 'http://localhost:3000';
+const BASE_URL = getJsonServerBaseUrl();
 
 type Evento = {
   id: string;
@@ -37,7 +38,8 @@ const CalendarioScreen = () => {
     try {
       setLoading(true);
       setError(null);
-
+console.log('ID do usuário:', user?.id); // ← adiciona essa linha
+    console.log('URL chamada:', `${BASE_URL}/eventos_rotina?tutor_id=${user.id}`);
       const res = await fetch(`${BASE_URL}/eventos_rotina?tutor_id=${user.id}`);
       if (!res.ok) throw new Error();
       const dados = await res.json();
@@ -63,10 +65,12 @@ const CalendarioScreen = () => {
     return 'sem recorrência';
   };
 
-  const formatarData = (dataHora: string) => {
-    return dataHora?.split('T')[0] ?? '';
-  };
-
+const formatarData = (dataHora: string) => {
+  const parts = dataHora?.split('T')[0]?.split('-');
+  if (!parts || parts.length !== 3) return '';
+  const [ano, mes, dia] = parts;
+  return `${dia}/${mes}/${ano}`;
+};
   const formatarHora = (dataHora: string) => {
     return dataHora?.split('T')[1]?.slice(0, 5) ?? '';
   };
@@ -154,12 +158,14 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   title: {
+    fontFamily: FontFamily.primary,
     fontSize: 28,
     fontWeight: 'bold',
     color: '#000',
   },
   sectionTitle: {
     fontSize: 20,
+    fontFamily: FontFamily.primary,
     fontWeight: '600',
     color: '#333',
     marginBottom: 12,
@@ -171,15 +177,18 @@ const styles = StyleSheet.create({
   },
   calendarText: {
     color: '#333',
+    fontFamily: FontFamily.primary,
     fontWeight: '500',
   },
   errorText: {
+    fontFamily: FontFamily.body,
     color: '#b91c1c',
     textAlign: 'center',
     marginTop: 24,
   },
   emptyText: {
     color: '#9CA3AF',
+    fontFamily: FontFamily.body,
     textAlign: 'center',
     marginTop: 24,
     fontSize: 15,
