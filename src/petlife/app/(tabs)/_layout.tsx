@@ -129,8 +129,7 @@ export default function TabLayout() {
       <Tabs.Screen name="tutor/pets/[petId]/diary/pet-diary" options={{ href: null }} />
       */}
 
-      <Tabs.Screen name="vet/patients/[petId]/index" options={{ href: null }} />
-      <Tabs.Screen name="vet/patients/[petId]/diary/patient-diary" options={{ href: null }} />
+      <Tabs.Screen name="vet/patients/[petId]" options={{ href: null }} />
       
       {/*
 

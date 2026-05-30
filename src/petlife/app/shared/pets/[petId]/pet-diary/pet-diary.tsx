@@ -1,4 +1,5 @@
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useState, useContext } from "react";
+import { UserContext } from "@/contexts/userContext";
 import { useLocalSearchParams, useRouter, Stack } from "expo-router";
 import { ArrowLeft, Plus, BookOpen } from "@/lib/lucide";
 import { EyeIcon, PencilIcon, TrashIcon } from "@/components/icons/index";
@@ -35,6 +36,7 @@ import { getPetById } from "@/lib/clinicalHistoryApi";
 export default function PetDiary() {
   const { petId } = useLocalSearchParams<{ petId: string }>();
   const router = useRouter();
+  const { user } = useContext(UserContext);
 
   const [petName, setPetName] = useState("Pet");
   const [entries, setEntries] = useState<DiaryEntry[]>([]);
@@ -80,11 +82,14 @@ export default function PetDiary() {
 
           setPetName(petData?.nome ?? "Pet");
 
-          const sorted = (diaryData || []).sort(
-            (a, b) =>
-              new Date(b.data_registro).getTime() -
-              new Date(a.data_registro).getTime(),
-          );
+          const sorted = (diaryData || []).slice().sort((a, b) => {
+            const ta = new Date(a.data_registro).getTime();
+            const tb = new Date(b.data_registro).getTime();
+            const va = Number.isNaN(ta) ? -Infinity : ta;
+            const vb = Number.isNaN(tb) ? -Infinity : tb;
+            if (vb !== va) return vb - va;
+            return String(b.id).localeCompare(String(a.id));
+          });
 
           setEntries(sorted);
         } catch (error) {
@@ -168,67 +173,79 @@ export default function PetDiary() {
                   Nenhum registro no diário ainda.
                 </Text>
               ) : (
-                entries.map((entry) => (
-                  <View key={entry.id} style={styles.card}>
-                    <Text style={styles.date}>
-                      {formatDate(entry.data_registro)}
-                    </Text>
+                entries.map((entry) => {
+                  const authorLabel = getAuthorLabel(entry.perfil_autor);
+                  const canEditOrDelete = entry.perfil_autor !== "veterinario";
 
-                    {entry.tags && entry.tags.length > 0 && (
-                      <View style={styles.tagsRow}>
-                        {entry.tags.map((tag) => (
-                          <View key={tag} style={styles.tagPill}>
-                            <Text style={styles.tagPillText}>{tag}</Text>
-                          </View>
-                        ))}
-                      </View>
-                    )}
-
-                    <Text style={styles.description}>{entry.Registro}</Text>
-
-                    {!!entry.suspeita && (
-                      <View style={styles.suspeitaContainer}>
-                        <Text style={styles.suspeitaLabel}>
-                          Suspeita/Observação:
+                  return (
+                    <View key={entry.id} style={styles.card}>
+                      <View style={styles.cardHeader}>
+                        <Text style={styles.date}>
+                          {formatDate(entry.data_registro)}
                         </Text>
-                        <Text style={styles.suspeitaText}>
-                          {entry.suspeita}
-                        </Text>
+                        <Badge label={authorLabel} variant="blue" />
                       </View>
-                    )}
 
-                    <View style={styles.actionsRow}>
-                      <Pressable
-                        onPress={() => setSelectedEntry(entry)}
-                        style={styles.actionBtn}
-                      >
-                        <EyeIcon size={18} color={Colors.textMuted} />
-                      </Pressable>
-                      <Pressable
-                        onPress={() =>
-                          router.push({
-                            pathname:
-                              "/shared/pets/[petId]/pet-diary/add-diary",
-                            params: {
-                              petId: String(petId),
-                              entryId: String(entry.id),
-                              mode: "edit",
-                            },
-                          })
-                        }
-                        style={styles.actionBtn}
-                      >
-                        <PencilIcon size={18} color={Colors.info} />
-                      </Pressable>
-                      <Pressable
-                        onPress={() => handleDelete(entry)}
-                        style={styles.actionBtn}
-                      >
-                        <TrashIcon size={18} color={Colors.danger} />
-                      </Pressable>
+                      {entry.tags && entry.tags.length > 0 && (
+                        <View style={styles.tagsRow}>
+                          {entry.tags.map((tag) => (
+                            <View key={tag} style={styles.tagPill}>
+                              <Text style={styles.tagPillText}>{tag}</Text>
+                            </View>
+                          ))}
+                        </View>
+                      )}
+
+                      <Text style={styles.description}>{entry.Registro}</Text>
+
+                      {!!entry.suspeita && (
+                        <View style={styles.suspeitaContainer}>
+                          <Text style={styles.suspeitaLabel}>
+                            Suspeita/Observação:
+                          </Text>
+                          <Text style={styles.suspeitaText}>
+                            {entry.suspeita}
+                          </Text>
+                        </View>
+                      )}
+
+                      <View style={styles.actionsRow}>
+                        <Pressable
+                          onPress={() => setSelectedEntry(entry)}
+                          style={styles.actionBtn}
+                        >
+                          <EyeIcon size={18} color={Colors.textMuted} />
+                        </Pressable>
+                        {canEditOrDelete && (
+                          <>
+                            <Pressable
+                              onPress={() =>
+                                router.push({
+                                  pathname:
+                                    "/shared/pets/[petId]/pet-diary/add-diary",
+                                  params: {
+                                    petId: String(petId),
+                                    entryId: String(entry.id),
+                                    mode: "edit",
+                                  },
+                                })
+                              }
+                              style={styles.actionBtn}
+                            >
+                              <PencilIcon size={18} color={Colors.info} />
+                            </Pressable>
+                            <Pressable
+                              onPress={() => handleDelete(entry)}
+                              style={styles.actionBtn}
+                            >
+                              <TrashIcon size={18} color={Colors.danger} />
+                            </Pressable>
+                          </>
+                        )}
+                      </View>
                     </View>
-                  </View>
-                ))
+                  );
+                })
               )}
             </ScrollView>
           )}
@@ -250,6 +267,11 @@ export default function PetDiary() {
                 <Text style={styles.modalLabel}>Data</Text>
                 <Text style={styles.modalValue}>
                   {formatDate(selectedEntry.data_registro)}
+                </Text>
+
+                <Text style={styles.modalLabel}>Autor</Text>
+                <Text style={styles.modalValue}>
+                  {getAuthorLabel(selectedEntry.perfil_autor)}
                 </Text>
 
                 {selectedEntry.tags && selectedEntry.tags.length > 0 && (
@@ -288,6 +310,11 @@ export default function PetDiary() {
       </Modal>
     </>
   );
+}
+
+function getAuthorLabel(perfilAutor: DiaryEntry["perfil_autor"]) {
+  if (perfilAutor === "veterinario") return "Veterinário";
+  return "Tutor";
 }
 
 function formatDate(dateStr: string) {
@@ -377,12 +404,19 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
 
+  cardHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: Spacing.md,
+    marginTop: Spacing.xs,
+    marginBottom: Spacing.sm,
+  },
+
   date: {
     fontFamily: FontFamily.secondary,
     fontSize: Typography.xs + 1,
     color: Colors.textMuted,
-    marginTop: Spacing.xs,
-    marginBottom: Spacing.sm,
   },
 
   description: {

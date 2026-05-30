@@ -7,6 +7,8 @@ export interface DiaryEntry {
   data_registro: string;
   tags?: string[];
   suspeita?: string;
+  usuario_id?: string | number;
+  perfil_autor?: 'tutor' | 'veterinario';
 }
 
 export interface DiaryEntryPayload {
@@ -15,6 +17,8 @@ export interface DiaryEntryPayload {
   tags: string[];
   Registro: string;
   suspeita?: string;
+  usuario_id?: string | number;
+  perfil_autor?: 'tutor' | 'veterinario';
 }
 
 export async function getDiaryByPet(petId: string): Promise<DiaryEntry[]> {

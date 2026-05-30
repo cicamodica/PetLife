@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useContext } from "react";
+import { UserContext } from "@/contexts/userContext";
 import {
   View,
   Text,
@@ -37,6 +38,7 @@ export default function AddDiaryScreen() {
     mode?: "create" | "edit";
   }>();
   const router = useRouter();
+  const { user } = useContext(UserContext);
 
   const isEditMode = mode === "edit" && !!entryId;
 
@@ -130,6 +132,8 @@ export default function AddDiaryScreen() {
       tags,
       Registro: description.trim(),
       suspeita: suspicion.trim() || undefined,
+      usuario_id: user?.id ? String(user.id) : undefined,
+      perfil_autor: "tutor" as const,
     };
 
     try {
