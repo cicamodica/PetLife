@@ -34,8 +34,8 @@ Usuario 12: Dr. Lucas Ferreira Alves (34 anos) | Perfil: Veterinário | Familiar
 | **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
 |---------------|-------------------|---------------------------------|-----------------------------------|------------------------|------------------------------|
 | Usuário 1 | 85 | 14 | Sim | Nenhum | O fluxo de cadastro é super rápido e dinâmico, lembra apps modernos |  
-| Usuário 2 | | | | | | |  
-| Usuário 3 | | | | | | |  
+| Usuário 2 | 290s | 28 | Sim |Errou o botão de edição na primeira tentativa por achar o ícone pequeno. |"Consegui fazer, mas algumas letras e botões podiam ser maiores." | 
+| Usuário 3 | 140s | 18 | Sim |Confundiu os campos de espécie e raça no preenchimento rápido. |"A navegação para adicionar o pet é bem clara, sem segredos." |  
 | Usuário 4 | 380s | 39 | Não | Ficou presa no modal de confirmação de exclusão do segundo pet. | "Fiquei com medo de clicar no botão vermelho e apagar o cachorro errado, preferi parar." | |
 | Usuário 5 | 70s | 13 | Sim | Nenhum erro. | "Interface limpa. A exclusão funcionou instantaneamente na tela." |
 | Usuário 6 | 130 | 16 | Sim | Nenhum erro grave | "Formulários diretos. Foi fácil editar a idade." |  
@@ -47,8 +47,8 @@ Usuario 12: Dr. Lucas Ferreira Alves (34 anos) | Perfil: Veterinário | Familiar
 | **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
 |-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
 | Usuário 1 | 90 | 10 | Sim | Nenhum erro. | "Gerar o código foi muito fácil e rápido." |  
-| Usuário 2 | | | | | | |  
-| Usuário 3 | | | | | | |  
+| Usuário 2 | 310s | 22 | Sim | Demorou para encontrar o botão de gerar código nas configurações. | "O botão de compartilhar devia ficar mais à vista logo de cara." |  
+| Usuário 3 | 120s | 12 | Sim | Nenhum erro. | "Gostei de poder revogar o acesso do profissional na mesma hora." |  
 | Usuário 4 | 420s |29 | Não | Errou na digitação das letras maiúsculas/minúsculas do código repetidas vezes. | "Achei muito chato ter que digitar esse código cheio de letras." | |
 | Usuário 5 | 75s | 9 | Sim | Nenhum erro. | "A revogação de acesso cortou o link na hora, excelente segurança." |
 | Usuário 6 | 165s |14 |Sim |Tentou clicar no card do profissional inteiro em vez de ir na lixeira para revogar. | "Poderia ter um botão de revogar maior, mas funcionou." |
@@ -63,8 +63,8 @@ Usuario 12: Dr. Lucas Ferreira Alves (34 anos) | Perfil: Veterinário | Familiar
 | **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
 |-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
 | Usuário 1 | 90 | 11 | Sim | Nenhum erro. | "As tags coloridas mostrando se foi o Vet ou Tutor que passou o remédio são ótimas." |
-| Usuário 2 | | | | | | |  
-| Usuário 3 | | | | | | |  
+| Usuário 2 | 320s | 24 |Sim |Sofreu para rodar o reloginho de horas para marcar a primeira dose. | "O relógio de horas exige dedo firme, quase marquei a hora errada." |  
+| Usuário 3 | 160s | 15 | Sim | Alterou a dose, mas fechou a janela sem clicar no botão de "Salvar". | "A lógica de pular 12h sozinho é muito boa."| 
 | Usuário 4 | 390s | 31 | Sim | Hesitou se digitava "12" ou "12h" no campo de frequência. | "A barra rosa enchendo conforme a gente dá o remédio é linda." |
 | Usuário 5 | 75s | 10 | Sim | Nenhum erro. | "Listagem super reativa, editou e já mudou na hora na tela." |
 | Usuário 6 | 145 | 14 |Sim |Nenhum erro. |"A matemática do sistema calculando as próximas doses funciona super bem." |  
@@ -79,8 +79,8 @@ Usuario 12: Dr. Lucas Ferreira Alves (34 anos) | Perfil: Veterinário | Familiar
 | **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
 |-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
 | Usuário 1 | 80 | 12 | Sim | Nenhum erro. | "Dá pra ver bem que Sintoma é um rascunho e Histórico é documento oficial." |  
-| Usuário 2 | | | | | | |  
-| Usuário 3 | | | | | | |  
+| Usuário 2 | 270s | 22 | Sim | Tentou colocar o vômito no Histórico Clínico achando que era a mesma coisa. | "Demorei para entender que um é o dia a dia e o outro é a ficha médica." |  
+| Usuário 3 | 150s | 14 | Sim | Nenhum erro. | "Os atalhos (Quick Actions) salvam demais na correria." |  
 | Usuário 4 | 340s | 29 | Sim | Quase deletou o histórico clínico real confundindo com o card de sintoma. | "Falta um aviso maior dizendo o que pode e o que não pode apagar fácil." |
 | Usuário 5 | 72s | 11 | Sim | Nenhum erro. | "Adicionar o evento com o tipo (Exame/Retorno) padroniza tudo, muito bom." |
 | Usuário 6 | 150 | 16 |Sim |Procurou o Histórico no menu inferior antes de achar na Quick Action. |"Assim que achei o botão, o resto fluiu muito bem."|
@@ -92,8 +92,8 @@ Usuario 12: Dr. Lucas Ferreira Alves (34 anos) | Perfil: Veterinário | Familiar
 | **Usuário** | **Tempo Total (seg)** | **Quantidade de cliques** | **Tarefa foi concluída?** (Sim/Não) | **Erros Cometidos** | **Feedback do Usuário** |
 |-------------|--------------------|---------------------------------|-----------------|------------------------|------------------------------|
 | Usuário 1 | 95 | 13 | Sim | Nenhum erro. | "O sistema jogou a próxima dose da vacina para os pendentes automático, adorei." |  
-| Usuário 2 | | | | | | |  
-| Usuário 3 | | | | | | |  
+| Usuário 2 | 330s | 27 | Sim | Errou a semana clicando no quadradinho errado do calendário. | "Queria poder só digitar '24/05' no teclado em vez de caçar o dia no calendário." | 
+| Usuário 3 | 155s | 16 | Sim | Esqueceu de salvar a edição do horário do banho ao fechar o modal pela metade. | "Design limpo, mas a confirmação de salvar tinha que pular na tela."| 
 | Usuário 4 | 410s | 35 | Não | Entrou na tela de vacinas e não conseguiu achar o caminho para a tela do calendário geral. | "Me perdi entre as janelas, não sabia como voltar pro menu principal." |
 | Usuário 5 | 80s | 12 | Sim | Nenhum erro. | "Fiz a edição de horário e excluí o banho num piscar de olhos." |
 | Usuário 6 | 160 | 15 |Sim |Nenhum erro. |"É bom, mas eu prefiro ver compromissos em formato de lista corrida (agenda)."|
