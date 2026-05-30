@@ -25,7 +25,7 @@
       "crmv": "MG-12345",
       "data_nascimento": "2000-07-12",
       "cnpj": "12.345.678/0001-99",
-      "isLoggedIn": true,
+      "isLoggedIn": false,
       "criado_at": "2026-01-08T14:30:00.000Z"
     },
     {
@@ -80,7 +80,7 @@
       "crmv": "RJ-54321",
       "data_nascimento": "1920-12-10",
       "cnpj": "12.345.678/0001-11",
-      "isLoggedIn": false,
+      "isLoggedIn": true,
       "criado_at": "2026-05-07T14:30:00.000Z",
       "foto_url": "https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t7-g1-petlife/blob/main/src/petlife/assets/images/(1920-1977)_Clarice_Lispector_6zxkp_please_credit(palette.fm)_(cropped).png?raw=true"
     },
@@ -815,6 +815,16 @@
       "descricao": "Motivo: Alergia na pele.\nA investigar.",
       "data_evento": "2026-05-04T01:10:00.000Z",
       "id": "-P7PzkHAOEU"
+    },
+    {
+      "pet_id": "o-6FAQwH6B0",
+      "usuario_id": "a67d2738-e9df-473a-b3fa-80d522c823eb",
+      "perfil_autor": "veterinario",
+      "veterinario_id": "a67d2738-e9df-473a-b3fa-80d522c823eb",
+      "tipo": "consulta",
+      "descricao": "Motivo: check up\nTudo certo com o pet.",
+      "data_evento": "2026-05-30T00:04:00.000Z",
+      "id": "4wnw7UmXQzo"
     }
   ],
   "diario_pet": [
@@ -894,12 +904,51 @@
       "pet_id": "Jb6e-whTSAY",
       "data_registro": "2026-05-07T00:00:00.000Z",
       "tags": [
-        "consulta",
-        "rotina"
+        "consulta"
       ],
       "Registro": "Solicitou hemograma completo do Flokinho.",
       "suspeita": "Nenhuma. Apenas rotina.",
+      "usuario_id": "1839",
+      "perfil_autor": "tutor",
       "id": "4mhvcjFcndw"
+    },
+    {
+      "pet_id": "o-6FAQwH6B0",
+      "data_registro": "2026-05-30T00:00:00.000Z",
+      "tags": [
+        "cirurgia",
+        "alergia"
+      ],
+      "Registro": "Ao realizar a cirurgia de tartaro houve uma alergia a anestesia aplicada.",
+      "suspeita": "Alergia ao medicamento.",
+      "usuario_id": "a67d2738-e9df-473a-b3fa-80d522c823eb",
+      "perfil_autor": "veterinario",
+      "id": "aZlOnxbhLaE"
+    },
+    {
+      "pet_id": "Jb6e-whTSAY",
+      "data_registro": "2026-05-04T00:00:00.000Z",
+      "tags": [
+        "consulta",
+        "check-up"
+      ],
+      "Registro": "Check-up anual.",
+      "suspeita": "Tudo certo com a saude do pet.",
+      "usuario_id": "1920",
+      "perfil_autor": "veterinario",
+      "id": "oxl4HIdevJ0"
+    },
+    {
+      "pet_id": "Jb6e-whTSAY",
+      "data_registro": "2026-05-06T00:00:00.000Z",
+      "tags": [
+        "consulta"
+      ],
+      "Registro": "check-up",
+      "suspeita": "Nenhuma",
+      "usuario_id": "1839",
+      "perfil_autor": "tutor",
+      "id": "qBPYuVTJmZs"
     }
   ],
   "eventos_rotina": [
