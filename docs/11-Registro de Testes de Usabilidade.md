@@ -40,7 +40,7 @@ Usuario 12: Dr. Lucas Ferreira Alves (34 anos) | Perfil: Veterinário | Familiar
 | Usuário 5 | 70s | 13 | Sim | Nenhum erro. | "Interface limpa. A exclusão funcionou instantaneamente na tela." |
 | Usuário 6 | 130 | 16 | Sim | Nenhum erro grave | "Formulários diretos. Foi fácil editar a idade." |  
 | Usuário 7 | 80s | 12 | Sim | Nenhum erro. | "Não tive nenhuma dificuldade. É bem intuitivo." |
-| Usuário 8 | | | | | | |
+| Usuário 8 |310s | 30 | Sim | Demorou a localizar o botão de salvar após editar a idade.|"Fiquei lendo tudo duas vezes para ter certeza de que não faria besteira." | |
 | Usuário 10 | 150s | 17 | Sim | Esqueceu de preencher o campo de idade e o sistema barrou o salvamento. | "A validação dos campos obrigatórios funcionou bem." |
 
 **Cenário 2**: O tutor está em uma consulta presencial. O veterinário pede acesso ao histórico clínico do paciente no aplicativo Pet Life. O tutor precisa liberar esse acesso, e o veterinário precisa recebê-lo em seu próprio celular.  
@@ -53,7 +53,7 @@ Usuario 12: Dr. Lucas Ferreira Alves (34 anos) | Perfil: Veterinário | Familiar
 | Usuário 5 | 75s | 9 | Sim | Nenhum erro. | "A revogação de acesso cortou o link na hora, excelente segurança." |
 | Usuário 6 | 165s |14 |Sim |Tentou clicar no card do profissional inteiro em vez de ir na lixeira para revogar. | "Poderia ter um botão de revogar maior, mas funcionou." |
 | Usuário 7 | 85s | 10 | Sim | Nenhum erro. | "Status de 'Acesso Concedido' fica bem claro na tela." |
-| Usuário 8 | | | | | | |
+| Usuário 8 | 280s|20  | Sim | Confundiu a tela de compartilhar perfil com a tela de compartilhar PDF de exame.|"Tem muitos botões de compartilhar, me confundi um pouco no início." | |
 | Usuário 9 | 80s | 8 | Sim | Nenhum erro. | "Usar o QR Code puxou a ficha da paciente imediatamente. Maravilhoso." |
 | Usuário 10 | 190s | 15 | Sim | Errou um dos caracteres ao digitar o código recebido pelo tutor. | "Se o tutor dita o código, é fácil errar. QR code é muito melhor." |
 | Usuário 11 | 400 | 31 |Não |O tempo do convite expirou enquanto tentava navegar até a área de inserir código.|"Me perdi nas abas até achar onde colocar a senha do tutor."|
@@ -69,7 +69,7 @@ Usuario 12: Dr. Lucas Ferreira Alves (34 anos) | Perfil: Veterinário | Familiar
 | Usuário 5 | 75s | 10 | Sim | Nenhum erro. | "Listagem super reativa, editou e já mudou na hora na tela." |
 | Usuário 6 | 145 | 14 |Sim |Nenhum erro. |"A matemática do sistema calculando as próximas doses funciona super bem." |  
 | Usuário 7 | 85s | 11 | Sim | Nenhum erro. | "Senti falta só de um aviso no celular me lembrando da hora." |
-| Usuário 8 | | | | | | |
+| Usuário 8 |300s | 25 | Sim | Esqueceu de preencher a duração em dias e o sistema alertou.|"Pedi ajuda para entender se tinha digitado a frequência certo." | |
 | Usuário 9 | 80s | 12 | Sim | Nenhum erro. | "A prescrição direto pelo app facilita muito a comunicação." |
 | Usuário 10 | 180s | 18 | Sim | Editou com sucesso, mas procurou opções mais complexas de bulas que não existiam. | "Bom para o dia a dia, mas bem focado na visão do dono do pet." |
 | Usuário 11 | 360 | 28 |Sim |Errou cliques ao tentar apagar um zero no campo de miligramas.| "Tenho medo de digitar a dose errada nesse teclado pequeno do celular."|
@@ -85,7 +85,7 @@ Usuario 12: Dr. Lucas Ferreira Alves (34 anos) | Perfil: Veterinário | Familiar
 | Usuário 5 | 72s | 11 | Sim | Nenhum erro. | "Adicionar o evento com o tipo (Exame/Retorno) padroniza tudo, muito bom." |
 | Usuário 6 | 150 | 16 |Sim |Procurou o Histórico no menu inferior antes de achar na Quick Action. |"Assim que achei o botão, o resto fluiu muito bem."|
 | Usuário 7 | 80s | 12 | Sim | Nenhum erro. | "Funciona exatamente como deveria." |
-| Usuário 8 | | | | | | |
+| Usuário 8 |290s | 21 | Sim | Não entendeu logo de cara por que os botões ficam em áreas separadas.|"Acho que tudo que é de saúde devia ficar numa tela só." | |
 | Usuário 10 | 160s | 15 | Sim | Nenhum erro. | "Consegui ler o sintoma do vômito e bater com a consulta no histórico perfeitamente." |
 
 **Cenário 5**: O tutor quer organizar os próximos compromissos do pet: registrar uma vacina que foi dada hoje e agendar um banho no calendário para o próximo final de semana.  
@@ -98,7 +98,7 @@ Usuario 12: Dr. Lucas Ferreira Alves (34 anos) | Perfil: Veterinário | Familiar
 | Usuário 5 | 80s | 12 | Sim | Nenhum erro. | "Fiz a edição de horário e excluí o banho num piscar de olhos." |
 | Usuário 6 | 160 | 15 |Sim |Nenhum erro. |"É bom, mas eu prefiro ver compromissos em formato de lista corrida (agenda)."|
 | Usuário 7 | 85s | 11 | Sim | Nenhum erro. | "A tela atualizou sem aquele loading demorado quando eu excluí o evento." |
-| Usuário 8 | | | | | | |
+| Usuário 8 |310s | 26 |Sim  |Tentou arrastar o card de banho para outro dia (drag-and-drop) e se frustrou. |"Tentei puxar o banho para domingo com o dedo e não foi." | |
 | Usuário 10 | 180s | 19 | Sim | Confundiu o botão de calendário do pet com sua própria agenda clínica. | "Fiquei em dúvida se o agendamento ia para a minha agenda ou a do cachorro." |
 
 ## Relatório dos testes de usabilidade
