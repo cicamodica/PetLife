@@ -1,29 +1,31 @@
 message: Please cite this software using these metadata.
-title:
+title: Pet Life
 authors:
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
+  - family-names: Guimarães dos Santos
+    given-names: Erison 
+  - family-names:  Silva
+    given-names: Lara Paula
+  - family-names: Miranda de Costa
+    given-names: Lucas 
+  - family-names:  Caruzzo Modica
+    given-names: Maria Cecilia
+  - family-names:  dos Reis Marques 
+    given-names: Márcia Maria
+  - family-names: Turibio Gressi
+    given-names: Mariana
+  - family-names: Feliciano Andrade Bernardes
+    given-names: Matheus
   - name-suffix: Professor
     affiliation: PUC Minas
-    family-names: 
-    given-names: 
-  - name-suffix: Professor
-    affiliation: PUC Minas
-    family-names: 
-    given-names: 
+    family-names: Ferreira de Souza
+    given-names: Kleber Jacques 
+
 keywords:
-  - 
-  - 
-repository-code: 
+  - Pet
+  - Veterinário
+  - Tutor
+  - Cachorro
+  - Gato
+repository-code: https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-1-e3-proj-mov-t7-g1-petlife.git
 version: 1.0.0
-date-released: 2023-10-31
+date-released: 2026-06-21
