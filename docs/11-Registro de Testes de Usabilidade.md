@@ -103,87 +103,47 @@ Usuario 12: Dr. Lucas Ferreira Alves (34 anos) | Perfil: Veterinário | Familiar
 
 ## Relatório dos testes de usabilidade
 
-1. Métricas Consolidadas
-   Taxa de sucesso por cenário:
+### 1. Taxa de Sucesso por Cenário
+Avalia a porcentagem de usuários que conseguiram concluir cada tarefa (cenário) de ponta a ponta sem desistir.
 
-Cenário 1: 83.3% (10/12 concluíram)
+* **Destaques Positivos:** O registro de medicamentos (Cenário 3) e a anotação de sintomas/histórico (Cenário 4) atingiram 100% de sucesso. Isso prova que as funções mais urgentes e rotineiras do dia a dia estão muito bem desenhadas e intuitivas.
+* **Pontos de Atrito:** Os fluxos de Cadastro (Cenário 1), Compartilhamento de Acesso (Cenário 2) e Agendamento (Cenário 5) tiveram 83,3% de sucesso. Os usuários que falharam relataram se perder nas abas de navegação ou medo de interagir com modais destrutivos (ex: botão de excluir).
+* **Plano de Ação:** Melhorar as trilhas de navegação e revisar a clareza das mensagens nos botões de exclusão e edição.
+ <img width="800" height="500" alt="Code_Generated_Image" src="https://github.com/user-attachments/assets/ee8e040d-af21-4601-b88d-cc1a82cf70a4" />
 
-Cenário 2: 83.3% (10/12 concluíram)
+ ### 2. Média de Erros Cometidos
+Mapeia a quantidade média de cliques errados, caminhos incorretos ou preenchimentos inválidos durante a execução das tarefas. 
 
-Cenário 3: 100% (12/12 concluíram)
+* **Destaques Positivos:** O Cenário 4 apresentou a menor taxa de erros gerais (0,4 por usuário), demonstrando que a separação visual entre um "Sintoma" (rascunho) e o "Histórico Clínico" (oficial) ficou bem compreendida pela maioria.
+* **Pontos de Atrito:** Os Cenários 2 e 5 lideram com 0,6 erros em média. Os erros documentados incluem tentar clicar no card inteiro em vez do ícone de lixeira para revogar acessos (Cenário 2) e tentar arrastar eventos pelo calendário livremente sem que o sistema suporte a função (Cenário 5).
+* **Plano de Ação:** 
+  * Aumentar consideravelmente a área de clique dos ícones de ação.
+  * Avaliar a viabilidade técnica de implementar interações de "arrastar e soltar" no calendário ou deixar a edição via clique mais evidente.
 
-Cenário 4: 100% (12/12 concluíram)
+ <img width="800" height="500" alt="Code_Generated_Image (2)" src="https://github.com/user-attachments/assets/55fdbf17-6d59-4528-9628-6c6f7e79bafc" />
 
-Cenário 5: 83.3% (10/12 concluíram)
+ ### 3. Tempo Médio de Conclusão
+Mede o tempo médio (em segundos) que os usuários levaram para executar cada cenário. Tempos elevados geralmente indicam excesso de carga cognitiva ou navegação confusa.
 
-Tempo médio para completar cada cenário:
+* **Destaques Positivos:** O registro de sintomas (Cenário 4 - 170s) e o cadastro inicial do pet (Cenário 1 - 177s) foram os fluxos mais ágeis. O uso de "Quick Actions" para sintomas e formulários dinâmicos acelerou a execução por parte dos usuários.
+* **Pontos de Atrito:** O Agendamento (Cenário 5 - 195s) e o Compartilhamento (Cenário 2 - 190s) foram as tarefas mais lentas. O atraso no Cenário 2 ocorreu pela exigência de digitar códigos longos sensíveis a maiúsculas/minúsculas. No Cenário 5, a dificuldade esteve na caça por datas específicas em um calendário pequeno.
+* **🛠️ Plano de Ação:** 
+  * Substituir a digitação de códigos de compartilhamento por geração de _Links Mágicos_ de 1 clique ou leitura direta via QR Code.
+  * Otimizar o componente de calendário para permitir entrada manual de data via teclado numérico (ex: digitar "24/05").
+    
+<img width="800" height="500" alt="Code_Generated_Image (1)" src="https://github.com/user-attachments/assets/35617d4e-7d44-4f3f-a206-897365ebdffe" />
 
-Cenário 1: 177 segundos
+### 4. Taxa de Abandono
+Representa a porcentagem geral de testes que não puderam ser concluídos porque o usuário desistiu da tarefa.
 
-Cenário 2: 190 segundos
+* **Destaques Positivos:** A plataforma apresentou uma taxa de conclusão sólida de 90%, com usuários de média e alta familiaridade tecnológica não registrando nenhuma desistência. As funcionalidades centrais funcionaram perfeitamente para este grupo.
+* **Pontos de Atrito:** Tivemos uma taxa de abandono de 10%, concentrada exclusivamente no público com baixa familiaridade com tecnologia (perfis seniores). O medo de apagar informações erradas ("fazer besteira") e a confusão ao tentar voltar ao menu principal foram os gatilhos diretos para essas desistências.
+* **Plano de Ação:**
+  * Implementar princípios de Design Inclusivo: utilizar fontes maiores, maior contraste e botões primários/secundários visualmente mais distintos.
+  * Adicionar mini-tutoriais guiados na primeira vez que o usuário acessar fluxos complexos.
+  * Garantir mensagens reconfortantes e de fácil reversão em ações críticas (ex: "Fique tranquilo, você pode desfazer isso depois").
+<img width="2612" height="1632" alt="Gemini_Generated_Image_aszbu4aszbu4aszb" src="https://github.com/user-attachments/assets/1deb99fa-39c9-432f-9623-5d9d6f69743d" />
 
-Cenário 3: 188 segundos
 
-Cenário 4: 170 segundos
 
-Cenário 5: 195 segundos
 
-Número médio de erros cometidos por tarefa:
-
-Cenário 1: 0.5 erro/usuário
-
-Cenário 2: 0.6 erro/usuário
-
-Cenário 3: 0.5 erro/usuário
-
-Cenário 4: 0.4 erro/usuário
-
-Cenário 5: 0.6 erro/usuário
-
-Taxa de abandono média: 10% do total de testes executados (focado em usuários Seniores / Baixa familiaridade).
-
-2. Padrões Identificados e Análise Qualitativa
-   Principais dificuldades enfrentadas:
-
-Abismos Geracionais na Interface: Perfis com baixa familiaridade digital (Sônia, Roberto, Fernando, Dra. Helena) sofrem com componentes nativos, como Time Pickers de rodar (roletas de horas/anos) e processos que exigem inputs de códigos longos via teclado mobile.
-
-Mecanismos de Salvamento Ocultos: Usuários médios (como Camila) tendem a editar informações em modais e arrastar a aba para baixo (fechando) acreditando que a escolha salva automaticamente, ignorando o botão final "Salvar".
-
-Separação Conceitual Inicial: Há uma ligeira fricção na primeira utilização para entender por que "Sintomas" (diário) e "Histórico Clínico" (documento) ficam em locais diferentes do app.
-
-Tarefas fluídas e sem falhas (Sucessos):
-
-Gerenciamento de Medicamentos (Cenário 3): Taxa de conclusão perfeita. A automatização do cálculo de doses futuras (12h/12h) e as tags visuais agradaram a todos os perfis.
-
-Sincronização em Tempo Real: Usuários de alta tecnologia (Ana, João, Dra. Júlia, Dr. Lucas) demonstraram entusiasmo com o uso de QR Code e com a responsividade (banco de dados atualizando exclusões/edições instantaneamente).
-
-3. Propostas de Correção e Melhorias (Por Prioridade)
-   Prioridade Crítica (Impede o uso ou causa perda de dados)
-
-Problema (Abandono no C2): Digitação de código de compartilhamento falha frequentemente.
-
-Ação: Colocar a opção de "Escanear QR Code" como ação primária na tela do veterinário. O código alfanumérico deve ser uma alternativa secundária com botão de "Copiar e Colar" automático no lado do tutor.
-
-Problema (Abandono no C1 e C5): Medo de exclusões e modais de seleção difíceis.
-
-Ação: Substituir a mensagem genérica de exclusão por avisos claros (ex: "Tem certeza que deseja apagar o Tobby? Todos os remédios serão perdidos"). Para o calendário, permitir a digitação manual da data em texto livre (DD/MM/AAAA) além da grade visual.
-
-Prioridade Moderada (Dificulta a experiência)
-
-Problema (Erro C3 e C5): Fechamento de modais sem salvar dados.
-
-Ação: Implementar uma interceptação no app: se o usuário alterar um campo e tentar fechar a tela/modal, exibir um alerta nativo: "Você tem alterações não salvas. Deseja sair sem salvar?"
-
-Problema (Fricção C4): Confusão entre Sintoma e Histórico.
-
-Ação: Adicionar um tool-tip informativo "i" ou um texto discreto sob os botões na home explicando: Sintoma ("Rascunho Diário") vs Histórico ("Documentos e Consultas").
-
-Prioridade Leve (Melhorias de Usabilidade e Acessibilidade)
-
-Problema: Ícones pequenos e hit-boxes ruins para usuários mais velhos.
-
-Ação: Aumentar a área de clique (HitSlop) nos ícones de lápis e lixeira em todos os cards (Tratamentos e Histórico) e garantir que a tipografia base tenha opções de aumento via acessibilidade do sistema do celular.
-
-Problema: Desejo de arraste no calendário (Fernando, C5).
-
-Ação: Embora complexo, avaliar viabilidade futura de implementação de "drag-and-drop" para eventos no calendário. Para o momento, inserir formato de visão em "Agenda/Lista" como alternativa à grade mensal.
