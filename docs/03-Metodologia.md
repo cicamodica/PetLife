@@ -3,8 +3,6 @@
 
 A metodologia adotada para conduzir o desenvolvimento do Pet Life é a ágil Scrum, famosa por sua capacidade de organizar o trabalho em ciclos curtos (sprints), colaborativos e altamente adaptáveis. A dinâmica do Scrum permite acompanhar a evolução do aplicativo de forma contínua, garantindo entregas frequentes, correções rápidas e alinhamento constante entre os membros do time, sempre focando na melhoria da experiência de tutores e veterinários — usuários centrais da solução. 
 
-<br>
-
 ## Relação de Ambientes de Trabalho
 
 Os artefatos do projeto são produzidos em diferentes plataformas. A tabela a seguir apresenta os ambientes, suas plataformas e o link de acesso. Além disso, contempla os frameworks e os recursos adotados para o desenvolvimento móvel. 
@@ -20,8 +18,6 @@ Os artefatos do projeto são produzidos em diferentes plataformas. A tabela a se
 | Diagramas (fluxos/arquitetura) | draw.io / dbdiagram.io / Lucidchart | |
 | Framework mobile | React Native | |
 | Hospedagem | | |
-| Banco de Dados | | |
-| Desenvolvimento mobile | | |
 
 <br>
 
@@ -29,19 +25,21 @@ Os artefatos do projeto são produzidos em diferentes plataformas. A tabela a se
 
 A ferramenta de controle de versão adotada é o **Git** e o repositório é hospedado no GitHub. 
 
-<br>
-
 ### Convenção de branches
 
 O projeto segue a seguinte convenção para **branches de linha principal**: 
  
 - **main**: versão estável, aprovada e pronta para entrega. 
 
-- **unstable**: versão testada, porém potencialmente instável. 
+- **docs**: alterações na documentação do projeto. 
 
-- **testing**: versão destinada a testes e validações. 
+- **feat**: implementação de novas funcionalidades.
 
-- **dev**: versão ativa de desenvolvimento. 
+- **refactor**: ajustes no código.
+
+- **style**: alterações de estilo.
+
+- **bugfix**: correções de bugs.
 
 Para cada requisito, história ou correção, é criada uma branch específica, seguindo o padrão: 
 
@@ -51,9 +49,9 @@ Para cada requisito, história ou correção, é criada uma branch específica, 
 
 **Exemplos** 
 
-- feature/US01-cadastro-pet 
+- feat/US01-cadastro-pet 
 
-- fix/validacao-nome-pet 
+- bugfix/validacao-nome-pet 
 
 - docs/historias-usuario 
 
@@ -81,7 +79,7 @@ As mensagens de **commit** seguem o padrão recomendado:
 
 - feat: adiciona tela de cadastro de pet (US01); 
 
-- fix: corrige validação da idade do pet; 
+- bugfix: corrige validação da idade do pet; 
 
 - docs: atualiza fluxo de navegação no README. 
  
@@ -104,8 +102,6 @@ Quanto à gerência de **issues**, adotam-se as seguintes etiquetas:
 - **bug**: falhas/defeitos identificados 
 
 - **enhancement**: melhorias ou refatorações 
-
-- **feature**: novas funcionalidades 
 
 As issues são vinculadas ao **GitHub Projects (kanban)**, a PRs relacionadas e, quando aplicável, a milestones — prática recomendada pela própria documentação do GitHub para planejamento e rastreabilidade. 
  
